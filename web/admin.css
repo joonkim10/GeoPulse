@@ -48,6 +48,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .nav-item:hover { color: #fff; background: rgba(203, 229, 215, .1); }
 .grid-icon { display: grid; width: 14px; height: 14px; grid-template-columns: repeat(2, 1fr); gap: 2px; }
 .grid-icon i { border: 1px solid currentColor; border-radius: 1px; }
+.file-icon { position: relative; width: 13px; height: 15px; border: 1px solid currentColor; border-radius: 2px; flex: 0 0 auto; }
+.file-icon:before { content: ""; position: absolute; top: 3px; left: 3px; width: 5px; height: 1px; background: currentColor; box-shadow: 0 3px currentColor, 0 6px currentColor; opacity: .8; }
 .code-icon { width: 19px; flex: 0 0 auto; color: currentColor; font: 500 8px/1 var(--mono); letter-spacing: -1px; }
 .rail-bottom { margin-top: auto; border-top: 1px solid rgba(226, 240, 230, .14); padding: 16px 9px 0; }
 .rail-status { display: flex; align-items: center; gap: 8px; color: #c3d7cb; font-size: 11px; }
