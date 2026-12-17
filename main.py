@@ -8,6 +8,7 @@ from preprocessing.event_cluster import (
     cluster_events,
     print_events
 )
+from run_logging import run_with_file_logging
 
 
 
@@ -98,4 +99,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(
+        run_with_file_logging(
+            main,
+            run_name="GeoPulse pipeline"
+        )
+    )

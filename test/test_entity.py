@@ -11,6 +11,7 @@ from analysis.entity_extractor import (
     extract_entities,
     save_entities
 )
+from run_logging import run_with_file_logging
 
 INPUT_PATH = ROOT / "data/raw/clustered_events.json"
 OUTPUT_PATH = ROOT / "data/raw/entity_enriched_events.json"
@@ -90,4 +91,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(
+        run_with_file_logging(
+            main,
+            run_name="Entity extraction test"
+        )
+    )
