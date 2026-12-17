@@ -3,7 +3,7 @@
 
   const $ = (selector) => document.querySelector(selector);
   const numberFormat = new Intl.NumberFormat("ko-KR");
-  const state = { files: [], loaded: false, query: "", selectedId: null, listRequest: 0, detailRequest: 0, copyFeedbackTimer: null };
+  const state = { files: [], loaded: false, query: "", selectedId: null, listRequest: 0, detailRequest: 0, actionFeedbackTimer: null };
 
   function formatNumber(value) {
     return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
@@ -92,15 +92,23 @@
     $("#source-line-count").textContent = `${formatNumber(safeCount)}줄`;
   }
 
-  function resetCopyFeedback() {
-    if (state.copyFeedbackTimer) {
-      clearTimeout(state.copyFeedbackTimer);
-      state.copyFeedbackTimer = null;
+  function resetCodeActionFeedback() {
+    if (state.actionFeedbackTimer) {
+      clearTimeout(state.actionFeedbackTimer);
+      state.actionFeedbackTimer = null;
     }
     $("#copy-code-button").textContent = "복사";
     $("#copy-code-button").classList.remove("copied", "copy-failed");
-    $("#copy-feedback").textContent = "";
-    $("#copy-feedback").classList.remove("copy-failed");
+    $("#code-action-feedback").textContent = "";
+    $("#code-action-feedback").classList.remove("copy-failed");
+  }
+
+  function showCodeActionFeedback(message, failed = false) {
+    if (state.actionFeedbackTimer) clearTimeout(state.actionFeedbackTimer);
+    const feedback = $("#code-action-feedback");
+    feedback.textContent = message;
+    feedback.classList.toggle("copy-failed", failed);
+    state.actionFeedbackTimer = setTimeout(resetCodeActionFeedback, 2200);
   }
 
   function fallbackCopy(text) {
@@ -139,25 +147,50 @@
     const button = $("#copy-code-button");
     const text = $("#source-content").textContent || "";
     button.disabled = true;
-    resetCopyFeedback();
+    resetCodeActionFeedback();
     try {
       await writeClipboard(text);
       button.textContent = "복사됨";
       button.classList.add("copied");
-      $("#copy-feedback").textContent = "클립보드에 복사했습니다.";
+      showCodeActionFeedback("클립보드에 복사했습니다.");
     } catch {
       button.textContent = "복사 실패";
       button.classList.add("copy-failed");
-      $("#copy-feedback").classList.add("copy-failed");
-      $("#copy-feedback").textContent = "브라우저의 클립보드 권한을 확인하세요.";
+      showCodeActionFeedback("브라우저의 클립보드 권한을 확인하세요.", true);
     } finally {
       button.disabled = false;
-      state.copyFeedbackTimer = setTimeout(resetCopyFeedback, 2200);
+    }
+  }
+
+  function downloadSourceCode() {
+    if (state.selectedId === null) return;
+    const file = state.files.find((item) => String(item.id) === String(state.selectedId));
+    if (!file || !file.available) return;
+
+    const filename = String(file.path || "source.txt")
+      .split(/[\\/]/)
+      .pop()
+      .replace(/[^\w.-]/g, "_") || "source.txt";
+    const content = $("#source-content").textContent || "";
+    try {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = filename;
+      link.style.display = "none";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      showCodeActionFeedback(`${filename} 다운로드를 시작했습니다.`);
+    } catch {
+      showCodeActionFeedback("파일 다운로드를 시작하지 못했습니다.", true);
     }
   }
 
   function renderDetail(file) {
-    resetCopyFeedback();
+    resetCodeActionFeedback();
     $("#source-label").textContent = file.label || "이름 없는 파일";
     $("#source-path").textContent = file.path || "경로 정보 없음";
     $("#source-language").textContent = file.language || "unknown";
@@ -258,6 +291,7 @@
   $("#retry-detail").addEventListener("click", () => {
     if (state.selectedId !== null) loadDetail(state.selectedId);
   });
+  $("#download-code-button").addEventListener("click", downloadSourceCode);
   $("#copy-code-button").addEventListener("click", copySourceCode);
   $("#file-search").addEventListener("input", (event) => {
     state.query = event.target.value;
