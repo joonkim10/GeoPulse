@@ -1,5 +1,6 @@
 """Private Replit admin UI and run-control API for GeoPulse."""
 
+import io
 import json
 import logging
 import os
@@ -9,6 +10,7 @@ import sys
 import threading
 import time
 import uuid
+import zipfile
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from logging.handlers import RotatingFileHandler
@@ -30,6 +32,7 @@ MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
 MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_CODE_FILE_BYTES = 1024 * 1024
+MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
 ACTIVE_RUN_STATUSES = {"starting", "running"}
 
 JSON_FILE_CATALOG = (
@@ -443,6 +446,36 @@ def _load_code_file(file_id):
     }
 
 
+def _build_source_archive():
+    source_files = []
+    total_size = 0
+    for entry in CODE_FILE_CATALOG:
+        file_data = _load_code_file(entry["id"])
+        relative_path = Path(entry["path"])
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            raise FileNotFoundError
+        content = file_data["content"].encode("utf-8")
+        total_size += len(content)
+        if total_size > MAX_CODE_ARCHIVE_BYTES:
+            raise OverflowError
+        source_files.append((relative_path.as_posix(), content))
+
+    output = io.BytesIO()
+    with zipfile.ZipFile(
+        output,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=6,
+    ) as archive:
+        for relative_path, content in source_files:
+            archive.writestr(relative_path, content)
+
+    compressed = output.getvalue()
+    if len(compressed) > MAX_CODE_ARCHIVE_BYTES:
+        raise OverflowError
+    return compressed
+
+
 def _load_allowlisted_json(file_id, max_bytes):
     entry = JSON_FILES_BY_ID.get(file_id)
     if entry is None:
@@ -642,6 +675,19 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
+    def _send_zip_attachment(self, content):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/zip")
+        self.send_header(
+            "Content-Disposition",
+            'attachment; filename="geopulse-source.zip"',
+        )
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_GET(self):
         parsed = urlsplit(self.path)
         path = parsed.path
@@ -743,6 +789,24 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/api/admin/code":
             self._send_json(_code_files_payload())
+            return
+
+        if path == "/api/admin/code/download.zip":
+            try:
+                archive = _build_source_archive()
+            except FileNotFoundError:
+                self._send_error_json("Some allowlisted source files are unavailable", 404)
+                return
+            except OverflowError:
+                self._send_error_json("Source archive exceeds the download limit", 413)
+                return
+            except ValueError:
+                self._send_error_json("A source file could not be decoded", 422)
+                return
+            except OSError:
+                self._send_error_json("Source archive could not be created", 500)
+                return
+            self._send_zip_attachment(archive)
             return
 
         code_route = path.strip("/").split("/")

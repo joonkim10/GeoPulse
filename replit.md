@@ -15,7 +15,8 @@ Only the generated JSON outputs are exposed. Files can also be previewed in the
 browser up to 2 MB; preview and download pause while a run is active.
 The **소스 코드** page is read-only and exposes a curated source-file allowlist;
 it does not expose `.env` files, generated data, or logs, and masks common
-credential-like strings before returning source content.
+credential-like strings before returning source content. Its ZIP download keeps
+the allowed directory structure and applies the same masking.
 
 To run the pipeline from the shell instead:
 

@@ -1,7 +1,9 @@
+from io import BytesIO
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import admin_server
 
@@ -70,6 +72,52 @@ class AdminCodeViewerTests(unittest.TestCase):
             self.assertFalse(main["available"])
             with self.assertRaises(OverflowError):
                 admin_server._load_code_file("main")
+
+    def test_source_zip_preserves_allowlisted_folders_and_redacts_content(self):
+        (self.root_dir / "src").mkdir()
+        (self.root_dir / "tests").mkdir()
+        (self.root_dir / ".env").write_text("not included\n", encoding="utf-8")
+        (self.root_dir / "src" / "main.py").write_text(
+            'SESSION_SECRET = "' + ("x" * 40) + '"\n',
+            encoding="utf-8",
+        )
+        (self.root_dir / "tests" / "test_main.py").write_text(
+            "assert True\n",
+            encoding="utf-8",
+        )
+        catalog = (
+            {"id": "main", "path": "src/main.py", "label": "Pipeline", "language": "python", "category": "source"},
+            {"id": "test_main", "path": "tests/test_main.py", "label": "Tests", "language": "python", "category": "test"},
+        )
+
+        with (
+            patch.object(admin_server, "CODE_FILE_CATALOG", catalog),
+            patch.object(admin_server, "CODE_FILES_BY_ID", {item["id"]: item for item in catalog}),
+        ):
+            archive_bytes = admin_server._build_source_archive()
+
+        with ZipFile(BytesIO(archive_bytes)) as archive:
+            self.assertEqual(set(archive.namelist()), {"src/main.py", "tests/test_main.py"})
+            source = archive.read("src/main.py").decode("utf-8")
+            self.assertIn("[REDACTED]", source)
+            self.assertNotIn("x" * 40, source)
+
+    def test_source_zip_enforces_total_size_limit(self):
+        (self.root_dir / "main.py").write_text("print('source')\n", encoding="utf-8")
+        catalog = ({
+            "id": "main",
+            "path": "main.py",
+            "label": "Pipeline",
+            "language": "python",
+            "category": "source",
+        },)
+        with (
+            patch.object(admin_server, "CODE_FILE_CATALOG", catalog),
+            patch.object(admin_server, "CODE_FILES_BY_ID", {item["id"]: item for item in catalog}),
+            patch.object(admin_server, "MAX_CODE_ARCHIVE_BYTES", 2),
+            self.assertRaises(OverflowError),
+        ):
+            admin_server._build_source_archive()
 
 
 if __name__ == "__main__":
