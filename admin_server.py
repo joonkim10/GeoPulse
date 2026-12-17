@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from collectors.news import RSS_SOURCES, select_rss_sources
 
@@ -27,6 +27,54 @@ RUN_STATE_PATH = LOG_DIR / "admin-run-state.json"
 HOST = "0.0.0.0"
 PORT = 5000
 MAX_REQUEST_BYTES = 16 * 1024
+MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
+ACTIVE_RUN_STATUSES = {"starting", "running"}
+
+JSON_FILE_CATALOG = (
+    {
+        "id": "news",
+        "filename": "news.json",
+        "label": "수집 원본 기사",
+        "description": "선택한 RSS 피드에서 수집한 기사 데이터입니다.",
+    },
+    {
+        "id": "semantic_filtered_news",
+        "filename": "semantic_filtered_news.json",
+        "label": "필터 통과 기사",
+        "description": "의미 기반 필터링을 통과해 사건 분석에 사용된 기사입니다.",
+    },
+    {
+        "id": "review_news",
+        "filename": "review_news.json",
+        "label": "검토 대상 기사",
+        "description": "자동 판정이 확실하지 않아 검토 대상으로 분류된 기사입니다.",
+    },
+    {
+        "id": "dropped_news",
+        "filename": "dropped_news.json",
+        "label": "필터 제외 기사",
+        "description": "의미 기반 필터링에서 제외된 기사입니다.",
+    },
+    {
+        "id": "clustered_events",
+        "filename": "clustered_events.json",
+        "label": "클러스터링 사건",
+        "description": "사건별 기사와 사건 간 연관 ID가 포함된 결과입니다.",
+    },
+    {
+        "id": "entity_enriched_events",
+        "filename": "entity_enriched_events.json",
+        "label": "개체 추출 사건",
+        "description": "클러스터링 사건에 spaCy 개체 정보를 추가한 결과입니다.",
+    },
+    {
+        "id": "cluster_pair_audit",
+        "filename": "cluster_pair_audit.json",
+        "label": "사건 쌍 판정 감사 자료",
+        "description": "사건 쌍의 관계 판정, 근거, API·캐시 통계를 담은 파일입니다.",
+    },
+)
+JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
 
 LOGGER = logging.getLogger("geopulse.admin")
 LOGGER.setLevel(logging.INFO)
@@ -205,6 +253,89 @@ def _feed_list():
     ]
 
 
+def _files_payload():
+    with RUN_LOCK:
+        run = {
+            key: RUN_STATE.get(key)
+            for key in (
+                "id",
+                "status",
+                "started_at",
+                "finished_at",
+                "selected_feed_count",
+            )
+        }
+
+    run_active = run["status"] in ACTIVE_RUN_STATUSES
+    files = []
+    for entry in JSON_FILE_CATALOG:
+        path = RAW_DIR / entry["filename"]
+        available = path.is_file() and not path.is_symlink()
+        size_bytes = None
+        modified_at = None
+
+        if available:
+            try:
+                stat = path.stat()
+                size_bytes = stat.st_size
+                modified_at = datetime.fromtimestamp(
+                    stat.st_mtime,
+                    timezone.utc,
+                ).isoformat(timespec="seconds")
+            except OSError:
+                available = False
+
+        files.append({
+            **entry,
+            "available": available,
+            "downloadable": (
+                available
+                and not run_active
+                and size_bytes <= MAX_DOWNLOAD_SIZE_BYTES
+            ),
+            "size_bytes": size_bytes,
+            "modified_at": modified_at,
+            "download_url": (
+                f"/api/admin/files/{entry['id']}/download"
+                if available
+                else None
+            ),
+        })
+
+    return {"run": run, "files": files}
+
+
+def _load_download_file(file_id):
+    entry = JSON_FILES_BY_ID.get(file_id)
+    if entry is None:
+        raise FileNotFoundError
+
+    with RUN_LOCK:
+        if RUN_STATE.get("status") in ACTIVE_RUN_STATUSES:
+            raise RuntimeError("Pipeline is active")
+
+        raw_dir = RAW_DIR.resolve()
+        path = RAW_DIR / entry["filename"]
+        if (
+            not path.is_file()
+            or path.is_symlink()
+            or path.resolve().parent != raw_dir
+        ):
+            raise FileNotFoundError
+
+        if path.stat().st_size > MAX_DOWNLOAD_SIZE_BYTES:
+            raise OverflowError
+
+        content = path.read_bytes()
+
+    try:
+        json.loads(content)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("Stored JSON is incomplete or invalid") from error
+
+    return entry, content
+
+
 def _live_api_metrics():
     lines = _read_tail(PIPELINE_LOG, 10000)
     start_indexes = [
@@ -339,12 +470,29 @@ class AdminHandler(BaseHTTPRequestHandler):
     def _send_error_json(self, message, status):
         self._send_json({"error": message}, status)
 
+    def _send_attachment(self, entry, content):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header(
+            "Content-Disposition",
+            f'attachment; filename="{entry["filename"]}"',
+        )
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_GET(self):
         parsed = urlsplit(self.path)
         path = parsed.path
 
         if path in {"/", "/admin", "/admin/"}:
             self._serve_file("admin.html", "text/html; charset=utf-8")
+            return
+
+        if path in {"/files", "/files/"}:
+            self._serve_file("files.html", "text/html; charset=utf-8")
             return
 
         if path == "/favicon.ico":
@@ -355,11 +503,50 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("admin.css", "text/css; charset=utf-8")
             return
 
+        if path == "/files.css":
+            self._serve_file("files.css", "text/css; charset=utf-8")
+            return
+
         if path in {"/admin.js", "/static/admin.js"}:
             self._serve_file(
                 "admin.js",
                 "text/javascript; charset=utf-8",
             )
+            return
+
+        if path == "/files.js":
+            self._serve_file(
+                "files.js",
+                "text/javascript; charset=utf-8",
+            )
+            return
+
+        if path == "/api/admin/files":
+            self._send_json(_files_payload())
+            return
+
+        file_route = path.strip("/").split("/")
+        if (
+            len(file_route) == 5
+            and file_route[:3] == ["api", "admin", "files"]
+            and file_route[4] == "download"
+        ):
+            file_id = unquote(file_route[3])
+            try:
+                entry, content = _load_download_file(file_id)
+            except FileNotFoundError:
+                self._send_error_json("JSON file is not available", 404)
+                return
+            except RuntimeError:
+                self._send_error_json("Downloads are paused during a pipeline run", 409)
+                return
+            except OverflowError:
+                self._send_error_json("JSON file exceeds the download limit", 413)
+                return
+            except ValueError:
+                self._send_error_json("JSON file is incomplete or invalid", 422)
+                return
+            self._send_attachment(entry, content)
             return
 
         if path == "/api/admin/feeds":

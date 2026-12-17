@@ -1,0 +1,200 @@
+(() => {
+  "use strict";
+
+  const $ = (selector) => document.querySelector(selector);
+  const activeStatuses = new Set(["starting", "running", "queued", "pending", "in_progress"]);
+  const numberFormat = new Intl.NumberFormat("ko-KR");
+  const state = { files: [], run: null, loaded: false, loading: false, query: "" };
+
+  function formatNumber(value) {
+    return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
+  }
+
+  function formatDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat("ko-KR", {
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit"
+    }).format(date);
+  }
+
+  function isActiveRun() {
+    return Boolean(state.run && activeStatuses.has(String(state.run.status || "").toLowerCase()));
+  }
+
+  async function requestFiles() {
+    const response = await fetch("/api/admin/files", {
+      cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    const bodyText = await response.text();
+    let body;
+    try { body = bodyText ? JSON.parse(bodyText) : {}; }
+    catch { body = { message: bodyText }; }
+    if (!response.ok) {
+      const message = body.error || body.message || body.detail || `요청에 실패했습니다 (${response.status})`;
+      throw new Error(typeof message === "string" ? message : JSON.stringify(message));
+    }
+    return body;
+  }
+
+  function updateRail(online) {
+    $("#rail-status-dot").classList.toggle("online", online);
+    $("#rail-status-dot").classList.toggle("offline", !online);
+    $("#rail-status-text").textContent = online ? "연결됨" : "연결 오류";
+  }
+
+  function setLoading(loading) {
+    state.loading = loading;
+    $("#files-state").hidden = !loading;
+    $("#refresh-button").classList.toggle("busy", loading);
+  }
+
+  function renderRun() {
+    const active = isActiveRun();
+    $("#active-run").hidden = !active;
+    if (active) {
+      const status = String(state.run.status || "running").toLowerCase();
+      $("#active-run-status").textContent = status === "starting" ? "시작 중" : "실행 중";
+    }
+  }
+
+  function makeFileCard(file) {
+    const card = document.createElement("article");
+    card.className = "file-card";
+
+    const main = document.createElement("div");
+    main.className = "file-main";
+    const mark = document.createElement("span");
+    mark.className = "json-mark";
+    mark.textContent = "JSON";
+    mark.setAttribute("aria-hidden", "true");
+    const info = document.createElement("div");
+    info.className = "file-info";
+    const label = document.createElement("strong");
+    label.className = "file-label";
+    label.textContent = file.label || file.filename || "이름 없는 파일";
+    const description = document.createElement("p");
+    description.className = "file-description";
+    description.textContent = file.description || "설명이 제공되지 않은 JSON 산출물입니다.";
+    const meta = document.createElement("div");
+    meta.className = "file-meta";
+    const filename = document.createElement("span");
+    filename.className = "filename";
+    filename.textContent = file.filename || "파일명 미상";
+    const separator = document.createElement("span");
+    separator.className = "meta-separator";
+    separator.setAttribute("aria-hidden", "true");
+    const size = document.createElement("span");
+    size.textContent = file.size_bytes == null ? "크기 확인 불가" : `${formatNumber(file.size_bytes)} bytes`;
+    const modified = document.createElement("span");
+    modified.textContent = `수정 ${formatDate(file.modified_at)}`;
+    const availability = document.createElement("span");
+    const available = Boolean(file.available);
+    availability.className = `availability${available ? "" : " unavailable"}`;
+    availability.textContent = available ? "파일 준비됨" : "파일 없음";
+    meta.append(filename, separator, size, modified, availability);
+    info.append(label, description, meta);
+    main.append(mark, info);
+
+    const actions = document.createElement("div");
+    actions.className = "file-actions";
+    const link = document.createElement("a");
+    link.className = "download-button";
+    const downloadEnabled = available && Boolean(file.downloadable) && !isActiveRun();
+    if (downloadEnabled) {
+      // The server-provided URL is authoritative; otherwise use only the allowlisted ID endpoint.
+      link.href = file.download_url || `/api/admin/files/${encodeURIComponent(String(file.id))}/download`;
+      link.setAttribute("download", "");
+      link.innerHTML = '<span>JSON 다운로드</span><span class="download-arrow" aria-hidden="true">↓</span>';
+      link.setAttribute("aria-label", `${file.label || file.filename || "JSON 파일"} 다운로드`);
+    } else {
+      link.classList.add("disabled");
+      link.setAttribute("aria-disabled", "true");
+      link.tabIndex = -1;
+      link.textContent = isActiveRun() ? "실행 중 비활성화" : available ? "다운로드 불가" : "파일 없음";
+    }
+    const sizeNote = document.createElement("span");
+    sizeNote.className = "size-note";
+    sizeNote.textContent = file.downloadable && available ? "허용된 파일" : "다운로드 제한";
+    actions.append(link, sizeNote);
+    card.append(main, actions);
+    return card;
+  }
+
+  function visibleFiles() {
+    const query = state.query.trim().toLocaleLowerCase();
+    const availableFiles = state.files.filter((file) => Boolean(file.available));
+    if (!query) return availableFiles;
+    return availableFiles.filter((file) => {
+      const text = [file.filename, file.label, file.description].filter(Boolean).join(" ").toLocaleLowerCase();
+      return text.includes(query);
+    });
+  }
+
+  function renderFiles() {
+    const list = $("#file-list");
+    const empty = $("#files-empty");
+    const error = $("#files-error");
+    const noResults = $("#no-results");
+    const files = visibleFiles();
+    const availableCount = state.files.filter((file) => Boolean(file.available)).length;
+    $("#file-count").textContent = formatNumber(availableCount);
+    list.replaceChildren();
+    list.hidden = !state.loaded || availableCount === 0 || !files.length;
+    empty.hidden = !state.loaded || availableCount > 0;
+    error.hidden = true;
+    noResults.hidden = !state.loaded || availableCount === 0 || files.length > 0;
+    files.forEach((file) => list.append(makeFileCard(file)));
+    renderRun();
+  }
+
+  async function loadFiles() {
+    setLoading(true);
+    $("#files-error").hidden = true;
+    $("#files-empty").hidden = true;
+    $("#no-results").hidden = true;
+    try {
+      const response = await requestFiles();
+      state.files = Array.isArray(response.files)
+        ? response.files.filter((file) => file && file.id !== undefined && file.id !== null)
+        : [];
+      state.run = response.run || null;
+      state.loaded = true;
+      updateRail(true);
+      $("#updated-at").textContent = formatDate(new Date());
+      renderFiles();
+    } catch (error) {
+      state.loaded = false;
+      updateRail(false);
+      $("#files-error-message").textContent = `연결 오류: ${error.message}`;
+      $("#files-error").hidden = false;
+      $("#file-list").hidden = true;
+      $("#files-empty").hidden = true;
+      $("#no-results").hidden = true;
+      $("#file-count").textContent = "—";
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function updateClock() {
+    $("#local-clock").textContent = new Intl.DateTimeFormat("ko-KR", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  }
+
+  $("#refresh-button").addEventListener("click", loadFiles);
+  $("#retry-files").addEventListener("click", loadFiles);
+  $("#file-search").addEventListener("input", (event) => {
+    state.query = event.target.value;
+    renderFiles();
+  });
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  loadFiles();
+  setInterval(loadFiles, 15000);
+})();

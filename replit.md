@@ -10,6 +10,8 @@ Select one or more RSS feeds, then confirm to start a pipeline run. A run calls
 RSS sources and OpenAI and overwrites generated JSON files under `data/raw/`.
 The pipeline writes clustered events to `clustered_events.json` and the
 entity-enriched result to `entity_enriched_events.json`.
+Open **JSON 다운로드** in the admin navigation to download completed files.
+Only the generated JSON outputs are exposed, and downloads pause while a run is active.
 
 To run the pipeline from the shell instead:
 
