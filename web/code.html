@@ -109,7 +109,14 @@
                 <span id="source-category">분류 —</span><i aria-hidden="true"></i><span id="source-size">크기 —</span><i aria-hidden="true"></i><span id="source-modified">수정 —</span><span class="source-meta-spacer"></span><span id="source-line-count">—줄</span>
               </div>
               <div class="code-frame">
-                <div class="code-frame-bar"><span class="code-frame-caption"><span class="file-indicator" aria-hidden="true"></span><span id="frame-filename">파일 내용</span></span><span class="frame-state">열람 중 · 편집 불가</span></div>
+                <div class="code-frame-bar">
+                  <span class="code-frame-caption"><span class="file-indicator" aria-hidden="true"></span><span id="frame-filename">파일 내용</span></span>
+                  <div class="code-frame-actions">
+                    <span class="frame-state">열람 중 · 편집 불가</span>
+                    <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+                    <button id="copy-code-button" class="copy-code-button" type="button" aria-label="소스 코드 복사">복사</button>
+                  </div>
+                </div>
                 <div class="code-scroll" id="code-scroll">
                   <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
                   <pre class="source-code"><code id="source-content" tabindex="0" aria-label="읽기 전용 소스 코드"></code></pre>

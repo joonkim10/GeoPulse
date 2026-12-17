@@ -3,7 +3,7 @@
 
   const $ = (selector) => document.querySelector(selector);
   const numberFormat = new Intl.NumberFormat("ko-KR");
-  const state = { files: [], loaded: false, query: "", selectedId: null, listRequest: 0, detailRequest: 0 };
+  const state = { files: [], loaded: false, query: "", selectedId: null, listRequest: 0, detailRequest: 0, copyFeedbackTimer: null };
 
   function formatNumber(value) {
     return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
@@ -92,7 +92,72 @@
     $("#source-line-count").textContent = `${formatNumber(safeCount)}줄`;
   }
 
+  function resetCopyFeedback() {
+    if (state.copyFeedbackTimer) {
+      clearTimeout(state.copyFeedbackTimer);
+      state.copyFeedbackTimer = null;
+    }
+    $("#copy-code-button").textContent = "복사";
+    $("#copy-code-button").classList.remove("copied", "copy-failed");
+    $("#copy-feedback").textContent = "";
+    $("#copy-feedback").classList.remove("copy-failed");
+  }
+
+  function fallbackCopy(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    textarea.style.top = "0";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    let copied = false;
+    try {
+      textarea.select();
+      copied = typeof document.execCommand === "function" && document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+    if (!copied) throw new Error("클립보드 복사에 실패했습니다.");
+  }
+
+  async function writeClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Try the browser's legacy copy command when clipboard permission is unavailable.
+      }
+    }
+    fallbackCopy(text);
+  }
+
+  async function copySourceCode() {
+    if (state.selectedId === null) return;
+    const button = $("#copy-code-button");
+    const text = $("#source-content").textContent || "";
+    button.disabled = true;
+    resetCopyFeedback();
+    try {
+      await writeClipboard(text);
+      button.textContent = "복사됨";
+      button.classList.add("copied");
+      $("#copy-feedback").textContent = "클립보드에 복사했습니다.";
+    } catch {
+      button.textContent = "복사 실패";
+      button.classList.add("copy-failed");
+      $("#copy-feedback").classList.add("copy-failed");
+      $("#copy-feedback").textContent = "브라우저의 클립보드 권한을 확인하세요.";
+    } finally {
+      button.disabled = false;
+      state.copyFeedbackTimer = setTimeout(resetCopyFeedback, 2200);
+    }
+  }
+
   function renderDetail(file) {
+    resetCopyFeedback();
     $("#source-label").textContent = file.label || "이름 없는 파일";
     $("#source-path").textContent = file.path || "경로 정보 없음";
     $("#source-language").textContent = file.language || "unknown";
@@ -193,6 +258,7 @@
   $("#retry-detail").addEventListener("click", () => {
     if (state.selectedId !== null) loadDetail(state.selectedId);
   });
+  $("#copy-code-button").addEventListener("click", copySourceCode);
   $("#file-search").addEventListener("input", (event) => {
     state.query = event.target.value;
     renderList();
