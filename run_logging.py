@@ -1,6 +1,7 @@
 """Redirect command output into a rotating GeoPulse log file."""
 
 import logging
+import os
 import sys
 from contextlib import redirect_stderr, redirect_stdout
 from logging.handlers import RotatingFileHandler
@@ -46,7 +47,8 @@ class _LoggerStream:
 
 def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
     """Run an operation with stdout/stderr captured to a rotating log."""
-    destination = Path(log_path) if log_path else DEFAULT_LOG_PATH
+    configured_log_path = log_path or os.getenv("GEOPULSE_LOG_PATH")
+    destination = Path(configured_log_path) if configured_log_path else DEFAULT_LOG_PATH
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     logger = logging.getLogger("geopulse.run")

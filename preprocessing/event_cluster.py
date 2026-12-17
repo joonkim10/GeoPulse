@@ -334,6 +334,7 @@ def call_llm(pairs, statistics):
             return {}
 
         statistics["api_calls"] += 1
+        print(f"[API CALL] {statistics['api_calls']}")
 
         try:
 

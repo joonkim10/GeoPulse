@@ -1,22 +1,35 @@
 # Running GeoPulse on Replit
 
-This project is a command-line news collection and analysis pipeline.
+This project collects news from RSS feeds, filters articles, and groups related events.
 
 ## Run
 
-Start the **Run GeoPulse** workflow, or run:
+Start the **Run GeoPulse** workflow to open the admin page in the Replit preview.
+Select one or more RSS feeds, then confirm to start a pipeline run. A run calls
+RSS sources and OpenAI and overwrites generated JSON files under `data/raw/`.
+
+To run the pipeline from the shell instead:
 
 ```bash
 python main.py
 ```
 
-The pipeline fetches news RSS feeds, runs semantic filtering and event clustering, and writes JSON output under `data/raw/`.
+Select specific feeds from the shell by repeating `--feed-id`:
+
+```bash
+python main.py --feed-id BBC:world --feed-id CNA:business
+```
+
+The admin server is intended for the Replit development preview. It has no login;
+do not expose it through a public deployment without adding authentication.
 
 ## Logs
 
 Intermediate output and errors are written to `data/logs/geopulse.log`. The file
 rotates at 5 MB and keeps up to five backup files. The command prints only the
-log file path when it finishes.
+log file path when it finishes. The admin page displays the latest log lines,
+pipeline counts, API calls, token usage, and the estimated cost recorded by the
+latest audit output.
 
 ## Configuration
 

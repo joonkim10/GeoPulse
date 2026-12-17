@@ -1,28 +1,21 @@
 
-import json
+import argparse
 
-from pathlib import Path
-from collectors.news import fetch_news, save_news
-from preprocessing.semantic_filter import analyze_news
-from preprocessing.event_cluster import (
-    cluster_events,
-    print_events
-)
 from run_logging import run_with_file_logging
 
 
-
-def main():
-
-    root = Path(__file__).resolve().parent
+def main(selected_feed_ids=None):
+    from collectors.news import fetch_news, save_news
+    from preprocessing.semantic_filter import analyze_news
+    from preprocessing.event_cluster import cluster_events, print_events
 
     # 1. BBC RSS 뉴스 수집
     print("\n===== NEWS COLLECTION =====")
 
-    articles = fetch_news()
+    articles = fetch_news(selected_feed_ids=selected_feed_ids)
 
     if not articles:
-        raise RuntimeError("BBC 뉴스 수집 실패")
+        raise RuntimeError("선택한 RSS 피드에서 뉴스를 수집하지 못했습니다")
 
     print(f"[COLLECTED] {len(articles)}개")
 
@@ -99,9 +92,18 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run the GeoPulse news pipeline.")
+    parser.add_argument(
+        "--feed-id",
+        action="append",
+        dest="selected_feed_ids",
+        help="RSS feed ID in publisher:category form; repeat to select multiple feeds.",
+    )
+    arguments = parser.parse_args()
+
     raise SystemExit(
         run_with_file_logging(
-            main,
+            lambda: main(arguments.selected_feed_ids),
             run_name="GeoPulse pipeline"
         )
     )

@@ -85,6 +85,38 @@ RSS_SOURCES = {
 }
 
 
+def select_rss_sources(selected_feed_ids=None):
+    """Return the configured RSS feeds selected for a run."""
+    if selected_feed_ids is None:
+        return RSS_SOURCES
+
+    selected = set(selected_feed_ids)
+    if not selected:
+        raise ValueError("Select at least one RSS feed")
+
+    available = {
+        f"{publisher}:{category}"
+        for publisher, feeds in RSS_SOURCES.items()
+        for category in feeds
+    }
+    unknown = selected - available
+    if unknown:
+        raise ValueError(
+            "Unknown RSS feed IDs: "
+            + ", ".join(sorted(unknown))
+        )
+
+    return {
+        publisher: {
+            category: url
+            for category, url in feeds.items()
+            if f"{publisher}:{category}" in selected
+        }
+        for publisher, feeds in RSS_SOURCES.items()
+        if any(f"{publisher}:{category}" in selected for category in feeds)
+    }
+
+
 # ==========================================
 # TEXT CLEANING
 # ==========================================
@@ -355,10 +387,14 @@ def balance_sources(grouped_articles, max_articles):
 # ==========================================
 
 
-def fetch_news(max_articles=MAX_TOTAL_ARTICLES):
+def fetch_news(
+    max_articles=MAX_TOTAL_ARTICLES,
+    selected_feed_ids=None
+):
     if max_articles <= 0:
         return []
 
+    rss_sources = select_rss_sources(selected_feed_ids)
     grouped_articles = {}
 
     duplicate_count = 0
@@ -366,7 +402,7 @@ def fetch_news(max_articles=MAX_TOTAL_ARTICLES):
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
-        for publisher, feeds in RSS_SOURCES.items():
+        for publisher, feeds in rss_sources.items():
             print(f"\n===== {publisher.upper()} =====")
 
             source_articles = {}
@@ -433,7 +469,7 @@ def fetch_news(max_articles=MAX_TOTAL_ARTICLES):
 
     print("\n===== COLLECTION SUMMARY =====")
 
-    for publisher in RSS_SOURCES:
+    for publisher in rss_sources:
         count = source_counts.get(publisher, 0)
 
         print(f"[SOURCE] {publisher}: {count}개")

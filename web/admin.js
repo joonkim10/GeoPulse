@@ -1,0 +1,478 @@
+(() => {
+  "use strict";
+
+  const $ = (selector) => document.querySelector(selector);
+  const state = {
+    feeds: [],
+    selected: new Set(),
+    run: null,
+    metrics: null,
+    logs: [],
+    feedLoaded: false,
+    stateOnline: false,
+    logsOnline: false,
+    runPending: false,
+    search: "",
+    toastTimer: null,
+    logRequest: null,
+    stateRequest: null,
+  };
+
+  const numberFormat = new Intl.NumberFormat("ko-KR");
+  const statusLabels = {
+    running: "진행 중", queued: "대기 중", pending: "대기 중",
+    starting: "시작 중", in_progress: "진행 중", completed: "완료",
+    complete: "완료", success: "성공", succeeded: "성공",
+    failed: "실패", error: "오류", cancelled: "취소됨", canceled: "취소됨",
+    idle: "대기", interrupted: "중단"
+  };
+  const relationLabels = {
+    SAME_EVENT: "동일 사건",
+    RELATED_EVENT: "연관 사건",
+    DIFFERENT_EVENT: "다른 사건",
+    UNCERTAIN: "판정 불확실"
+  };
+  const metricFields = [
+    "articles", "passed", "review", "dropped", "candidates", "events",
+    "merged_articles", "unverified_candidates", "api_calls", "llm_pairs",
+    "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens"
+  ];
+  const activeStatuses = new Set(["running", "queued", "pending", "starting", "in_progress"]);
+
+  function safeText(value, fallback = "—") {
+    return value === null || value === undefined || value === "" ? fallback : String(value);
+  }
+
+  function formatNumber(value) {
+    return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
+  }
+
+  function formatDate(value) {
+    if (!value) return null;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat("ko-KR", {
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).format(date);
+  }
+
+  function isActiveRun(run) {
+    return Boolean(run && activeStatuses.has(String(run.status || "").toLowerCase()));
+  }
+
+  async function requestJson(url, options = {}) {
+    const response = await fetch(url, {
+      cache: "no-store",
+      ...options,
+      headers: { "Accept": "application/json", ...(options.headers || {}) }
+    });
+    const bodyText = await response.text();
+    let body;
+    try { body = bodyText ? JSON.parse(bodyText) : {}; }
+    catch { body = { message: bodyText }; }
+    if (!response.ok) {
+      const message = body.error || body.message || body.detail || `요청에 실패했습니다 (${response.status})`;
+      throw new Error(typeof message === "string" ? message : JSON.stringify(message));
+    }
+    return body;
+  }
+
+  function setAlert(message) {
+    $("#global-alert-message").textContent = message;
+    $("#global-alert").hidden = false;
+  }
+
+  function clearAlert() {
+    $("#global-alert").hidden = true;
+  }
+
+  function showToast(message) {
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => toast.classList.remove("visible"), 3600);
+  }
+
+  function updateConnectivity() {
+    const online = state.stateOnline && state.feedLoaded;
+    $("#rail-status-dot").classList.toggle("online", online);
+    $("#rail-status-dot").classList.toggle("offline", !online);
+    $("#rail-status-text").textContent = online ? "연결됨" : "연결 오류";
+    $("#log-poll-state").textContent = state.logsOnline ? "로그 연결됨" : "로그 서버 오프라인";
+  }
+
+  function updateClock() {
+    $("#local-clock").textContent = new Intl.DateTimeFormat("ko-KR", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  }
+
+  function renderRun() {
+    const run = state.run;
+    const statusNode = $("#run-status");
+    const orbit = $("#run-orbit");
+    const active = isActiveRun(run);
+    statusNode.className = "status-pill";
+    orbit.classList.toggle("running", active);
+
+    if (!state.stateOnline && !run) {
+      statusNode.classList.add("status-failed");
+      statusNode.textContent = "오프라인";
+      $("#run-description").textContent = "파이프라인 상태를 불러오지 못했습니다. 자동으로 다시 연결합니다.";
+      $("#run-id").textContent = "—";
+      $("#run-feed-count").textContent = "—";
+      return;
+    }
+
+    if (!run) {
+      statusNode.classList.add("status-unknown");
+      statusNode.textContent = "실행 기록 없음";
+      $("#run-description").textContent = "기록된 파이프라인 실행이 없습니다. 아래에서 피드를 선택해 시작하세요.";
+      $("#run-id").textContent = "—";
+      $("#run-feed-count").textContent = "—";
+      return;
+    }
+
+    const normalized = String(run.status || "unknown").toLowerCase();
+    statusNode.classList.add(active ? "status-running" : normalized === "failed" || normalized === "error" ? "status-failed" : "status-idle");
+    statusNode.textContent = statusLabels[normalized] || `상태: ${safeText(run.status, "확인 불가")}`;
+    const started = formatDate(run.started_at);
+    const finished = formatDate(run.finished_at);
+    if (active) {
+      $("#run-description").textContent = `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}. 상태와 로그를 자동으로 확인합니다.`;
+    } else if (normalized === "failed" || normalized === "error") {
+      $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}. 자세한 내용은 실행 로그를 확인하세요.`;
+    } else if (normalized === "idle" && !run.id) {
+      $("#run-description").textContent = "관리 페이지에서 실행한 기록이 없습니다. RSS 피드를 선택해 첫 실행을 시작할 수 있습니다.";
+    } else {
+      $("#run-description").textContent = `최근 실행${finished ? ` 완료 ${finished}` : started ? ` 시작 ${started}` : " 상태 확인 가능"}.`;
+    }
+    $("#run-id").textContent = safeText(run.id);
+    $("#run-feed-count").textContent = run.selected_feed_count == null ? "—" : formatNumber(run.selected_feed_count);
+  }
+
+  function renderMetrics() {
+    const metrics = state.metrics;
+    const hasMetrics = metrics && typeof metrics === "object";
+    $("#metrics-empty").hidden = Boolean(hasMetrics);
+    $("#metric-grid").hidden = !hasMetrics;
+    for (const field of metricFields) {
+      const node = $(`#metric-${field}`);
+      if (node) node.textContent = hasMetrics ? formatNumber(metrics[field]) : "—";
+    }
+    const cost = $("#metric-estimated_cost_usd");
+    cost.textContent = hasMetrics && typeof metrics.estimated_cost_usd === "number"
+      ? `$${metrics.estimated_cost_usd.toFixed(4)}` : "—";
+    const relations = $("#relation-counts");
+    relations.replaceChildren();
+    const counts = hasMetrics && metrics.relation_counts && typeof metrics.relation_counts === "object"
+      ? Object.entries(metrics.relation_counts) : [];
+    if (!counts.length) {
+      const empty = document.createElement("span");
+      empty.className = "no-relation-data";
+      empty.textContent = "관계 데이터 없음";
+      relations.append(empty);
+    } else {
+      counts.forEach(([name, value]) => {
+        const chip = document.createElement("span");
+        chip.className = "relation-chip";
+        const label = document.createElement("span");
+        label.textContent = relationLabels[name] || name.replaceAll("_", " ");
+        const count = document.createElement("strong");
+        count.textContent = formatNumber(value);
+        chip.append(label, count);
+        relations.append(chip);
+      });
+    }
+  }
+
+  function feedLabel(feed) {
+    const publisher = safeText(feed.publisher, "언론사 미상");
+    const category = safeText(feed.category, "분류 없음");
+    return { publisher, category };
+  }
+
+  function visibleFeeds() {
+    const query = state.search.trim().toLocaleLowerCase();
+    if (!query) return state.feeds;
+    return state.feeds.filter((feed) => {
+      const { publisher, category } = feedLabel(feed);
+      return `${publisher} ${category} ${feed.id}`.toLocaleLowerCase().includes(query);
+    });
+  }
+
+  function renderFeeds() {
+    const stateNode = $("#feeds-state");
+    const list = $("#feed-list");
+    const errorNode = $("#feeds-error");
+    const loaded = state.feedLoaded;
+    stateNode.hidden = loaded;
+    list.hidden = !loaded;
+    errorNode.hidden = loaded || state.feedLoaded;
+    $("#feed-count").textContent = loaded ? `피드 ${formatNumber(state.feeds.length)}개` : "—개 피드";
+    list.replaceChildren();
+
+    if (loaded && !state.feeds.length) {
+      const empty = document.createElement("div");
+      empty.className = "no-feed-results";
+      empty.textContent = "설정된 RSS 피드가 없습니다.";
+      list.append(empty);
+      $("#selection-count").textContent = "0개 선택";
+      $("#start-run").disabled = true;
+      return;
+    }
+
+    const feeds = visibleFeeds();
+    if (loaded && feeds.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "no-feed-results";
+      empty.textContent = "검색 결과가 없습니다.";
+      list.append(empty);
+    }
+
+    feeds.forEach((feed) => {
+      const row = document.createElement("label");
+      row.className = "feed-row";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = String(feed.id);
+      checkbox.checked = state.selected.has(String(feed.id));
+      checkbox.setAttribute("aria-label", `${feedLabel(feed).publisher}, ${feedLabel(feed).category} 피드 선택`);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) state.selected.add(String(feed.id));
+        else state.selected.delete(String(feed.id));
+        updateSelection();
+      });
+      const name = document.createElement("span");
+      name.className = "feed-name";
+      name.textContent = feedLabel(feed).publisher;
+      const category = document.createElement("span");
+      category.className = "feed-category";
+      category.textContent = feedLabel(feed).category;
+      row.append(checkbox, name, category);
+      list.append(row);
+    });
+    updateSelection();
+  }
+
+  function updateSelection() {
+    const count = state.selected.size;
+    $("#selection-count").textContent = `${formatNumber(count)}개 선택`;
+    $("#start-run").disabled = !state.feedLoaded || count === 0 || state.runPending || isActiveRun(state.run);
+    $("#start-run").title = isActiveRun(state.run) ? "이미 파이프라인 실행 중입니다" : count ? "" : "피드를 하나 이상 선택하세요";
+  }
+
+  function setFeedsError() {
+    state.feedLoaded = false;
+    $("#feeds-state").hidden = true;
+    $("#feed-list").hidden = true;
+    $("#feeds-error").hidden = false;
+    $("#feed-count").textContent = "오프라인";
+    updateConnectivity();
+    updateSelection();
+  }
+
+  async function loadFeeds() {
+    $("#feeds-state").hidden = false;
+    $("#feeds-error").hidden = true;
+    try {
+      const response = await requestJson("/api/admin/feeds");
+      state.feeds = Array.isArray(response.feeds) ? response.feeds.filter((feed) => feed && feed.id !== undefined && feed.id !== null) : [];
+      state.feedLoaded = true;
+      const knownIds = new Set(state.feeds.map((feed) => String(feed.id)));
+      state.selected = new Set([...state.selected].filter((id) => knownIds.has(id)));
+      renderFeeds();
+    } catch (error) {
+      setFeedsError();
+      setAlert(`RSS 피드를 불러오지 못했습니다. 상세 정보: ${error.message}`);
+    } finally {
+      updateConnectivity();
+    }
+  }
+
+  function renderLogs() {
+    const loading = $("#logs-state");
+    const output = $("#log-output");
+    const empty = $("#logs-empty");
+    const error = $("#logs-error");
+    loading.hidden = true;
+    error.hidden = state.logsOnline;
+    if (!state.logsOnline) {
+      output.hidden = true;
+      empty.hidden = true;
+      return;
+    }
+    const lines = state.logs;
+    $("#log-line-count").textContent = `${formatNumber(lines.length)}줄`;
+    output.replaceChildren();
+    lines.forEach((line) => {
+      const span = document.createElement("span");
+      span.className = "log-line";
+      const content = String(line);
+      if (/\b(ERROR|FAILED|EXCEPTION)\b/i.test(content)) span.classList.add("error-line");
+      else if (/\b(COMPLETED|SUCCESS)\b/i.test(content)) span.classList.add("success-line");
+      span.textContent = content;
+      output.append(span);
+    });
+    output.hidden = lines.length === 0;
+    empty.hidden = lines.length > 0;
+    if (lines.length) output.scrollTop = output.scrollHeight;
+    $("#copy-logs").disabled = lines.length === 0;
+  }
+
+  async function loadLogs() {
+    const request = requestJson("/api/admin/logs?limit=200");
+    state.logRequest = request;
+    try {
+      const response = await request;
+      if (state.logRequest !== request) return;
+      state.logsOnline = true;
+      state.logs = Array.isArray(response.lines) ? response.lines : [];
+      $("#log-path").textContent = safeText(response.log_path, "로그 경로를 확인할 수 없습니다");
+      $("#logs-error").hidden = true;
+      $("#logs-state").hidden = true;
+      renderLogs();
+    } catch (error) {
+      if (state.logRequest !== request) return;
+      state.logsOnline = false;
+      $("#logs-state").hidden = true;
+      $("#logs-error").hidden = false;
+      $("#logs-error-message").textContent = `로그 서버 연결 오류: ${error.message}`;
+      $("#log-path").textContent = "로그 경로를 확인할 수 없습니다";
+      updateConnectivity();
+    }
+  }
+
+  async function loadState() {
+    const request = requestJson("/api/admin/state");
+    state.stateRequest = request;
+    try {
+      const response = await request;
+      if (state.stateRequest !== request) return;
+      state.stateOnline = true;
+      state.run = response.run || null;
+      state.metrics = response.metrics || null;
+      renderMetricsScope(response.metrics_scope);
+      $("#updated-at").textContent = formatDate(response.updated_at) || "방금 갱신";
+      renderRun();
+      renderMetrics();
+      updateSelection();
+      updateConnectivity();
+      clearAlert();
+    } catch (error) {
+      if (state.stateRequest !== request) return;
+      state.stateOnline = false;
+      $("#updated-at").textContent = "상태 서버 오프라인";
+      renderMetricsScope(null);
+      renderRun();
+      updateConnectivity();
+      setAlert(`파이프라인 상태를 불러오지 못했습니다. 상세 정보: ${error.message}`);
+    }
+  }
+
+  async function refreshAll() {
+    const button = $("#refresh-button");
+    button.classList.add("busy");
+    await Promise.allSettled([loadState(), loadLogs()]);
+    button.classList.remove("busy");
+  }
+
+  function renderMetricsScope(scopeValue) {
+    const caption = $("#metrics-scope-caption");
+    const scope = String(scopeValue || "").trim().toLowerCase();
+    if (scope === "current_run_live") {
+      caption.textContent = "실행 중 · API 호출/LLM 비교는 실시간, 나머지는 최신 저장 결과";
+    } else if (scope === "latest_saved_results") {
+      caption.textContent = "최신 저장 산출물 기준 · 마지막 저장 지표";
+    } else {
+      caption.textContent = "지표 범위 확인 불가 · 서버 응답의 metrics_scope를 확인하세요.";
+    }
+  }
+
+  function setRunPending(pending) {
+    state.runPending = pending;
+    $("#confirm-start").disabled = pending;
+    $("#confirm-start").textContent = pending ? "실행 요청 중…" : "확인 후 실행";
+    updateSelection();
+  }
+
+  async function submitRun() {
+    const feedIds = [...state.selected];
+    if (!feedIds.length || state.runPending || isActiveRun(state.run)) return;
+    setRunPending(true);
+    try {
+      const result = await requestJson("/api/admin/runs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmed: true, feed_ids: feedIds })
+      });
+      if (result.run) state.run = result.run;
+      renderRun();
+      updateSelection();
+      $("#confirm-dialog").close();
+      showToast("실행 요청을 접수했습니다. 상태와 로그를 확인합니다.");
+      await Promise.allSettled([loadState(), loadLogs()]);
+    } catch (error) {
+      $("#confirm-dialog").close();
+      setAlert(`파이프라인 실행을 시작하지 못했습니다. 상세 정보: ${error.message}`);
+    } finally {
+      setRunPending(false);
+    }
+  }
+
+  function openConfirmation() {
+    if (!state.selected.size || !state.feedLoaded || isActiveRun(state.run)) return;
+    $("#confirm-feed-count").textContent = `피드 ${formatNumber(state.selected.size)}개`;
+    $("#confirm-dialog").showModal();
+  }
+
+  function selectVisible() {
+    const feeds = visibleFeeds();
+    const allSelected = feeds.length > 0 && feeds.every((feed) => state.selected.has(String(feed.id)));
+    feeds.forEach((feed) => {
+      const id = String(feed.id);
+      if (allSelected) state.selected.delete(id);
+      else state.selected.add(id);
+    });
+    renderFeeds();
+  }
+
+  async function copyLogs() {
+    if (!state.logs.length) return;
+    try {
+      await navigator.clipboard.writeText(state.logs.join("\n"));
+      showToast("로그를 복사했습니다.");
+    } catch {
+      showToast("이 브라우저에서는 클립보드를 사용할 수 없습니다.");
+    }
+  }
+
+  $("#refresh-button").addEventListener("click", refreshAll);
+  $("#dismiss-alert").addEventListener("click", clearAlert);
+  $("#retry-feeds").addEventListener("click", loadFeeds);
+  $("#retry-logs").addEventListener("click", loadLogs);
+  $("#feed-search").addEventListener("input", (event) => {
+    state.search = event.target.value;
+    renderFeeds();
+  });
+  $("#select-visible").addEventListener("click", selectVisible);
+  $("#start-run").addEventListener("click", openConfirmation);
+  $("#confirm-form").addEventListener("submit", (event) => {
+    if (event.submitter && event.submitter.id === "confirm-start") {
+      event.preventDefault();
+      submitRun();
+    }
+  });
+  $("#copy-logs").addEventListener("click", copyLogs);
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  loadFeeds();
+  refreshAll();
+  setInterval(() => {
+    loadState();
+    loadLogs();
+  }, 4000);
+})();
