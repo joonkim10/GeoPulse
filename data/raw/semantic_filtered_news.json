@@ -1,8 +1,8 @@
 [
     {
         "uuid": "4ee5414e-c5ce-5cbf-ac81-5230548426cf",
-        "title": "European Central Bank follows Fed with interest rate hike",
-        "published_at": "2026-12-17T13:27:49+00:00",
+        "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "published_at": "2026-12-17T14:09:02+00:00",
         "publisher": "CNBC",
         "topics": [
             "world"
@@ -15,39 +15,88 @@
         "incipit": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
         "body": "",
         "category": "economy",
-        "secondary_category": "environment",
+        "secondary_category": "politics",
         "best_relevant_category": "economy",
         "relevance_prob": 1.0,
-        "peak": 0.3653,
-        "semantic_score": 0.7621,
-        "category_margin": 0.3207,
+        "peak": 0.3309,
+        "semantic_score": 0.7381,
+        "category_margin": 0.2643,
         "classification_uncertain": false,
         "irrelevant_category": "sports",
-        "irrelevant_score": 0.4309,
-        "semantic_margin": 0.3312,
+        "irrelevant_score": 0.4343,
+        "semantic_margin": 0.3038,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.3731,
-            "politics": 0.4323,
-            "economy": 0.7621,
-            "technology": 0.4324,
-            "disaster": 0.3666,
-            "environment": 0.4414,
-            "energy": 0.4389,
-            "society": 0.4041
+            "conflict": 0.384,
+            "politics": 0.4738,
+            "economy": 0.7381,
+            "technology": 0.4336,
+            "disaster": 0.3804,
+            "environment": 0.4386,
+            "energy": 0.4685,
+            "society": 0.4191
         },
         "irrelevant_scores": {
-            "gaming": 0.3687,
-            "sports": 0.4309,
-            "entertainment": 0.3769,
-            "lifestyle": 0.4035,
-            "minor_technology": 0.3723,
-            "local_news": 0.3902,
-            "offbeat": 0.3481,
-            "personal_stories": 0.3631,
-            "misc_noise": 0.4213,
-            "culture": 0.3899
+            "gaming": 0.372,
+            "sports": 0.4343,
+            "entertainment": 0.4026,
+            "lifestyle": 0.4001,
+            "minor_technology": 0.3717,
+            "local_news": 0.4118,
+            "offbeat": 0.3617,
+            "personal_stories": 0.3593,
+            "misc_noise": 0.4316,
+            "culture": 0.3864
+        }
+    },
+    {
+        "uuid": "64872d86-3cd6-54c3-993a-931aa2f92c43",
+        "title": "Philippines' Sara Duterte has been impeached - what happens next?",
+        "published_at": "2026-12-17T12:42:13+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cr20vvnp85nzo?at_campaign=rss&at_medium=RSS",
+        "incipit": "South East Asia correspondent Jonathan Head explains what could be next for Duterte as she is ousted as vice-president and banned from politics.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "society",
+        "best_relevant_category": "politics",
+        "relevance_prob": 1.0,
+        "peak": 0.2848,
+        "semantic_score": 0.6953,
+        "category_margin": 0.21,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4584,
+        "semantic_margin": 0.2369,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4391,
+            "politics": 0.6953,
+            "economy": 0.4455,
+            "technology": 0.407,
+            "disaster": 0.414,
+            "environment": 0.4065,
+            "energy": 0.3937,
+            "society": 0.4853
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3577,
+            "sports": 0.4527,
+            "entertainment": 0.4584,
+            "lifestyle": 0.3775,
+            "minor_technology": 0.3612,
+            "local_news": 0.3844,
+            "offbeat": 0.4056,
+            "personal_stories": 0.4456,
+            "misc_noise": 0.4151,
+            "culture": 0.3818
         }
     },
     {
@@ -153,8 +202,8 @@
         }
     },
     {
-        "uuid": "5cc9018a-0949-581d-8500-eca3bf2029ca",
-        "title": "Dollar retreats from 21-month peak ahead of central bank decisions",
+        "uuid": "01b72b65-ca36-52d4-b8cd-0fc45454a1a4",
+        "title": "Dollar retreats, pound seesaws after BoE meeting",
         "published_at": "2026-12-17T11:42:45+00:00",
         "publisher": "CNA",
         "topics": [
@@ -164,43 +213,43 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/dollar-retreats-21-month-peak-ahead-central-bank-decisions-6723081",
+        "original_url": "https://www.channelnewsasia.com/business/dollar-retreats-pound-seesaws-after-boe-meeting-6723081",
         "incipit": "",
         "body": "",
         "category": "economy",
         "secondary_category": "energy",
         "best_relevant_category": "economy",
         "relevance_prob": 1.0,
-        "peak": 0.2816,
-        "semantic_score": 0.6764,
-        "category_margin": 0.1942,
+        "peak": 0.2542,
+        "semantic_score": 0.6443,
+        "category_margin": 0.1833,
         "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4111,
-        "semantic_margin": 0.2653,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4312,
+        "semantic_margin": 0.2131,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.3982,
-            "politics": 0.4548,
-            "economy": 0.6764,
-            "technology": 0.4203,
-            "disaster": 0.374,
-            "environment": 0.3869,
-            "energy": 0.4822,
-            "society": 0.4115
+            "conflict": 0.4059,
+            "politics": 0.4197,
+            "economy": 0.6443,
+            "technology": 0.3945,
+            "disaster": 0.369,
+            "environment": 0.3811,
+            "energy": 0.461,
+            "society": 0.4021
         },
         "irrelevant_scores": {
-            "gaming": 0.333,
-            "sports": 0.4111,
-            "entertainment": 0.3575,
-            "lifestyle": 0.3966,
-            "minor_technology": 0.3609,
-            "local_news": 0.3943,
-            "offbeat": 0.3134,
-            "personal_stories": 0.348,
-            "misc_noise": 0.3953,
-            "culture": 0.334
+            "gaming": 0.3328,
+            "sports": 0.4071,
+            "entertainment": 0.3736,
+            "lifestyle": 0.3858,
+            "minor_technology": 0.3535,
+            "local_news": 0.4175,
+            "offbeat": 0.3322,
+            "personal_stories": 0.3595,
+            "misc_noise": 0.4312,
+            "culture": 0.3657
         }
     },
     {
@@ -413,8 +462,8 @@
         "published_at": "2026-12-17T09:58:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "world ,east asia",
-            "world"
+            "world",
+            "world ,east asia"
         ],
         "countries": [],
         "languages": [
@@ -610,57 +659,6 @@
             "personal_stories": 0.3775,
             "misc_noise": 0.3776,
             "culture": 0.3349
-        }
-    },
-    {
-        "uuid": "e5222a75-f39b-51f3-80df-2ce7b2ee2d58",
-        "title": "Philippine Senate votes to impeach Vice President Sara Duterte",
-        "published_at": "2026-12-17T09:04:16+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/philippine-senate-votes-to-impeach-vp-sarah-duterte?traffic_source=rss",
-        "incipit": "Fifteen of 20 senators vote to remove Vice President Duterte from office.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "society",
-        "best_relevant_category": "politics",
-        "relevance_prob": 1.0,
-        "peak": 0.2659,
-        "semantic_score": 0.6335,
-        "category_margin": 0.1957,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4029,
-        "semantic_margin": 0.2306,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3954,
-            "politics": 0.6335,
-            "economy": 0.3666,
-            "technology": 0.3393,
-            "disaster": 0.3853,
-            "environment": 0.3743,
-            "energy": 0.3604,
-            "society": 0.4378
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3064,
-            "sports": 0.4029,
-            "entertainment": 0.3818,
-            "lifestyle": 0.3252,
-            "minor_technology": 0.3343,
-            "local_news": 0.3685,
-            "offbeat": 0.3283,
-            "personal_stories": 0.3492,
-            "misc_noise": 0.3943,
-            "culture": 0.3422
         }
     },
     {
@@ -1071,9 +1069,113 @@
         }
     },
     {
+        "uuid": "baac7ed9-ce50-5943-b180-9e625be74ffd",
+        "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+        "published_at": "2026-12-17T13:51:23+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
+        "incipit": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "conflict",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9999,
+        "peak": 0.2003,
+        "semantic_score": 0.6261,
+        "category_margin": 0.1272,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.4467,
+        "semantic_margin": 0.1793,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4988,
+            "politics": 0.4312,
+            "economy": 0.4725,
+            "technology": 0.6261,
+            "disaster": 0.4474,
+            "environment": 0.4383,
+            "energy": 0.4202,
+            "society": 0.4363
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4037,
+            "sports": 0.4029,
+            "entertainment": 0.3581,
+            "lifestyle": 0.3779,
+            "minor_technology": 0.4467,
+            "local_news": 0.3566,
+            "offbeat": 0.3679,
+            "personal_stories": 0.4057,
+            "misc_noise": 0.4416,
+            "culture": 0.3508
+        }
+    },
+    {
+        "uuid": "3cff5b60-45ed-5ddc-b1c0-0f9b546da99c",
+        "title": "Cybersecurity leaders are not alright",
+        "published_at": "2026-12-17T13:45:00+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "security",
+            "cybersecurity",
+            "data breaches",
+            "national security"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/cybersecurity-leaders-are-not-alright",
+        "incipit": "A massive uptick in AI-driven cyberattacks has CISOs on notice, alarmed, and freaked out about their ability to defend against cybercriminal and government attackers. Some believe the worst is yet to come.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "conflict",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9999,
+        "peak": 0.1999,
+        "semantic_score": 0.6621,
+        "category_margin": 0.0889,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4714,
+        "semantic_margin": 0.1907,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5732,
+            "politics": 0.4961,
+            "economy": 0.5124,
+            "technology": 0.6621,
+            "disaster": 0.4943,
+            "environment": 0.4769,
+            "energy": 0.4934,
+            "society": 0.5189
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4068,
+            "sports": 0.3897,
+            "entertainment": 0.3674,
+            "lifestyle": 0.4012,
+            "minor_technology": 0.4324,
+            "local_news": 0.3784,
+            "offbeat": 0.4471,
+            "personal_stories": 0.4714,
+            "misc_noise": 0.4529,
+            "culture": 0.3659
+        }
+    },
+    {
         "uuid": "99df544c-8d8c-59f6-9320-07ef6d275daf",
         "title": "What's happening to UK interest rates and what does it mean for mortgages?",
-        "published_at": "2026-12-17T12:20:07+00:00",
+        "published_at": "2026-12-17T13:43:08+00:00",
         "publisher": "BBC",
         "topics": [
             "business"
@@ -1221,55 +1323,6 @@
             "personal_stories": 0.351,
             "misc_noise": 0.3678,
             "culture": 0.3468
-        }
-    },
-    {
-        "uuid": "baac7ed9-ce50-5943-b180-9e625be74ffd",
-        "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
-        "published_at": "2026-12-17T12:00:01+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
-        "incipit": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "conflict",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9999,
-        "peak": 0.2003,
-        "semantic_score": 0.6261,
-        "category_margin": 0.1272,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.4467,
-        "semantic_margin": 0.1793,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4988,
-            "politics": 0.4312,
-            "economy": 0.4725,
-            "technology": 0.6261,
-            "disaster": 0.4474,
-            "environment": 0.4383,
-            "energy": 0.4202,
-            "society": 0.4363
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4037,
-            "sports": 0.4029,
-            "entertainment": 0.3581,
-            "lifestyle": 0.3779,
-            "minor_technology": 0.4467,
-            "local_news": 0.3566,
-            "offbeat": 0.3679,
-            "personal_stories": 0.4057,
-            "misc_noise": 0.4416,
-            "culture": 0.3508
         }
     },
     {
@@ -3280,6 +3333,55 @@
         }
     },
     {
+        "uuid": "966fee0e-e289-5a6f-958f-812d16e30466",
+        "title": "What's in the prime minister's 10-year plan?",
+        "published_at": "2026-12-17T13:49:10+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cry866qv85q1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The prime minister's plan claims to create a \"clear vision\" for the UK, with announcements on housing, transport and water.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "environment",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9994,
+        "peak": 0.1613,
+        "semantic_score": 0.5986,
+        "category_margin": 0.0773,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4497,
+        "semantic_margin": 0.1489,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4436,
+            "politics": 0.5986,
+            "economy": 0.4875,
+            "technology": 0.4748,
+            "disaster": 0.401,
+            "environment": 0.5213,
+            "energy": 0.4832,
+            "society": 0.4724
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4241,
+            "sports": 0.4497,
+            "entertainment": 0.431,
+            "lifestyle": 0.4438,
+            "minor_technology": 0.402,
+            "local_news": 0.4171,
+            "offbeat": 0.3608,
+            "personal_stories": 0.4286,
+            "misc_noise": 0.4114,
+            "culture": 0.4215
+        }
+    },
+    {
         "uuid": "5ff699c8-1d0c-55c3-8b68-c4cda7cd95f5",
         "title": "UK PM Andy Burnham vows to abolish the House of Lords",
         "published_at": "2026-12-17T13:09:00+00:00",
@@ -3328,55 +3430,6 @@
             "personal_stories": 0.335,
             "misc_noise": 0.3424,
             "culture": 0.309
-        }
-    },
-    {
-        "uuid": "966fee0e-e289-5a6f-958f-812d16e30466",
-        "title": "What's in the prime minister's 10-year plan?",
-        "published_at": "2026-12-17T12:38:34+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cry866qv85q1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The prime minister's plan claims to create a \"clear vision\" for the UK, with announcements on housing, transport and water.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "environment",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9994,
-        "peak": 0.1613,
-        "semantic_score": 0.5986,
-        "category_margin": 0.0773,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4497,
-        "semantic_margin": 0.1489,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4436,
-            "politics": 0.5986,
-            "economy": 0.4875,
-            "technology": 0.4748,
-            "disaster": 0.401,
-            "environment": 0.5213,
-            "energy": 0.4832,
-            "society": 0.4724
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4241,
-            "sports": 0.4497,
-            "entertainment": 0.431,
-            "lifestyle": 0.4438,
-            "minor_technology": 0.402,
-            "local_news": 0.4171,
-            "offbeat": 0.3608,
-            "personal_stories": 0.4286,
-            "misc_noise": 0.4114,
-            "culture": 0.4215
         }
     },
     {
@@ -3894,6 +3947,55 @@
         }
     },
     {
+        "uuid": "882ccf14-f424-5e70-a4f2-e6be3b8e106e",
+        "title": "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
+        "published_at": "2026-12-17T13:53:21+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
+        "incipit": "Recent cyberattacks on financial firms raise questions about the most important financial institution of all. Are the systems at the Federal Reserve safe?",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9991,
+        "peak": 0.1615,
+        "semantic_score": 0.5827,
+        "category_margin": 0.0571,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4435,
+        "semantic_margin": 0.1392,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4194,
+            "politics": 0.4231,
+            "economy": 0.5256,
+            "technology": 0.5827,
+            "disaster": 0.4285,
+            "environment": 0.4407,
+            "energy": 0.4944,
+            "society": 0.4328
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3438,
+            "sports": 0.3598,
+            "entertainment": 0.3254,
+            "lifestyle": 0.3879,
+            "minor_technology": 0.4295,
+            "local_news": 0.3463,
+            "offbeat": 0.3707,
+            "personal_stories": 0.4078,
+            "misc_noise": 0.4435,
+            "culture": 0.349
+        }
+    },
+    {
         "uuid": "923f4d14-872d-56c7-939d-0febbc7140fb",
         "title": "Crypto crash punishes Trump-backed firms over aggressive bitcoin bets",
         "published_at": "2026-12-17T11:08:29+00:00",
@@ -4002,8 +4104,7 @@
         "publisher": "CNA",
         "topics": [
             "world",
-            "world ,business",
-            "business"
+            "world ,business"
         ],
         "countries": [],
         "languages": [
@@ -4255,6 +4356,57 @@
         }
     },
     {
+        "uuid": "1b6e7ee4-9472-5bb4-beb4-6f931302c91c",
+        "title": "Congress to vote on overriding Trump after he vetoes new Epstein bill",
+        "published_at": "2026-12-17T14:05:07+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The president blocked the bill at the last minute, but lawmakers look poised to defy him on Thursday.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "technology",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9987,
+        "peak": 0.1406,
+        "semantic_score": 0.5405,
+        "category_margin": 0.0915,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.408,
+        "semantic_margin": 0.1324,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4181,
+            "politics": 0.5405,
+            "economy": 0.4429,
+            "technology": 0.449,
+            "disaster": 0.3755,
+            "environment": 0.4197,
+            "energy": 0.4077,
+            "society": 0.4062
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3383,
+            "sports": 0.3934,
+            "entertainment": 0.3841,
+            "lifestyle": 0.3642,
+            "minor_technology": 0.3139,
+            "local_news": 0.4078,
+            "offbeat": 0.3521,
+            "personal_stories": 0.3407,
+            "misc_noise": 0.408,
+            "culture": 0.3191
+        }
+    },
+    {
         "uuid": "0552dcb1-6cf8-5439-9648-ad530479c073",
         "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
         "published_at": "2026-12-17T13:06:02+00:00",
@@ -4304,57 +4456,6 @@
             "personal_stories": 0.4155,
             "misc_noise": 0.4754,
             "culture": 0.3647
-        }
-    },
-    {
-        "uuid": "1b6e7ee4-9472-5bb4-beb4-6f931302c91c",
-        "title": "Congress to vote on overriding Trump after he vetoes new Epstein bill",
-        "published_at": "2026-12-17T12:13:04+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The president blocked the bill at the last minute, but lawmakers look poised to defy him on Thursday.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "technology",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9987,
-        "peak": 0.1406,
-        "semantic_score": 0.5405,
-        "category_margin": 0.0915,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.408,
-        "semantic_margin": 0.1324,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4181,
-            "politics": 0.5405,
-            "economy": 0.4429,
-            "technology": 0.449,
-            "disaster": 0.3755,
-            "environment": 0.4197,
-            "energy": 0.4077,
-            "society": 0.4062
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3383,
-            "sports": 0.3934,
-            "entertainment": 0.3841,
-            "lifestyle": 0.3642,
-            "minor_technology": 0.3139,
-            "local_news": 0.4078,
-            "offbeat": 0.3521,
-            "personal_stories": 0.3407,
-            "misc_noise": 0.408,
-            "culture": 0.3191
         }
     },
     {
@@ -5302,57 +5403,6 @@
         }
     },
     {
-        "uuid": "d343a924-d651-552d-9cfe-bba136a18471",
-        "title": "Could US President Trump push for military intervention in Cuba?",
-        "published_at": "2026-12-16T17:22:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/could-us-president-trump-push-for-military-intervention-in-cuba/a-80242821?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "The US has allegedly put pressure on Cuban leaders to go into exile or face military action. Is the president hoping for a repeat of what happened in Venezuela?",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "politics",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.9971,
-        "peak": 0.1497,
-        "semantic_score": 0.5449,
-        "category_margin": 0.0526,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4279,
-        "semantic_margin": 0.117,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5449,
-            "politics": 0.4923,
-            "economy": 0.427,
-            "technology": 0.4212,
-            "disaster": 0.4193,
-            "environment": 0.4068,
-            "energy": 0.4004,
-            "society": 0.4342
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3349,
-            "sports": 0.4279,
-            "entertainment": 0.3728,
-            "lifestyle": 0.3538,
-            "minor_technology": 0.3205,
-            "local_news": 0.353,
-            "offbeat": 0.3432,
-            "personal_stories": 0.3557,
-            "misc_noise": 0.39,
-            "culture": 0.3519
-        }
-    },
-    {
         "uuid": "89e5cf25-235a-5f87-83cb-5d2ddee9619b",
         "title": "How Higgsfield built a fast-growing business around AI video",
         "published_at": "2026-12-17T04:53:24+00:00",
@@ -5765,7 +5815,7 @@
     {
         "uuid": "256b14a2-634e-504b-84d3-15503cd4c0aa",
         "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
-        "published_at": "2026-12-17T13:17:33+00:00",
+        "published_at": "2026-12-17T14:04:38+00:00",
         "publisher": "CNBC",
         "topics": [
             "world"
@@ -6582,6 +6632,57 @@
             "personal_stories": 0.4087,
             "misc_noise": 0.3954,
             "culture": 0.4142
+        }
+    },
+    {
+        "uuid": "13da20e0-8f61-5e50-927a-d5a600d702a9",
+        "title": "Crypto thefts double to $10 billion in 2026 after record Binance heist, researchers say",
+        "published_at": "2026-12-17T14:02:50+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/crypto-thefts-double-10-billion-in-2026-after-record-binance-heist-researchers-say-6723426",
+        "incipit": "",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9943,
+        "peak": 0.1394,
+        "semantic_score": 0.5429,
+        "category_margin": 0.0628,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4397,
+        "semantic_margin": 0.1033,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4498,
+            "politics": 0.4013,
+            "economy": 0.4801,
+            "technology": 0.5429,
+            "disaster": 0.4058,
+            "environment": 0.4691,
+            "energy": 0.4535,
+            "society": 0.4338
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3801,
+            "sports": 0.3617,
+            "entertainment": 0.3684,
+            "lifestyle": 0.3441,
+            "minor_technology": 0.3931,
+            "local_news": 0.3611,
+            "offbeat": 0.3846,
+            "personal_stories": 0.4084,
+            "misc_noise": 0.4397,
+            "culture": 0.334
         }
     },
     {
@@ -7617,55 +7718,6 @@
         }
     },
     {
-        "uuid": "882ccf14-f424-5e70-a4f2-e6be3b8e106e",
-        "title": "Peterson: The Fed's $5 trillion-a-day payment system has never been hacked. AI is raising new fears",
-        "published_at": "2026-12-17T12:00:01+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
-        "incipit": "Recent cyberattacks on financial firms raise questions about the most important financial institution of all. Are the systems at the Federal Reserve safe?",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "economy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9886,
-        "peak": 0.1332,
-        "semantic_score": 0.5358,
-        "category_margin": 0.011,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4464,
-        "semantic_margin": 0.0893,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.409,
-            "politics": 0.3808,
-            "economy": 0.5248,
-            "technology": 0.5358,
-            "disaster": 0.387,
-            "environment": 0.418,
-            "energy": 0.4472,
-            "society": 0.4368
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3814,
-            "sports": 0.3738,
-            "entertainment": 0.3793,
-            "lifestyle": 0.3917,
-            "minor_technology": 0.4273,
-            "local_news": 0.3445,
-            "offbeat": 0.3961,
-            "personal_stories": 0.431,
-            "misc_noise": 0.4464,
-            "culture": 0.3594
-        }
-    },
-    {
         "uuid": "7a46ae16-285c-5d39-81f7-5dd84f25f0ce",
         "title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
         "published_at": "2026-12-15T13:46:54+00:00",
@@ -8326,13 +8378,64 @@
         }
     },
     {
+        "uuid": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+        "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+        "published_at": "2026-12-17T07:52:54+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The veto was announced 20 minutes before the bill was set to become law on Wednesday in a letter from the president.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "misc_noise",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9819,
+        "peak": 0.102,
+        "semantic_score": 0.5348,
+        "category_margin": 0.0799,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.455,
+        "semantic_margin": 0.0799,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4151,
+            "politics": 0.5348,
+            "economy": 0.429,
+            "technology": 0.4411,
+            "disaster": 0.4195,
+            "environment": 0.4272,
+            "energy": 0.4409,
+            "society": 0.437
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3854,
+            "sports": 0.4391,
+            "entertainment": 0.4367,
+            "lifestyle": 0.4204,
+            "minor_technology": 0.3663,
+            "local_news": 0.428,
+            "offbeat": 0.4442,
+            "personal_stories": 0.445,
+            "misc_noise": 0.455,
+            "culture": 0.3672
+        }
+    },
+    {
         "uuid": "2647ebec-5cce-5db1-80b2-e8541ab2e1db",
         "title": "US Senate passes Chinese car ban through at least 2042",
         "published_at": "2026-12-17T09:32:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "world ,east asia",
-            "world"
+            "world",
+            "world ,east asia"
         ],
         "countries": [],
         "languages": [
@@ -8477,57 +8580,6 @@
             "personal_stories": 0.4218,
             "misc_noise": 0.4003,
             "culture": 0.4403
-        }
-    },
-    {
-        "uuid": "f253de58-30da-5bf3-83cd-50317a7bca05",
-        "title": "‘No innocent people in Gaza’: Israel’s new ministers, in their own words",
-        "published_at": "2026-12-17T09:07:21+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/israels-new-cabinet-promises-change-what-have-members-said-on-palestine?traffic_source=rss",
-        "incipit": "From calls to starve Gaza to rejecting Palestinian statehood, what Israel’s new ministers have said.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "society",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.98,
-        "peak": 0.1267,
-        "semantic_score": 0.5469,
-        "category_margin": 0.0142,
-        "classification_uncertain": true,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4691,
-        "semantic_margin": 0.0778,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5469,
-            "politics": 0.5208,
-            "economy": 0.4055,
-            "technology": 0.4514,
-            "disaster": 0.4246,
-            "environment": 0.4665,
-            "energy": 0.4115,
-            "society": 0.5327
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3966,
-            "sports": 0.4066,
-            "entertainment": 0.4326,
-            "lifestyle": 0.3642,
-            "minor_technology": 0.316,
-            "local_news": 0.4352,
-            "offbeat": 0.386,
-            "personal_stories": 0.4691,
-            "misc_noise": 0.3975,
-            "culture": 0.4158
         }
     },
     {
@@ -8790,104 +8842,6 @@
         }
     },
     {
-        "uuid": "61016b96-cb26-59c8-bc0b-09d55b9b66b4",
-        "title": "BBC presses PM following Plan for Britain announcement",
-        "published_at": "2026-12-17T13:16:22+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/cm20vv157qxeo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The prime minister announced a raft of plans his government aims to achieve within 10 years.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9776,
-        "peak": 0.1541,
-        "semantic_score": 0.5565,
-        "category_margin": 0.0755,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.4811,
-        "semantic_margin": 0.0755,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4197,
-            "politics": 0.5565,
-            "economy": 0.4541,
-            "technology": 0.4044,
-            "disaster": 0.4006,
-            "environment": 0.4747,
-            "energy": 0.42,
-            "society": 0.4286
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3683,
-            "sports": 0.3947,
-            "entertainment": 0.4811,
-            "lifestyle": 0.3409,
-            "minor_technology": 0.3071,
-            "local_news": 0.4247,
-            "offbeat": 0.3015,
-            "personal_stories": 0.3319,
-            "misc_noise": 0.3691,
-            "culture": 0.3763
-        }
-    },
-    {
-        "uuid": "15544900-6e28-5274-8dc2-ee6e00076ef3",
-        "title": "Jim Cramer calls Starbucks a buy as shares slide but business momentum builds",
-        "published_at": "2026-12-16T22:08:35+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/investingclub/2026/12/16/cramer-starbucks-is-a-buy-as-shares-slide-and-business-momentum-builds.html",
-        "incipit": "The pullback comes as Starbucks CEO Brian Niccol is increasingly confident about the company's trajectory after more than two years at the helm",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "technology",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9769,
-        "peak": 0.1185,
-        "semantic_score": 0.4918,
-        "category_margin": 0.0059,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.417,
-        "semantic_margin": 0.0749,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3302,
-            "politics": 0.3615,
-            "economy": 0.4918,
-            "technology": 0.4859,
-            "disaster": 0.3608,
-            "environment": 0.351,
-            "energy": 0.4266,
-            "society": 0.3827
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3612,
-            "sports": 0.3724,
-            "entertainment": 0.3835,
-            "lifestyle": 0.3955,
-            "minor_technology": 0.3826,
-            "local_news": 0.3743,
-            "offbeat": 0.3622,
-            "personal_stories": 0.3645,
-            "misc_noise": 0.417,
-            "culture": 0.3104
-        }
-    },
-    {
         "uuid": "313c94fb-1926-5dcc-a111-69a213b8ac66",
         "title": "Malaysia remands key suspect in drug smuggling case involving military assets, hunts three others",
         "published_at": "2026-12-17T07:47:31+00:00",
@@ -8936,6 +8890,55 @@
             "personal_stories": 0.399,
             "misc_noise": 0.3742,
             "culture": 0.3916
+        }
+    },
+    {
+        "uuid": "61016b96-cb26-59c8-bc0b-09d55b9b66b4",
+        "title": "BBC presses PM following plan announcement",
+        "published_at": "2026-12-17T13:16:22+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cm20vv157qxeo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The prime minister announced a raft of plans his government aims to achieve within 10 years.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "entertainment",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9755,
+        "peak": 0.1572,
+        "semantic_score": 0.5896,
+        "category_margin": 0.0737,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5159,
+        "semantic_margin": 0.0737,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4314,
+            "politics": 0.5896,
+            "economy": 0.4999,
+            "technology": 0.4335,
+            "disaster": 0.4304,
+            "environment": 0.5061,
+            "energy": 0.4493,
+            "society": 0.4671
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4098,
+            "sports": 0.4394,
+            "entertainment": 0.5159,
+            "lifestyle": 0.3756,
+            "minor_technology": 0.3443,
+            "local_news": 0.4693,
+            "offbeat": 0.3398,
+            "personal_stories": 0.373,
+            "misc_noise": 0.4096,
+            "culture": 0.3963
         }
     },
     {
@@ -9038,6 +9041,57 @@
             "personal_stories": 0.4509,
             "misc_noise": 0.3719,
             "culture": 0.3702
+        }
+    },
+    {
+        "uuid": "3f828066-2fb0-56d0-94f5-5ead3c62dac6",
+        "title": "Ukraine: Zelenskyy in Brussels as Trump takes 'Russia's side'",
+        "published_at": "2026-12-17T14:00:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/ukraine-zelenskyy-in-brussels-as-trump-takes-russia-s-side/live-80254829?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Ukraine's Volodymyr Zelenskyy is in Brussels for talks with EU and NATO partners as support from the US fades and Donald Trump makes clear he is uninterested in helping Kyiv fend off Russian aggression.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "conflict",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9741,
+        "peak": 0.114,
+        "semantic_score": 0.5022,
+        "category_margin": 0.0575,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4297,
+        "semantic_margin": 0.0725,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4446,
+            "politics": 0.5022,
+            "economy": 0.41,
+            "technology": 0.4347,
+            "disaster": 0.3794,
+            "environment": 0.4368,
+            "energy": 0.3867,
+            "society": 0.3955
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3346,
+            "sports": 0.4297,
+            "entertainment": 0.3898,
+            "lifestyle": 0.3491,
+            "minor_technology": 0.3028,
+            "local_news": 0.3516,
+            "offbeat": 0.3511,
+            "personal_stories": 0.3543,
+            "misc_noise": 0.3491,
+            "culture": 0.3897
         }
     },
     {
@@ -9767,6 +9821,57 @@
         }
     },
     {
+        "uuid": "0c075720-de0f-5ed8-8cda-f168421fb1b4",
+        "title": "LIVE: Trump vows repeated vetoes against Epstein files transparency bills",
+        "published_at": "2026-12-17T14:00:16+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/liveblog/2026/12/17/live-trump-vows-repeated-vetoes-against-epstein-files-transparency-bills?traffic_source=rss",
+        "incipit": "Amid controversy, Trump opposes Epstein records bill, insisting it won't enhance public transparency as intended.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "society",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9599,
+        "peak": 0.0884,
+        "semantic_score": 0.5146,
+        "category_margin": 0.0381,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4511,
+        "semantic_margin": 0.0635,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4462,
+            "politics": 0.5146,
+            "economy": 0.4499,
+            "technology": 0.4539,
+            "disaster": 0.4066,
+            "environment": 0.4728,
+            "energy": 0.4326,
+            "society": 0.4764
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3992,
+            "sports": 0.4197,
+            "entertainment": 0.4511,
+            "lifestyle": 0.4014,
+            "minor_technology": 0.3768,
+            "local_news": 0.419,
+            "offbeat": 0.3569,
+            "personal_stories": 0.4172,
+            "misc_noise": 0.4427,
+            "culture": 0.3643
+        }
+    },
+    {
         "uuid": "9caa25bd-56e5-5685-bd5b-7f65dd3934e4",
         "title": "Five die in Kenya after eating anthrax-infected hippo meat",
         "published_at": "2026-12-16T20:59:19+00:00",
@@ -9920,6 +10025,57 @@
         }
     },
     {
+        "uuid": "cbdf4460-18bd-5038-aaf0-fe0d227e6a92",
+        "title": "Staff and customers relieved budget retailer Poundland saved",
+        "published_at": "2026-12-17T13:35:42+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cq2d99j3e5lxo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The discount retailer has been bought in a last-minute deal that will save 10,500 jobs after it collapsed into administration last month, putting thousands of staff at risk.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "politics",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9558,
+        "peak": 0.0977,
+        "semantic_score": 0.5478,
+        "category_margin": 0.0425,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4863,
+        "semantic_margin": 0.0615,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4491,
+            "politics": 0.5053,
+            "economy": 0.5478,
+            "technology": 0.428,
+            "disaster": 0.4886,
+            "environment": 0.4254,
+            "energy": 0.473,
+            "society": 0.4512
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4604,
+            "sports": 0.4863,
+            "entertainment": 0.4295,
+            "lifestyle": 0.4726,
+            "minor_technology": 0.4066,
+            "local_news": 0.4816,
+            "offbeat": 0.381,
+            "personal_stories": 0.4351,
+            "misc_noise": 0.4191,
+            "culture": 0.3987
+        }
+    },
+    {
         "uuid": "8be33238-e5f4-57d9-bf76-86d686b09331",
         "title": "Google launches Titanium, its first dedicated frontier cyber model",
         "published_at": "2026-12-16T22:01:11+00:00",
@@ -9972,57 +10128,6 @@
             "personal_stories": 0.4072,
             "misc_noise": 0.4049,
             "culture": 0.3887
-        }
-    },
-    {
-        "uuid": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
-        "title": "Watch: Moment Trump's Epstein files veto comes minutes before deadline",
-        "published_at": "2026-12-17T07:52:54+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The veto was announced 20 minutes before the bill was set to become law on Wednesday in a letter by the president that was read out to the House of Representatives for ten minutes.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "society",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9535,
-        "peak": 0.0693,
-        "semantic_score": 0.5062,
-        "category_margin": 0.049,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4458,
-        "semantic_margin": 0.0604,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4438,
-            "politics": 0.5062,
-            "economy": 0.4374,
-            "technology": 0.4284,
-            "disaster": 0.4367,
-            "environment": 0.4307,
-            "energy": 0.4421,
-            "society": 0.4572
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3904,
-            "sports": 0.4458,
-            "entertainment": 0.4457,
-            "lifestyle": 0.4021,
-            "minor_technology": 0.3697,
-            "local_news": 0.4372,
-            "offbeat": 0.4339,
-            "personal_stories": 0.4139,
-            "misc_noise": 0.4371,
-            "culture": 0.3562
         }
     },
     {
@@ -10278,57 +10383,6 @@
             "personal_stories": 0.4047,
             "misc_noise": 0.4837,
             "culture": 0.3552
-        }
-    },
-    {
-        "uuid": "94e088fb-084a-5b0a-a1b4-fa761be83ded",
-        "title": "France: Le Pen's RN rejects calls to skip Holocaust survivor memorial",
-        "published_at": "2026-12-16T17:39:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/france-le-pen-s-rn-rejects-calls-to-skip-holocaust-survivor-memorial/a-80241467?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "The far-right National Rally party says members will attend a memorial for Holocaust survivor Ginette Kolinka despite requests to stay away, as Marine Le Pen struggles to distance the RN from its unsavory past.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "society",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9413,
-        "peak": 0.0977,
-        "semantic_score": 0.469,
-        "category_margin": 0.0058,
-        "classification_uncertain": true,
-        "irrelevant_category": "culture",
-        "irrelevant_score": 0.4135,
-        "semantic_margin": 0.0555,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4206,
-            "politics": 0.469,
-            "economy": 0.3746,
-            "technology": 0.3299,
-            "disaster": 0.3683,
-            "environment": 0.3759,
-            "energy": 0.3819,
-            "society": 0.4632
-        },
-        "irrelevant_scores": {
-            "gaming": 0.278,
-            "sports": 0.3633,
-            "entertainment": 0.411,
-            "lifestyle": 0.3016,
-            "minor_technology": 0.2602,
-            "local_news": 0.3554,
-            "offbeat": 0.3639,
-            "personal_stories": 0.369,
-            "misc_noise": 0.3736,
-            "culture": 0.4135
         }
     },
     {
@@ -10843,9 +10897,58 @@
         }
     },
     {
+        "uuid": "8bc7c1f9-4f2e-5157-b121-ddda53ad6d53",
+        "title": "Pilots were warned of bad weather before fatal Florida jet crash",
+        "published_at": "2026-12-17T13:52:29+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c51k99vy4dgjo?at_campaign=rss&at_medium=RSS",
+        "incipit": "A new report also reveals the Learjet was plummeting at more than 50,000 feet per minute seconds before the crash.",
+        "body": "",
+        "category": "disaster",
+        "secondary_category": "misc_noise",
+        "best_relevant_category": "disaster",
+        "relevance_prob": 0.9204,
+        "peak": 0.0951,
+        "semantic_score": 0.5422,
+        "category_margin": 0.0489,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4933,
+        "semantic_margin": 0.0489,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4806,
+            "politics": 0.4125,
+            "economy": 0.4772,
+            "technology": 0.4052,
+            "disaster": 0.5422,
+            "environment": 0.4752,
+            "energy": 0.4638,
+            "society": 0.4841
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3668,
+            "sports": 0.4304,
+            "entertainment": 0.4085,
+            "lifestyle": 0.3623,
+            "minor_technology": 0.3848,
+            "local_news": 0.4714,
+            "offbeat": 0.3431,
+            "personal_stories": 0.4683,
+            "misc_noise": 0.4933,
+            "culture": 0.3622
+        }
+    },
+    {
         "uuid": "51616ca1-f0e3-511a-8979-d20d153770a0",
         "title": "Poundland rescued in last-minute deal that will save more than 10,000 jobs",
-        "published_at": "2026-12-17T12:08:21+00:00",
+        "published_at": "2026-12-17T14:04:59+00:00",
         "publisher": "BBC",
         "topics": [
             "business"
@@ -11201,61 +11304,6 @@
         }
     },
     {
-        "uuid": "cbb04866-9ccb-5be9-b886-d2ec2fdadbb8",
-        "title": "Amazon’s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
-        "published_at": "2026-12-16T15:43:42+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "hardware",
-            "alexa",
-            "amazon",
-            "echo"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer",
-        "incipit": "The $499.99 smart display combines shared calendars and tasks with conversational AI, smart home controls, and streaming entertainment.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "minor_technology",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.8916,
-        "peak": 0.0748,
-        "semantic_score": 0.5395,
-        "category_margin": 0.0421,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.4973,
-        "semantic_margin": 0.0421,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4138,
-            "politics": 0.3753,
-            "economy": 0.4657,
-            "technology": 0.5395,
-            "disaster": 0.3823,
-            "environment": 0.4069,
-            "energy": 0.4713,
-            "society": 0.4036
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4822,
-            "sports": 0.4123,
-            "entertainment": 0.4637,
-            "lifestyle": 0.4968,
-            "minor_technology": 0.4973,
-            "local_news": 0.475,
-            "offbeat": 0.4836,
-            "personal_stories": 0.4461,
-            "misc_noise": 0.4822,
-            "culture": 0.3787
-        }
-    },
-    {
         "uuid": "7f025127-109b-594b-b3d6-dd9e30dfe9ea",
         "title": "Police partially clear Berlin anarchist squat, Rigaer Strasse 94",
         "published_at": "2026-12-15T17:59:00+00:00",
@@ -11304,6 +11352,55 @@
             "personal_stories": 0.4435,
             "misc_noise": 0.394,
             "culture": 0.4083
+        }
+    },
+    {
+        "uuid": "70927f1c-0304-5103-84b9-7f5b0ac1c1d8",
+        "title": "Jail and health board fined £460,000 over prisoner Covid death",
+        "published_at": "2026-12-17T13:23:20+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cmpqrrnwv2gzo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The case of Calum Inglis, who died with Covid in an Edinburgh jail, is believed to be the first successful prosecution of its kind in the UK.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "politics",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.8876,
+        "peak": 0.0752,
+        "semantic_score": 0.543,
+        "category_margin": 0.0193,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5016,
+        "semantic_margin": 0.0413,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4538,
+            "politics": 0.5237,
+            "economy": 0.4685,
+            "technology": 0.434,
+            "disaster": 0.4704,
+            "environment": 0.4671,
+            "energy": 0.4594,
+            "society": 0.543
+        },
+        "irrelevant_scores": {
+            "gaming": 0.388,
+            "sports": 0.4954,
+            "entertainment": 0.5016,
+            "lifestyle": 0.4015,
+            "minor_technology": 0.3718,
+            "local_news": 0.5,
+            "offbeat": 0.4244,
+            "personal_stories": 0.4808,
+            "misc_noise": 0.4892,
+            "culture": 0.4468
         }
     },
     {
@@ -11561,55 +11658,6 @@
             "personal_stories": 0.4471,
             "misc_noise": 0.4823,
             "culture": 0.3932
-        }
-    },
-    {
-        "uuid": "37edb5f8-f9b8-568b-9e42-04a1f10e21fa",
-        "title": "NHS warns 'critically low' blood stocks could lead to surgery cancellations",
-        "published_at": "2026-12-17T03:09:13+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ck8688q10nv7o?at_campaign=rss&at_medium=RSS",
-        "incipit": "O negative, B negative and Ro blood types are in short supply with officials urging donors to book appointments.",
-        "body": "",
-        "category": "society",
-        "secondary_category": "economy",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.8735,
-        "peak": 0.0796,
-        "semantic_score": 0.5214,
-        "category_margin": 0.0087,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4828,
-        "semantic_margin": 0.0386,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4296,
-            "politics": 0.4885,
-            "economy": 0.5127,
-            "technology": 0.4279,
-            "disaster": 0.4714,
-            "environment": 0.43,
-            "energy": 0.4537,
-            "society": 0.5214
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3808,
-            "sports": 0.4828,
-            "entertainment": 0.4681,
-            "lifestyle": 0.4014,
-            "minor_technology": 0.3608,
-            "local_news": 0.4754,
-            "offbeat": 0.3702,
-            "personal_stories": 0.421,
-            "misc_noise": 0.461,
-            "culture": 0.3873
         }
     },
     {
@@ -12125,7 +12173,7 @@
     {
         "uuid": "09597cc9-4ceb-559c-a6dd-555ff0ac05d4",
         "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
-        "published_at": "2026-12-17T12:29:05+00:00",
+        "published_at": "2026-12-17T14:03:48+00:00",
         "publisher": "BBC",
         "topics": [
             "world",
@@ -12377,6 +12425,57 @@
             "personal_stories": 0.5724,
             "misc_noise": 0.5117,
             "culture": 0.5006
+        }
+    },
+    {
+        "uuid": "5651a3fe-b562-535d-850e-dbf72ea68d74",
+        "title": "EU announces record $2bn fine against TikTok for ‘addictive design’",
+        "published_at": "2026-12-17T13:20:28+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design?traffic_source=rss",
+        "incipit": "European Union says the 'landmark decision' sends a 'very, very strong signal to all online platforms'.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "misc_noise",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.763,
+        "peak": 0.0646,
+        "semantic_score": 0.493,
+        "category_margin": 0.0234,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4696,
+        "semantic_margin": 0.0234,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4052,
+            "politics": 0.493,
+            "economy": 0.4398,
+            "technology": 0.4684,
+            "disaster": 0.3833,
+            "environment": 0.456,
+            "energy": 0.4327,
+            "society": 0.4366
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3956,
+            "sports": 0.38,
+            "entertainment": 0.4361,
+            "lifestyle": 0.4013,
+            "minor_technology": 0.4449,
+            "local_news": 0.3857,
+            "offbeat": 0.4241,
+            "personal_stories": 0.3878,
+            "misc_noise": 0.4696,
+            "culture": 0.3966
         }
     },
     {

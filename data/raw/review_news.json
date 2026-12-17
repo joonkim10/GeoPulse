@@ -151,6 +151,57 @@
         }
     },
     {
+        "uuid": "ae0009d7-cbbd-505c-8d4c-9b7d5c8467bf",
+        "title": "Adani in talks with IndiGo co-founder over airline venture in India, sources say",
+        "published_at": "2026-12-17T13:55:01+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/adani-in-talks-indigo-co-founder-over-airline-venture-in-india-sources-say-6723386",
+        "incipit": "Adani Group holds exploratory talks with IndiGo co-founder Rakesh Gangwal on a planned airline venture, with Adani expected to keep a majority stake, Reuters reported citing sources.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "technology",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.7044,
+        "peak": 0.0781,
+        "semantic_score": 0.4635,
+        "category_margin": 0.0114,
+        "classification_uncertain": true,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4462,
+        "semantic_margin": 0.0174,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.4406,
+            "politics": 0.3873,
+            "economy": 0.4635,
+            "technology": 0.4521,
+            "disaster": 0.3616,
+            "environment": 0.4284,
+            "energy": 0.4066,
+            "society": 0.3835
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3558,
+            "sports": 0.4462,
+            "entertainment": 0.4447,
+            "lifestyle": 0.3714,
+            "minor_technology": 0.3445,
+            "local_news": 0.354,
+            "offbeat": 0.3736,
+            "personal_stories": 0.3718,
+            "misc_noise": 0.3914,
+            "culture": 0.3822
+        }
+    },
+    {
         "uuid": "d3369593-9015-5bdd-89b7-aa9c9ae62bad",
         "title": "India: Delhi wakes to first fog of winter as cold grips north India",
         "published_at": "2026-12-17T07:59:00+00:00",
@@ -401,58 +452,7 @@
             "offbeat": 0.3886,
             "personal_stories": 0.3678,
             "misc_noise": 0.3724,
-            "culture": 0.3358
-        }
-    },
-    {
-        "uuid": "052ea042-da92-52c0-afbf-5339d9037394",
-        "title": "Father-in-law appeals against conviction in Hong Kong model Abby Choi's murder case",
-        "published_at": "2026-12-16T06:22:32+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/abby-choi-father-in-law-appeal-murder-verdict-hong-kong-6719786",
-        "incipit": "Kwong Kau, who has denied murdering Choi, lodged his appeal against the verdict on Dec 14, according to a court document seen by AFP.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.5872,
-        "peak": 0.061,
-        "semantic_score": 0.463,
-        "category_margin": 0.007,
-        "classification_uncertain": true,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.4559,
-        "semantic_margin": 0.007,
-        "status": "review",
-        "reason": "Uncertain relevance",
-        "category_scores": {
-            "conflict": 0.463,
-            "politics": 0.439,
-            "economy": 0.4051,
-            "technology": 0.3989,
-            "disaster": 0.3792,
-            "environment": 0.3952,
-            "energy": 0.3567,
-            "society": 0.4471
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3281,
-            "sports": 0.3978,
-            "entertainment": 0.4559,
-            "lifestyle": 0.397,
-            "minor_technology": 0.3575,
-            "local_news": 0.3919,
-            "offbeat": 0.4284,
-            "personal_stories": 0.4311,
-            "misc_noise": 0.4412,
-            "culture": 0.4074
+            "culture": 0.3359
         }
     },
     {
@@ -708,6 +708,55 @@
             "personal_stories": 0.3665,
             "misc_noise": 0.4059,
             "culture": 0.4241
+        }
+    },
+    {
+        "uuid": "f05ed7d1-d165-54c9-bae2-6ce4ec32b014",
+        "title": "Flu warning ahead of Christmas parties",
+        "published_at": "2026-12-17T13:38:04+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cjn500kqv4l5o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Flu is continuing to circulate at high levels in England ahead of the busy festive season which can often drive a second spike in infections, the NHS has warned.",
+        "body": "",
+        "category": "misc_noise",
+        "secondary_category": "society",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.4772,
+        "peak": 0.0799,
+        "semantic_score": 0.539,
+        "category_margin": 0.0018,
+        "classification_uncertain": true,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.5409,
+        "semantic_margin": -0.0018,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.4237,
+            "politics": 0.447,
+            "economy": 0.4797,
+            "technology": 0.4329,
+            "disaster": 0.4944,
+            "environment": 0.4502,
+            "energy": 0.4324,
+            "society": 0.539
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4416,
+            "sports": 0.5005,
+            "entertainment": 0.4506,
+            "lifestyle": 0.5076,
+            "minor_technology": 0.414,
+            "local_news": 0.5149,
+            "offbeat": 0.4713,
+            "personal_stories": 0.4323,
+            "misc_noise": 0.5409,
+            "culture": 0.4932
         }
     },
     {
