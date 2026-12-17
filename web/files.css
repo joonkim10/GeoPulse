@@ -34,6 +34,12 @@
 .download-button.disabled { background: #e9ede8; color: #98a49b; pointer-events: none; }
 .download-arrow { font: 14px var(--mono); line-height: 1; }
 .size-note { color: #a0aaa4; font: 8px var(--mono); }
+.preview-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 116px; height: 35px; padding: 0 12px; border: 1px solid #b9cec1; border-radius: 4px; background: #f0f5f0; color: var(--forest); cursor: pointer; font: 600 10px var(--body); transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+.preview-button:hover:not(:disabled) { background: var(--mint-soft); border-color: #8fb49e; transform: translateY(-1px); }
+.preview-button:focus-visible { outline: 3px solid rgba(60,126,102,.34); outline-offset: 2px; }
+.preview-button:disabled { background: #f0f1ed; border-color: #e0e4df; color: #9ca79f; cursor: not-allowed; }
+.preview-glyph { font: 11px var(--mono); color: #628874; }
+.preview-unavailable-note { max-width: 145px; color: #a08d79; font: 8px/1.4 var(--body); text-align: right; }
 .files-state { display: grid; gap: 9px; }
 .file-skeleton { height: 104px; position: relative; overflow: hidden; border-radius: 5px; border: 1px solid var(--line); background: rgba(251,252,249,.72); }
 .file-skeleton span, .file-skeleton i { position: absolute; display: block; left: 70px; right: 35%; height: 9px; border-radius: 3px; top: 25px; background: linear-gradient(90deg,#edf1ec 25%,#f7f9f5 50%,#edf1ec 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
@@ -52,13 +58,47 @@
 .files-error .secondary-button { margin-left: auto; white-space: nowrap; }
 .no-results { padding: 30px 15px; color: var(--ink-faint); text-align: center; font-size: 11px; border: 1px dashed var(--line-dark); border-radius: 5px; background: rgba(251,252,249,.62); }
 
+.preview-dialog { width: min(900px, calc(100% - 32px)); max-width: none; max-height: min(84dvh, 900px); padding: 0; overflow: hidden; border: 1px solid #cbd7ce; border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(22,49,38,.25); }
+.preview-dialog::backdrop { background: rgba(20,39,32,.5); backdrop-filter: blur(2px); }
+.preview-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 22px 24px 17px; border-bottom: 1px solid var(--line); background: #f5f8f4; }
+.preview-heading { min-width: 0; }
+.preview-kicker { color: #738d7d; font: 9px var(--mono); letter-spacing: 1px; }
+.preview-dialog h2 { margin-top: 5px; font: 700 20px/1.25 var(--display); letter-spacing: -.5px; }
+.preview-filename { margin-top: 4px; color: var(--ink-faint); font: 10px/1.5 var(--mono); overflow-wrap: anywhere; }
+.preview-close { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; border: 1px solid var(--line-dark); border-radius: 4px; padding: 0 10px; background: var(--surface); color: var(--ink-soft); cursor: pointer; font: 600 10px var(--body); }
+.preview-close:hover { background: var(--paper); color: var(--ink); }
+.preview-close span { font: 18px/1 var(--body); color: #83948a; }
+.preview-content { margin: 0; padding: 19px 24px 24px; max-height: calc(84dvh - 140px); overflow: auto; color: #354a40; background: #fbfcf9; font: 11px/1.7 var(--mono); white-space: pre; scrollbar-color: #c4d0c7 transparent; scrollbar-width: thin; tab-size: 2; }
+.preview-content:focus-visible { outline: 2px solid rgba(60,126,102,.5); outline-offset: -3px; }
+.preview-state { min-height: 180px; display: flex; align-items: center; justify-content: center; gap: 13px; padding: 25px; color: var(--ink-soft); }
+.preview-state strong { display: block; color: var(--ink); font-size: 12px; }
+.preview-state p { margin-top: 4px; color: var(--ink-faint); font-size: 10px; line-height: 1.5; }
+.preview-loading-mark { width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #dce8df; border-top-color: #56816a; border-radius: 50%; animation: preview-turn .9s linear infinite; }
+@keyframes preview-turn { to { transform: rotate(360deg); } }
+.preview-error { justify-content: flex-start; min-height: 150px; background: #fbf4ef; }
+.preview-error-mark { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 auto; border: 1px solid #c98b78; border-radius: 50%; color: #9b5a4d; font: 11px var(--mono); }
+.preview-error .secondary-button { margin-left: auto; white-space: nowrap; }
+.preview-footer { display: flex; justify-content: space-between; gap: 12px; padding: 11px 24px; border-top: 1px solid var(--line); color: #92a097; background: #f7f9f6; font: 8px var(--mono); letter-spacing: .2px; }
+[hidden] { display: none !important; }
+
 @media (max-width: 560px) {
   .files-toolbar { align-items: stretch; flex-direction: column; gap: 12px; padding: 12px; }
   .files-search { width: 100%; }
   .file-card { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px; }
   .file-main { gap: 10px; }
   .json-mark { width: 34px; height: 38px; }
-  .file-actions { flex-direction: row; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 11px; }
+  .file-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; border-top: 1px solid var(--line); padding-top: 11px; }
+  .file-actions .preview-button, .file-actions .download-button { flex: 1 1 120px; }
+  .preview-unavailable-note { flex-basis: 100%; max-width: none; text-align: left; }
   .files-error { align-items: flex-start; flex-wrap: wrap; }
   .files-error .secondary-button { margin-left: 35px; }
+  .preview-dialog { width: calc(100% - 20px); max-height: 90dvh; }
+  .preview-header { padding: 17px 15px 13px; gap: 10px; }
+  .preview-dialog h2 { font-size: 18px; }
+  .preview-content { max-height: calc(90dvh - 135px); padding: 15px; font-size: 10px; }
+  .preview-state { padding: 20px 15px; }
+  .preview-error { flex-wrap: wrap; }
+  .preview-error .secondary-button { margin-left: 35px; }
+  .preview-footer { padding: 10px 15px; font-size: 7px; }
 }
+@media (prefers-reduced-motion: reduce) { .preview-loading-mark { animation: none; } }

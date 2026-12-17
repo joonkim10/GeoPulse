@@ -34,12 +34,14 @@ class AdminDownloadTests(unittest.TestCase):
 
         self.assertTrue(records["news"]["available"])
         self.assertTrue(records["news"]["downloadable"])
+        self.assertTrue(records["news"]["viewable"])
         self.assertEqual(
             records["news"]["download_url"],
             "/api/admin/files/news/download",
         )
         self.assertFalse(records["entity_enriched_events"]["available"])
         self.assertFalse(records["entity_enriched_events"]["downloadable"])
+        self.assertFalse(records["entity_enriched_events"]["viewable"])
 
     def test_manifest_disables_downloads_while_pipeline_runs(self):
         (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
@@ -50,7 +52,42 @@ class AdminDownloadTests(unittest.TestCase):
 
         self.assertTrue(news["available"])
         self.assertFalse(news["downloadable"])
+        self.assertFalse(news["viewable"])
         self.assertEqual(payload["run"]["status"], "running")
+
+    def test_preview_returns_parsed_json_only_for_allowlisted_ids(self):
+        expected = [{"event_id": "preview-event", "title": "Readable"}]
+        (self.raw_dir / "news.json").write_text(
+            json.dumps(expected),
+            encoding="utf-8",
+        )
+
+        preview = admin_server._load_json_preview("news")
+
+        self.assertEqual(preview["filename"], "news.json")
+        self.assertEqual(preview["content"], expected)
+        with self.assertRaises(FileNotFoundError):
+            admin_server._load_json_preview("../outside")
+
+    def test_preview_rejects_active_run_invalid_json_and_oversized_files(self):
+        path = self.raw_dir / "news.json"
+        path.write_text("[]", encoding="utf-8")
+        admin_server.RUN_STATE["status"] = "running"
+        with self.assertRaises(RuntimeError):
+            admin_server._load_json_preview("news")
+
+        admin_server.RUN_STATE["status"] = "completed"
+        path.write_text("{ incomplete", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            admin_server._load_json_preview("news")
+
+        path.write_text('["too large"]', encoding="utf-8")
+        with patch.object(admin_server, "MAX_JSON_PREVIEW_BYTES", 2):
+            manifest = admin_server._files_payload()
+            news = next(item for item in manifest["files"] if item["id"] == "news")
+            self.assertFalse(news["viewable"])
+            with self.assertRaises(OverflowError):
+                admin_server._load_json_preview("news")
 
     def test_download_reads_only_valid_allowlisted_json(self):
         expected = [{"event_id": "test-event"}]

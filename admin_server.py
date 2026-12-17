@@ -28,6 +28,7 @@ HOST = "0.0.0.0"
 PORT = 5000
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
+MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_CODE_FILE_BYTES = 1024 * 1024
 ACTIVE_RUN_STATUSES = {"starting", "running"}
 
@@ -321,6 +322,11 @@ def _files_payload():
                 and not run_active
                 and size_bytes <= MAX_DOWNLOAD_SIZE_BYTES
             ),
+            "viewable": (
+                available
+                and not run_active
+                and size_bytes <= MAX_JSON_PREVIEW_BYTES
+            ),
             "size_bytes": size_bytes,
             "modified_at": modified_at,
             "download_url": (
@@ -437,7 +443,7 @@ def _load_code_file(file_id):
     }
 
 
-def _load_download_file(file_id):
+def _load_allowlisted_json(file_id, max_bytes):
     entry = JSON_FILES_BY_ID.get(file_id)
     if entry is None:
         raise FileNotFoundError
@@ -455,17 +461,38 @@ def _load_download_file(file_id):
         ):
             raise FileNotFoundError
 
-        if path.stat().st_size > MAX_DOWNLOAD_SIZE_BYTES:
+        if path.stat().st_size > max_bytes:
             raise OverflowError
 
         content = path.read_bytes()
 
     try:
-        json.loads(content)
+        parsed = json.loads(content)
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ValueError("Stored JSON is incomplete or invalid") from error
 
+    return entry, content, parsed
+
+
+def _load_download_file(file_id):
+    entry, content, _ = _load_allowlisted_json(
+        file_id,
+        MAX_DOWNLOAD_SIZE_BYTES,
+    )
     return entry, content
+
+
+def _load_json_preview(file_id):
+    entry, _, content = _load_allowlisted_json(
+        file_id,
+        MAX_JSON_PREVIEW_BYTES,
+    )
+    return {
+        "id": entry["id"],
+        "filename": entry["filename"],
+        "label": entry["label"],
+        "content": content,
+    }
 
 
 def _live_api_metrics():
@@ -694,6 +721,24 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self._send_error_json("JSON file is incomplete or invalid", 422)
                 return
             self._send_attachment(entry, content)
+            return
+
+        if (
+            len(file_route) == 5
+            and file_route[:3] == ["api", "admin", "files"]
+            and file_route[4] == "view"
+        ):
+            file_id = unquote(file_route[3])
+            try:
+                self._send_json(_load_json_preview(file_id))
+            except FileNotFoundError:
+                self._send_error_json("JSON file is not available", 404)
+            except RuntimeError:
+                self._send_error_json("File viewing is paused during a pipeline run", 409)
+            except OverflowError:
+                self._send_error_json("JSON file exceeds the preview limit", 413)
+            except ValueError:
+                self._send_error_json("JSON file is incomplete or invalid", 422)
             return
 
         if path == "/api/admin/code":

@@ -4,7 +4,7 @@
   const $ = (selector) => document.querySelector(selector);
   const activeStatuses = new Set(["starting", "running", "queued", "pending", "in_progress"]);
   const numberFormat = new Intl.NumberFormat("ko-KR");
-  const state = { files: [], run: null, loaded: false, loading: false, query: "" };
+  const state = { files: [], run: null, loaded: false, loading: false, query: "", previewFile: null, previewController: null };
 
   function formatNumber(value) {
     return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
@@ -38,6 +38,81 @@
       throw new Error(typeof message === "string" ? message : JSON.stringify(message));
     }
     return body;
+  }
+
+  async function requestPreview(file, signal) {
+    const response = await fetch(`/api/admin/files/${encodeURIComponent(String(file.id))}/view`, {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+      signal
+    });
+    const bodyText = await response.text();
+    let body;
+    try { body = bodyText ? JSON.parse(bodyText) : {}; }
+    catch { body = { message: bodyText }; }
+    if (!response.ok) {
+      const error = new Error(body.error || body.message || body.detail || `요청에 실패했습니다 (${response.status})`);
+      error.status = response.status;
+      error.code = body.code || body.error_code || "";
+      throw error;
+    }
+    if (!Object.prototype.hasOwnProperty.call(body, "content")) {
+      throw new Error("서버 응답에 JSON 내용이 없습니다.");
+    }
+    return body;
+  }
+
+  function setPreviewState(mode) {
+    $("#preview-loading").hidden = mode !== "loading";
+    $("#preview-error").hidden = mode !== "error";
+    $("#preview-content").hidden = mode !== "content";
+    $("#preview-retry").hidden = mode === "oversize";
+    if (mode === "oversize") {
+      $("#preview-error-title").textContent = "파일이 미리보기 제한을 초과했습니다";
+      $("#preview-error-message").textContent = "안전한 인페이지 열람을 위해 이 파일은 미리보기에 표시할 수 없습니다.";
+    } else if (mode === "error") {
+      $("#preview-error-title").textContent = "미리보기를 불러오지 못했습니다";
+      $("#preview-error-message").textContent = "연결 상태를 확인한 뒤 다시 시도하세요.";
+    }
+  }
+
+  async function loadPreview() {
+    const file = state.previewFile;
+    if (!file || !$("#json-preview").open) return;
+    if (state.previewController) state.previewController.abort();
+    const controller = new AbortController();
+    state.previewController = controller;
+    setPreviewState("loading");
+    try {
+      const body = await requestPreview(file, controller.signal);
+      if (controller.signal.aborted || state.previewFile !== file) return;
+      $("#preview-title").textContent = body.label || "JSON 열람";
+      $("#preview-filename").textContent = body.filename || file.filename || "파일명 미상";
+      // JSON is rendered as text only; server-provided content is never interpreted as markup.
+      $("#preview-content").textContent = JSON.stringify(body.content, null, 2);
+      setPreviewState("content");
+      $("#preview-content").focus();
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      const oversize = error.status === 413 || /too.?large|oversize|preview.?limit/i.test(String(error.code || error.message));
+      setPreviewState(oversize ? "oversize" : "error");
+      if (!oversize) $("#preview-error-message").textContent = error.message || "연결 상태를 확인한 뒤 다시 시도하세요.";
+    } finally {
+      if (state.previewController === controller) state.previewController = null;
+    }
+  }
+
+  function openPreview(file) {
+    state.previewFile = file;
+    $("#preview-title").textContent = file.label || "JSON 열람";
+    $("#preview-filename").textContent = file.filename || "파일명 미상";
+    setPreviewState("loading");
+    $("#json-preview").showModal();
+    loadPreview();
+  }
+
+  function closePreview() {
+    if ($("#json-preview").open) $("#json-preview").close();
   }
 
   function updateRail(online) {
@@ -101,6 +176,22 @@
 
     const actions = document.createElement("div");
     actions.className = "file-actions";
+    const previewButton = document.createElement("button");
+    previewButton.type = "button";
+    previewButton.className = "preview-button";
+    previewButton.innerHTML = '<span class="preview-glyph" aria-hidden="true">{ }</span><span>JSON 열람</span>';
+    const previewEnabled = available && Boolean(file.viewable) && !isActiveRun();
+    if (previewEnabled) {
+      previewButton.setAttribute("aria-label", `${file.label || file.filename || "JSON 파일"} JSON 열람`);
+      previewButton.addEventListener("click", () => openPreview(file));
+    } else {
+      previewButton.disabled = true;
+      previewButton.title = isActiveRun() ? "파이프라인 실행 중에는 열람할 수 없습니다." : "이 파일은 미리보기할 수 없습니다.";
+      previewButton.setAttribute("aria-label", `${file.label || file.filename || "JSON 파일"} 미리보기 불가`);
+    }
+    const previewNote = document.createElement("span");
+    previewNote.className = "preview-unavailable-note";
+    previewNote.textContent = previewEnabled ? "브라우저에서 읽기 전용으로 열람" : isActiveRun() ? "실행 중 열람 일시 중지" : "미리보기 제한 또는 파일 크기 초과";
     const link = document.createElement("a");
     link.className = "download-button";
     const downloadEnabled = available && Boolean(file.downloadable) && !isActiveRun();
@@ -119,7 +210,7 @@
     const sizeNote = document.createElement("span");
     sizeNote.className = "size-note";
     sizeNote.textContent = file.downloadable && available ? "허용된 파일" : "다운로드 제한";
-    actions.append(link, sizeNote);
+    actions.append(previewButton, link, previewEnabled ? sizeNote : previewNote);
     card.append(main, actions);
     return card;
   }
@@ -188,6 +279,17 @@
 
   $("#refresh-button").addEventListener("click", loadFiles);
   $("#retry-files").addEventListener("click", loadFiles);
+  $("#preview-close").addEventListener("click", closePreview);
+  $("#preview-retry").addEventListener("click", loadPreview);
+  $("#json-preview").addEventListener("click", (event) => {
+    if (event.target === $("#json-preview")) closePreview();
+  });
+  $("#json-preview").addEventListener("close", () => {
+    if (state.previewController) state.previewController.abort();
+    state.previewController = null;
+    state.previewFile = null;
+    $("#preview-content").textContent = "";
+  });
   $("#file-search").addEventListener("input", (event) => {
     state.query = event.target.value;
     renderFiles();

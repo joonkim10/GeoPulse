@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f5f0">
-  <title>GeoPulse · JSON 다운로드</title>
+  <title>GeoPulse · JSON 산출물</title>
   <link rel="stylesheet" href="/admin.css">
   <link rel="stylesheet" href="/files.css">
   <script src="/files.js" defer></script>
@@ -67,7 +67,7 @@
           <span class="active-run-mark" aria-hidden="true"></span>
           <div>
             <strong>파이프라인 실행 중</strong>
-            <p>새 결과가 기록되는 동안 다운로드를 잠시 사용할 수 없습니다.</p>
+            <p>새 결과가 기록되는 동안 파일 열람과 다운로드를 잠시 사용할 수 없습니다.</p>
           </div>
           <span id="active-run-status" class="run-state-tag">실행 중</span>
         </section>
@@ -107,5 +107,26 @@
       </div>
     </main>
   </div>
+  <dialog id="json-preview" class="preview-dialog" aria-labelledby="preview-title" aria-describedby="preview-filename">
+    <div class="preview-header">
+      <div class="preview-heading">
+        <span class="preview-kicker">READ ONLY · JSON</span>
+        <h2 id="preview-title">JSON 열람</h2>
+        <p id="preview-filename" class="preview-filename"></p>
+      </div>
+      <button id="preview-close" class="preview-close" type="button" aria-label="JSON 미리보기 닫기">닫기 <span aria-hidden="true">×</span></button>
+    </div>
+    <div id="preview-loading" class="preview-state" role="status" hidden>
+      <span class="preview-loading-mark" aria-hidden="true"></span>
+      <div><strong>JSON을 불러오는 중</strong><p>파일 내용을 안전하게 확인하고 있습니다.</p></div>
+    </div>
+    <div id="preview-error" class="preview-state preview-error" role="alert" hidden>
+      <span class="preview-error-mark" aria-hidden="true">!</span>
+      <div><strong id="preview-error-title">미리보기를 불러오지 못했습니다</strong><p id="preview-error-message">잠시 후 다시 시도하세요.</p></div>
+      <button id="preview-retry" class="secondary-button" type="button">다시 시도</button>
+    </div>
+    <pre id="preview-content" class="preview-content" tabindex="0" aria-label="읽기 전용 JSON 내용" hidden></pre>
+    <div class="preview-footer"><span>읽기 전용 미리보기</span><span>서버 파일 경로는 표시되지 않습니다</span></div>
+  </dialog>
 </body>
 </html>
