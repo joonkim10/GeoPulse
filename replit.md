@@ -45,4 +45,6 @@ latest audit output.
 
 Event clustering requires the `OPENAI_API_KEY` secret. Add it in Replit's Secrets before running the pipeline. OpenAI usage may incur charges.
 
+News collection supplements the selected RSS feeds with one Grok web-search request per run when the `XAI_API_KEY` secret is configured. Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the key is missing or the request fails, collection continues with RSS results. Grok usage may incur charges.
+
 The first run may take time while the sentence-transformers models download.

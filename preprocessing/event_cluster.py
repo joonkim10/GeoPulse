@@ -13,9 +13,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from itertools import combinations
 
-from openai import OpenAI
-from openai import APIConnectionError, APIStatusError
-from sentence_transformers import SentenceTransformer
+from preprocessing.candidate_search import lexical_neighbors, entity_neighbors, fuse_rankings
 
 from dotenv import load_dotenv
 
@@ -41,13 +39,15 @@ SIMILARITY_THRESHOLD = 0.65
 CANDIDATE_THRESHOLD = 0.30
 
 TOP_K = 8
+LEXICAL_TOP_K = 4
+ENTITY_TOP_K = 4
 MAX_TIME_GAP_HOURS = 72
 
 BATCH_SIZE = 32
 PAIR_BATCH_SIZE = 8
 
-MAX_API_CALLS = 300
-MAX_LLM_PAIRS = 2000
+MAX_API_CALLS = max(0, int(os.getenv("GEOPULSE_MAX_API_CALLS", "300")))
+MAX_LLM_PAIRS = max(0, int(os.getenv("GEOPULSE_MAX_LLM_PAIRS", "2000")))
 MAX_RETRIES = 3
 
 INPUT_PRICE = 0.10
@@ -64,6 +64,14 @@ VALID_RELATIONS = {
     "DIFFERENT_EVENT",
     "UNCERTAIN"
 }
+RELATION_TYPES = {
+    "SAME_EVENT": {"SAME_EVENT"},
+    "RELATED_EVENT": {"CAUSAL", "IMPACT", "RESPONSE", "FOLLOW_UP", "COMPETITION", "SPECIFIC_CONTEXT"},
+    "DIFFERENT_EVENT": {"TOPIC_ONLY", "NONE"},
+    "UNCERTAIN": {"UNKNOWN"},
+}
+DIRECTIONS = {"A_TO_B", "B_TO_A", "SYMMETRIC", "NONE"}
+
 
 client = None
 
@@ -74,12 +82,14 @@ client = None
 
 PROMPT_PATH = BASE_DIR / "prompts" / "event_cluster.txt"
 
-SYSTEM_PROMPT = PROMPT_PATH.read_text(
-    encoding="utf-8"
-).strip()
-
+PRECISION_PROMPT_PATH = BASE_DIR / "prompts" / "event_cluster_precision.txt"
+SYSTEM_PROMPT = (
+    (PROMPT_PATH.read_text(encoding="utf-8").strip() + "\n\n"
+     if PROMPT_PATH.is_file() else "")
+    + PRECISION_PROMPT_PATH.read_text(encoding="utf-8").strip()
+)
 PROMPT_VERSION = hashlib.sha256(
-    SYSTEM_PROMPT.encode("utf-8")
+    (SYSTEM_PROMPT + "|relation_schema_v4").encode("utf-8")
 ).hexdigest()[:16]
 
 # ==========================================
@@ -101,14 +111,22 @@ RESPONSE_SCHEMA = {
                         "type": "string",
                         "enum": sorted(VALID_RELATIONS)
                     },
-                    "reason": {
-                        "type": "string"
+                    "reason": {"type": "string"},
+                    "relationship_type": {
+                        "type": "string",
+                        "enum": sorted(set().union(*RELATION_TYPES.values()))
+                    },
+                    "direction": {
+                        "type": "string",
+                        "enum": sorted(DIRECTIONS)
                     }
                 },
                 "required": [
                     "id",
                     "relation",
-                    "reason"
+                    "reason",
+                    "relationship_type",
+                    "direction"
                 ],
                 "additionalProperties": False
             }
@@ -129,6 +147,7 @@ def get_client():
 
     if client is None:
 
+        from openai import OpenAI
         api_key = os.getenv("OPENAI_API_KEY")
 
         if not api_key:
@@ -247,6 +266,38 @@ def cache_key(article_a, article_b):
     ).hexdigest()
 
 
+def valid_decision(result):
+    if not isinstance(result, dict):
+        return False
+    relation = result.get("relation")
+    kind = result.get("relationship_type")
+    direction = result.get("direction")
+    reason = result.get("reason")
+    if (not isinstance(reason, str) or not reason.strip()
+            or not all(isinstance(x, str) for x in (relation, kind, direction))
+            or kind not in RELATION_TYPES.get(relation, set())):
+        return False
+    if relation != "RELATED_EVENT":
+        return direction == "NONE"
+    if kind in {"COMPETITION", "SPECIFIC_CONTEXT"}:
+        return direction == "SYMMETRIC"
+    return direction in {"A_TO_B", "B_TO_A"}
+
+
+def reverse_decision(result):
+    return {
+        **result,
+        "direction": {"A_TO_B": "B_TO_A", "B_TO_A": "A_TO_B"}.get(
+            result["direction"], result["direction"]
+        ),
+    }
+
+
+def canonical_order(article_a, article_b):
+    """Stable order used in cache and model request, independent of list order."""
+    return article_hash(article_a) <= article_hash(article_b)
+
+
 # ==========================================
 # SQLITE CACHE
 # ==========================================
@@ -263,10 +314,12 @@ def open_cache():
     )
 
     connection.execute("""
-        CREATE TABLE IF NOT EXISTS pair_cache_v3 (
+        CREATE TABLE IF NOT EXISTS pair_cache_v4 (
             cache_key TEXT PRIMARY KEY,
             relation TEXT NOT NULL,
-            reason TEXT NOT NULL
+            reason TEXT NOT NULL,
+            relationship_type TEXT NOT NULL,
+            direction TEXT NOT NULL
         )
     """)
 
@@ -278,8 +331,8 @@ def open_cache():
 def read_cache(connection, key):
 
     row = connection.execute("""
-        SELECT relation, reason
-        FROM pair_cache_v3
+        SELECT relation, reason, relationship_type, direction
+        FROM pair_cache_v4
         WHERE cache_key = ?
     """, (key,)).fetchone()
 
@@ -289,26 +342,26 @@ def read_cache(connection, key):
     if row[0] not in VALID_RELATIONS:
         return None
 
-    return {
-        "relation": row[0],
-        "reason": row[1]
-    }
+    result = dict(zip(("relation", "reason", "relationship_type", "direction"), row))
+    return result if valid_decision(result) else None
 
 
 def write_cache(connection, key, result):
 
     # 불확실한 결과는 저장하지 않음
-    if result["relation"] == "UNCERTAIN":
+    if result["relation"] == "UNCERTAIN" or not valid_decision(result):
         return
 
     connection.execute("""
-        INSERT OR REPLACE INTO pair_cache_v3
-        (cache_key, relation, reason)
-        VALUES (?, ?, ?)
+        INSERT OR REPLACE INTO pair_cache_v4
+        (cache_key, relation, reason, relationship_type, direction)
+        VALUES (?, ?, ?, ?, ?)
     """, (
         key,
         result["relation"],
-        result["reason"]
+        result["reason"],
+        result["relationship_type"],
+        result["direction"]
     ))
 
     connection.commit()
@@ -323,6 +376,7 @@ def call_llm(pairs, statistics):
     if not pairs:
         return {}
 
+    from openai import APIConnectionError, APIStatusError
     api = get_client()
 
     for attempt in range(MAX_RETRIES):
@@ -496,14 +550,12 @@ def call_llm(pairs, statistics):
                         "Duplicate pair ID"
                     )
 
-                if not isinstance(
-                    result["reason"], str
-                ):
+                if not valid_decision(result):
                     continue
 
                 validated[result_id] = {
-                    "relation": relation,
-                    "reason": result["reason"]
+                    name: result[name]
+                    for name in ("relation", "reason", "relationship_type", "direction")
                 }
 
             missing = (
@@ -581,60 +633,38 @@ def create_embeddings(articles, model):
 # ==========================================
 
 def find_candidate_pairs(
-    title_sim,
-    combined_sim,
-    dates,
-    max_hours
+    title_sim, combined_sim, dates, max_hours, articles=None,
+    entity_rows=None, details_out=None
 ):
-
-    candidates = set()
-
     count = len(dates)
-
-    for matrix in (
-        title_sim,
-        combined_sim
-    ):
-
+    def compatible(i, j):
+        return time_compatible(dates[i], dates[j], max_hours)
+    rankings = {}
+    for signal, matrix in (("embedding_title", title_sim), ("embedding_combined", combined_sim)):
+        rankings[signal] = {}
         for i in range(count):
-
-            neighbors = np.argsort(
-                -matrix[i]
-            )
-
-            selected = 0
-
-            for j in neighbors:
-
+            selected = []
+            for j in np.argsort(-matrix[i], kind="stable"):
                 j = int(j)
-
                 if i == j:
                     continue
-
-                score = float(
-                    matrix[i, j]
-                )
-
+                score = float(matrix[i, j])
                 if score < CANDIDATE_THRESHOLD:
                     break
-
-                if not time_compatible(
-                    dates[i],
-                    dates[j],
-                    max_hours
-                ):
+                if not compatible(i, j):
                     continue
-
-                candidates.add(
-                    pair_key(i, j)
-                )
-
-                selected += 1
-
-                if selected >= TOP_K:
+                selected.append((j, score))
+                if len(selected) >= TOP_K:
                     break
-
-    return candidates
+            rankings[signal][i] = selected
+    if articles is not None:
+        rankings["bm25"] = lexical_neighbors(articles, compatible, LEXICAL_TOP_K)
+    if entity_rows is not None:
+        rankings["entity"] = entity_neighbors(entity_rows, compatible, ENTITY_TOP_K)
+    fused = fuse_rankings(rankings)
+    if details_out is not None:
+        details_out.update(fused)
+    return set(fused)
 
 
 # ==========================================
@@ -677,6 +707,8 @@ def classify_pairs(
         )
 
         if cached is not None:
+            if not canonical_order(articles[i], articles[j]):
+                cached = reverse_decision(cached)
 
             decisions[key] = {
                 **cached,
@@ -722,16 +754,13 @@ def classify_pairs(
 
         for i, j in batch:
 
+            a, b = articles[i], articles[j]
+            if not canonical_order(a, b):
+                a, b = b, a
             request_pairs.append({
                 "id": f"{i}:{j}",
-
-                "article_a": article_payload(
-                    articles[i]
-                ),
-
-                "article_b": article_payload(
-                    articles[j]
-                )
+                "article_a": article_payload(a),
+                "article_b": article_payload(b),
             })
 
         print(
@@ -753,13 +782,13 @@ def classify_pairs(
 
             result = results.get(result_id)
 
-            if result is None:
+            if result is None or not valid_decision(result):
 
                 result = {
                     "relation": "UNCERTAIN",
-                    "reason": (
-                        "Missing or invalid API result"
-                    )
+                    "relationship_type": "UNKNOWN",
+                    "direction": "NONE",
+                    "reason": "Missing or invalid API result"
                 }
 
                 source = "api_error"
@@ -770,8 +799,12 @@ def classify_pairs(
 
             key = pair_key(i, j)
 
+            display_result = (
+                result if canonical_order(articles[i], articles[j])
+                else reverse_decision(result)
+            )
             decisions[key] = {
-                **result,
+                **display_result,
 
                 "source": source,
 
@@ -1011,7 +1044,8 @@ def build_event(
 def save_audit(
     articles,
     decisions,
-    statistics
+    statistics,
+    candidate_details=None
 ):
 
     RAW_DIR.mkdir(
@@ -1042,7 +1076,13 @@ def save_audit(
 
             "reason": result["reason"],
 
-            "source": result["source"]
+            "source": result["source"],
+            "relationship_type": result["relationship_type"],
+            "direction": result["direction"],
+            "article_a_id": articles[i].get("uuid"),
+            "article_b_id": articles[j].get("uuid"),
+            "candidate_signals": (candidate_details or {}).get((i, j), {}).get("signals", {}),
+            "retrieval_rrf": (candidate_details or {}).get((i, j), {}).get("rrf"),
         })
 
     path = RAW_DIR / "cluster_pair_audit.json"
@@ -1090,6 +1130,7 @@ def cluster_events(
     print(f"[LLM] Model: {LLM_MODEL}")
 
     print(f"[LLM] Service tier: {SERVICE_TIER}")
+    print(f"[LLM] Prompt version: {PROMPT_VERSION}")
 
     statistics = {
         "api_calls": 0,
@@ -1108,9 +1149,8 @@ def cluster_events(
 
     if model is None:
 
-        model = SentenceTransformer(
-            model_name
-        )
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer(model_name)
 
     dates = [
         parse_date(
@@ -1166,12 +1206,22 @@ def cluster_events(
     # 4. TOP-K CANDIDATE SEARCH
     # ======================================
 
+    # NER is local; the final decision remains API-only.
+    from analysis.entity_extractor import extract_article_entities
+    entity_rows = None
+    try:
+        entity_rows = extract_article_entities(articles)
+    except (RuntimeError, ImportError) as exc:
+        print(f"[WARNING] Entity retrieval unavailable; using lexical + embedding: {exc}")
+    candidate_details = {}
     candidate_pairs = find_candidate_pairs(
-        title_sim,
-        combined_sim,
-        dates,
-        max_time_gap_hours
+        title_sim, combined_sim, dates, max_time_gap_hours,
+        articles=articles, entity_rows=entity_rows, details_out=candidate_details
     )
+    statistics["candidate_signal_counts"] = dict(Counter(
+        signal for item in candidate_details.values() for signal in item["signals"]
+    ))
+    statistics["entity_retrieval_available"] = entity_rows is not None
 
     # 유사도가 높은 후보부터 분석
     candidate_pairs = sorted(
@@ -1181,9 +1231,8 @@ def cluster_events(
                 similarities[p[0], p[1]]
                 >= similarity_threshold
             ),
-            -float(
-                similarities[p[0], p[1]]
-            ),
+            -candidate_details[p]["rrf"],
+            -float(similarities[p[0], p[1]]),
             p[0],
             p[1]
         )
@@ -1410,7 +1459,8 @@ def cluster_events(
         save_audit(
             articles,
             decisions,
-            statistics
+            statistics,
+            candidate_details
         )
 
         # ==================================

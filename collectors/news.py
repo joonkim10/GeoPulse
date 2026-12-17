@@ -1,15 +1,15 @@
 import json
-import uuid
+import os
 import re
-import requests
-import feedparser
-
-from pathlib import Path
+import uuid
+from calendar import timegm
 from collections import Counter
 from datetime import datetime, timezone
-from calendar import timegm
+from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
+import feedparser
+import requests
 from bs4 import BeautifulSoup
 
 
@@ -29,6 +29,9 @@ MAX_ARTICLE_AGE_DAYS = 3
 MAX_ARTICLE_AGE_HOURS = MAX_ARTICLE_AGE_DAYS * 24
 
 REQUEST_TIMEOUT = 20
+GROK_REQUEST_TIMEOUT = 90
+GROK_MODEL = os.getenv("GEOPULSE_GROK_MODEL", "grok-4.7")
+MAX_GROK_ARTICLES = 20
 
 HEADERS = {
     "User-Agent": "GeoPulse RSS Reader/1.0",
@@ -334,6 +337,247 @@ def fetch_rss(session, publisher, category, rss_url):
 
 
 # ==========================================
+# GROK WEB SEARCH
+# ==========================================
+
+
+def _grok_news_schema(max_articles):
+    article_schema = {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string", "maxLength": 500},
+            "published_at": {"type": "string", "format": "date-time"},
+            "publisher": {"type": "string", "maxLength": 120},
+            "topics": {
+                "type": "array",
+                "items": {"type": "string", "maxLength": 80},
+                "maxItems": 12,
+            },
+            "countries": {
+                "type": "array",
+                "items": {"type": "string", "maxLength": 80},
+                "maxItems": 12,
+            },
+            "languages": {
+                "type": "array",
+                "items": {"type": "string", "maxLength": 20},
+                "maxItems": 4,
+            },
+            "original_url": {"type": "string", "format": "uri"},
+            "incipit": {"type": "string", "maxLength": 2000},
+        },
+        "required": [
+            "title",
+            "published_at",
+            "publisher",
+            "topics",
+            "countries",
+            "languages",
+            "original_url",
+            "incipit",
+        ],
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "properties": {
+            "articles": {
+                "type": "array",
+                "items": article_schema,
+                "maxItems": max_articles,
+            },
+        },
+        "required": ["articles"],
+        "additionalProperties": False,
+    }
+
+
+def _response_text(response_data):
+    text_parts = []
+    for item in response_data.get("output", []):
+        if item.get("type") != "message":
+            continue
+        for content in item.get("content", []):
+            if content.get("type") == "output_text" and content.get("text"):
+                text_parts.append(content["text"])
+    if not text_parts:
+        raise ValueError("Grok returned no text output")
+    return "\n".join(text_parts)
+
+
+def _response_citation_urls(response_data):
+    citations = []
+    for citation in response_data.get("citations", []):
+        if isinstance(citation, str):
+            citations.append(citation)
+        elif isinstance(citation, dict) and citation.get("url"):
+            citations.append(citation["url"])
+
+    # Some Responses API-compatible clients expose URLs as content annotations.
+    for item in response_data.get("output", []):
+        for content in item.get("content", []):
+            for annotation in content.get("annotations", []):
+                if isinstance(annotation, dict) and annotation.get("url"):
+                    citations.append(annotation["url"])
+
+    return {
+        normalize_url(url)
+        for url in citations
+        if normalize_url(url)
+    }
+
+
+def _parse_grok_date(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        published_at = datetime.fromisoformat(
+            value.strip().replace("Z", "+00:00")
+        )
+    except ValueError:
+        return None
+    if published_at.tzinfo is None:
+        published_at = published_at.replace(tzinfo=timezone.utc)
+    return published_at.astimezone(timezone.utc)
+
+
+def _clean_grok_articles(response_data, max_articles):
+    if response_data.get("status") not in (None, "completed"):
+        raise ValueError("Grok response did not complete")
+
+    payload = json.loads(_response_text(response_data))
+    candidates = payload.get("articles")
+    if not isinstance(candidates, list):
+        raise ValueError("Grok response has no article list")
+
+    citation_urls = _response_citation_urls(response_data)
+    articles = []
+    seen_urls = set()
+
+    for candidate in candidates:
+        if not isinstance(candidate, dict):
+            continue
+
+        title = clean_text(candidate.get("title", ""))[:500]
+        publisher = clean_text(candidate.get("publisher", ""))[:120]
+        url = normalize_url(candidate.get("original_url", ""))
+        published_at = _parse_grok_date(candidate.get("published_at"))
+
+        # Only keep article URLs that Grok actually encountered during search.
+        if not title or not url or url not in citation_urls:
+            continue
+        if not publisher or published_at is None or not is_recent(published_at):
+            continue
+        if url in seen_urls:
+            continue
+
+        def clean_list(field, max_items, max_length):
+            values = candidate.get(field, [])
+            if not isinstance(values, list):
+                return []
+            cleaned = []
+            for value in values:
+                if not isinstance(value, str):
+                    continue
+                text = clean_text(value)[:max_length]
+                if text and text not in cleaned:
+                    cleaned.append(text)
+                if len(cleaned) >= max_items:
+                    break
+            return cleaned
+
+        topics = clean_list("topics", 12, 80)
+        countries = clean_list("countries", 12, 80)
+        languages = clean_list("languages", 4, 20) or ["en"]
+        incipit = clean_text(candidate.get("incipit", ""))[:2000]
+
+        articles.append({
+            "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, url)),
+            "title": title,
+            "published_at": published_at.isoformat(),
+            "publisher": publisher,
+            "topics": topics,
+            "countries": countries,
+            "languages": languages,
+            "original_url": url,
+            "incipit": incipit,
+            "body": "",
+        })
+        seen_urls.add(url)
+        if len(articles) >= max_articles:
+            break
+
+    return articles
+
+
+def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
+    """Supplement RSS results with recent articles found through Grok web search."""
+    api_key = os.getenv("XAI_API_KEY")
+    if not api_key:
+        print("[GROK SKIP] XAI_API_KEY is not configured; continuing with RSS only")
+        return []
+    if max_articles <= 0:
+        return []
+
+    selected_topics = [
+        f"{publisher}: {category}"
+        for publisher, feeds in rss_sources.items()
+        for category in feeds
+    ]
+    if not selected_topics:
+        return []
+
+    article_limit = min(max_articles, MAX_GROK_ARTICLES)
+    prompt = (
+        "Use web search to find up to "
+        f"{article_limit} distinct, verifiable English-language news articles "
+        f"published in the last {MAX_ARTICLE_AGE_DAYS} days. Focus on these "
+        "selected news areas: "
+        + ", ".join(selected_topics)
+        + ". Prefer established news publishers and direct article pages. "
+        "Only include a story when its publication date and article URL can be "
+        "verified from the searched pages. Do not invent details or URLs. "
+        "Use ISO 639-1 language codes and write a concise factual summary "
+        "for each article in incipit. "
+        "Return only the requested article data."
+    )
+    request_body = {
+        "model": GROK_MODEL,
+        "input": [{"role": "user", "content": prompt}],
+        "tools": [{"type": "web_search"}],
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "geopulse_news",
+                "strict": True,
+                "schema": _grok_news_schema(article_limit),
+            },
+        },
+        "include": ["no_inline_citations"],
+    }
+
+    print(f"[API CALL] Grok web search ({GROK_MODEL})")
+    try:
+        response = requests.post(
+            "https://api.x.ai/v1/responses",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json=request_body,
+            timeout=GROK_REQUEST_TIMEOUT,
+        )
+        response.raise_for_status()
+        articles = _clean_grok_articles(response.json(), article_limit)
+    except (requests.RequestException, ValueError, TypeError, json.JSONDecodeError) as error:
+        print(f"[GROK ERROR] Web search failed; continuing with RSS ({type(error).__name__})")
+        return []
+
+    print(f"[GROK] Verified recent articles: {len(articles)}")
+    return articles
+
+
+# ==========================================
 # DUPLICATE PROCESSING
 # ==========================================
 
@@ -439,6 +683,29 @@ def fetch_news(
 
             print(f"[SOURCE TOTAL] {publisher}: {len(articles)}개")
 
+    # Grok adds verified web-search results alongside the selected RSS feeds.
+    grok_articles = fetch_grok_news(
+        rss_sources,
+        max_articles=min(max_articles, MAX_GROK_ARTICLES),
+    )
+    articles_by_url = {
+        article["original_url"]: article
+        for articles in grouped_articles.values()
+        for article in articles
+    }
+    for article in grok_articles:
+        url = article["original_url"]
+        if url in articles_by_url:
+            merge_duplicate(articles_by_url[url], article)
+            duplicate_count += 1
+            continue
+        grouped_articles.setdefault(article["publisher"], []).append(article)
+        articles_by_url[url] = article
+
+    for publisher, articles in grouped_articles.items():
+        articles.sort(key=lambda article: article["published_at"], reverse=True)
+        grouped_articles[publisher] = articles[:MAX_ARTICLES_PER_SOURCE]
+
     # 특정 언론사의 과도한 비중 방지
     all_articles = balance_sources(grouped_articles, max_articles)
 
@@ -469,7 +736,7 @@ def fetch_news(
 
     print("\n===== COLLECTION SUMMARY =====")
 
-    for publisher in rss_sources:
+    for publisher in grouped_articles:
         count = source_counts.get(publisher, 0)
 
         print(f"[SOURCE] {publisher}: {count}개")

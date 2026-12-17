@@ -78,6 +78,21 @@ def load_model():
 # 2. 개체 이름 정규화
 # ==========================================
 
+def extract_article_entities(articles, batch_size=32, nlp=None):
+    events = [
+        {"articles": [article]}
+        for article in articles
+    ]
+
+    return [
+        item["entities"]
+        for item in extract_entities(
+            events,
+            batch_size=batch_size,
+            nlp=nlp
+        )
+    ]
+
 def normalize_entity(text, label):
     name = unicodedata.normalize("NFKC", text)
 

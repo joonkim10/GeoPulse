@@ -2,7 +2,7 @@
     {
         "uuid": "5c5eb7a3-e1f2-53d7-81b7-23356a7cb9c9",
         "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial",
-        "published_at": "2026-12-17T12:49:14+00:00",
+        "published_at": "2026-12-17T15:04:28+00:00",
         "publisher": "CNBC",
         "topics": [],
         "countries": [],
@@ -97,6 +97,111 @@
             "personal_stories": 0.4608,
             "misc_noise": 0.4329,
             "culture": 0.4305
+        }
+    },
+    {
+        "uuid": "ee0e1a2f-0fe0-5edc-bc5a-3a09c4ffffda",
+        "title": "TikTok fined $2B by EU over harmful impact of its ‘addictive design’",
+        "published_at": "2026-12-17T15:14:50+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "apps",
+            "government & policy",
+            "social",
+            "eu",
+            "tiktok"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design",
+        "incipit": "Regulators are demanding changes to features such as infinite scrolling and autoplay, which lead to \"excessive and compulsive use of its service,\" the commission said in its announcement on Thursday.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "minor_technology",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.7199,
+        "peak": 0.0833,
+        "semantic_score": 0.521,
+        "category_margin": 0.0189,
+        "classification_uncertain": true,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5021,
+        "semantic_margin": 0.0189,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.4236,
+            "politics": 0.521,
+            "economy": 0.4437,
+            "technology": 0.4886,
+            "disaster": 0.423,
+            "environment": 0.4589,
+            "energy": 0.4526,
+            "society": 0.4546
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4163,
+            "sports": 0.4024,
+            "entertainment": 0.4317,
+            "lifestyle": 0.4179,
+            "minor_technology": 0.5021,
+            "local_news": 0.3967,
+            "offbeat": 0.4488,
+            "personal_stories": 0.4224,
+            "misc_noise": 0.4951,
+            "culture": 0.3854
+        }
+    },
+    {
+        "uuid": "a28d48c0-b43b-537d-a13e-7ad34c3d6beb",
+        "title": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
+        "published_at": "2026-12-17T15:08:21+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html",
+        "incipit": "Daniela Amodei, the co-founder and president of Anthropic, is now the richest self-made woman in America, worth roughly $32 billion.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "technology",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.7151,
+        "peak": 0.058,
+        "semantic_score": 0.414,
+        "category_margin": 0.0037,
+        "classification_uncertain": true,
+        "irrelevant_category": "offbeat",
+        "irrelevant_score": 0.3956,
+        "semantic_margin": 0.0184,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.2969,
+            "politics": 0.3193,
+            "economy": 0.414,
+            "technology": 0.4103,
+            "disaster": 0.3499,
+            "environment": 0.3909,
+            "energy": 0.3841,
+            "society": 0.3261
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3447,
+            "sports": 0.3477,
+            "entertainment": 0.3921,
+            "lifestyle": 0.3937,
+            "minor_technology": 0.321,
+            "local_news": 0.3342,
+            "offbeat": 0.3956,
+            "personal_stories": 0.3903,
+            "misc_noise": 0.3622,
+            "culture": 0.3325
         }
     },
     {
@@ -552,7 +657,7 @@
             "offbeat": 0.3886,
             "personal_stories": 0.3678,
             "misc_noise": 0.3724,
-            "culture": 0.3358
+            "culture": 0.3359
         }
     },
     {
@@ -655,6 +760,55 @@
             "personal_stories": 0.4617,
             "misc_noise": 0.4527,
             "culture": 0.5273
+        }
+    },
+    {
+        "uuid": "6ac3eb1a-f9ce-5eed-b736-e63fa306776d",
+        "title": "Medical experts submit new report to challenge Letby appeal evidence",
+        "published_at": "2026-12-17T15:52:53+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cwkgrr3y0zreo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Criminal Cases Review Commission is examining Letby's application for an appeal against her convictions.",
+        "body": "",
+        "category": "conflict",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.5487,
+        "peak": 0.065,
+        "semantic_score": 0.5122,
+        "category_margin": 0.0039,
+        "classification_uncertain": true,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.5082,
+        "semantic_margin": 0.0039,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.5122,
+            "politics": 0.4717,
+            "economy": 0.4409,
+            "technology": 0.4704,
+            "disaster": 0.4428,
+            "environment": 0.4775,
+            "energy": 0.3946,
+            "society": 0.5034
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4096,
+            "sports": 0.4583,
+            "entertainment": 0.4879,
+            "lifestyle": 0.4253,
+            "minor_technology": 0.4178,
+            "local_news": 0.4487,
+            "offbeat": 0.4246,
+            "personal_stories": 0.5082,
+            "misc_noise": 0.4455,
+            "culture": 0.4259
         }
     },
     {
