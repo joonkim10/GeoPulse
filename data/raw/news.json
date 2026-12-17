@@ -1,8 +1,1015 @@
 [
     {
-        "uuid": "65bf26bd-1adc-5860-9984-491879044bba",
-        "title": "North-South Line rail reliability drops 20% in November, while Bukit Panjang LRT's doubles to new record",
-        "published_at": "2026-12-17T06:50:41+00:00",
+        "uuid": "4ee5414e-c5ce-5cbf-ac81-5230548426cf",
+        "title": "European Central Bank follows Fed with interest rate hike",
+        "published_at": "2026-12-17T13:27:49+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+        "incipit": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+        "body": ""
+    },
+    {
+        "uuid": "bddc1ebe-584c-59d7-afff-4fb63144ea07",
+        "title": "Trump vetoes Epstein files bill ahead of midnight deadline, House plans override vote",
+        "published_at": "2026-12-17T13:27:23+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html",
+        "incipit": "Trump vetoed a bill that would let Epstein survivors sue over withheld records. The House is expected to vote on an override Thursday morning.",
+        "body": ""
+    },
+    {
+        "uuid": "8080581e-4513-5f32-92c5-889eec7434a6",
+        "title": "Analysis: Burnham's plan felt like the launch of a personal manifesto",
+        "published_at": "2026-12-17T13:23:16+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cmx200le009lo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The plan includes an eye-catching pledge to abolish the Lords but little detail on how powers will be devolved from Westminster.",
+        "body": ""
+    },
+    {
+        "uuid": "9e764fe3-8e8e-5c90-9804-b108779a7036",
+        "title": "BBC board discussing £150 licence fee plan as director general welcomes 'clarity'",
+        "published_at": "2026-12-17T13:22:47+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqpv99ky8l7vo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The BBC's board meets amid a political row and some negative reaction to a plan for a new £150 fee.",
+        "body": ""
+    },
+    {
+        "uuid": "187c7e69-3926-5d84-bc3f-4356fd13e8a4",
+        "title": "Senate passes bill banning Chinese automakers in U.S. until at least 2042",
+        "published_at": "2026-12-17T13:22:18+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world",
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html",
+        "incipit": "The Senate passed a bill restricting connected vehicles and technology tied to China and other foreign adversaries.",
+        "body": ""
+    },
+    {
+        "uuid": "e15cd0ad-b987-5f5c-997f-d53f0255cdc4",
+        "title": "Talksport apologises for Nicholas' suicide remark",
+        "published_at": "2026-12-17T13:17:53+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/cricket/articles/c9m2jjklrxe6o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Talksport apologises after commentator Mark Nicholas makes a reference to suicide on the opening day of England's first Test in South Africa.",
+        "body": ""
+    },
+    {
+        "uuid": "256b14a2-634e-504b-84d3-15503cd4c0aa",
+        "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
+        "published_at": "2026-12-17T13:17:33+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
+        "incipit": "Treasury yields continued to push higher on Thursday as investors weighed a rise in U.S. equity prices and oil prices.",
+        "body": ""
+    },
+    {
+        "uuid": "61016b96-cb26-59c8-bc0b-09d55b9b66b4",
+        "title": "BBC presses PM following Plan for Britain announcement",
+        "published_at": "2026-12-17T13:16:22+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cm20vv157qxeo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The prime minister announced a raft of plans his government aims to achieve within 10 years.",
+        "body": ""
+    },
+    {
+        "uuid": "75ee79e1-185c-535f-b2a1-db69f9b92bdf",
+        "title": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
+        "published_at": "2026-12-17T13:11:58+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
+        "incipit": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs.",
+        "body": ""
+    },
+    {
+        "uuid": "5ff699c8-1d0c-55c3-8b68-c4cda7cd95f5",
+        "title": "UK PM Andy Burnham vows to abolish the House of Lords",
+        "published_at": "2026-12-17T13:09:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/uk-pm-andy-burnham-vows-to-abolish-the-house-of-lords/a-80247438?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "British Prime Minister Andy Burnham unveiled plans to replace the House of Lords with an elected Senate. He has said he also wants to undo 40 years of damage he blames on deregulation and privatization.",
+        "body": ""
+    },
+    {
+        "uuid": "bd61c6f5-c765-56eb-80b9-c714c2be0489",
+        "title": "Indigenous leader Chief Raoni laid to rest in the Amazon forest",
+        "published_at": "2026-12-17T13:07:40+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/indigenous-leader-chief-raoni-laid-to-rest-in-the-amazon-forest?traffic_source=rss",
+        "incipit": "Brazilian Indigenous leader Chief Raoni has been laid to rest in his ancestral village in the Amazon rainforest.",
+        "body": ""
+    },
+    {
+        "uuid": "0552dcb1-6cf8-5439-9648-ad530479c073",
+        "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
+        "published_at": "2026-12-17T13:06:02+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world",
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+        "incipit": "With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid the changing financing environment.",
+        "body": ""
+    },
+    {
+        "uuid": "f02daa54-47d1-59e3-b37c-f405433bf6a1",
+        "title": "England's esports team crowned champions of Europe",
+        "published_at": "2026-12-17T13:05:17+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_campaign=rss&at_medium=RSS",
+        "incipit": "It is the first individual title in six years for Donovan \"Tekkz\" Hunt, one of the biggest names in gaming.",
+        "body": ""
+    },
+    {
+        "uuid": "c27399f3-8d5c-5c36-95a1-aeb2bebeec80",
+        "title": "Whitecaps seek redemption as they return to MLS Cup final in search of first title",
+        "published_at": "2026-12-17T13:04:39+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/whitecaps-seek-redemption-they-return-mls-cup-final-in-search-first-title-6723291",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "781241f2-52b7-5dc4-994b-153a77dbcaff",
+        "title": "A Model Predator",
+        "published_at": "2026-12-17T13:00:00+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/fault-lines/2026/12/17/a-model-predator?traffic_source=rss",
+        "incipit": "Fault Lines investigates Jeffrey Epstein's links to the modelling industry and its role in his trafficking network.",
+        "body": ""
+    },
+    {
+        "uuid": "ceb23ac2-c6d0-5db3-ab4d-431a3ad29f67",
+        "title": "Man sentenced for punching celebrant at son's funeral",
+        "published_at": "2026-12-17T12:59:44+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c63dgg42vll2o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Gye Worthy was given a 24-month community order at Teesside Magistrates' Court.",
+        "body": ""
+    },
+    {
+        "uuid": "42957668-ac36-564b-ae85-a5ae2e35bd78",
+        "title": "No ball, no problem for high-flying Hull ahead of Man City trip",
+        "published_at": "2026-12-17T12:58:15+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/no-ball-no-problem-high-flying-hull-ahead-man-city-trip-6723281",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "c0e6b114-c35c-56c1-99e9-8ded4400356c",
+        "title": "Teacher fined for taping children's mouths in Swedish preschool class",
+        "published_at": "2026-12-17T12:55:51+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6vg229zdqk1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The teacher was also found to have placed sticky notes on two of the children’s foreheads.",
+        "body": ""
+    },
+    {
+        "uuid": "4b68d04f-fd93-5dd9-b117-fd3cbcffbab6",
+        "title": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
+        "published_at": "2026-12-17T12:55:01+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/dunesday-disney-vs-warner-bros-opening-weekend.html",
+        "incipit": "\"Avengers: Doomsday,\" from Disney and Marvel, and \"Dune: Part Three\" from Warner Bros. both debut in theaters on Friday.",
+        "body": ""
+    },
+    {
+        "uuid": "a5bd0e03-9260-522d-9c6c-bca1db2b8b2f",
+        "title": "New York City Council votes on delivery bill Amazon has fought for months",
+        "published_at": "2026-12-17T12:54:45+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+        "incipit": "Amazon has fiercely opposed the bill, threatening to levy a $5 surcharge and move operations out of the city, causing 5,000 employees to \"lose their jobs.\"",
+        "body": ""
+    },
+    {
+        "uuid": "96ab5ab2-3988-54b4-99c5-836abeb970e2",
+        "title": "CAS throws out Morocco’s appeal over Senegal AFCON title decision",
+        "published_at": "2026-12-17T12:52:44+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/sports/2026/12/17/cas-throws-out-moroccos-appeal-over-senegal-afcon-title-decision?traffic_source=rss",
+        "incipit": "Morocco fails in bid to challenge CAS arbitrator's impartiality in dispute over Senegal's reinstated 2025 AFCON title.",
+        "body": ""
+    },
+    {
+        "uuid": "5c5eb7a3-e1f2-53d7-81b7-23356a7cb9c9",
+        "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial",
+        "published_at": "2026-12-17T12:49:14+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html",
+        "incipit": "The trial on the Merck and Moderna vaccine will continue as planned until more data mature for a final readout of the treatment regimen's efficacy.",
+        "body": ""
+    },
+    {
+        "uuid": "25b6b733-399a-5885-9cd8-cd3584a8289d",
+        "title": "House passes bill to ban Chinese vehicles in the U.S. until at least 2042",
+        "published_at": "2026-12-17T12:49:07+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/09/connected-vehicle-security-act-china-cars.html",
+        "incipit": "Legislators and auto executives have said the ban is needed for national security and to protect the U.S. market from unfair business practices by China.",
+        "body": ""
+    },
+    {
+        "uuid": "d647867f-bfae-547a-8b4b-15dde0a86840",
+        "title": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+        "published_at": "2026-12-17T12:43:19+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
+        "incipit": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+        "body": ""
+    },
+    {
+        "uuid": "e2ae9aab-36ee-5241-a0a0-79889ca3bb96",
+        "title": "Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China",
+        "published_at": "2026-12-17T12:40:35+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html",
+        "incipit": "Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick if the U.S. acted fast enough to stop advanced Nvidia chips from reaching China.",
+        "body": ""
+    },
+    {
+        "uuid": "966fee0e-e289-5a6f-958f-812d16e30466",
+        "title": "What's in the prime minister's 10-year plan?",
+        "published_at": "2026-12-17T12:38:34+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cry866qv85q1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The prime minister's plan claims to create a \"clear vision\" for the UK, with announcements on housing, transport and water.",
+        "body": ""
+    },
+    {
+        "uuid": "8b61432a-02b0-556f-8f8d-823c3d18fd9e",
+        "title": "Delight at first peat bog beaver release",
+        "published_at": "2026-12-17T12:38:11+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "environment"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cx7v22r4g0mdo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Craddocks Moss is the first lowland raised bog in England where beavers have been released.",
+        "body": ""
+    },
+    {
+        "uuid": "93851faf-21ee-5c0b-abbe-700e07ff3cf9",
+        "title": "Killer who kept woman's body in freezer jailed for at least 35 years",
+        "published_at": "2026-12-17T12:34:02+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c3vg2x87ly7po?at_campaign=rss&at_medium=RSS",
+        "incipit": "George Gordon killed Delia McInerney days before she was due to move to Portugal to start a new life.",
+        "body": ""
+    },
+    {
+        "uuid": "d42130ed-9ac5-50ca-9fe7-4de199f19578",
+        "title": "Russian strikes kill 8 in Ukraine as EU responds with new sanctions",
+        "published_at": "2026-12-17T12:30:24+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/russian-strikes-kill-8-in-ukraine-as-eu-responds-with-new-sanctions?traffic_source=rss",
+        "incipit": "Russian forces target Kharkiv and Zaporizhia regions, killing one child and injuring two others, authorities say.",
+        "body": ""
+    },
+    {
+        "uuid": "09597cc9-4ceb-559c-a6dd-555ff0ac05d4",
+        "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
+        "published_at": "2026-12-17T12:29:05+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world",
+            "business",
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_campaign=rss&at_medium=RSS",
+        "incipit": "The social media platform said it strongly disagreed with the decision and would be appealing.",
+        "body": ""
+    },
+    {
+        "uuid": "999ee6cd-b832-5711-9362-9cff5d04c159",
+        "title": "‘Streets on fire’: Political violence grips Israel for another night",
+        "published_at": "2026-12-17T12:27:16+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/streets-on-fire-political-violence-grips-israel-for-another-night?traffic_source=rss",
+        "incipit": "Critics claim Israel's history of racial policies fuels the ongoing protests and tensions within its society.",
+        "body": ""
+    },
+    {
+        "uuid": "96904f33-b07d-5681-9e52-98017aa60872",
+        "title": "Why have Belgian police raided property linked to DRC President Tshisekedi?",
+        "published_at": "2026-12-17T12:25:37+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/why-have-belgian-police-raided-property-linked-to-drc-president-tshisekedi?traffic_source=rss",
+        "incipit": "A group of NGOs has filed a complaint in Brussels over alleged misappropriation ‌of ⁠mining revenues and resources.",
+        "body": ""
+    },
+    {
+        "uuid": "205808d9-b8d6-5813-9d9e-f051d69288b3",
+        "title": "My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance",
+        "published_at": "2026-12-17T12:23:30+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "documentary"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/witness/2026/12/17/my-brother-the-stasi-and-i-a-familys-story-of-betrayal-and-surveillance?traffic_source=rss",
+        "incipit": "A Cold War survivor confronts former East German Stasi officers to uncover why his brother became an informant.",
+        "body": ""
+    },
+    {
+        "uuid": "4712c49b-bf1d-5bdc-bf7b-8ad1c9f4571e",
+        "title": "Poland's Orlen halts gas trading after cyberattack",
+        "published_at": "2026-12-17T12:21:06+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/polands-orlen-halts-gas-trading-after-cyberattack-6723206",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "654c671a-a0dd-59e1-a03c-1ff8060c178c",
+        "title": "Blair knew war on Taliban likely unlawful after 9/11: Official UK papers",
+        "published_at": "2026-12-17T12:20:40+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/blair-knew-war-on-taliban-likely-unlawful-after-9-11-official-uk?traffic_source=rss",
+        "incipit": "UK lawyers cautioned then-PM Blair about the legality of war in Afghanistan, newly released government documents reveal.",
+        "body": ""
+    },
+    {
+        "uuid": "99df544c-8d8c-59f6-9320-07ef6d275daf",
+        "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+        "published_at": "2026-12-17T12:20:07+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions.",
+        "body": ""
+    },
+    {
+        "uuid": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+        "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+        "published_at": "2026-12-17T12:18:37+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The decision to hold was against the expectations of most analysts, who had predicted a rate rise to try to curb rising prices.",
+        "body": ""
+    },
+    {
+        "uuid": "3020a48a-ef64-5d47-83ee-d9aeb43d92a6",
+        "title": "Avengers director tells fans to 'form your own opinions' following poor reviews",
+        "published_at": "2026-12-17T12:17:37+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cwj3kkrr60l1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Joe Russo tells fans the hotly anticipated Avengers: Doomsday was not intended to be a \"safe movie\".",
+        "body": ""
+    },
+    {
+        "uuid": "72e3a574-bc5f-56e7-86f9-1faa187dd906",
+        "title": "TikTok fined $2 billion by EU over ‘harmful’ addictive app design",
+        "published_at": "2026-12-17T12:17:23+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world",
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html",
+        "incipit": "The European Commission accused TikTok of \"neglecting the harmful impact of its addictive design\" on the well-being of users.",
+        "body": ""
+    },
+    {
+        "uuid": "ab1ab398-6bc8-5f12-a6e5-c94dc167b446",
+        "title": "Britain considers advising smartphone ban for under-11s",
+        "published_at": "2026-12-17T12:17:20+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/britain-considers-advising-smartphone-ban-under-11s-6723201",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "1b6e7ee4-9472-5bb4-beb4-6f931302c91c",
+        "title": "Congress to vote on overriding Trump after he vetoes new Epstein bill",
+        "published_at": "2026-12-17T12:13:04+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The president blocked the bill at the last minute, but lawmakers look poised to defy him on Thursday.",
+        "body": ""
+    },
+    {
+        "uuid": "51616ca1-f0e3-511a-8979-d20d153770a0",
+        "title": "Poundland rescued in last-minute deal that will save more than 10,000 jobs",
+        "published_at": "2026-12-17T12:08:21+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The deal comes after weeks of uncertainty for the discount retailer, which has about 600 stores in the UK and Ireland.",
+        "body": ""
+    },
+    {
+        "uuid": "d7410bf1-5d5f-5f0d-9b65-ab7ec1d6ed56",
+        "title": "Marcos to name new Philippine vice president after Sara Duterte impeachment verdict",
+        "published_at": "2026-12-17T12:06:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/marcos-name-new-philippine-vice-president-after-sara-duterte-impeachment-verdict-6723146",
+        "incipit": "With the impeachment trial over, it was time to return to work, Marcos said in video remarks, adding that his commitment to governance remained unchanged.",
+        "body": ""
+    },
+    {
+        "uuid": "d88e353f-ca42-5c72-91a8-79a83ddd9ec9",
+        "title": "France honors Holocaust survivor, amid row over far-right attendees",
+        "published_at": "2026-12-17T12:04:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/france-honors-holocaust-survivor-amid-row-over-far-right-attendees/a-80250799?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "A national tribute honoring Holocaust survivor Ginette Kolinka has divided France, with the far-right National Rally (RN) insisting members attend and her family calling RN's presence \"an outrage to her memory.\"",
+        "body": ""
+    },
+    {
+        "uuid": "53c065fc-5551-5be3-b6be-657f38647dbc",
+        "title": "Deadly Israeli strike on UN peacekeepers in Syria prompts mounting calls for probe",
+        "published_at": "2026-12-17T12:02:43+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/israeli-strike-un-peacekeepers-nepal-syria-6723111",
+        "incipit": "Nepal's Ministry of Foreign Affairs condemned the killing of four of its UN peacekeepers, calling such attacks \"utterly unacceptable\" and a \"grave violation of international law\".",
+        "body": ""
+    },
+    {
+        "uuid": "6dd5cc21-8529-5969-82d9-2f38f4f6f735",
+        "title": "My £83 a year pension forecast was a shock - it's never too late to start saving",
+        "published_at": "2026-12-17T12:02:26+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c63rg228pjrpo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The BBC hears from women playing \"pension catch-up\", starting to make or increasing their contributions later in life.",
+        "body": ""
+    },
+    {
+        "uuid": "0812b2c2-957e-522e-a07c-186137be6027",
+        "title": "Accenture beats quarterly estimates on consulting demand",
+        "published_at": "2026-12-17T12:00:13+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/accenture-beats-quarterly-estimates-consulting-demand-6723151",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "882ccf14-f424-5e70-a4f2-e6be3b8e106e",
+        "title": "Peterson: The Fed's $5 trillion-a-day payment system has never been hacked. AI is raising new fears",
+        "published_at": "2026-12-17T12:00:01+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
+        "incipit": "Recent cyberattacks on financial firms raise questions about the most important financial institution of all. Are the systems at the Federal Reserve safe?",
+        "body": ""
+    },
+    {
+        "uuid": "363a763d-3e5a-581b-b0fc-e590359b3b12",
+        "title": "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel",
+        "published_at": "2026-12-17T12:00:01+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html",
+        "incipit": "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel.",
+        "body": ""
+    },
+    {
+        "uuid": "baac7ed9-ce50-5943-b180-9e625be74ffd",
+        "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
+        "published_at": "2026-12-17T12:00:01+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
+        "incipit": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
+        "body": ""
+    },
+    {
+        "uuid": "166d75e6-9a98-57cd-b0ee-1b37b992d386",
+        "title": "EU fines TikTok US$2 billion for 'harmful impact' on users",
+        "published_at": "2026-12-17T11:58:27+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/eu-fines-tiktok-harmful-impact-6723076",
+        "incipit": "The fine is the largest ever imposed under the EU's Digital Services Act (DSA). TikTok must pay the fine within three months and has until late May 2027 to lay out the measures it will take to address the violations.",
+        "body": ""
+    },
+    {
+        "uuid": "47b9c5e9-0a3f-5c5a-b0d9-4db527f1f4d6",
+        "title": "Will the ‘mother of all deals’ solve all tensions between the EU and India?",
+        "published_at": "2026-12-17T11:56:50+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/will-the-mother-of-all-deals-solve-all-tensions-between-the-eu-and-india?traffic_source=rss",
+        "incipit": "Some trade analysts remain sceptical about whether the agreement will meaningfully strengthen EU-India ties.",
+        "body": ""
+    },
+    {
+        "uuid": "286ba96f-4d25-5821-9ee0-bd1ac1cea7fc",
+        "title": "How did an alleged ‘conman’ become a go-between in US-Iran talks?",
+        "published_at": "2026-12-17T11:44:57+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/how-did-an-alleged-conman-become-a-go-between-in-us-iran-talks?traffic_source=rss",
+        "incipit": "Gaurav Srivastava is accused of impersonating a CIA operative.",
+        "body": ""
+    },
+    {
+        "uuid": "5cc9018a-0949-581d-8500-eca3bf2029ca",
+        "title": "Dollar retreats from 21-month peak ahead of central bank decisions",
+        "published_at": "2026-12-17T11:42:45+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/dollar-retreats-21-month-peak-ahead-central-bank-decisions-6723081",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "d4ceb1a9-0f4b-502d-b6b0-3d4c513efdfe",
+        "title": "Oscars shortlists film ‘tribute’ to Hind Rajab, all Gaza’s children",
+        "published_at": "2026-12-17T11:42:25+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/oscars-shortlists-film-tribute-to-hind-rajab-all-gazas-children?traffic_source=rss",
+        "incipit": "Al Jazeera, which co-produced Close Your Eyes Hind, lauds short film commended by Academy Awards.",
+        "body": ""
+    },
+    {
+        "uuid": "a2a30660-5496-50f2-8f4b-ee24681195d4",
+        "title": "Why it matters that 2026 will become UK's warmest year on record",
+        "published_at": "2026-12-17T11:41:37+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "environment"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/weather/articles/cmrlgy65j52zo?at_campaign=rss&at_medium=RSS",
+        "incipit": "This year will be the UK's warmest on record, but why does that matter and what does it mean for the year ahead",
+        "body": ""
+    },
+    {
+        "uuid": "6ab4e6ec-a11a-5fb5-9d58-d0fda05e446c",
+        "title": "Stellantis hits fresh low as China competition bites, investors question turnaround plan",
+        "published_at": "2026-12-17T11:40:02+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/stellantis-stla-market-value-renault-autos.html",
+        "incipit": "Jeep maker Stellantis plans to temporarily idle North American plants to reduce costs and inventories as Wall Street downgrades mount.",
+        "body": ""
+    },
+    {
+        "uuid": "40e09f57-9b86-5573-b3e2-5322244c05bf",
+        "title": "Lazio top of the tree at Christmas and eyeing more festive cheer",
+        "published_at": "2026-12-17T11:29:32+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/lazio-top-tree-christmas-and-eyeing-more-festive-cheer-6723061",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "05f00670-c172-58ac-b4d4-faa5d69c5ef5",
+        "title": "Seven missing after fire breaks out on tanker off Djibouti's coast",
+        "published_at": "2026-12-17T11:22:57+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Djibouti says the cause of the fire on the tanker Lilac is unknown, but a British maritime agency reports that it was hit by a projectile.",
+        "body": ""
+    },
+    {
+        "uuid": "23de0760-d937-5ef9-9d71-21d5a5d8c9fc",
+        "title": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+        "published_at": "2026-12-17T11:20:14+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Senate impeachment court convicts the 48-year-old of unexplained wealth.",
+        "body": ""
+    },
+    {
+        "uuid": "d8ccfb0c-49f0-541b-b0e4-d2e92e4f9218",
+        "title": "Finnish intelligence service says Russia tried to hack government Signal users",
+        "published_at": "2026-12-17T11:12:56+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/finnish-intelligence-service-says-russia-tried-hack-government-signal-users-6722986",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "923f4d14-872d-56c7-939d-0febbc7140fb",
+        "title": "Crypto crash punishes Trump-backed firms over aggressive bitcoin bets",
+        "published_at": "2026-12-17T11:08:29+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/crypto-crash-punishes-trump-backed-firms-over-aggressive-bitcoin-bets-6722996",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "0fa1b4ce-9741-51fb-b95c-16aaf3446a6b",
+        "title": "Principal CEO: Signs ‘AI was involved’ in cyberattack",
+        "published_at": "2026-12-17T11:08:12+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html",
+        "incipit": "Principal Financial Group CEO Deanna Strable, in an exclusive interview with CNBC, said an AI cyberattack led to 401(k) provider's roughly 12-day outage.",
+        "body": ""
+    },
+    {
+        "uuid": "959695d8-a989-5af8-a3d0-7c8eb70b937b",
+        "title": "Is China's AI boom starting to show signs of being a bubble?",
+        "published_at": "2026-12-17T11:07:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/is-china-s-ai-boom-starting-to-show-signs-of-being-a-bubble/a-80218710?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "China is pouring billions into an AI build-out that isn't paying off while bracing for a possible US bust. Can China's low-cost AI strategy survive?",
+        "body": ""
+    },
+    {
+        "uuid": "6aaf9739-3f6d-5530-9f14-b6befbf84e24",
+        "title": "SBS Transit bus driver punched twice by passenger after reminding him to pay fare",
+        "published_at": "2026-12-17T11:06:34+00:00",
         "publisher": "CNA",
         "topics": [
             "singapore"
@@ -11,14 +1018,250 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/singapore/mrt-rail-reliability-november-2026-lta-6722331",
-        "incipit": "The overall MRT network’s 12-month mean kilometres between failure rose slightly to 3.15 million train-km, staying above 3 million train-km for the third consecutive month.",
+        "original_url": "https://www.channelnewsasia.com/singapore/sbs-transit-bus-driver-punched-twice-passenger-after-reminding-him-pay-fare-6722791",
+        "incipit": "SBS Transit said that the bus driver sustained a swollen eye and a chipped tooth and was taken to hospital for treatment.",
         "body": ""
     },
     {
-        "uuid": "61f995bb-e38c-5311-804e-1f3ea30e6572",
-        "title": "About 38,000 people potentially affected by Drinkies.sg data breach: Asia Pacific Breweries",
-        "published_at": "2026-12-17T06:44:00+00:00",
+        "uuid": "62613203-322f-5b70-95ca-5ccce60f7596",
+        "title": "Belgian FA considers legal action against Fifa over Balogun",
+        "published_at": "2026-12-17T11:05:43+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/football/articles/crlyee33l4x1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Belgian FA says it will \"seek external legal expertise\" after failing to receive answers over the suspended ban for US striker Folarin Balogun at the World Cup.",
+        "body": ""
+    },
+    {
+        "uuid": "3f2549ba-8c69-5959-9ba4-32d64fe822b6",
+        "title": "What's in the new Epstein bill and why is Trump trying to block it?",
+        "published_at": "2026-12-17T10:59:20+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cme399v0xq9ro?at_campaign=rss&at_medium=RSS",
+        "incipit": "US lawmakers are battling to compel the release of more files related to Epstein, the late convicted sex offender.",
+        "body": ""
+    },
+    {
+        "uuid": "3f5f0d0b-60fa-5cf8-87fe-1bb2b8642ae3",
+        "title": "Trump remark that Ukraine doesn't want peace deal 'nonsense', Zelensky says",
+        "published_at": "2026-12-17T10:58:14+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Ukrainian president said Trump's remarks at the G20 summit in Miami showed he was \"taking Russia's side\".",
+        "body": ""
+    },
+    {
+        "uuid": "2cd0fada-3ae6-5ce9-9dc3-de94eee6f114",
+        "title": "Police search Spain’s Vox party offices as part of EU probe into fraud",
+        "published_at": "2026-12-17T10:58:02+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/police-search-spains-vox-party-offices-as-part-of-eu-probe-into-fraud?traffic_source=rss",
+        "incipit": "The far-right party is being investigated for alleged misappropriation of public funds and forgery.",
+        "body": ""
+    },
+    {
+        "uuid": "e6fb13f3-3f22-5998-86a6-8037e0c1a5b0",
+        "title": "Kremlin accuses Europe of waging 'hybrid war' against Russia 'for a long time'",
+        "published_at": "2026-12-17T10:58:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/russia-accuses-europe-hybrid-war-ukraine-6722936",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "a462ad83-c567-543c-a960-20ca8172868b",
+        "title": "South Africa criticises Nigeria and Kenya over silence at G20 exclusion",
+        "published_at": "2026-12-17T10:55:00+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cmy5xxr3kl59o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Donald Trump did not invite South Africa to the recent G20 summit after criticising the government over a number of issues.",
+        "body": ""
+    },
+    {
+        "uuid": "6cc12e83-7896-5ad2-a03e-3daa355db415",
+        "title": "Napoli's McTominay apologises after red card for Fiorentina brawl",
+        "published_at": "2026-12-17T10:51:37+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/napolis-mctominay-apologises-after-red-card-fiorentina-brawl-6722931",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "860d7dd7-5b28-503b-bd56-f5b2bfaa39d5",
+        "title": "DR Congo hits back over Belgian probe into President Tshisekedi’s family",
+        "published_at": "2026-12-17T10:49:08+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/dr-congo-hits-back-over-belgian-probe-into-president-tshisekedis-family?traffic_source=rss",
+        "incipit": "Kinshasa also suspends French broadcaster TV5Monde for 78 days over its reporting on the investigation.",
+        "body": ""
+    },
+    {
+        "uuid": "2183e0a7-ce68-53cc-a3d1-a1bc0fb5bfc1",
+        "title": "McIlroy goes close to hole-in-one with putter",
+        "published_at": "2026-12-17T10:44:15+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/golf/articles/cm0l33n1pwk6o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Rory McIlroy almost holes a wonder shot from 150 yards with a putter at the Optum Golf Channel Games in Jupiter, Florida.",
+        "body": ""
+    },
+    {
+        "uuid": "1712d711-bd4d-5e8e-b927-db783b87f6e1",
+        "title": "Anger in Kashmir as India appoints 5 unelected members to regional assembly",
+        "published_at": "2026-12-17T10:41:29+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/anger-in-kashmir-as-india-appoints-5-unelected-members-to-regional-assembly?traffic_source=rss",
+        "incipit": "Critics condemn the move as New Delhi's attempt to blunt lawmaking powers of Muslim legislators in the disputed region.",
+        "body": ""
+    },
+    {
+        "uuid": "988d2cad-bd64-57bb-8168-aad963b75d55",
+        "title": "Dutch watchdog sees big increase in AI-assisted cyberattacks",
+        "published_at": "2026-12-17T10:30:45+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/dutch-watchdog-sees-big-increase-in-ai-assisted-cyberattacks-6722906",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+        "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+        "published_at": "2026-12-17T10:30:01+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html",
+        "incipit": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress.",
+        "body": ""
+    },
+    {
+        "uuid": "de7fa059-7a86-5715-b3ab-f580e4543e9d",
+        "title": "Gaza girl, 8, finally got a bionic hand. Israel seized its battery",
+        "published_at": "2026-12-17T10:22:54+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/gaza-girl-8-finally-got-a-bionic-hand-israel-seized-its-battery?traffic_source=rss",
+        "incipit": "Eight-year-old Sidra waited eight months to receive treatment in Jordan but she returned without the battery or charger.",
+        "body": ""
+    },
+    {
+        "uuid": "0198e9c6-1e4a-5fa6-a410-7e47a6bc292f",
+        "title": "Filipino senator casts decisive vote in Sara Duterte impeachment",
+        "published_at": "2026-12-17T10:20:52+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/filipino-senator-casts-decisive-vote-in-sara-duterte-impeachment?traffic_source=rss",
+        "incipit": "The conviction bars her from running for president in 2028, despite being seen as a frontrunner.",
+        "body": ""
+    },
+    {
+        "uuid": "36dd3ce7-92f6-5c2b-82fb-021b4e6b628f",
+        "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
+        "published_at": "2026-12-17T10:20:38+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
+        "incipit": "Civilians have been the most impacted from the escalating violence near Taiz, especially young children.",
+        "body": ""
+    },
+    {
+        "uuid": "3219dab9-9349-57e5-bdec-06e9295abf58",
+        "title": "Singaporean jailed 3½ years for joining Russia-Ukraine war after deserting NS",
+        "published_at": "2026-12-17T10:17:00+00:00",
         "publisher": "CNA",
         "topics": [
             "singapore"
@@ -27,13 +1270,656 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
-        "incipit": "Names, partial NRIC numbers, email addresses and transaction records may have been among the data downloaded, said Asia Pacific Breweries (Singapore), which operates Drinkies.sg.",
+        "original_url": "https://www.channelnewsasia.com/singapore/singaporean-nsf-medic-jailed-russia-ukraine-war-6722861",
+        "incipit": "Lance Corporal Donovan Liaw Wei Heng, 24, had been serving full-time National Service as a medic when he deserted his post and departed Singapore to participate in the war.",
         "body": ""
     },
     {
-        "uuid": "7a86d272-4b77-5aef-8cc8-22cf010562b5",
-        "title": "Philippine central bank raises key interest rate by 25 basis points",
+        "uuid": "3f645b26-8f6b-526a-879d-2c5c300c5a86",
+        "title": "Mitch McConnell portrait unveiled as veteran senator bows out of politics",
+        "published_at": "2026-12-17T10:12:48+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cwvg229jekv9o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The 84-year-old has wielded power in the US Senate since 1985, but has battled health issues in recent years.",
+        "body": ""
+    },
+    {
+        "uuid": "8065e67c-589a-5728-8978-c8fb5469afc1",
+        "title": "Wall Street under pressure as 2026 gains slip away",
+        "published_at": "2026-12-17T10:12:13+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/16/briefing-room-stock-markets-sell-off.html",
+        "incipit": "Wall Street is under pressure as the major averages are on the verge of losing their gains for the year.",
+        "body": ""
+    },
+    {
+        "uuid": "3f0abb0a-5d2e-5721-bc2c-7e407372a448",
+        "title": "Why is US Commerce Secretary Lutnick testifying on AI chip exports?",
+        "published_at": "2026-12-17T10:10:11+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/economy/2026/12/17/why-is-us-commerce-secretary-lutnick-testifying-on-ai-chip-exports?traffic_source=rss",
+        "incipit": "US lawmakers are scrutinising Lutnick's role in Nvidia chip export controls amid concerns over national security risks.",
+        "body": ""
+    },
+    {
+        "uuid": "2f6394b3-f360-5c5c-9fd9-54968c6452db",
+        "title": "Strike on UN peacekeepers: Why are Israeli troops in Syria?",
+        "published_at": "2026-12-17T10:07:29+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria?traffic_source=rss",
+        "incipit": "UNDOF has monitored a buffer zone in Syria since 1974, but Israeli troops now hold positions inside it.",
+        "body": ""
+    },
+    {
+        "uuid": "8ef8268d-dc54-5287-ba07-bf7515e6e69f",
+        "title": "A company has been hacked and my data has been stolen - what should I do?",
+        "published_at": "2026-12-17T10:07:16+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business",
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_campaign=rss&at_medium=RSS",
+        "incipit": "As more firms fall victim to data breaches, here's what you can do to protect yourself.",
+        "body": ""
+    },
+    {
+        "uuid": "7e3f5b84-8305-56a4-9f49-291aa52a3424",
+        "title": "Algeria rules out hosting AFCON 2028 or women’s tournament in blow to CAF",
+        "published_at": "2026-12-17T09:59:35+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/sports/2026/12/17/algeria-rules-out-hosting-afcon-2028-or-womens-tournament-in-blow-to-caf?traffic_source=rss",
+        "incipit": "CAF faces an urgent race to secure a credible host and restore confidence in its tournament planning.",
+        "body": ""
+    },
+    {
+        "uuid": "f347faf4-4ef7-52b5-bdf6-1f28a879a279",
+        "title": "US caps AI chip sales to China at Nvidia's H200 level, says Treasury Secretary",
+        "published_at": "2026-12-17T09:58:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world ,east asia",
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821",
+        "incipit": "“They cannot have our crown jewels,” US Treasury Secretary Scott Bessent said as Washington bars China from AI chips more advanced than Nvidia’s H200.",
+        "body": ""
+    },
+    {
+        "uuid": "2a458d40-714b-5e30-8894-2d2858880d16",
+        "title": "MLS Final: Müller's Whitecaps fight for more than a title",
+        "published_at": "2026-12-17T09:55:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "sports"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/mls-final-müller-s-whitecaps-fight-for-more-than-a-title/a-80241141?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "A year after Vancouver lost the MLS Cup Final to Lionel Messi's Inter Miami, Thomas Müller promised the Whitecaps would be back in 2026. But winning the title would do little to ease the pain their fans may soon feel.",
+        "body": ""
+    },
+    {
+        "uuid": "234630bf-8652-5d9f-b3c8-d00abc2580da",
+        "title": "Rising demand for charity's food and fuel vouchers",
+        "published_at": "2026-12-17T09:36:04+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c59vwz90pwvlo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The charity Caring Cooks says an increasing number of working families are asking for support.",
+        "body": ""
+    },
+    {
+        "uuid": "04ef92f9-c0f1-5f4a-ba61-941708625052",
+        "title": "Philippines votes to impeach Vice President Sara Duterte",
+        "published_at": "2026-12-17T09:35:43+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/philippines-votes-to-impeach-vice-president-sara-duterte?traffic_source=rss",
+        "incipit": "The Philippine Senate voted to impeach Vice President Sara Duterte, with 14 of the 20 senators present backing the move.",
+        "body": ""
+    },
+    {
+        "uuid": "4aa9a1e1-7a0e-53e4-b7fd-b4c5cd86119a",
+        "title": "Nigeria hit by nationwide blackout after power grid collapse",
+        "published_at": "2026-12-17T09:33:39+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Nigeria grid collapse exposes long-standing challenges in the country's electricity sector.",
+        "body": ""
+    },
+    {
+        "uuid": "2647ebec-5cce-5db1-80b2-e8541ab2e1db",
+        "title": "US Senate passes Chinese car ban through at least 2042",
+        "published_at": "2026-12-17T09:32:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world ,east asia",
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/us-senate-passes-china-car-ban-through-2042-6721686",
+        "incipit": "The legislation will allow the Commerce Department to extend the ban indefinitely on national security grounds and could effectively keep Chinese vehicles out of the US market for at least a generation.",
+        "body": ""
+    },
+    {
+        "uuid": "aee82e39-17c4-5099-98ef-e7befe0a6790",
+        "title": "Trump vetoes Epstein files bill: What happens next?",
+        "published_at": "2026-12-17T09:22:55+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/trump-vetoes-epstein-files-bill-what-happens-next?traffic_source=rss",
+        "incipit": "If Congress can overturn Trump's veto, the bill will become law without the president's signature.",
+        "body": ""
+    },
+    {
+        "uuid": "b1203225-13eb-56d5-a96b-caa5f555cc97",
+        "title": "High-speed chase uncovers $200m in stolen Nvidia chips",
+        "published_at": "2026-12-17T09:20:46+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/high-speed-chase-uncovers-200m-in-stolen-nvidia-chips?traffic_source=rss",
+        "incipit": "Police in California recovered more than $200m worth of Nvidia chips following a high-speed chase.",
+        "body": ""
+    },
+    {
+        "uuid": "b538780f-ac96-5597-9424-d5b11dbe1e67",
+        "title": "Philippine Senate ousts VP Sara Duterte from office",
+        "published_at": "2026-12-17T09:14:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/philippine-senate-ousts-vp-sara-duterte-from-office/a-80247305?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Vice President Sara Duterte faced impeachment over alleged accumulation of unexplained wealth. The move makes Duterte ineligible to be the next president of the Philippines.",
+        "body": ""
+    },
+    {
+        "uuid": "f03e5a07-6f9c-52aa-8dfa-e5743b3844a8",
+        "title": "Music labels seek to overturn OpenAI's landmark court win in India",
+        "published_at": "2026-12-17T09:13:08+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/music-labels-seek-overturn-openais-landmark-court-win-in-india-6722726",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "f253de58-30da-5bf3-83cd-50317a7bca05",
+        "title": "‘No innocent people in Gaza’: Israel’s new ministers, in their own words",
+        "published_at": "2026-12-17T09:07:21+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/israels-new-cabinet-promises-change-what-have-members-said-on-palestine?traffic_source=rss",
+        "incipit": "From calls to starve Gaza to rejecting Palestinian statehood, what Israel’s new ministers have said.",
+        "body": ""
+    },
+    {
+        "uuid": "e5222a75-f39b-51f3-80df-2ce7b2ee2d58",
+        "title": "Philippine Senate votes to impeach Vice President Sara Duterte",
+        "published_at": "2026-12-17T09:04:16+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/philippine-senate-votes-to-impeach-vp-sarah-duterte?traffic_source=rss",
+        "incipit": "Fifteen of 20 senators vote to remove Vice President Duterte from office.",
+        "body": ""
+    },
+    {
+        "uuid": "aea6e057-9ed8-504c-8e89-4a2943b73bc0",
+        "title": "Senate votes to oust Philippine Vice President Duterte from office",
+        "published_at": "2026-12-17T09:01:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/philippine-vice-president-sara-duterte-impeachment-trial-6722386",
+        "incipit": "The verdict potentially ends Sara Duterte's bid to become the country's next president in 2028.",
+        "body": ""
+    },
+    {
+        "uuid": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+        "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+        "published_at": "2026-12-17T08:56:23+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+        "incipit": "New Delhi has been aggressively working to pivot the Indian economy toward exports, diversifying it from domestic consumption-led growth.",
+        "body": ""
+    },
+    {
+        "uuid": "9910602f-10b7-5da0-a687-c0a528758b64",
+        "title": "China complains to Japan over Taiwan economic agreement",
+        "published_at": "2026-12-17T08:34:37+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia",
+            "east asia ,asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/east-asia/china-complains-japan-taiwan-economic-agreement-6722591",
+        "incipit": "Beijing urged Tokyo to stop crossing the line on the Taiwan issue, amid already strained relations between China and Japan.",
+        "body": ""
+    },
+    {
+        "uuid": "b8de9085-8d17-5164-bbd9-195c37a67fb4",
+        "title": "Man charged over 'targeted' hit-and-run death of social media influencer",
+        "published_at": "2026-12-17T08:34:06+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/ckqx554110xyo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Peter Yuill was a self-styled survivalist who posted videos on social media under the name Scottish Survival Expert.",
+        "body": ""
+    },
+    {
+        "uuid": "201a3f6b-6be2-5463-8435-ceea3d50d7a7",
+        "title": "Imperial Brands rejects latest $37 billion takeover bid",
+        "published_at": "2026-12-17T08:30:34+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/imperial-brands-rejects-latest-37-billion-takeover-bid-6722671",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "9b929161-3a65-59fc-a69c-aef2984f3748",
+        "title": "Why German cities want drivers to pay more for parking",
+        "published_at": "2026-12-17T08:25:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "environment"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/why-german-cities-want-drivers-to-pay-more-for-parking/a-80242520?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Car owners in German cities can essentially \"rent\" a patch of public space for pennies a day. But mobility experts say that space could be put to better use.",
+        "body": ""
+    },
+    {
+        "uuid": "07f5d95a-be37-55b4-aa6a-3ebd46c263b7",
+        "title": "Olympics could cut 9 sports ahead of Brisbane 2032 — and add 9 others",
+        "published_at": "2026-12-17T08:19:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "sports"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/olympics-could-cut-9-sports-ahead-of-brisbane-2032-and-add-9-others/a-80240868?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Nine Olympic sports — including field hockey, golf and equestrian events — could be cut as the IOC plans for Brisbane 2032. Nine new disciplines, including cricket and flag football, could replace them.",
+        "body": ""
+    },
+    {
+        "uuid": "cf7c7269-9d43-5237-83da-19f2a0a8c341",
+        "title": "Denmark's financial watchdog warns cyber security efforts moving too slowly",
+        "published_at": "2026-12-17T08:12:20+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/denmarks-financial-watchdog-warns-cyber-security-efforts-moving-too-slowly-6722646",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "02f7d197-e1e1-52b1-bda9-7e8270dca430",
+        "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+        "published_at": "2026-12-17T08:01:06+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world",
+            "energy"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
+        "incipit": "Papua New Guinea aims to nearly double LNG output as ExxonMobil and its partners move ahead with a project geared toward Asian markets.",
+        "body": ""
+    },
+    {
+        "uuid": "166becde-823a-5f33-8ca8-db743eb06516",
+        "title": "The Spurs player who returned four months after brain surgery",
+        "published_at": "2026-12-17T07:59:07+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/football/articles/cqrmgy3yn7ymo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Lenna Gunning-Williams had major surgery to remove part of her skull - but recovered within four months to play for Tottenham.",
+        "body": ""
+    },
+    {
+        "uuid": "d3369593-9015-5bdd-89b7-aa9c9ae62bad",
+        "title": "India: Delhi wakes to first fog of winter as cold grips north India",
+        "published_at": "2026-12-17T07:59:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/india-delhi-wakes-to-first-fog-of-winter-as-cold-grips-north-india/live-80246953?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "A dense fog cut visibility across Delhi, with the weather office warning of dense fog over northwest India for the next four to five days. Meanwhile, PM Modi was welcomed with a chocolate 'India Gate' in Brussels.",
+        "body": ""
+    },
+    {
+        "uuid": "d066b9ec-1541-58c2-aa06-83d0eeda436c",
+        "title": "New Zealand mayor to undergo conflict resolution training after threat to kill journalist",
+        "published_at": "2026-12-17T07:58:48+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/ck9d77ej24e6o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Wayne Brown launched expletives and a death threat against a journalist who questioned him about his views on China.",
+        "body": ""
+    },
+    {
+        "uuid": "a90e4923-71b6-55be-851a-7ff13a4bca02",
+        "title": "Germany news: Government seeks to revoke protections for Syrians",
+        "published_at": "2026-12-17T07:57:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/germany-news-government-seeks-to-revoke-protections-for-syrians/live-80247041?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Per a media report, Chancellor Merz wants to remove protected status from more Syrian women and children. Elsewhere, the Bavarian state premier is having an audience with Pope Leo. DW has more.",
+        "body": ""
+    },
+    {
+        "uuid": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+        "title": "Watch: Moment Trump's Epstein files veto comes minutes before deadline",
+        "published_at": "2026-12-17T07:52:54+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The veto was announced 20 minutes before the bill was set to become law on Wednesday in a letter by the president that was read out to the House of Representatives for ten minutes.",
+        "body": ""
+    },
+    {
+        "uuid": "313c94fb-1926-5dcc-a111-69a213b8ac66",
+        "title": "Malaysia remands key suspect in drug smuggling case involving military assets, hunts three others",
+        "published_at": "2026-12-17T07:47:31+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/malaysia-devid-udin-drug-smuggling-military-air-force-remand-6722546",
+        "incipit": "The syndicate is suspected of smuggling about three tonnes of drugs worth RM156 million (US$37.2 million) through two Royal Malaysian Air Force bases since August 2024.",
+        "body": ""
+    },
+    {
+        "uuid": "0a1444ba-75d7-5422-99b3-91fa6487cb6a",
+        "title": "India coal mine blast toll rises to 33, dozens trapped",
+        "published_at": "2026-12-17T07:35:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia",
+            "asia ,world",
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/india-coal-mine-blast-death-toll-rises-dozens-trapped-6722036",
+        "incipit": "Carbon monoxide levels in parts of the mine have exceeded 40 times the permissible limit, hampering rescue efforts.",
+        "body": ""
+    },
+    {
+        "uuid": "37f53e3f-cf0a-5f99-8501-882b26d76f52",
+        "title": "Between hope and regret: South African refugees in the US",
+        "published_at": "2026-12-17T07:28:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/between-hope-and-regret-south-african-refugees-in-the-us/a-80247126?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "The US Refugee Admissions Program has drawn great controversy over the admission of white Afrikaners from South Africa. While some have chosen to return home, others are happy to press on with their new lives in the US.",
+        "body": ""
+    },
+    {
+        "uuid": "e92dc81a-d307-5aff-a1cd-5209f488643c",
+        "title": "Malaysian PM Anwar claims plot to topple government 'days ago' failed",
+        "published_at": "2026-12-17T07:28:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/malaysia-anwar-plot-topple-government-failed-6722541",
+        "incipit": "The plot failed to win majority backing within the party behind the attempt, Malaysian Prime Minister Anwar Ibrahim said on Thursday (Dec 17) without naming the party.",
+        "body": ""
+    },
+    {
+        "uuid": "4c384f79-2545-5194-bd16-faeffbfc9689",
+        "title": "2026 will be UK's hottest year on record",
+        "published_at": "2026-12-17T07:12:25+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "environment"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/ck3rg5rzn5qgo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Met Office have said we should expect hotter summers, more frequent heatwaves and more record-breaking temperatures in the coming years.",
+        "body": ""
+    },
+    {
+        "uuid": "bb33d2fe-7ea2-56b2-86bf-f03c22f27151",
+        "title": "What we know about Andy Burnham's 10-year plan",
+        "published_at": "2026-12-17T07:10:05+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/videos/c6rrggzlx9v9o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Further announcements are expected today as Andy Burnham unveils his \"10-year plan\".",
+        "body": ""
+    },
+    {
+        "uuid": "5f3aed07-9c15-5793-b8ad-2c8adf4858ba",
+        "title": "US President Donald Trump vetoes Epstein files bill",
+        "published_at": "2026-12-17T07:06:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/us-president-donald-trump-vetoes-epstein-files-bill/a-80246739?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Trump reportedly called the transparency bill unconstitutional and said it \"would harm victims and innocent witnesses.\"",
+        "body": ""
+    },
+    {
+        "uuid": "484b3254-0c49-5b80-8f9e-e05732b1d4cd",
+        "title": "Nestlé Malaysia to sell ice cream arm to Froneri in $430.9 million deal",
+        "published_at": "2026-12-17T06:53:53+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/nestle-malaysia-sell-ice-cream-arm-froneri-in-4309-million-deal-6722501",
+        "incipit": "",
+        "body": ""
+    },
+    {
+        "uuid": "b15f2681-8835-573c-b40d-b1406abe991b",
+        "title": "Philippine central bank raises key interest rate by 25 basis points to curb inflation",
         "published_at": "2026-12-17T06:43:23+00:00",
         "publisher": "CNA",
         "topics": [
@@ -43,7 +1929,7 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/philippine-central-bank-raises-key-interest-rate-25-basis-points-6722496",
+        "original_url": "https://www.channelnewsasia.com/business/philippine-central-bank-raises-key-interest-rate-25-basis-points-curb-inflation-6722496",
         "incipit": "",
         "body": ""
     },
@@ -64,41 +1950,12 @@
         "body": ""
     },
     {
-        "uuid": "0257554b-b042-5db1-8c95-99cf68caaef9",
-        "title": "Tunisia is in revolt again, but this time it is different",
-        "published_at": "2026-12-17T06:25:33+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "opinions"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/opinions/2026/12/17/tunisia-is-in-revolt-again-but-this-time-it-is-different?traffic_source=rss",
-        "incipit": "Sixteen years after the revolution, Tunisians face the same injustices but no longer trust their political leaders.",
-        "body": ""
-    },
-    {
-        "uuid": "cd8a3466-b5be-5f95-bd78-51786e60ec4a",
-        "title": "'We moved our Christmas do' - now Cod Army aim to spoil Everton's party",
-        "published_at": "2026-12-17T06:24:11+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/articles/cm93rvwpg4r4o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Fleetwood have never reached the Carabao Cup quarter-finals before.",
-        "body": ""
-    },
-    {
         "uuid": "b7430a9b-1459-559b-b982-578af08f3606",
         "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
         "published_at": "2026-12-17T06:22:05+00:00",
         "publisher": "BBC",
         "topics": [
+            "world",
             "business"
         ],
         "countries": [],
@@ -121,54 +1978,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/sport/boxing/articles/cme3d0g0wglno?at_campaign=rss&at_medium=RSS",
         "incipit": "Joe Joyce reveals how a neurodivergence diagnosis has changed his outlook after spending 40 years living in \"hard mode\".",
-        "body": ""
-    },
-    {
-        "uuid": "c006ca72-b0c5-584d-9b3b-7a7cd2e6d2cb",
-        "title": "Rising food prices deepen pressure on families",
-        "published_at": "2026-12-17T06:15:52+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6205rlzw8dyo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Inflation remains at 3.6% but people in Coventry say they still need food banks to feed themselves.",
-        "body": ""
-    },
-    {
-        "uuid": "1b6e7ee4-9472-5bb4-beb4-6f931302c91c",
-        "title": "Trump vetoes Epstein files bill minutes before deadline",
-        "published_at": "2026-12-17T06:10:50+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The bill would have become a law compelling his administration to release more files connected to the late sex offender.",
-        "body": ""
-    },
-    {
-        "uuid": "25e443dd-808c-56d4-929f-3341cb9402db",
-        "title": "'The moment I realised I couldn't feed my family'",
-        "published_at": "2026-12-17T06:09:28+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c69vzv4g1y7go?at_campaign=rss&at_medium=RSS",
-        "incipit": "Anti-poverty campaigners say food insecurity rates remain higher than pre-Covid 19 pandemic levels.",
         "body": ""
     },
     {
@@ -204,13 +2013,29 @@
         "body": ""
     },
     {
+        "uuid": "85cb8954-a68c-5ad6-9ca1-bd1e824a950f",
+        "title": "Former fighter pilot extradited from Australia to face charges in US",
+        "published_at": "2026-12-17T06:05:08+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqlykk99401eo?at_campaign=rss&at_medium=RSS",
+        "incipit": "The Australian citizen is accused of breaking US arms-control laws by training Chinese fighter pilots.",
+        "body": ""
+    },
+    {
         "uuid": "93dcd217-7c92-53a7-b34a-e790552650cb",
         "title": "China hails US ties after G20 talks, despite tensions",
         "published_at": "2026-12-17T06:01:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "east asia ,asia ,world",
             "asia",
+            "east asia ,asia ,world",
             "world"
         ],
         "countries": [],
@@ -219,101 +2044,6 @@
         ],
         "original_url": "https://www.channelnewsasia.com/east-asia/china-hails-us-ties-after-g20-talks-6722426",
         "incipit": "“China-US relations have made significant progress,” says China’s Foreign Minister Wang Yi after Xi Jinping and Donald Trump met at the G20 summit.",
-        "body": ""
-    },
-    {
-        "uuid": "0552dcb1-6cf8-5439-9648-ad530479c073",
-        "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
-        "published_at": "2026-12-17T06:00:01+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world",
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
-        "incipit": "With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid the changing financing environment.",
-        "body": ""
-    },
-    {
-        "uuid": "4ccb18fa-d222-589c-a640-8aad8b8463d8",
-        "title": "Where does Maduro’s trial stand, and is he immune from US prosecution?",
-        "published_at": "2026-12-17T05:59:54+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/where-does-maduros-trial-stand-and-is-he-immune-from-us-prosecution?traffic_source=rss",
-        "incipit": "Thursday hearing will determine whether Venezuela's Maduro and his wife are immune from US prosecution.",
-        "body": ""
-    },
-    {
-        "uuid": "b374ba94-b452-56a0-b43d-3bb7f4f22968",
-        "title": "Why are the Houthis targeting Yemen’s coastguard?",
-        "published_at": "2026-12-17T05:40:54+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/why-are-the-houthis-targeting-yemens-coastguard?traffic_source=rss",
-        "incipit": "Over a decade of embargoes, blockades and naval raids have not been enough to cut the armed group's weapons supplies.",
-        "body": ""
-    },
-    {
-        "uuid": "33c79196-09b3-521d-9e0f-938f2bdd5a88",
-        "title": "Freed of captaincy, India's Rohit stakes his claim for last shot at World Cup glory",
-        "published_at": "2026-12-17T05:31:46+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/freed-captaincy-indias-rohit-stakes-his-claim-last-shot-world-cup-glory-6722361",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "9a0fd8df-90a1-55a8-9e48-0bbae49c4cf5",
-        "title": "Iraq’s al-Zaidi wins support with bid to tackle corruption and armed groups",
-        "published_at": "2026-12-17T05:31:23+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/iraqs-al-zaidi-wins-support-with-bid-to-tackle-corruption-and-armed-groups?traffic_source=rss",
-        "incipit": "Sworn in this year, 41-year-old PM is viewed by many as ambitious and capable, but political divisions cast a shadow.",
-        "body": ""
-    },
-    {
-        "uuid": "7abda2ac-210e-582f-a5e8-b0ebbf7e2757",
-        "title": "The Papers: 'Two-tier BBC tax' and 'Burnham's Big Call'",
-        "published_at": "2026-12-17T05:29:45+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6n833l3735go?at_campaign=rss&at_medium=RSS",
-        "incipit": "Details of the BBC's funding plans fill the front pages of Thursday's papers.",
         "body": ""
     },
     {
@@ -330,52 +2060,6 @@
         ],
         "original_url": "https://www.channelnewsasia.com/world/donald-trump-veto-jeffrey-epstein-files-release-bill-6722316",
         "incipit": "The new Bill would allow state attorneys general, Epstein victims and members of Congress to challenge the DOJ’s decisions to withhold certain records.",
-        "body": ""
-    },
-    {
-        "uuid": "ef65663e-eec3-5fe2-964a-291126428723",
-        "title": "Police investigate woman for public nuisance, harassment at Yishun MRT station",
-        "published_at": "2026-12-17T05:16:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/woman-yishun-mrt-public-nuisance-harassment-police-6722211",
-        "incipit": "The 63-year-old woman was filmed berating two girls on the MRT over their attire.",
-        "body": ""
-    },
-    {
-        "uuid": "3f5f0d0b-60fa-5cf8-87fe-1bb2b8642ae3",
-        "title": "Trump remark that Ukraine doesn't want peace deal 'nonsense', Zelensky says",
-        "published_at": "2026-12-17T05:13:55+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The Ukrainian president said Trump's remarks at the G20 summit in Miami showed he was \"taking Russia's side\".",
-        "body": ""
-    },
-    {
-        "uuid": "cfe47f76-8f9d-53fc-93e3-9f675d371def",
-        "title": "Trump vetoes Epstein Bill minutes before midnight deadline",
-        "published_at": "2026-12-17T05:09:15+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/trump-vetos-epstein-bill?traffic_source=rss",
-        "incipit": "The bill would have allowed victims of Epstein the right to obtain full records about themselves, including FBI reports.",
         "body": ""
     },
     {
@@ -396,29 +2080,13 @@
         "body": ""
     },
     {
-        "uuid": "b5c7467f-3fd3-53aa-9772-f37883a8f302",
-        "title": "California police recover $200m in stolen Nvidia chips in freeway chase",
-        "published_at": "2026-12-17T05:01:19+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/california-police-recover-200m-in-stolen-nvidia-chips-in-freeway-chase?traffic_source=rss",
-        "incipit": "Police say they are investigating if cases of Nvidia chips going missing in California are related.",
-        "body": ""
-    },
-    {
         "uuid": "879a8869-7c89-58eb-86c3-ff0ae3e7558b",
         "title": "Timeline: Asiana Airlines bows out after 38 years in the skies",
         "published_at": "2026-12-17T05:00:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "east asia ,asia",
-            "asia"
+            "asia",
+            "east asia ,asia"
         ],
         "countries": [],
         "languages": [
@@ -437,8 +2105,8 @@
             "technology",
             "ai",
             "startups",
-            "ai video",
-            "higgsfield ai"
+            "higgsfield ai",
+            "ai video"
         ],
         "countries": [],
         "languages": [
@@ -449,8 +2117,8 @@
         "body": ""
     },
     {
-        "uuid": "33eae637-daf0-5781-9e06-64d830dd5666",
-        "title": "SpaceX says Musk can gift shares to kids' Trump Accounts after Goldman Sachs waiver",
+        "uuid": "182ae457-3bd3-5608-a1ba-ac3e05ba0147",
+        "title": "SpaceX says Musk can gift shares to children after lock-up waiver",
         "published_at": "2026-12-17T04:48:37+00:00",
         "publisher": "CNA",
         "topics": [
@@ -460,40 +2128,8 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/spacex-says-musk-can-gift-shares-kids-trump-accounts-after-goldman-sachs-waiver-6722236",
+        "original_url": "https://www.channelnewsasia.com/business/spacex-says-musk-can-gift-shares-children-after-lock-up-waiver-6722236",
         "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "f5c2ec39-959b-5839-97fb-058f7e84e304",
-        "title": "Former marine extradited to US over China pilot training allegations",
-        "published_at": "2026-12-17T04:47:38+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/former-marine-extradited-to-us-over-china-pilot-training-allegations?traffic_source=rss",
-        "incipit": "Daniel Duggan has been held in custody in Australia for four years while fighting his extradition.",
-        "body": ""
-    },
-    {
-        "uuid": "ffadf5ca-019c-5462-8913-ce2871763560",
-        "title": "Four UN peacekeepers killed by Israeli artillery in southern Syria, agency says",
-        "published_at": "2026-12-17T04:43:02+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_campaign=rss&at_medium=RSS",
-        "incipit": "The Israeli military says the Nepalese peacekeepers were killed when artillery fire “inadvertently” hit a UN position in the Golan Heights.",
         "body": ""
     },
     {
@@ -513,84 +2149,6 @@
         "body": ""
     },
     {
-        "uuid": "f5dbd608-b20c-5d37-b692-8402f9281564",
-        "title": "What is ‘AI for All’, South Korea’s free alternative to ChatGPT?",
-        "published_at": "2026-12-17T04:29:46+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/what-is-ai-for-all-south-koreas-free-alternative-to-chatgpt?traffic_source=rss",
-        "incipit": "South Korea is offering its entire population free AI agents that can make calls, book train tickets and more.",
-        "body": ""
-    },
-    {
-        "uuid": "7cd5fbf6-2594-5e0f-b482-6c022d4ba0c3",
-        "title": "Belgian FA consider legal action over Balogun World Cup case",
-        "published_at": "2026-12-17T04:23:10+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/belgian-fa-consider-legal-action-over-balogun-world-cup-case-6722191",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "c14cc50e-bda7-5184-91ab-42b4486263b2",
-        "title": "Arabs bear the brunt of anti-govt protests in Israel",
-        "published_at": "2026-12-17T04:17:18+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/arabs-bear-the-brunt-of-anti-govt-protests-in-israel?traffic_source=rss",
-        "incipit": "Arab citizens in Israel are facing attacks and racist abuse amid ongoing right-wing demonstrations against Gadi Eisenkot",
-        "body": ""
-    },
-    {
-        "uuid": "d276dc49-3218-58fa-98ba-abfcb4c90eb4",
-        "title": "Met Police to patrol near mosques and Islamic schools after email threat",
-        "published_at": "2026-12-17T04:15:58+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c9ly447ve481o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The Met said the email \"clearly intended to cause harm and fear\" but there was no evidence of an imminent actual threat.",
-        "body": ""
-    },
-    {
-        "uuid": "806f5724-aab0-516f-8249-d7bd12442560",
-        "title": "Police officer in viral video about love scams is engaged, says his fiancee helps fans take pictures with him",
-        "published_at": "2026-12-17T04:08:15+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "living ,cna lifestyle ,8days"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/living/policeman-benjamin-cheah-engaged-viral-love-scam-video-6721986",
-        "incipit": "Benjamin Cheah tells 8days.sg about his proposal to veterinary nurse Vanessa Tan and how she feels about his female admirers.",
-        "body": ""
-    },
-    {
         "uuid": "186c9190-e3a9-5d59-be1b-0b43e9683066",
         "title": "$200 million of Nvidia chips found in stolen trucks in California",
         "published_at": "2026-12-17T04:07:00+00:00",
@@ -604,22 +2162,6 @@
         ],
         "original_url": "https://www.dw.com/en/200-million-of-nvidia-chips-found-in-stolen-trucks-in-california/a-80246488?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "Two men have been arrested in connection with the haul uncovered near Los Angeles earlier in December. It's not the first time an Nvidia chip shipment has gone missing in California.",
-        "body": ""
-    },
-    {
-        "uuid": "1ac2a207-a432-5676-b3ec-c863c11705c2",
-        "title": "600 long-tailed macaques culled, 300 sterilised in recent years to manage population in Singapore",
-        "published_at": "2026-12-17T04:00:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/monkeys-macaques-sterilisation-culled-punggol-maju-6720191",
-        "incipit": "Macaque troops in areas with frequent conflict with residents, such as Maju and Punggol, are usually targeted for sterilisation.",
         "body": ""
     },
     {
@@ -703,22 +2245,6 @@
         "body": ""
     },
     {
-        "uuid": "fbf8f268-cb14-5e0f-82c5-9cb68fe52d1c",
-        "title": "PSG beat Sundowns to retain Intercontinental Cup title",
-        "published_at": "2026-12-17T03:48:46+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/psg-beat-sundowns-to-retain-intercontinental-cup-title?traffic_source=rss",
-        "incipit": "Paris Saint Germain have defended their Fifa Intercontinental Cup title after beating Sundowns in Doha.",
-        "body": ""
-    },
-    {
         "uuid": "fc9c8e8a-efbe-54c4-a3e0-0eeae24ec019",
         "title": "Security Council continues to be in deadlock over next UN chief",
         "published_at": "2026-12-17T03:41:00+00:00",
@@ -752,38 +2278,6 @@
         "body": ""
     },
     {
-        "uuid": "9bbd2502-35e1-5dc8-a2a6-0613f9e42a57",
-        "title": "India and EU sign trade deal covering 2 billion people",
-        "published_at": "2026-12-17T03:35:09+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/india-and-eu-sign-trade-deal-covering-2-billion-people?traffic_source=rss",
-        "incipit": "India and the European Union have signed a landmark free trade agreement covering a market of two billion people.",
-        "body": ""
-    },
-    {
-        "uuid": "93b6f602-9926-561a-94f4-32d5d7db76b6",
-        "title": "Avengers: Doomsday gets roasted by critics, becomes worst-reviewed Avengers movie",
-        "published_at": "2026-12-17T03:32:01+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "entertainment ,cna lifestyle"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/avengers-doomsday-negative-reviews-rotten-tomatoes-critics-6721891",
-        "incipit": "Not even the return of Robert Downey Jr could save Marvel's latest superhero extravaganza from the wrath of film critics.",
-        "body": ""
-    },
-    {
         "uuid": "825a43e2-ffc1-58d9-ad13-0128fd68bfcf",
         "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
         "published_at": "2026-12-17T03:28:01+00:00",
@@ -798,22 +2292,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_campaign=rss&at_medium=RSS",
         "incipit": "Microsoft President Brad Smith told the BBC that the tech industry is \"struggling with cyber-attacks\".",
-        "body": ""
-    },
-    {
-        "uuid": "b33ef5cc-894c-5147-be07-4467801f9e6f",
-        "title": "BBC to be funded by all UK households under reduced TV licence fee",
-        "published_at": "2026-12-17T03:20:44+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/economy/2026/12/17/bbc-to-be-funded-by-all-uk-households-under-reduced-tv-licence-fee?traffic_source=rss",
-        "incipit": "National Media Licence to cost 150 pounds ($192), replacing existing TV licence fee of 180 pounds ($230).",
         "body": ""
     },
     {
@@ -844,22 +2322,6 @@
         ],
         "original_url": "https://www.channelnewsasia.com/business/anthropic-halts-work-ai-data-startup-mercor-after-cyberattack-forbes-reports-6722026",
         "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "b2d51345-ae3b-52b5-923a-4801a79db62e",
-        "title": "Venezuelan shot by ICE sentenced to time served, faces deportation",
-        "published_at": "2026-12-17T02:50:50+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/venezuelan-shot-by-ice-sentenced-to-time-served-faces-deportation?traffic_source=rss",
-        "incipit": "Immigration lawyer says delivery driver will likely be transferred imminently into US immigration custody.",
         "body": ""
     },
     {
@@ -913,20 +2375,6 @@
         "body": ""
     },
     {
-        "uuid": "693a8b92-6b06-5efa-982c-5f16efbaec83",
-        "title": "Rapper Doechii blames record label in lawsuit over Somebody That I Used to Know sample",
-        "published_at": "2026-12-17T02:36:51+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cmn0d60g97pwo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Doechii and her record label blame Capitol Records for not paying Gotye for the use of his song in her viral hit Anxiety.",
-        "body": ""
-    },
-    {
         "uuid": "493cde4d-2a06-556c-9fb5-1c257b25f8b4",
         "title": "At least 46 Indonesians joined Russian military as mercenaries; two repatriated, says foreign ministry",
         "published_at": "2026-12-17T02:33:45+00:00",
@@ -940,38 +2388,6 @@
         ],
         "original_url": "https://www.channelnewsasia.com/asia/indonesia-foreign-mercenaries-russia-ukraine-war-6721951",
         "incipit": "Indonesian embassies are ready to assist citizens who leave the Russian military and seek repatriation, a senior foreign ministry official said.",
-        "body": ""
-    },
-    {
-        "uuid": "00a7a74d-6cb1-50d8-9542-e3db5f7e320d",
-        "title": "Rising Japanese yields spur comeback in retail yen investment products",
-        "published_at": "2026-12-17T02:32:04+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/rising-japanese-yields-spur-comeback-in-retail-yen-investment-products-6721956",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "de01d841-af36-5c0d-835a-da18b38fca1b",
-        "title": "France’s top court rejects Marine Le Pen’s graft case challenge",
-        "published_at": "2026-12-17T02:30:51+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/frances-top-court-rejects-marine-le-pens-graft-case-challenge?traffic_source=rss",
-        "incipit": "Presidential candidate says she is willing to campaign with a 'ball and chain' around her ankle.",
         "body": ""
     },
     {
@@ -1008,36 +2424,6 @@
         "body": ""
     },
     {
-        "uuid": "b45c8621-d7b3-539c-9ab6-e3f61cd672f7",
-        "title": "Trump administration change allows guns inside US national parks facilities",
-        "published_at": "2026-12-17T02:20:44+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cx5y113gpl2eo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Visitors still cannot use or discharge a firearm in a national park unless specifically authorised by law.",
-        "body": ""
-    },
-    {
-        "uuid": "eaf94c3e-02ad-5681-a8fe-6f5ae93ab652",
-        "title": "Far-right Tommy Robinson avoids jail for harassing journalists",
-        "published_at": "2026-12-17T02:20:35+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/far-right-tommy-robinson-avoids-jail-for-harassing-journalists?traffic_source=rss",
-        "incipit": "British anti-Islam activist Tommy Robinson has avoided jail after being found guilty of harassing two journalists.",
-        "body": ""
-    },
-    {
         "uuid": "7f5f6c99-a868-50cb-9d08-9c3fd6dc25e3",
         "title": "Former Bachelor Australia star pleads guilty to strangling wife",
         "published_at": "2026-12-17T02:00:49+00:00",
@@ -1066,39 +2452,7 @@
             "en"
         ],
         "original_url": "https://www.bbc.co.uk/news/videos/cqe877nn938no?at_campaign=rss&at_medium=RSS",
-        "incipit": "The BBC's Shaimaa Khalil breaks down the latest on the lawsuit between Gotye and Doechii over the use his song Somebody That I Used to Know.",
-        "body": ""
-    },
-    {
-        "uuid": "66c308a6-3f5b-57ca-833d-2b471b869294",
-        "title": "Security Council fails to break deadlock over next UN secretary-general",
-        "published_at": "2026-12-17T01:48:50+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss",
-        "incipit": "Wednesday's straw poll reflects divisions among the Security Council's five permanent members.",
-        "body": ""
-    },
-    {
-        "uuid": "92116c35-cbd3-5085-9b0f-14a924d143f1",
-        "title": "Australia warns against panic buying as Woolworths hack leaves some shelves bare",
-        "published_at": "2026-12-17T01:43:34+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/australia-warns-against-panic-buying-woolworths-hack-leaves-some-shelves-bare-6721841",
-        "incipit": "",
+        "incipit": "The BBC's Shaimaa Khalil breaks down the latest on the lawsuit between Gotye and Doechii over the use of his song Somebody That I Used to Know.",
         "body": ""
     },
     {
@@ -1135,22 +2489,6 @@
         "body": ""
     },
     {
-        "uuid": "75ee79e1-185c-535f-b2a1-db69f9b92bdf",
-        "title": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
-        "published_at": "2026-12-17T01:39:29+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
-        "incipit": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs.",
-        "body": ""
-    },
-    {
         "uuid": "510d4135-3cb9-5719-a945-3dd2959547ba",
         "title": "What you need to know about the new India-US trade deal",
         "published_at": "2026-12-17T01:35:00+00:00",
@@ -1158,8 +2496,7 @@
         "topics": [
             "asia",
             "asia ,world ,business",
-            "world",
-            "business"
+            "world"
         ],
         "countries": [],
         "languages": [
@@ -1203,22 +2540,6 @@
         "body": ""
     },
     {
-        "uuid": "c56b29aa-5d68-5a57-85c1-4460e8587ccd",
-        "title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
-        "published_at": "2026-12-17T01:28:01+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/oil-prices-extend-gains-middle-east-tanker-attacks-fan-supply-concerns-6721801",
-        "incipit": "",
-        "body": ""
-    },
-    {
         "uuid": "ba6f6bbd-5f03-5517-8007-ec7b4789e793",
         "title": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
         "published_at": "2026-12-17T01:25:21+00:00",
@@ -1233,22 +2554,6 @@
         ],
         "original_url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff",
         "incipit": "Only 3 of Apple's 269 stores still bother stocking the Vision Pro.",
-        "body": ""
-    },
-    {
-        "uuid": "7995c0e3-2d30-539d-b252-e1e527aa4566",
-        "title": "Argentina suspends 2027 primaries, boosting Milei’s re-election prospects",
-        "published_at": "2026-12-17T01:24:52+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/argentina-suspends-2027-primaries-boosting-mileis-reelection-prospects?traffic_source=rss",
-        "incipit": "Critics say the suspension could help Milei by shielding him from early backlash ahead of the October general election.",
         "body": ""
     },
     {
@@ -1333,20 +2638,6 @@
         "body": ""
     },
     {
-        "uuid": "2ada5ad8-1d0c-539e-b8da-b3f80f3c5c7e",
-        "title": "Miscarriage of justice victims deserve payouts for failings, report urges",
-        "published_at": "2026-12-17T01:09:39+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Wrongly convicted people have faced an almost impossible test by having to prove their innocence in order to get a payout, the Law Commission says.",
-        "body": ""
-    },
-    {
         "uuid": "6ae39dce-f1ad-5c86-bd79-26c4b29b37fa",
         "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
         "published_at": "2026-12-17T01:09:22+00:00",
@@ -1364,36 +2655,6 @@
         ],
         "original_url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop",
         "incipit": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
-        "body": ""
-    },
-    {
-        "uuid": "216fcc2b-b7ee-556e-add7-b6a5008ba9fb",
-        "title": "Robert Pattinson will be 'a rock star James Bond', director says",
-        "published_at": "2026-12-17T01:07:04+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cqx2x8xd72nyo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Denis Villeneuve said one reason he chose the actor as Bond was his \"ability to bring humour and unexpected moments\".",
-        "body": ""
-    },
-    {
-        "uuid": "45e791bb-fe6b-5d64-aaa2-bbc47c0e54e9",
-        "title": "Baghdad’s balancing act: Iraq targets armed groups, courts US oil giants",
-        "published_at": "2026-12-17T01:02:48+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/baghdads-balancing-act-iraq-targets-armed-groups-courts-us-oil-giants?traffic_source=rss",
-        "incipit": "Baghdad is strengthening economic ties with the US while seeking to curb the influence of Iran-backed armed groups.",
         "body": ""
     },
     {
@@ -1427,25 +2688,8 @@
         "body": ""
     },
     {
-        "uuid": "187c7e69-3926-5d84-bc3f-4356fd13e8a4",
-        "title": "Senate passes bill banning Chinese automakers in U.S. through at least 2042",
-        "published_at": "2026-12-17T00:52:38+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world",
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html",
-        "incipit": "The Senate passed a bill restricting connected vehicles and technology tied to China and other foreign adversaries.",
-        "body": ""
-    },
-    {
         "uuid": "81d23984-2381-5925-b10f-b686d00a2bbd",
-        "title": "UK had its warmest year in 2026, Met Office says data will show",
+        "title": "2026 expected to be UK's warmest year on record, Met Office says",
         "published_at": "2026-12-17T00:51:09+00:00",
         "publisher": "BBC",
         "topics": [
@@ -1457,22 +2701,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo?at_campaign=rss&at_medium=RSS",
         "incipit": "This year is expected to beat the record average annual temperature for the second year in a row.",
-        "body": ""
-    },
-    {
-        "uuid": "1063ea0d-6881-587f-b1f9-d0bc958b2d0b",
-        "title": "Trump says Amazon, Microsoft will be allowed to sign White House Accord",
-        "published_at": "2026-12-17T00:41:54+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/trump-says-amazon-microsoft-will-be-allowed-sign-white-house-accord-6721766",
-        "incipit": "",
         "body": ""
     },
     {
@@ -1525,38 +2753,6 @@
         "body": ""
     },
     {
-        "uuid": "3af684ae-4da8-5ce2-a48b-59b0b6e8c629",
-        "title": "Israeli attack on UN troops raises questions over Syria mission",
-        "published_at": "2026-12-17T00:24:27+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news analysis"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/israeli-attack-on-un-troops-raises-questions-over-syria-mission?traffic_source=rss",
-        "incipit": "A deadly Israeli attack on UN peacekeepers in southern Syria has raised questions about the future of their mission.",
-        "body": ""
-    },
-    {
-        "uuid": "152f94c0-dc9b-5a94-a97f-9f9767d698a3",
-        "title": "US Supreme Court takes up New Jersey magazine cap in major gun-rights test",
-        "published_at": "2026-12-17T00:24:05+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/us-supreme-court-takes-up-new-jersey-magazine-cap-in-major-gun-rights-test?traffic_source=rss",
-        "incipit": "Justices of the high court have agreed to review the 10-round magazine limit after an appeals court struck it down.",
-        "body": ""
-    },
-    {
         "uuid": "7d20d2b1-a9f9-5886-b8d9-32c00e9207b6",
         "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
         "published_at": "2026-12-17T00:21:58+00:00",
@@ -1578,41 +2774,12 @@
         "body": ""
     },
     {
-        "uuid": "b34163fc-12de-5f4e-b289-9238ba5bdb3d",
-        "title": "Outrage after Israeli strike on UN facility in Syria kills four",
-        "published_at": "2026-12-17T00:21:08+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/outrage-after-israeli-strike-on-un-facility-in-syria-kills-four?traffic_source=rss",
-        "incipit": "An Israeli artillery strike on a UN facility in southern Syria has killed four Nepalese peacekeepers.",
-        "body": ""
-    },
-    {
-        "uuid": "4c75d7f6-d5d5-51fe-8948-ebb9aa65f5bd",
-        "title": "Why Arsenal & Man City enter play-offs without fear",
-        "published_at": "2026-12-17T00:20:59+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/football/articles/c8p3vv946kdvo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Manchester City and Arsenal will have expected better campaigns in the Women's Champions League, but they will go into the knockout play-offs confident of progressing further.",
-        "body": ""
-    },
-    {
         "uuid": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
-        "title": "Nvidia boss Huang admitted more sexual encounters to US Congress",
+        "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
         "published_at": "2026-12-17T00:18:13+00:00",
         "publisher": "BBC",
         "topics": [
+            "world",
             "business",
             "technology"
         ],
@@ -1642,9 +2809,9 @@
         "body": ""
     },
     {
-        "uuid": "6dd5cc21-8529-5969-82d9-2f38f4f6f735",
-        "title": "My £83 a year pension forecast was a shock - it's never too late to start saving",
-        "published_at": "2026-12-17T00:10:30+00:00",
+        "uuid": "62b95ba1-98d4-55bc-bf0e-b4de6667748c",
+        "title": "How Trump's tariffs are reshaping Irish whiskey sales",
+        "published_at": "2026-12-17T00:01:02+00:00",
         "publisher": "BBC",
         "topics": [
             "business"
@@ -1653,40 +2820,8 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c63rg228pjrpo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The BBC hears from women playing \"pension catch-up\", starting to make or increasing their contributions later in life.",
-        "body": ""
-    },
-    {
-        "uuid": "34b17ea8-45e8-576f-a670-35e3ffdc32ef",
-        "title": "Another miserable night in Gaza",
-        "published_at": "2026-12-17T00:07:52+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/another-miserable-night-in-gaza?traffic_source=rss",
-        "incipit": "Thunder, lightning and heavy rain has swept through Gaza, making a miserable winter’s night even worse.",
-        "body": ""
-    },
-    {
-        "uuid": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
-        "title": "Interest rate vote on knife-edge ahead of decision",
-        "published_at": "2026-12-17T00:07:29+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Most analysts expect rates to be raised from 4% to 4.25% on Thursday but a rise is not nailed on.",
+        "original_url": "https://www.bbc.co.uk/news/articles/ckvg2y59w9npo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Irish whiskey has been a global success story over the past decade but the industry is now dealing with tougher times.",
         "body": ""
     },
     {
@@ -1694,9 +2829,7 @@
         "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
         "published_at": "2026-12-17T00:01:01+00:00",
         "publisher": "CNBC",
-        "topics": [
-            "world"
-        ],
+        "topics": [],
         "countries": [],
         "languages": [
             "en"
@@ -1706,74 +2839,11 @@
         "body": ""
     },
     {
-        "uuid": "46426201-141d-590c-873f-8d725eebfd0b",
-        "title": "Iran war live: Oil prices extend gains on Hormuz tanker attacks",
-        "published_at": "2026-12-17T00:00:00+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/liveblog/2026/12/17/iran-war-live-houthi-attack-on-saudi-power-plant-causes-limited-outage?traffic_source=rss",
-        "incipit": "Oil prices continue to rise on Thursday after fresh tanker attacks in the Strait of Hormuz heighten supply fears.",
-        "body": ""
-    },
-    {
-        "uuid": "36b66112-4efe-539f-b597-6b7372162ea4",
-        "title": "Philippine Senate set to issue verdict in Sara Duterte’s impeachment trial",
-        "published_at": "2026-12-16T23:58:38+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/16/philippine-senate-set-to-vote-on-impeaching-vice-president-sara-duterte?traffic_source=rss",
-        "incipit": "The vice president is accused of amassing unexplained wealth, and a conviction could end her presidential ambitions.",
-        "body": ""
-    },
-    {
-        "uuid": "59b0f6c3-b175-5aea-8321-08de971c8414",
-        "title": "Oil tanker sunk, four crew missing after attack off Djibouti",
-        "published_at": "2026-12-16T23:57:32+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss",
-        "incipit": "UK maritime agency reports 'multiple casualties' but does not say who was behind the attack in the key waterway.",
-        "body": ""
-    },
-    {
-        "uuid": "9b066e5e-1954-5ac6-a116-1be60b06f9e8",
-        "title": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
-        "published_at": "2026-12-16T23:56:54+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Teenager Trey Nyoni's breakout season continues as he scores a special individual goal to put Liverpool into the EFL Cup semi-finals.",
-        "body": ""
-    },
-    {
         "uuid": "02ebdf94-c80c-589d-858d-55b7e0dbebf1",
         "title": "Pirro slams JPMorgan Chase, Capital One for debanking Trump but says no laws were broken",
         "published_at": "2026-12-16T23:48:39+00:00",
         "publisher": "CNBC",
         "topics": [
-            "world",
             "business"
         ],
         "countries": [],
@@ -1798,36 +2868,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/us-export-more-chips-china.html",
         "incipit": "Trump and Xi agreed to cooperate on chips, without specifying which products or whether U.S. export rules would change, according to Xinhua.",
-        "body": ""
-    },
-    {
-        "uuid": "72a5df47-76d5-5a79-b95e-664bc8b7bce0",
-        "title": "TSMC confirms new $22.6 billion factory in Texas",
-        "published_at": "2026-12-16T23:30:27+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/tsmc-confirms-new-226-billion-factory-in-texas-6721661",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "ec0a3df6-a6c4-5472-bb77-a3505430f8cd",
-        "title": "Solid start for Humphries as flu-hit Barney beats Hayter",
-        "published_at": "2026-12-16T23:22:16+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/darts/articles/cw23jdx5r7npo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Luke Humphries starts his bid for a second world title with a comfortable first-round victory, while Raymond van Barneveld beats Gemma Hayter and Josh Rock a suffers shock exit.",
         "body": ""
     },
     {
@@ -1876,22 +2916,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/nvidia-chips-stolen-tractor-trailers.html",
         "incipit": "Nvidia is already facing questions from Congress about the distribution and sales of its AI chips in the wake of the Jensen Huang scandal.",
-        "body": ""
-    },
-    {
-        "uuid": "dea18acf-7d30-5a5f-adcc-119840bcc188",
-        "title": "Japan, Australia drive Asia PE revival with surge in take-private deals",
-        "published_at": "2026-12-16T23:04:05+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/japan-australia-drive-asia-pe-revival-surge-in-take-private-deals-6721621",
-        "incipit": "",
         "body": ""
     },
     {
@@ -1949,22 +2973,6 @@
         "body": ""
     },
     {
-        "uuid": "0d6188a5-4386-591e-b79c-fcaf7455dca8",
-        "title": "Burnham to unveil 10-year plan to 'put power back into people's hands'",
-        "published_at": "2026-12-16T22:31:12+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The prime minister says the blueprint would be \"the biggest change to running Britain in our lifetimes\".",
-        "body": ""
-    },
-    {
         "uuid": "10bb7891-c2c5-5434-a308-06f3faef20c6",
         "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
         "published_at": "2026-12-16T22:30:49+00:00",
@@ -1984,22 +2992,6 @@
         "body": ""
     },
     {
-        "uuid": "3bbe0c03-ecf1-5472-9a2f-2da07a6315bd",
-        "title": "Latvian security guard jailed for spying for Russia",
-        "published_at": "2026-12-16T22:15:30+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cmg46747990qo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Igors Andrejevs is jailed for eight years for gathering information on Ukraine supporters and border defences.",
-        "body": ""
-    },
-    {
         "uuid": "973d234a-af68-5bf9-8c94-385ba3741388",
         "title": "Charles Schwab's Thinkorswim trading platform experiencing outage",
         "published_at": "2026-12-16T22:11:21+00:00",
@@ -2014,35 +3006,17 @@
         "body": ""
     },
     {
-        "uuid": "3fff23c0-11e4-5a77-acee-d9f66ed86055",
-        "title": "Trading Day: Stocks bounce back, dollar surges",
-        "published_at": "2026-12-16T22:04:49+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
+        "uuid": "15544900-6e28-5274-8dc2-ee6e00076ef3",
+        "title": "Jim Cramer calls Starbucks a buy as shares slide but business momentum builds",
+        "published_at": "2026-12-16T22:08:35+00:00",
+        "publisher": "CNBC",
+        "topics": [],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/trading-day-stocks-bounce-back-dollar-surges-6721571",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "9bd66a6c-0510-548f-a294-ab7359b4910d",
-        "title": "Disney's ABC extends Jimmy Kimmel's late-night run through May 2028",
-        "published_at": "2026-12-16T22:03:21+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/disneys-abc-extends-jimmy-kimmels-late-night-run-through-may-2028-6721561",
-        "incipit": "",
+        "original_url": "https://www.cnbc.com/investingclub/2026/12/16/cramer-starbucks-is-a-buy-as-shares-slide-and-business-momentum-builds.html",
+        "incipit": "The pullback comes as Starbucks CEO Brian Niccol is increasingly confident about the company's trajectory after more than two years at the helm",
         "body": ""
     },
     {
@@ -2066,22 +3040,6 @@
         "body": ""
     },
     {
-        "uuid": "790609f6-00cb-5890-8527-20523b4583f7",
-        "title": "India-Pakistan films and TV dramas find fans across borders, but restrictions limit businesses opportunities",
-        "published_at": "2026-12-16T22:00:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/india-pakistan-films-and-tv-dramas-find-fans-across-borders-restrictions-limit-businesses-opportunities-6720281",
-        "incipit": "Shared cultural and linguistic ties make India and Pakistan natural markets for each other’s dramas and movies. Experts tell CNA that while cross-border content deals make commercial sense, restrictions are limiting business opportunities and prompting companies to seek growth in other markets.",
-        "body": ""
-    },
-    {
         "uuid": "5c189881-4cbf-5d98-8143-9a32b0569e6e",
         "title": "Commentary: ASEAN fanfare over, Philippines’ Marcos Jr needs to deliver economic gains at home",
         "published_at": "2026-12-16T22:00:00+00:00",
@@ -2096,6 +3054,22 @@
         ],
         "original_url": "https://www.channelnewsasia.com/commentary/philippines-marcos-jr-asean-investment-fdi-6719991",
         "incipit": "The Philippines has secured regional agreements against a backdrop of weak economic growth. Turning them into real gains requires reliable public services and sustained follow-through, says this academic.",
+        "body": ""
+    },
+    {
+        "uuid": "790609f6-00cb-5890-8527-20523b4583f7",
+        "title": "India-Pakistan films and TV dramas find fans across borders, but restrictions limit businesses opportunities",
+        "published_at": "2026-12-16T22:00:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "asia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/asia/india-pakistan-films-and-tv-dramas-find-fans-across-borders-restrictions-limit-businesses-opportunities-6720281",
+        "incipit": "Shared cultural and linguistic ties make India and Pakistan natural markets for each other’s dramas and movies. Experts tell CNA that while cross-border content deals make commercial sense, restrictions are limiting business opportunities and prompting companies to seek growth in other markets.",
         "body": ""
     },
     {
@@ -2130,38 +3104,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
         "incipit": "Samsung ups Texas spend to $133 billion for three new U.S. chip plants as Texas fab race heats up.",
-        "body": ""
-    },
-    {
-        "uuid": "6753260b-4438-57f4-b557-328e111aafe0",
-        "title": "Meta bringing AI token budgets in January to rein in costs, the Information reports",
-        "published_at": "2026-12-16T21:54:53+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/meta-bringing-ai-token-budgets-in-january-rein-in-costs-information-reports-6721556",
-        "incipit": "",
-        "body": ""
-    },
-    {
-        "uuid": "a9cd2d52-f2cd-54bb-8e0d-0965a0cd7faf",
-        "title": "Brazil's Senate approves bill expanding watchdog powers to oversee Big Tech",
-        "published_at": "2026-12-16T21:51:31+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/brazils-senate-approves-bill-expanding-watchdog-powers-oversee-big-tech-6721551",
-        "incipit": "",
         "body": ""
     },
     {
@@ -2267,34 +3209,6 @@
         "body": ""
     },
     {
-        "uuid": "993572ae-8e67-5213-b11c-75f2b2e63794",
-        "title": "Howard Lutnick will testify Thursday. He's already started answering questions",
-        "published_at": "2026-12-16T21:15:47+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/howard-lutnick-testimony-senate-nvidia-chips.html",
-        "incipit": "Howard Lutnick's social media posts preview what he will say in his testimony before the Senate banking committee on Thursday at 9 a.m. ET.",
-        "body": ""
-    },
-    {
-        "uuid": "862ccd0c-8f09-5eb4-b2d8-56ecbbeb2246",
-        "title": "Disney’s ABC renews ‘Jimmy Kimmel Live!’ for one year",
-        "published_at": "2026-12-16T21:00:15+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/abc-jimmy-kimmel-contract-renewal.html",
-        "incipit": "\"Jimmy Kimmel Live!\" has been at the center of heightened political scrutiny.",
-        "body": ""
-    },
-    {
         "uuid": "9caa25bd-56e5-5685-bd5b-7f65dd3934e4",
         "title": "Five die in Kenya after eating anthrax-infected hippo meat",
         "published_at": "2026-12-16T20:59:19+00:00",
@@ -2308,20 +3222,6 @@
         ],
         "original_url": "https://www.channelnewsasia.com/world/hippo-meat-infection-anthrax-kenya-five-died-6721441",
         "incipit": "At least five people have died and 23 have been hospitalised in Kenya, with over 1,400 people potentially exposed to anthrax.",
-        "body": ""
-    },
-    {
-        "uuid": "f919ae46-938a-5484-8956-dda823d69e59",
-        "title": "Options Action: A massive trade just happened in Anthropic",
-        "published_at": "2026-12-16T20:56:25+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/a-massive-trade-just-happened-in-anthropic-watch-options-action-live.html",
-        "incipit": "One of the biggest options trade of the day involved a bullish roll on Anthropic",
         "body": ""
     },
     {
@@ -2454,7 +3354,7 @@
             "en"
         ],
         "original_url": "https://www.dw.com/en/ukraine-wants-to-boost-mobilization-despite-war-fatigue/a-80245135?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "So far, many Ukrainians with jobs were able to able to obtain military deferments but the government is now tightening the criteria. Tens of thousands of men are likely to be affected.",
+        "incipit": "So far, many employed Ukrainians have been able to obtain military deferments, but the government is now tightening the criteria. Tens of thousands of men are likely to be affected.",
         "body": ""
     },
     {
@@ -2472,22 +3372,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/trump-crypto-world-liberty-financial-losses.html",
         "incipit": "As President Donald Trump champions crypto, his family's World Liberty Financial faces growing pressure from lower token prices and reduced stablecoin reserves.",
-        "body": ""
-    },
-    {
-        "uuid": "0fa1b4ce-9741-51fb-b95c-16aaf3446a6b",
-        "title": "Principal CEO: Signs ‘AI was involved’ in cyberattack",
-        "published_at": "2026-12-16T20:33:01+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html",
-        "incipit": "Principal Financial Group CEO Deanna Strable, in an exclusive interview with CNBC, said an AI cyberattack led to 401(k) provider's roughly 12-day outage.",
         "body": ""
     },
     {
@@ -2605,28 +3489,11 @@
         "body": ""
     },
     {
-        "uuid": "e2f565d6-187f-5229-9e34-f13ddcb3a70a",
-        "title": "US immigration agent charged in Alex Pretti's death continues to avoid arrest",
-        "published_at": "2026-12-16T19:26:16+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c8wy599yl94no?at_campaign=rss&at_medium=RSS",
-        "incipit": "A nationwide arrest warrant has been issued for Jesus Ochoa, who has been charged with murder over the killing of the US citizen.",
-        "body": ""
-    },
-    {
         "uuid": "b117f16e-7545-51c2-9375-0915c0c4bf35",
         "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
         "published_at": "2026-12-16T19:15:44+00:00",
         "publisher": "CNBC",
         "topics": [
-            "world",
             "technology"
         ],
         "countries": [],
@@ -2657,22 +3524,6 @@
         ],
         "original_url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b",
         "incipit": "Cyera, which sells a software platform designed to help companies monitor and approve agent behavior, is now valued at $20 billion.",
-        "body": ""
-    },
-    {
-        "uuid": "8065e67c-589a-5728-8978-c8fb5469afc1",
-        "title": "Wall Street under pressure as 2026 gains slip away",
-        "published_at": "2026-12-16T19:06:37+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/briefing-room-stock-markets-sell-off.html",
-        "incipit": "Wall Street is under pressure as the major averages are on the verge of losing their gains for the year.",
         "body": ""
     },
     {
@@ -2713,7 +3564,6 @@
         "published_at": "2026-12-16T18:35:10+00:00",
         "publisher": "CNBC",
         "topics": [
-            "world",
             "business"
         ],
         "countries": [],
@@ -2722,54 +3572,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html",
         "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
-        "body": ""
-    },
-    {
-        "uuid": "02abcf87-cc7b-53b6-87db-098c59b42554",
-        "title": "US Supreme Court throws out ruling against Alabama Republicans in voting map fight",
-        "published_at": "2026-12-16T18:31:08+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/us-supreme-court-alabama-republicans-congressional-map-6721156",
-        "incipit": "The decision makes it harder for minority voters to challenge electoral maps they believe discriminate against them.",
-        "body": ""
-    },
-    {
-        "uuid": "96f3d15f-b120-5703-8ab3-4983ca080ea6",
-        "title": "The 'Santa Claus' rally looks in doubt. Here's how to hedge",
-        "published_at": "2026-12-16T18:19:10+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/santa-claus-rally-qqq-put-spread-hedge.html",
-        "incipit": "Mike Khouw shows how a January put spread on QQQ could cushion a further tech sell-off, with protection capped below the lower strike.",
-        "body": ""
-    },
-    {
-        "uuid": "81393195-ebd0-57a5-9c4c-950ddddf5640",
-        "title": "US prosecutors re-file child sex abuse charges against actor Timothy Busfield",
-        "published_at": "2026-12-16T18:10:29+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cr1ewx1n0ejvo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The star faces accusations from child actors he worked with on TV series The Cleaning Lady. He denies any wrongdoing.",
         "body": ""
     },
     {
@@ -2791,28 +3593,11 @@
         "body": ""
     },
     {
-        "uuid": "e990489d-eeb6-5274-8e28-69d1e80d038f",
-        "title": "India and the EU sign 'mother of all deals' as they build trade partnerships away from the US",
-        "published_at": "2026-12-16T17:58:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/india-eu-trade-sign-mother-all-deals-6721151",
-        "incipit": "The pact will see free trade in almost all goods between India and the EU’s 27 member states, and will reduce high import tariffs on European wine and cars.",
-        "body": ""
-    },
-    {
         "uuid": "5c94df2a-6f1d-5355-a9f5-9c8c72be2f76",
         "title": "United Airlines taps former American exec Raja to run lucrative loyalty program",
         "published_at": "2026-12-16T17:57:28+00:00",
         "publisher": "CNBC",
         "topics": [
-            "world",
             "business"
         ],
         "countries": [],
@@ -2821,38 +3606,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/united-airlines-vasu-raja-mileageplus.html",
         "incipit": "United Airlines is appointing Vasu Raja, who was ousted from American in 2024, to run its loyalty program.",
-        "body": ""
-    },
-    {
-        "uuid": "dcd46b3f-2cf0-503b-a0fe-71a251914ad2",
-        "title": "Florida couple charged after pet raccoon kills baby at nursery",
-        "published_at": "2026-12-16T17:46:06+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cxlyl4ey63lqo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Police allege the raccoon, which will be euthanised, was left \"free to roam\" at the home-operated nursery.",
-        "body": ""
-    },
-    {
-        "uuid": "3217337e-db8b-5161-adc5-7c95bbd2ed55",
-        "title": "Cuba says it is releasing more than 700 prisoners ahead of Christmas",
-        "published_at": "2026-12-16T17:45:34+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cqvg200n0877o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Only a handful are reported by opposition media to have so far been released, including some political prisoners.",
         "body": ""
     },
     {
@@ -2904,34 +3657,6 @@
         ],
         "original_url": "https://www.dw.com/en/france-le-pen-s-rn-rejects-calls-to-skip-holocaust-survivor-memorial/a-80241467?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "The far-right National Rally party says members will attend a memorial for Holocaust survivor Ginette Kolinka despite requests to stay away, as Marine Le Pen struggles to distance the RN from its unsavory past.",
-        "body": ""
-    },
-    {
-        "uuid": "c9560eb9-fe8c-5345-92ad-42a339769e28",
-        "title": "After slow revolution, England run the Bullring",
-        "published_at": "2026-12-16T17:30:54+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/cricket/articles/c9m2j6j0mnzgo?at_campaign=rss&at_medium=RSS",
-        "incipit": "A year in the making, England's new era could not face a tougher start than reigning world champions South Africa at the intimidating Wanderers, writes Stephan Shemilt.",
-        "body": ""
-    },
-    {
-        "uuid": "5f11e50c-8906-5bd7-bc9c-2d9b011e0bd4",
-        "title": "How much money will the BBC get from the new licence fee?",
-        "published_at": "2026-12-16T17:30:17+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/cv62pypr4wryo?at_campaign=rss&at_medium=RSS",
-        "incipit": "BBC Verify looks at how the government's proposed new system to fund the BBC, will impact the BBC’s income.",
         "body": ""
     },
     {
@@ -3049,38 +3774,6 @@
         "body": ""
     },
     {
-        "uuid": "ac2a0dde-4b6b-57ea-a454-a41692e96871",
-        "title": "Several UN peacekeepers from Nepal killed in Israeli strike in Syria",
-        "published_at": "2026-12-16T16:30:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/several-un-peacekeepers-from-nepal-killed-in-israeli-strike-in-syria/a-80243384?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "Israel's military confirmed that an artillery shell hit a UN facility in southern Syria, expressing regret over the \"unintended hit\" that it says killed four people. Syria has called the strike a \"blatant attack.\"",
-        "body": ""
-    },
-    {
-        "uuid": "8a81407d-700f-590f-a73b-ff928c1f3c5d",
-        "title": "European Union and India sign 'landmark' trade deal",
-        "published_at": "2026-12-16T16:12:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/european-union-and-india-sign-landmark-trade-deal/live-80235556?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "The agreement signed between India and the EU will regulate free trade among approximately 2 billion people, accounting for about 25% of the global GDP.",
-        "body": ""
-    },
-    {
         "uuid": "81aff8f2-e64c-56b1-882b-53768cb51998",
         "title": "Galaxy discovery casts light on how stars form",
         "published_at": "2026-12-16T16:10:04+00:00",
@@ -3119,36 +3812,6 @@
         "body": ""
     },
     {
-        "uuid": "6fd11f4f-865a-5959-a93d-65fd7054b91c",
-        "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
-        "published_at": "2026-12-16T16:02:12+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Gadi Eisenkot says demonstrators in Jerusalem crossed a \"red line\" by attacking passers-by and motorists.",
-        "body": ""
-    },
-    {
-        "uuid": "8144c75f-6585-5ed8-aaf8-478b1b10e2a5",
-        "title": "Messy politics of funding the BBC far from over",
-        "published_at": "2026-12-16T16:01:41+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The prime minister announced a new £150 funding plan for the BBC that is £30 less than the current licence fee.",
-        "body": ""
-    },
-    {
         "uuid": "b1babeac-2109-5941-81a0-9881543d694e",
         "title": "How much will the new BBC licence fee cost and who will pay?",
         "published_at": "2026-12-16T15:56:17+00:00",
@@ -3183,22 +3846,6 @@
         "body": ""
     },
     {
-        "uuid": "78e31074-f585-5e7f-ae42-c289245daf42",
-        "title": "Ex-Goldman Sachs banker jailed for 10 years in US for bribing Ghanaian officials",
-        "published_at": "2026-12-16T15:46:04+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c9rkgy38xz4ko?at_campaign=rss&at_medium=RSS",
-        "incipit": "The US court did not name the officials involved and no-one in Ghana has been charged over the matter.",
-        "body": ""
-    },
-    {
         "uuid": "cbb04866-9ccb-5be9-b886-d2ec2fdadbb8",
         "title": "Amazon’s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
         "published_at": "2026-12-16T15:43:42+00:00",
@@ -3216,48 +3863,6 @@
         ],
         "original_url": "https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer",
         "incipit": "The $499.99 smart display combines shared calendars and tasks with conversational AI, smart home controls, and streaming entertainment.",
-        "body": ""
-    },
-    {
-        "uuid": "7d7ca2ca-0b6c-52c7-8cc3-d29dbce70096",
-        "title": "Banksy reveals he's behind smiley yellow balloon artwork in Wales",
-        "published_at": "2026-12-16T15:33:19+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The artwork, which Banksy has named \"the office party\", has appeared in Skinner Street in Newport.",
-        "body": ""
-    },
-    {
-        "uuid": "384c8c3b-5538-5e89-8c47-9c5d0f3b9595",
-        "title": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
-        "published_at": "2026-12-16T15:27:07+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html",
-        "incipit": "Homebuilder sentiment in December dropped to a 15-year low, as builders struggle with higher interest rates, economic uncertainty and higher costs.",
-        "body": ""
-    },
-    {
-        "uuid": "4f47cc67-65e6-5cdf-983e-a22943fc32d1",
-        "title": "Katie Razzall: The new £150 fee for the BBC will be a tough sell",
-        "published_at": "2026-12-16T15:19:45+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cjx2r3127yr2o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Why the government and the BBC have a mountain to climb to sell the overhauled TV licence fee to the public.",
         "body": ""
     },
     {
@@ -3290,70 +3895,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/dems-bill-would-pause-spacex-federal-funds-until-starlink-probes-done.html",
         "incipit": "Democrats are introducing a House bill that would freeze new government funding and launch licenses for SpaceX until an investigation is completed on Starlink.",
-        "body": ""
-    },
-    {
-        "uuid": "a4bec76d-a2dd-5539-b73e-29fcd7ba829b",
-        "title": "Iran: How war and poverty are militarizing classrooms",
-        "published_at": "2026-12-16T14:31:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/iran-how-war-and-poverty-are-militarizing-classrooms/a-80239713?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "As Iranian state TV airs weapons tutorials and firearms booths appear at pro-government rallies, parents and teachers warn that authorities are using schools and poverty to draw minors into paramilitary networks.",
-        "body": ""
-    },
-    {
-        "uuid": "9c814031-c340-539a-937d-ed40cf0f6daa",
-        "title": "India-US trade deal: What's at stake for the Indian economy?",
-        "published_at": "2026-12-16T14:27:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/india-us-trade-deal-what-s-at-stake-for-the-indian-economy/a-80240648?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "India and the US have struck an interim trade deal after months of tariff tensions. Both countries say the agreement will benefit their economies, but some remain wary of its potential impact.",
-        "body": ""
-    },
-    {
-        "uuid": "ab940b38-a4f9-58f4-8700-4ad0a146af8b",
-        "title": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
-        "published_at": "2026-12-16T14:22:58+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Over 2,000 prisoners-of-war were swapped between Tuesday and Wednesday in Belarus - the largest exchange of its kind since the start of Russia's war.",
-        "body": ""
-    },
-    {
-        "uuid": "2b6b244e-45fe-55ab-a04f-0e00ab754079",
-        "title": "France's National Rally criticised over plan to attend tribute to Auschwitz survivor",
-        "published_at": "2026-12-16T14:21:56+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cmpqrg33388yo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Marine Le Pen said a national tribute was for the whole country after Ginette Kolinka's family urged the National Rally not to take part.",
         "body": ""
     },
     {
@@ -3453,38 +3994,6 @@
         "body": ""
     },
     {
-        "uuid": "0cd2366b-d038-506b-a63f-55cbbe497e7a",
-        "title": "Former Ohio missionary jailed for 33 years for child sexual abuse in Haiti",
-        "published_at": "2026-12-16T13:27:46+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cj62pyx0zvlro?at_campaign=rss&at_medium=RSS",
-        "incipit": "Jeriah West, 45, told police he had molested more than 30 boys in Haiti over the course of 15 years.",
-        "body": ""
-    },
-    {
-        "uuid": "c1c77bf6-3ccb-5816-b07b-c29d0b43c299",
-        "title": "'It's the year of the squishy' – the traders hoping for a boost before Christmas",
-        "published_at": "2026-12-16T12:59:23+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Rising household bills have put more pressure on the cost of living, so are shoppers in Northern Ireland spending less?",
-        "body": ""
-    },
-    {
         "uuid": "7b392ddb-65f2-5dfb-8e13-557ac08ce115",
         "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
         "published_at": "2026-12-16T12:55:28+00:00",
@@ -3550,23 +4059,6 @@
         "body": ""
     },
     {
-        "uuid": "a5a3670f-14a4-59bd-97cd-7e9fcb9b9100",
-        "title": "Meta removes over 245,000 scam-linked accounts; Singapore police help disrupt over 21,700",
-        "published_at": "2026-12-16T12:22:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world",
-            "singapore ,world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/meta-remove-accounts-spf-intelligence-scam-6717226",
-        "incipit": "The Singapore police shared information with Meta as part of a wider international operation this month targeting scam networks mainly operating from Myanmar and the infrastructure they rely on.",
-        "body": ""
-    },
-    {
         "uuid": "8ca761ba-783f-5836-83cc-3017a713a3db",
         "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
         "published_at": "2026-12-16T12:01:59+00:00",
@@ -3580,86 +4072,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_campaign=rss&at_medium=RSS",
         "incipit": "The parent company of the High Street retailers said an unauthorised third party accessed its systems.",
-        "body": ""
-    },
-    {
-        "uuid": "ee37053a-5919-5b01-8e4d-9c06360dfeb2",
-        "title": "'Agonising wait' for families of miners trapped in India's West Bengal",
-        "published_at": "2026-12-16T11:44:47+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/ck7v2pg5jyq3o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The BBC's South Asia correspondent Azadeh Moshiri reports from the scene as rescuers try to reach the remaining trapped miners.",
-        "body": ""
-    },
-    {
-        "uuid": "a3dd11b9-6589-5286-bfa3-4e60138c9288",
-        "title": "Ukraine: US hails record prisoner swap as Russia's strikes continue",
-        "published_at": "2026-12-16T11:26:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/ukraine-us-hails-record-prisoner-swap-as-russia-s-strikes-continue/live-80238867?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "US envoys visiting Belarus hailed a record Russia-Ukraine prisoner swap as a breakthrough. Meanwhile, deadly missile strikes underscored how far the two sides remain from peace.",
-        "body": ""
-    },
-    {
-        "uuid": "39272f2d-a410-5ff3-94dc-6b42bbc14df7",
-        "title": "Kenya: Anthrax-infected hippo meat kills 5, infects dozens",
-        "published_at": "2026-12-16T11:11:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/kenya-anthrax-infected-hippo-meat-kills-5-infects-dozens/a-80238714?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "At least five people have been killed and 23 hospitalized after eating contaminated meat from the carcass of a hippo found dead on a river bank. Officials in Kenya say the animal was infected with anthrax bacteria.",
-        "body": ""
-    },
-    {
-        "uuid": "3e7f6467-87f4-5c43-9c0f-a80460e423dc",
-        "title": "Israeli PM Eisenkot vows crackdown as 'racist' anti-government protests turn violent",
-        "published_at": "2026-12-16T11:02:22+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/israel-gadi-eisenkot-crackdown-anti-government-protests-6720241",
-        "incipit": "Four protesters had been arrested, three of them on suspicion of attacking officers and one on suspicion of attacking a civilian motorist, according to the police.",
-        "body": ""
-    },
-    {
-        "uuid": "0cbbddba-6009-5756-808b-229259f5f639",
-        "title": "Russian strikes on Kyiv kill seven as prisoner exchange proceeds",
-        "published_at": "2026-12-16T10:57:06+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/russian-strikes-kyiv-kill-seven-prisoner-exchange-proceeds-6720291",
-        "incipit": "The strikes injured 20 others in Kyiv, with more deaths reported in Dnipro, Zaporizhzhia and Kirovohrad as Ukraine and Russia proceed with a prisoner exchange.",
         "body": ""
     },
     {
@@ -3680,22 +4092,6 @@
         "body": ""
     },
     {
-        "uuid": "5baf776a-b29e-5db9-abb5-0e48cf0024fb",
-        "title": "Two air traffic controllers fired after deadly runway crash in New York airport",
-        "published_at": "2026-12-16T10:27:47+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/two-air-traffic-controllers-fired-after-deadly-runway-crash-in-new-york-airport-6720231",
-        "incipit": "LaGuardia Airport fired two air traffic controllers after reviews found they left before their shifts ended ahead of the March crash, which remains under investigation.",
-        "body": ""
-    },
-    {
         "uuid": "678f9103-a05d-5c93-86bb-0cef90bbcaef",
         "title": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
         "published_at": "2026-12-16T10:21:11+00:00",
@@ -3709,54 +4105,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
         "incipit": "The G20’s Doral Declaration prioritizes growth and energy security, uses Trump’s term for AI and omits climate change and the war in Ukraine.",
-        "body": ""
-    },
-    {
-        "uuid": "4598f21d-cf87-591f-be8a-d29342b3b822",
-        "title": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead",
-        "published_at": "2026-12-16T10:12:03+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
-        "incipit": "Wall Street is limping toward the end of 2026 as inflation, interest rate and AI worries weigh on stocks.",
-        "body": ""
-    },
-    {
-        "uuid": "8cf61b79-1fa7-558b-994e-80e8e0899e8b",
-        "title": "Pakistan: 10 dead in Balochistan militant attack, army says",
-        "published_at": "2026-12-16T09:54:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/pakistan-10-dead-in-balochistan-militant-attack-army-says/a-80237540?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "Pakistan has accused arch-rival India of orchestrating the attack, calling the militants in Balochistan province \"Indian-sponsored terrorists.\"",
-        "body": ""
-    },
-    {
-        "uuid": "fd838735-28b3-5023-901d-78a76ba1a5c1",
-        "title": "Israel's Eisenkot vows crackdown after attacks on Arab motorists",
-        "published_at": "2026-12-16T09:44:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/israel-s-eisenkot-vows-crackdown-after-attacks-on-arab-motorists/a-80236407?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "A bus driver needed medical care after being attacked during a protest in Jerusalem. The violence has put an early test of public safety before Israel's new government, which took office with Arab lawmakers' support.",
         "body": ""
     },
     {
@@ -3789,22 +4137,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS",
         "incipit": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said.",
-        "body": ""
-    },
-    {
-        "uuid": "5e8a81b7-deb6-591b-bfb6-0858b4265f1b",
-        "title": "Thyssenkrupp imports Amazon tin to Germany amid mining pollution probe",
-        "published_at": "2026-12-16T08:44:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "top stories"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/thyssenkrupp-imports-amazon-tin-to-germany-amid-mining-pollution-probe/a-80231242?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "Indigenous communities in Brazil's Amazon fear their lands are being polluted by a nearby tin mine. DW found Thyssenkrupp continued importing tin from its operator even as authorities investigated suspected pollution.",
         "body": ""
     },
     {
@@ -3938,71 +4270,6 @@
         "body": ""
     },
     {
-        "uuid": "78f1097e-6cf6-5358-8622-95a10c9d6a6a",
-        "title": "Unrest challenges Lebanese government's pledge to disarm Hezbollah",
-        "published_at": "2026-12-16T06:09:13+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c3rrgyz9gj4qo?at_campaign=rss&at_medium=RSS",
-        "incipit": "At the heart of the standoff is an issue that has long divided the country: Hezbollah's arsenal, and the question of who has the right to keep weapons.",
-        "body": ""
-    },
-    {
-        "uuid": "8e5f8bcd-2a25-5876-afc4-d5c81bcf84b3",
-        "title": "Philippine VP Duterte believes she has proved her innocence ahead of impeachment verdict, spokesperson says",
-        "published_at": "2026-12-16T05:50:49+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/sara-duterte-philippine-vice-president-impeachment-6719711",
-        "incipit": "A conviction could lead to her dismissal and disqualify her from holding public office in the future, potentially ending her presidential ambitions.",
-        "body": ""
-    },
-    {
-        "uuid": "6346efb4-6272-51d6-aa27-a97453583423",
-        "title": "Five dead after eating anthrax-infected hippo meat in Kenya",
-        "published_at": "2026-12-16T05:41:11+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6205rz9np0ro?at_campaign=rss&at_medium=RSS",
-        "incipit": "Authorities are urging people to avoid slaughtering livestock at home and have announced quarantine measures.",
-        "body": ""
-    },
-    {
-        "uuid": "bb4cf8bc-fc45-5f92-a511-f4f3938c3c89",
-        "title": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp",
-        "published_at": "2026-12-16T05:39:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia",
-            "asia ,business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/meta-launches-muse-ai-agent-india-6719701",
-        "incipit": "The AI agent, which can shop, book travel and send emails on users' behalf, is entering Meta's biggest WhatsApp market with more than 500 million users.",
-        "body": ""
-    },
-    {
         "uuid": "e0bc9e8f-626d-5852-a4bd-cbd6a2e646fd",
         "title": "Avengers Doomsday: Reviews pan Marvel's hyped reunion",
         "published_at": "2026-12-16T04:54:22+00:00",
@@ -4016,72 +4283,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_campaign=rss&at_medium=RSS",
         "incipit": "Critics have questioned if Marvel's multiverse crossover blockbuster is the worst ever film from the franchise.",
-        "body": ""
-    },
-    {
-        "uuid": "3e970111-a0c5-542d-bd1b-3fd7b461f135",
-        "title": "India coal mine blast death toll rises to 18, worst possible in two decades",
-        "published_at": "2026-12-16T04:34:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/india-coal-mine-blast-death-toll-rises-west-bengal-6719541",
-        "incipit": "Rescuers and officials said that the chances of finding survivors are bleak, especially as toxic gas levels in several sections of the mine have exceeded permissible limits and hampered recovery efforts.",
-        "body": ""
-    },
-    {
-        "uuid": "cc70b9d2-d36c-54e3-9a5b-c450dbb51429",
-        "title": "China, US agree to cooperate on chips in Xi-Trump talks",
-        "published_at": "2026-12-16T04:33:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia",
-            "east asia ,asia ,world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/east-asia/china-us-trump-xi-talks-ai-chip-cooperation-6719536",
-        "incipit": "China and the US should \"remain committed to their constructive relationship of strategic stability\", President Xi Jinping was quoted by Xinhua as saying.",
-        "body": ""
-    },
-    {
-        "uuid": "a5f4d754-bf4c-59e3-b3f1-d62a588cbde0",
-        "title": "India's top court asks for Air India crash report to be submitted privately",
-        "published_at": "2026-12-16T03:32:43+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia",
-            "asia ,business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/indias-top-court-asks-air-india-crash-report-submitted-privately-6719381",
-        "incipit": "Aviation safety experts have raised concerns over transparency and possible breaches of international aviation rules after India's Supreme Court requested a confidential review of the crash report.",
-        "body": ""
-    },
-    {
-        "uuid": "ef79b012-0ac3-5f46-90b5-5a4999040046",
-        "title": "Batam Centre ferry terminal to expand immigration facilities by June 2027",
-        "published_at": "2026-12-16T03:26:38+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/indonesia-batam-centre-international-ferry-terminal-expansion-travellers-6719176",
-        "incipit": "The terminal will have more automated immigration gates and bigger arrival and departure areas, with works slated for completion by June 2027.",
         "body": ""
     },
     {
@@ -4134,22 +4335,6 @@
         "body": ""
     },
     {
-        "uuid": "10c40322-61c6-58c5-a902-5beba6510ad4",
-        "title": "Ballet helps children in Nairobi's biggest slum leap towards their dreams",
-        "published_at": "2026-12-16T00:25:42+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cqvg25dxv73eo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Crime, teenage pregnancy and a lack of safe spaces for children are among the challenges facing families in Kibera slum.",
-        "body": ""
-    },
-    {
         "uuid": "b5f97c26-780e-5ffa-a1b1-f447aad42643",
         "title": "They built a $200m migrant bail empire - now they face disturbing allegations of abuse",
         "published_at": "2026-12-16T00:23:55+00:00",
@@ -4163,22 +4348,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/c84gnvkrqzkqo?at_campaign=rss&at_medium=RSS",
         "incipit": "Five young men have come forward with sexual assault allegations against the former owners of a major US immigration business.",
-        "body": ""
-    },
-    {
-        "uuid": "ab2036df-ac8a-5aa1-8a2f-cf2ec4e6ed26",
-        "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
-        "published_at": "2026-12-15T23:41:39+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
-        "incipit": "OpenAI CEO Sam Altman and President Greg Brockman will share their vision for safety standards and float a potential new federal agency focused on AI.",
         "body": ""
     },
     {
@@ -4211,22 +4380,6 @@
         ],
         "original_url": "https://www.dw.com/en/afd-control-of-eastern-state-tests-postwar-consensus-in-germany/a-80229498?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "Questions of identity, migration and democratic values have turned into major talking points as the rise of the Alternative for Germany party marks a sharp turn from the postwar consensus.",
-        "body": ""
-    },
-    {
-        "uuid": "546dddac-0987-5dc9-aedd-6b75c7e463a6",
-        "title": "Tesla gets EU approval for assisted driving system",
-        "published_at": "2026-12-15T21:10:18+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html",
-        "incipit": "Tesla said European Union countries had voted in favor of its assisted driving.",
         "body": ""
     },
     {
@@ -4422,22 +4575,6 @@
         "body": ""
     },
     {
-        "uuid": "b68850fc-360d-5c11-ac49-25cc15fa2a65",
-        "title": "Layoff and buyout packages are shrinking: How workers can negotiate better terms",
-        "published_at": "2026-12-15T15:52:18+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/15/how-to-negotiate-severance-package.html",
-        "incipit": "As companies increase use of buyouts and reduce severance, workers need to know what is realistic to negotiate, and what they probably can't in an exit.",
-        "body": ""
-    },
-    {
         "uuid": "604e7af4-4e8c-5df6-80e2-7c122bee2fb0",
         "title": "Pfizer issues soft 2027 forecast, expecting $5 billion hit from patent expirations",
         "published_at": "2026-12-15T15:45:20+00:00",
@@ -4470,38 +4607,6 @@
         "body": ""
     },
     {
-        "uuid": "28dc8c74-ed59-5534-a2bb-160fd2779929",
-        "title": "Meet the supermarket bargain hunters doing Christmas dinner for under £20",
-        "published_at": "2026-12-15T15:14:24+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cm174zrx7dweo?at_campaign=rss&at_medium=RSS",
-        "incipit": "As shoppers try to drive down the cost of a Christmas dinner, some are turning to discounted yellow sticker items.",
-        "body": ""
-    },
-    {
-        "uuid": "b7384ccd-3f52-51b4-b96d-690de8415053",
-        "title": "Trade tensions and the tech trade keep investors on the sidelines",
-        "published_at": "2026-12-15T14:38:01+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/15/trade-tensions-and-the-tech-trade-keep-investors-on-the-sidelines.html",
-        "incipit": "Day two of the G20 summit set to be dominated by U.S.-China relations.",
-        "body": ""
-    },
-    {
         "uuid": "a9e1ba8e-892e-57ab-95c4-c73277b9944b",
         "title": "Will tougher EU trade rules change Southeast Asia?",
         "published_at": "2026-12-15T14:35:00+00:00",
@@ -4515,22 +4620,6 @@
         ],
         "original_url": "https://www.dw.com/en/will-tougher-eu-trade-rules-change-southeast-asia/a-80229847?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "Brussels is strengthening the link between preferential trade access and human rights, but questions remain over its willingness to penalize governments that violate international standards.",
-        "body": ""
-    },
-    {
-        "uuid": "1565601d-e0d5-5140-a22a-fac356a84bfe",
-        "title": "Car finance compensation scheme axed - how does it affect you?",
-        "published_at": "2026-12-15T14:30:22+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c2l9vvj097lo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Millions could be entitled to compensation as a result of commission arrangements between lenders and dealers.",
         "body": ""
     },
     {
@@ -4566,23 +4655,6 @@
         "body": ""
     },
     {
-        "uuid": "d1662d94-fce0-5799-ad81-e8a7739894db",
-        "title": "Tesla's self-driving system approved for whole of EU",
-        "published_at": "2026-12-15T14:06:38+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business",
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Tesla says the approval is a \"positive step towards UK release\" of the technology, but campaigners have raised safety concerns.",
-        "body": ""
-    },
-    {
         "uuid": "ee983d05-1ce0-526f-84e4-a013e5cf73e5",
         "title": "Serbia deals with aftermath of Baric disaster in a power vacuum",
         "published_at": "2026-12-15T13:59:00+00:00",
@@ -4604,7 +4676,6 @@
         "published_at": "2026-12-15T13:46:54+00:00",
         "publisher": "BBC",
         "topics": [
-            "business",
             "environment"
         ],
         "countries": [],
@@ -4613,38 +4684,6 @@
         ],
         "original_url": "https://www.bbc.co.uk/news/articles/c5y4j3v7eydeo?at_campaign=rss&at_medium=RSS",
         "incipit": "Millions of people across England and Wales will receive lower bills following a report by industry regulator Ofwat.",
-        "body": ""
-    },
-    {
-        "uuid": "38e712a6-1041-55f3-84d6-a83c834fbf25",
-        "title": "UK electric vehicle sales target to be cut by government",
-        "published_at": "2026-12-15T13:31:51+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o?at_campaign=rss&at_medium=RSS",
-        "incipit": "New petrol or diesel cars are due to be phased out by 2030 and by 2035 all new cars must be zero emission.",
-        "body": ""
-    },
-    {
-        "uuid": "40726b8a-16b0-5e74-9b50-6981d0106b70",
-        "title": "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million",
-        "published_at": "2026-12-15T13:30:01+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html",
-        "incipit": "Irregular, a 3-year-old startup at the center of AI testing, sees a major market amid global safety push",
         "body": ""
     },
     {
@@ -4661,22 +4700,6 @@
         ],
         "original_url": "https://www.dw.com/en/india-eu-trade-deal-the-real-test-begins-for-indian-firms/a-80229748?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "Indian Prime Minister Narendra Modi is set to sign a historic trade deal with the 27-nation EU that could transform how India and Europe do business. But can Indian businesses seize the opportunity?",
-        "body": ""
-    },
-    {
-        "uuid": "8a66767c-d9f4-55dc-8c69-c5bd14f4a819",
-        "title": "Dangerous AI incident could be weeks away, warns PM",
-        "published_at": "2026-12-15T13:21:46+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
         "body": ""
     },
     {
@@ -4741,22 +4764,6 @@
         ],
         "original_url": "https://www.dw.com/en/greener-skies-how-the-aviation-industry-can-reduce-its-climate-impact/a-79876959?maca=en-rss-en-all-1573-xml-mrss",
         "incipit": "Flying comes with heavy climate costs. Yet airlines already have tools at their disposal to cut emissions and reduce climate damage, from smarter routing to cleaner fuels.",
-        "body": ""
-    },
-    {
-        "uuid": "7e41ed75-b5ed-58f5-b5fd-8f5ec54fcb92",
-        "title": "Karan Johar on ending 'Koffee', single parenting and AI",
-        "published_at": "2026-12-15T10:00:20+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/ckx27ze80x2zo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The BBC's Rajini Vaidyanathan sat down with the director-producer behind dozens of hit romance and drama films.",
         "body": ""
     },
     {
@@ -4885,6 +4892,20 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/14/trump-media-tae-technologies-nuclear-fusion-merger.html",
         "incipit": "Shareholders of President Trump's media company approved a merger with nuclear fusion developer TAE that has has yet to develop a commercially viable reactor.",
+        "body": ""
+    },
+    {
+        "uuid": "3a2331cd-7e42-5b0c-be45-c299f1487c88",
+        "title": "Flood Ready: Are We Prepared?",
+        "published_at": "2026-12-14T23:10:33+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/iplayer/episode/m0035y8g?at_audience_id=SS&at_bbc_team=BBC&at_brand=m0035y8g&at_campaign=Flood_Ready_Are_We_Prepared_news_rail&at_campaign_type=owned&at_creation=News&at_format=image&at_link_title=Flood_Ready_Are_We_Prepared_news_rail&at_medium=display_ad&at_mid=T9sTMMg6eG&at_nation=NET&at_objective=consumption&at_product=iplayer&at_ptr_name=bbc&at_ptr_type=media",
+        "incipit": "England's flood future: the communities adapting to increasingly extreme weather.",
         "body": ""
     },
     {
@@ -5029,54 +5050,6 @@
         ],
         "original_url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
         "incipit": "JPMorgan global M&A chief Charlie Bouckaert said AI infrastructure spending will likely hit \"maximum velocity\" in 2027 before plateauing as constraints set in.",
-        "body": ""
-    },
-    {
-        "uuid": "097690be-a998-5a0c-a373-3124e1ea30d6",
-        "title": "BP agrees to $3.6 billion deal to exit North Sea production after more than 60 years",
-        "published_at": "2026-12-14T12:13:32+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "energy"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/14/bp-oil-gas-deal-north-sea-production.html",
-        "incipit": "The deal comes ahead of BP’s Strategy Day, where investors will look for clues on how CEO Meg O’Neill plans to invest the company’s Iran war windfall.",
-        "body": ""
-    },
-    {
-        "uuid": "1dbcac85-4817-5a07-9a86-f4364e1bfa37",
-        "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
-        "published_at": "2026-12-14T11:07:32+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "energy"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
-        "incipit": "India's retail inflation is expected to remain above the central bank's threshold of 6% for three consecutive quarters, and could lead to two more rate hikes.",
-        "body": ""
-    },
-    {
-        "uuid": "a8f113ca-0f7a-5112-a763-ce3c5f879f6b",
-        "title": "Geminid meteor shower peaks in one of the most active displays of the year",
-        "published_at": "2026-12-14T08:12:34+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "environment"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The Geminids are set to peak soon, so what are your chances of catching a glimpse?",
         "body": ""
     }
 ]
