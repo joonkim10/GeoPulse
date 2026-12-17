@@ -202,6 +202,106 @@
         }
     },
     {
+        "uuid": "688ac539-f3cf-5161-af6a-7f13bf23bcd0",
+        "title": "Alpine skiing-Age-defying Paris storms to record-breaking Val Gardena victory",
+        "published_at": "2026-12-17T14:12:58+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/alpine-skiing-age-defying-paris-storms-record-breaking-val-gardena-victory-6723436",
+        "incipit": "",
+        "body": "",
+        "category": "environment",
+        "secondary_category": "sports",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.6973,
+        "peak": 0.0795,
+        "semantic_score": 0.4591,
+        "category_margin": 0.0167,
+        "classification_uncertain": true,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4424,
+        "semantic_margin": 0.0167,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.4004,
+            "politics": 0.3688,
+            "economy": 0.3854,
+            "technology": 0.4,
+            "disaster": 0.3988,
+            "environment": 0.4591,
+            "energy": 0.3799,
+            "society": 0.3658
+        },
+        "irrelevant_scores": {
+            "gaming": 0.329,
+            "sports": 0.4424,
+            "entertainment": 0.3422,
+            "lifestyle": 0.3579,
+            "minor_technology": 0.2945,
+            "local_news": 0.3337,
+            "offbeat": 0.3606,
+            "personal_stories": 0.3793,
+            "misc_noise": 0.3797,
+            "culture": 0.3948
+        }
+    },
+    {
+        "uuid": "73714a07-0eaa-56b9-b949-5a2e0bd29dcf",
+        "title": "SpaceX shares could reach Trump Accounts Tuesday, Musk says",
+        "published_at": "2026-12-17T14:25:44+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/trump-accounts-spacex-shares.html",
+        "incipit": "Trump Account holders are expected to receive SpaceX shares next week, CEO Elon Musk said in a post on X late Wednesday.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "misc_noise",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.6643,
+        "peak": 0.0963,
+        "semantic_score": 0.4778,
+        "category_margin": 0.0137,
+        "classification_uncertain": true,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4642,
+        "semantic_margin": 0.0137,
+        "status": "review",
+        "reason": "Uncertain relevance",
+        "category_scores": {
+            "conflict": 0.384,
+            "politics": 0.4143,
+            "economy": 0.4634,
+            "technology": 0.4778,
+            "disaster": 0.366,
+            "environment": 0.4056,
+            "energy": 0.4344,
+            "society": 0.379
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3583,
+            "sports": 0.3956,
+            "entertainment": 0.4264,
+            "lifestyle": 0.3579,
+            "minor_technology": 0.3579,
+            "local_news": 0.3667,
+            "offbeat": 0.3607,
+            "personal_stories": 0.3606,
+            "misc_noise": 0.4642,
+            "culture": 0.3031
+        }
+    },
+    {
         "uuid": "d3369593-9015-5bdd-89b7-aa9c9ae62bad",
         "title": "India: Delhi wakes to first fog of winter as cold grips north India",
         "published_at": "2026-12-17T07:59:00+00:00",
@@ -452,13 +552,13 @@
             "offbeat": 0.3886,
             "personal_stories": 0.3678,
             "misc_noise": 0.3724,
-            "culture": 0.3359
+            "culture": 0.3358
         }
     },
     {
         "uuid": "a5bd0e03-9260-522d-9c6c-bca1db2b8b2f",
         "title": "New York City Council votes on delivery bill Amazon has fought for months",
-        "published_at": "2026-12-17T12:54:45+00:00",
+        "published_at": "2026-12-17T14:39:23+00:00",
         "publisher": "CNBC",
         "topics": [
             "technology"

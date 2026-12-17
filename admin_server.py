@@ -28,6 +28,7 @@ HOST = "0.0.0.0"
 PORT = 5000
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
+MAX_CODE_FILE_BYTES = 1024 * 1024
 ACTIVE_RUN_STATUSES = {"starting", "running"}
 
 JSON_FILE_CATALOG = (
@@ -75,6 +76,33 @@ JSON_FILE_CATALOG = (
     },
 )
 JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
+
+CODE_FILE_CATALOG = (
+    {"id": "main", "path": "main.py", "label": "메인 파이프라인", "language": "python", "category": "파이프라인"},
+    {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
+    {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
+    {"id": "run_logging", "path": "run_logging.py", "label": "실행 로그", "language": "python", "category": "공통"},
+    {"id": "requirements", "path": "requirements.txt", "label": "Python 의존성", "language": "text", "category": "설정"},
+    {"id": "news_collector", "path": "collectors/news.py", "label": "뉴스 수집", "language": "python", "category": "수집"},
+    {"id": "semantic_filter", "path": "preprocessing/semantic_filter.py", "label": "의미 기반 필터", "language": "python", "category": "분석"},
+    {"id": "event_cluster", "path": "preprocessing/event_cluster.py", "label": "사건 클러스터링", "language": "python", "category": "분석"},
+    {"id": "entity_extractor", "path": "analysis/entity_extractor.py", "label": "개체 추출", "language": "python", "category": "분석"},
+    {"id": "admin_html", "path": "web/admin.html", "label": "관리 대시보드 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "admin_js", "path": "web/admin.js", "label": "관리 대시보드 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "admin_css", "path": "web/admin.css", "label": "관리 대시보드 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "files_html", "path": "web/files.html", "label": "JSON 다운로드 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "files_js", "path": "web/files.js", "label": "JSON 다운로드 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "files_css", "path": "web/files.css", "label": "JSON 다운로드 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "code_html", "path": "web/code.html", "label": "소스 코드 화면 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "code_js", "path": "web/code.js", "label": "소스 코드 화면 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "code_css", "path": "web/code.css", "label": "소스 코드 화면 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "test_admin_downloads", "path": "test/test_admin_downloads.py", "label": "다운로드 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_admin_code_viewer", "path": "test/test_admin_code_viewer.py", "label": "코드 뷰어 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_entity_pipeline", "path": "test/test_entity_pipeline.py", "label": "개체 파이프라인 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_entity", "path": "test/test_entity.py", "label": "개체 추출 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_rss_selection", "path": "test/test_rss_selection.py", "label": "RSS 선택 테스트", "language": "python", "category": "테스트"},
+)
+CODE_FILES_BY_ID = {entry["id"]: entry for entry in CODE_FILE_CATALOG}
 
 LOGGER = logging.getLogger("geopulse.admin")
 LOGGER.setLevel(logging.INFO)
@@ -305,6 +333,110 @@ def _files_payload():
     return {"run": run, "files": files}
 
 
+def _safe_code_path(entry):
+    relative_path = Path(entry["path"])
+    if relative_path.is_absolute() or ".." in relative_path.parts:
+        raise FileNotFoundError
+
+    path = ROOT_DIR
+    for part in relative_path.parts:
+        path = path / part
+        if path.is_symlink():
+            raise FileNotFoundError
+
+    try:
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(ROOT_DIR.resolve())
+    except (OSError, ValueError):
+        raise FileNotFoundError from None
+    if not resolved.is_file():
+        raise FileNotFoundError
+    return resolved
+
+
+def _redact_source(content):
+    content = re.sub(
+        r"(?im)^(\s*(?:export\s+)?(?:OPENAI_API_KEY|XAI_API_KEY|"
+        r"FREE_NEWS_API_KEY|SESSION_SECRET|SECRET_KEY|API_KEY)\s*=\s*)"
+        r"(?!os\.environ\b|os\.getenv\b|environ\.get\b|None\b)"
+        r"[^\r\n]+$",
+        r"\1[REDACTED]",
+        content,
+    )
+    content = re.sub(
+        r"(?i)([\"']?(?:OPENAI_API_KEY|XAI_API_KEY|FREE_NEWS_API_KEY|"
+        r"SESSION_SECRET|SECRET_KEY|API_KEY|ACCESS_TOKEN|PRIVATE_KEY)"
+        r"[\"']?\s*:\s*)([\"'])([^\"']{8,})\2",
+        r"\1\2[REDACTED]\2",
+        content,
+    )
+    content = re.sub(
+        r"(?i)\b(Bearer\s+)\S+",
+        r"\1[REDACTED]",
+        content,
+    )
+    content = re.sub(
+        r"\b(?:sk-[A-Za-z0-9_-]{12,}|xai-[A-Za-z0-9_-]{12,}|"
+        r"AKIA[A-Z0-9]{16}|AIza[0-9A-Za-z\-_]{35})\b",
+        "[REDACTED_SECRET]",
+        content,
+    )
+    content = re.sub(
+        r"-----BEGIN ([A-Z0-9 ]*(?:PRIVATE KEY|SECRET KEY))-----"
+        r".*?-----END \1-----",
+        "[REDACTED_PRIVATE_KEY]",
+        content,
+        flags=re.DOTALL,
+    )
+    return content
+
+
+def _code_files_payload():
+    files = []
+    for entry in CODE_FILE_CATALOG:
+        record = {**entry, "available": False, "size_bytes": None, "modified_at": None}
+        try:
+            path = _safe_code_path(entry)
+            stat = path.stat()
+            record["size_bytes"] = stat.st_size
+            record["modified_at"] = datetime.fromtimestamp(
+                stat.st_mtime,
+                timezone.utc,
+            ).isoformat(timespec="seconds")
+            record["available"] = stat.st_size <= MAX_CODE_FILE_BYTES
+        except OSError:
+            pass
+        files.append(record)
+    return {"read_only": True, "files": files}
+
+
+def _load_code_file(file_id):
+    entry = CODE_FILES_BY_ID.get(file_id)
+    if entry is None:
+        raise FileNotFoundError
+
+    path = _safe_code_path(entry)
+    content_bytes = path.read_bytes()
+    if len(content_bytes) > MAX_CODE_FILE_BYTES:
+        raise OverflowError
+    try:
+        content = content_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ValueError("Source file is not valid UTF-8") from None
+
+    content = _redact_source(content)
+    return {
+        **entry,
+        "content": content,
+        "line_count": len(content.splitlines()) or 1,
+        "size_bytes": len(content_bytes),
+        "modified_at": datetime.fromtimestamp(
+            path.stat().st_mtime,
+            timezone.utc,
+        ).isoformat(timespec="seconds"),
+    }
+
+
 def _load_download_file(file_id):
     entry = JSON_FILES_BY_ID.get(file_id)
     if entry is None:
@@ -495,6 +627,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("files.html", "text/html; charset=utf-8")
             return
 
+        if path in {"/code", "/code/"}:
+            self._serve_file("code.html", "text/html; charset=utf-8")
+            return
+
         if path == "/favicon.ico":
             self._send_bytes(b"", "image/x-icon", status=204)
             return
@@ -507,6 +643,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("files.css", "text/css; charset=utf-8")
             return
 
+        if path == "/code.css":
+            self._serve_file("code.css", "text/css; charset=utf-8")
+            return
+
         if path in {"/admin.js", "/static/admin.js"}:
             self._serve_file(
                 "admin.js",
@@ -517,6 +657,13 @@ class AdminHandler(BaseHTTPRequestHandler):
         if path == "/files.js":
             self._serve_file(
                 "files.js",
+                "text/javascript; charset=utf-8",
+            )
+            return
+
+        if path == "/code.js":
+            self._serve_file(
+                "code.js",
                 "text/javascript; charset=utf-8",
             )
             return
@@ -547,6 +694,28 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self._send_error_json("JSON file is incomplete or invalid", 422)
                 return
             self._send_attachment(entry, content)
+            return
+
+        if path == "/api/admin/code":
+            self._send_json(_code_files_payload())
+            return
+
+        code_route = path.strip("/").split("/")
+        if (
+            len(code_route) == 4
+            and code_route[:3] == ["api", "admin", "code"]
+        ):
+            file_id = unquote(code_route[3])
+            try:
+                self._send_json({"file": _load_code_file(file_id)})
+            except FileNotFoundError:
+                self._send_error_json("Source file is not available", 404)
+            except OverflowError:
+                self._send_error_json("Source file exceeds the viewing limit", 413)
+            except ValueError:
+                self._send_error_json("Source file cannot be decoded", 422)
+            except OSError:
+                self._send_error_json("Source file could not be read", 500)
             return
 
         if path == "/api/admin/feeds":

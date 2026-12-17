@@ -48,6 +48,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .nav-item:hover { color: #fff; background: rgba(203, 229, 215, .1); }
 .grid-icon { display: grid; width: 14px; height: 14px; grid-template-columns: repeat(2, 1fr); gap: 2px; }
 .grid-icon i { border: 1px solid currentColor; border-radius: 1px; }
+.code-icon { width: 19px; flex: 0 0 auto; color: currentColor; font: 500 8px/1 var(--mono); letter-spacing: -1px; }
 .rail-bottom { margin-top: auto; border-top: 1px solid rgba(226, 240, 230, .14); padding: 16px 9px 0; }
 .rail-status { display: flex; align-items: center; gap: 8px; color: #c3d7cb; font-size: 11px; }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #9dbaab; box-shadow: 0 0 0 3px rgba(157, 186, 171, .13); }

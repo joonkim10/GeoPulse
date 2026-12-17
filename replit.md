@@ -12,6 +12,9 @@ The pipeline writes clustered events to `clustered_events.json` and the
 entity-enriched result to `entity_enriched_events.json`.
 Open **JSON 다운로드** in the admin navigation to download completed files.
 Only the generated JSON outputs are exposed, and downloads pause while a run is active.
+The **소스 코드** page is read-only and exposes a curated source-file allowlist;
+it does not expose `.env` files, generated data, or logs, and masks common
+credential-like strings before returning source content.
 
 To run the pipeline from the shell instead:
 

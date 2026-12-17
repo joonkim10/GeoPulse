@@ -1,5 +1,107 @@
 [
     {
+        "uuid": "e7a3d228-659b-5b8e-bfdc-46bd6113020a",
+        "title": "Micron to invest $25 billion in New York advanced chip packaging facility",
+        "published_at": "2026-12-17T14:26:47+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/micron-invest-25-billion-in-new-york-advanced-chip-packaging-facility-6723481",
+        "incipit": "",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 1.0,
+        "peak": 0.2373,
+        "semantic_score": 0.5998,
+        "category_margin": 0.127,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.3753,
+        "semantic_margin": 0.2246,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3368,
+            "politics": 0.3646,
+            "economy": 0.4729,
+            "technology": 0.5998,
+            "disaster": 0.3432,
+            "environment": 0.3836,
+            "energy": 0.4507,
+            "society": 0.3298
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3641,
+            "sports": 0.3753,
+            "entertainment": 0.3698,
+            "lifestyle": 0.3413,
+            "minor_technology": 0.361,
+            "local_news": 0.3554,
+            "offbeat": 0.3043,
+            "personal_stories": 0.2931,
+            "misc_noise": 0.3667,
+            "culture": 0.3328
+        }
+    },
+    {
+        "uuid": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+        "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+        "published_at": "2026-12-17T14:19:13+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The decision to hold was against the expectations of most analysts, who had predicted a rate rise to try to curb rising prices.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "politics",
+        "best_relevant_category": "economy",
+        "relevance_prob": 1.0,
+        "peak": 0.2565,
+        "semantic_score": 0.6775,
+        "category_margin": 0.1929,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4654,
+        "semantic_margin": 0.2122,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4402,
+            "politics": 0.4847,
+            "economy": 0.6775,
+            "technology": 0.4628,
+            "disaster": 0.3846,
+            "environment": 0.4151,
+            "energy": 0.4635,
+            "society": 0.4494
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3853,
+            "sports": 0.4376,
+            "entertainment": 0.4084,
+            "lifestyle": 0.4044,
+            "minor_technology": 0.3691,
+            "local_news": 0.4269,
+            "offbeat": 0.3452,
+            "personal_stories": 0.4113,
+            "misc_noise": 0.4654,
+            "culture": 0.3881
+        }
+    },
+    {
         "uuid": "4ee5414e-c5ce-5cbf-ac81-5230548426cf",
         "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
         "published_at": "2026-12-17T14:09:02+00:00",
@@ -151,10 +253,10 @@
         }
     },
     {
-        "uuid": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
-        "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
-        "published_at": "2026-12-17T12:18:37+00:00",
-        "publisher": "BBC",
+        "uuid": "8d217587-f359-5f4c-9ab3-1c45b2f2d037",
+        "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+        "published_at": "2026-12-17T12:21:06+00:00",
+        "publisher": "CNA",
         "topics": [
             "business"
         ],
@@ -162,43 +264,43 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The decision to hold was against the expectations of most analysts, who had predicted a rate rise to try to curb rising prices.",
+        "original_url": "https://www.channelnewsasia.com/business/cyberattack-hits-orlen-gas-trading-plus-czech-and-lithuanian-operations-6723206",
+        "incipit": "",
         "body": "",
-        "category": "economy",
-        "secondary_category": "politics",
-        "best_relevant_category": "economy",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
         "relevance_prob": 1.0,
-        "peak": 0.2565,
-        "semantic_score": 0.6775,
-        "category_margin": 0.1929,
+        "peak": 0.2147,
+        "semantic_score": 0.6409,
+        "category_margin": 0.0693,
         "classification_uncertain": false,
         "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4654,
-        "semantic_margin": 0.2122,
+        "irrelevant_score": 0.4359,
+        "semantic_margin": 0.205,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4402,
-            "politics": 0.4847,
-            "economy": 0.6775,
-            "technology": 0.4628,
-            "disaster": 0.3846,
-            "environment": 0.4151,
-            "energy": 0.4635,
-            "society": 0.4494
+            "conflict": 0.5176,
+            "politics": 0.5257,
+            "economy": 0.5716,
+            "technology": 0.6409,
+            "disaster": 0.4978,
+            "environment": 0.4929,
+            "energy": 0.5511,
+            "society": 0.4952
         },
         "irrelevant_scores": {
-            "gaming": 0.3853,
-            "sports": 0.4376,
-            "entertainment": 0.4084,
-            "lifestyle": 0.4044,
-            "minor_technology": 0.3691,
-            "local_news": 0.4269,
-            "offbeat": 0.3452,
+            "gaming": 0.3931,
+            "sports": 0.4166,
+            "entertainment": 0.3619,
+            "lifestyle": 0.3448,
+            "minor_technology": 0.398,
+            "local_news": 0.3938,
+            "offbeat": 0.3948,
             "personal_stories": 0.4113,
-            "misc_noise": 0.4654,
-            "culture": 0.3881
+            "misc_noise": 0.4359,
+            "culture": 0.3942
         }
     },
     {
@@ -506,57 +608,6 @@
             "personal_stories": 0.3278,
             "misc_noise": 0.4007,
             "culture": 0.344
-        }
-    },
-    {
-        "uuid": "04ef92f9-c0f1-5f4a-ba61-941708625052",
-        "title": "Philippines votes to impeach Vice President Sara Duterte",
-        "published_at": "2026-12-17T09:35:43+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/philippines-votes-to-impeach-vice-president-sara-duterte?traffic_source=rss",
-        "incipit": "The Philippine Senate voted to impeach Vice President Sara Duterte, with 14 of the 20 senators present backing the move.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "society",
-        "best_relevant_category": "politics",
-        "relevance_prob": 1.0,
-        "peak": 0.2712,
-        "semantic_score": 0.626,
-        "category_margin": 0.1925,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.3856,
-        "semantic_margin": 0.2404,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3895,
-            "politics": 0.626,
-            "economy": 0.3495,
-            "technology": 0.3191,
-            "disaster": 0.3668,
-            "environment": 0.3736,
-            "energy": 0.3504,
-            "society": 0.4334
-        },
-        "irrelevant_scores": {
-            "gaming": 0.295,
-            "sports": 0.3809,
-            "entertainment": 0.3801,
-            "lifestyle": 0.3258,
-            "minor_technology": 0.3265,
-            "local_news": 0.3593,
-            "offbeat": 0.3327,
-            "personal_stories": 0.3368,
-            "misc_noise": 0.3856,
-            "culture": 0.3352
         }
     },
     {
@@ -1066,55 +1117,6 @@
             "personal_stories": 0.3708,
             "misc_noise": 0.3753,
             "culture": 0.3338
-        }
-    },
-    {
-        "uuid": "baac7ed9-ce50-5943-b180-9e625be74ffd",
-        "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
-        "published_at": "2026-12-17T13:51:23+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
-        "incipit": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "conflict",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9999,
-        "peak": 0.2003,
-        "semantic_score": 0.6261,
-        "category_margin": 0.1272,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.4467,
-        "semantic_margin": 0.1793,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4988,
-            "politics": 0.4312,
-            "economy": 0.4725,
-            "technology": 0.6261,
-            "disaster": 0.4474,
-            "environment": 0.4383,
-            "energy": 0.4202,
-            "society": 0.4363
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4037,
-            "sports": 0.4029,
-            "entertainment": 0.3581,
-            "lifestyle": 0.3779,
-            "minor_technology": 0.4467,
-            "local_news": 0.3566,
-            "offbeat": 0.3679,
-            "personal_stories": 0.4057,
-            "misc_noise": 0.4416,
-            "culture": 0.3508
         }
     },
     {
@@ -1741,57 +1743,6 @@
         }
     },
     {
-        "uuid": "43de371c-c8e7-51db-b75c-ec355b228006",
-        "title": "Pay growth fails to outstrip price rises for first time in more than three years",
-        "published_at": "2026-12-15T08:44:20+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c65y150d1n3go?at_campaign=rss&at_medium=RSS",
-        "incipit": "Growth in regular earnings slowed to 3.4% in the three months to October and was unchanged once the impact of inflation is taken into account.",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "society",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9999,
-        "peak": 0.1972,
-        "semantic_score": 0.6307,
-        "category_margin": 0.1324,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.453,
-        "semantic_margin": 0.1777,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4083,
-            "politics": 0.4555,
-            "economy": 0.6307,
-            "technology": 0.4894,
-            "disaster": 0.3993,
-            "environment": 0.4234,
-            "energy": 0.4848,
-            "society": 0.4983
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4341,
-            "sports": 0.453,
-            "entertainment": 0.4454,
-            "lifestyle": 0.4329,
-            "minor_technology": 0.4158,
-            "local_news": 0.4228,
-            "offbeat": 0.3648,
-            "personal_stories": 0.4128,
-            "misc_noise": 0.4521,
-            "culture": 0.412
-        }
-    },
-    {
         "uuid": "58049cfd-474f-5710-a9be-6110f7b1db6a",
         "title": "Will the Nvidia scandal help rival chip makers?",
         "published_at": "2026-12-15T00:03:13+00:00",
@@ -1894,9 +1845,9 @@
         }
     },
     {
-        "uuid": "4c623398-6873-5328-8f6e-4c9ef32d7cfb",
-        "title": "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
-        "published_at": "2026-12-14T14:35:08+00:00",
+        "uuid": "a46dd37a-12d2-5570-8823-0fbf774056c8",
+        "title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+        "published_at": "2026-12-17T14:30:01+00:00",
         "publisher": "CNBC",
         "topics": [
             "business"
@@ -1905,43 +1856,43 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
-        "incipit": "JPMorgan global M&A chief Charlie Bouckaert said AI infrastructure spending will likely hit \"maximum velocity\" in 2027 before plateauing as constraints set in.",
+        "original_url": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
+        "incipit": "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers.",
         "body": "",
         "category": "technology",
         "secondary_category": "economy",
         "best_relevant_category": "technology",
-        "relevance_prob": 0.9999,
-        "peak": 0.187,
-        "semantic_score": 0.5807,
-        "category_margin": 0.0618,
+        "relevance_prob": 0.9998,
+        "peak": 0.1846,
+        "semantic_score": 0.5966,
+        "category_margin": 0.0608,
         "classification_uncertain": false,
         "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.4,
-        "semantic_margin": 0.1807,
+        "irrelevant_score": 0.4231,
+        "semantic_margin": 0.1735,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4208,
-            "politics": 0.407,
-            "economy": 0.5189,
-            "technology": 0.5807,
-            "disaster": 0.4423,
-            "environment": 0.4218,
-            "energy": 0.4985,
-            "society": 0.4425
+            "conflict": 0.4128,
+            "politics": 0.4112,
+            "economy": 0.5358,
+            "technology": 0.5966,
+            "disaster": 0.4209,
+            "environment": 0.3834,
+            "energy": 0.4515,
+            "society": 0.3877
         },
         "irrelevant_scores": {
-            "gaming": 0.3617,
-            "sports": 0.3873,
-            "entertainment": 0.359,
-            "lifestyle": 0.3419,
-            "minor_technology": 0.4,
-            "local_news": 0.3642,
-            "offbeat": 0.3355,
-            "personal_stories": 0.3446,
-            "misc_noise": 0.3835,
-            "culture": 0.3312
+            "gaming": 0.3929,
+            "sports": 0.4213,
+            "entertainment": 0.3895,
+            "lifestyle": 0.3637,
+            "minor_technology": 0.4231,
+            "local_news": 0.3911,
+            "offbeat": 0.421,
+            "personal_stories": 0.4019,
+            "misc_noise": 0.4208,
+            "culture": 0.318
         }
     },
     {
@@ -3333,9 +3284,60 @@
         }
     },
     {
+        "uuid": "47716708-e165-59fa-bae3-b3d5e72ecbed",
+        "title": "UK’s Burnham announces plan to replace House of Lords with elected senate",
+        "published_at": "2026-12-17T14:26:48+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/uks-burnham-announces-plan-to-replace-house-of-lords-with-elected-senate?traffic_source=rss",
+        "incipit": "Prime Minister Andy Burnham reveals 10-year national plan to shift power from London to regions and communities.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "environment",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9994,
+        "peak": 0.1849,
+        "semantic_score": 0.5848,
+        "category_margin": 0.1142,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4348,
+        "semantic_margin": 0.15,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3812,
+            "politics": 0.5848,
+            "economy": 0.4223,
+            "technology": 0.4039,
+            "disaster": 0.3601,
+            "environment": 0.4706,
+            "energy": 0.4101,
+            "society": 0.3959
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3759,
+            "sports": 0.4077,
+            "entertainment": 0.4049,
+            "lifestyle": 0.3545,
+            "minor_technology": 0.3504,
+            "local_news": 0.4348,
+            "offbeat": 0.2743,
+            "personal_stories": 0.3727,
+            "misc_noise": 0.4039,
+            "culture": 0.3605
+        }
+    },
+    {
         "uuid": "966fee0e-e289-5a6f-958f-812d16e30466",
         "title": "What's in the prime minister's 10-year plan?",
-        "published_at": "2026-12-17T13:49:10+00:00",
+        "published_at": "2026-12-17T14:24:29+00:00",
         "publisher": "BBC",
         "topics": [],
         "countries": [],
@@ -3535,57 +3537,6 @@
             "personal_stories": 0.3605,
             "misc_noise": 0.3841,
             "culture": 0.3384
-        }
-    },
-    {
-        "uuid": "4712c49b-bf1d-5bdc-bf7b-8ad1c9f4571e",
-        "title": "Poland's Orlen halts gas trading after cyberattack",
-        "published_at": "2026-12-17T12:21:06+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/polands-orlen-halts-gas-trading-after-cyberattack-6723206",
-        "incipit": "",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9993,
-        "peak": 0.1488,
-        "semantic_score": 0.5519,
-        "category_margin": 0.0124,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4061,
-        "semantic_margin": 0.1458,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4855,
-            "politics": 0.4997,
-            "economy": 0.4907,
-            "technology": 0.5519,
-            "disaster": 0.4406,
-            "environment": 0.4282,
-            "energy": 0.5396,
-            "society": 0.4646
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3284,
-            "sports": 0.4061,
-            "entertainment": 0.4002,
-            "lifestyle": 0.307,
-            "minor_technology": 0.3243,
-            "local_news": 0.3662,
-            "offbeat": 0.355,
-            "personal_stories": 0.3752,
-            "misc_noise": 0.3778,
-            "culture": 0.3373
         }
     },
     {
@@ -4098,6 +4049,57 @@
         }
     },
     {
+        "uuid": "2fd86ad1-b88a-5126-b1b4-c699fdb5c58c",
+        "title": "India's energy security faces major test amid Middle East conflict",
+        "published_at": "2026-12-17T14:27:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "India's dependence on imported energy has become a major foreign policy and economic challenge as the conflict in the Middle East disrupts oil and gas supplies.",
+        "body": "",
+        "category": "energy",
+        "secondary_category": "conflict",
+        "best_relevant_category": "energy",
+        "relevance_prob": 0.9989,
+        "peak": 0.1633,
+        "semantic_score": 0.5781,
+        "category_margin": 0.0124,
+        "classification_uncertain": true,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4425,
+        "semantic_margin": 0.1356,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5657,
+            "politics": 0.5197,
+            "economy": 0.4811,
+            "technology": 0.499,
+            "disaster": 0.4632,
+            "environment": 0.4507,
+            "energy": 0.5781,
+            "society": 0.4643
+        },
+        "irrelevant_scores": {
+            "gaming": 0.323,
+            "sports": 0.4425,
+            "entertainment": 0.3682,
+            "lifestyle": 0.3593,
+            "minor_technology": 0.346,
+            "local_news": 0.3297,
+            "offbeat": 0.3068,
+            "personal_stories": 0.3588,
+            "misc_noise": 0.3613,
+            "culture": 0.387
+        }
+    },
+    {
         "uuid": "4e9b8c81-04c1-5067-b86a-763e6391e601",
         "title": "Australia's Woolworths warns of more gaps on shelves after hack",
         "published_at": "2026-12-17T02:39:00+00:00",
@@ -4356,57 +4358,6 @@
         }
     },
     {
-        "uuid": "1b6e7ee4-9472-5bb4-beb4-6f931302c91c",
-        "title": "Congress to vote on overriding Trump after he vetoes new Epstein bill",
-        "published_at": "2026-12-17T14:05:07+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The president blocked the bill at the last minute, but lawmakers look poised to defy him on Thursday.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "technology",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9987,
-        "peak": 0.1406,
-        "semantic_score": 0.5405,
-        "category_margin": 0.0915,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.408,
-        "semantic_margin": 0.1324,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4181,
-            "politics": 0.5405,
-            "economy": 0.4429,
-            "technology": 0.449,
-            "disaster": 0.3755,
-            "environment": 0.4197,
-            "energy": 0.4077,
-            "society": 0.4062
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3383,
-            "sports": 0.3934,
-            "entertainment": 0.3841,
-            "lifestyle": 0.3642,
-            "minor_technology": 0.3139,
-            "local_news": 0.4078,
-            "offbeat": 0.3521,
-            "personal_stories": 0.3407,
-            "misc_noise": 0.408,
-            "culture": 0.3191
-        }
-    },
-    {
         "uuid": "0552dcb1-6cf8-5439-9648-ad530479c073",
         "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
         "published_at": "2026-12-17T13:06:02+00:00",
@@ -4510,54 +4461,54 @@
         }
     },
     {
-        "uuid": "aee82e39-17c4-5099-98ef-e7befe0a6790",
-        "title": "Trump vetoes Epstein files bill: What happens next?",
-        "published_at": "2026-12-17T09:22:55+00:00",
-        "publisher": "Al Jazeera",
+        "uuid": "29399cb1-d48c-528d-a581-46e7132b3d87",
+        "title": "Burnham unveils 10-year plan to reset Britain with AI and political reform",
+        "published_at": "2026-12-17T14:20:27+00:00",
+        "publisher": "CNA",
         "topics": [
-            "news"
+            "world"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/trump-vetoes-epstein-files-bill-what-happens-next?traffic_source=rss",
-        "incipit": "If Congress can overturn Trump's veto, the bill will become law without the president's signature.",
+        "original_url": "https://www.channelnewsasia.com/world/burnham-unveils-10-year-plan-reset-britain-ai-and-political-reform-6723446",
+        "incipit": "Essential services need “stronger public control” to become more affordable and accountable, UK Prime Minister Andy Burnham said in his 10-year plan.",
         "body": "",
         "category": "politics",
-        "secondary_category": "society",
+        "secondary_category": "technology",
         "best_relevant_category": "politics",
-        "relevance_prob": 0.9987,
-        "peak": 0.1579,
-        "semantic_score": 0.5759,
-        "category_margin": 0.1227,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4433,
-        "semantic_margin": 0.1326,
+        "relevance_prob": 0.9985,
+        "peak": 0.1397,
+        "semantic_score": 0.5557,
+        "category_margin": 0.0064,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.425,
+        "semantic_margin": 0.1307,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4373,
-            "politics": 0.5759,
-            "economy": 0.4268,
-            "technology": 0.4193,
-            "disaster": 0.4141,
-            "environment": 0.438,
-            "energy": 0.4209,
-            "society": 0.4532
+            "conflict": 0.4266,
+            "politics": 0.5557,
+            "economy": 0.442,
+            "technology": 0.5493,
+            "disaster": 0.3943,
+            "environment": 0.5432,
+            "energy": 0.4814,
+            "society": 0.4386
         },
         "irrelevant_scores": {
-            "gaming": 0.3584,
-            "sports": 0.4433,
-            "entertainment": 0.4348,
-            "lifestyle": 0.3654,
-            "minor_technology": 0.3366,
-            "local_news": 0.3869,
-            "offbeat": 0.3927,
-            "personal_stories": 0.4046,
-            "misc_noise": 0.4169,
-            "culture": 0.3273
+            "gaming": 0.3944,
+            "sports": 0.3936,
+            "entertainment": 0.425,
+            "lifestyle": 0.3892,
+            "minor_technology": 0.3966,
+            "local_news": 0.4176,
+            "offbeat": 0.3324,
+            "personal_stories": 0.4144,
+            "misc_noise": 0.3866,
+            "culture": 0.3971
         }
     },
     {
@@ -4879,57 +4830,6 @@
         }
     },
     {
-        "uuid": "05f00670-c172-58ac-b4d4-faa5d69c5ef5",
-        "title": "Seven missing after fire breaks out on tanker off Djibouti's coast",
-        "published_at": "2026-12-17T11:22:57+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Djibouti says the cause of the fire on the tanker Lilac is unknown, but a British maritime agency reports that it was hit by a projectile.",
-        "body": "",
-        "category": "disaster",
-        "secondary_category": "conflict",
-        "best_relevant_category": "disaster",
-        "relevance_prob": 0.998,
-        "peak": 0.1461,
-        "semantic_score": 0.5671,
-        "category_margin": 0.049,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4427,
-        "semantic_margin": 0.1244,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5181,
-            "politics": 0.4366,
-            "economy": 0.5036,
-            "technology": 0.4141,
-            "disaster": 0.5671,
-            "environment": 0.4365,
-            "energy": 0.5115,
-            "society": 0.5114
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3506,
-            "sports": 0.4427,
-            "entertainment": 0.4043,
-            "lifestyle": 0.3734,
-            "minor_technology": 0.3265,
-            "local_news": 0.4108,
-            "offbeat": 0.3601,
-            "personal_stories": 0.4214,
-            "misc_noise": 0.3788,
-            "culture": 0.4208
-        }
-    },
-    {
         "uuid": "ed5c2f5e-4b73-522d-8100-e0ad5f127cd1",
         "title": "Fintech VC Ribbit Capital eyes $1.5B across 3 new funds",
         "published_at": "2026-12-16T22:40:04+00:00",
@@ -4983,6 +4883,57 @@
             "personal_stories": 0.3669,
             "misc_noise": 0.419,
             "culture": 0.3773
+        }
+    },
+    {
+        "uuid": "ad9e16bc-bb0f-5530-a23c-1c68a732a301",
+        "title": "Israel's new government condemned for advancing plans for 3,000 settler homes",
+        "published_at": "2026-12-17T13:27:38+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Palestinians and Israeli peace groups criticise Israel's new defence minister, who says the government is \"committed to strengthening settlements”.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "society",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9979,
+        "peak": 0.1319,
+        "semantic_score": 0.5487,
+        "category_margin": 0.0018,
+        "classification_uncertain": true,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4256,
+        "semantic_margin": 0.1231,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5196,
+            "politics": 0.5487,
+            "economy": 0.4627,
+            "technology": 0.4494,
+            "disaster": 0.4504,
+            "environment": 0.5037,
+            "energy": 0.4362,
+            "society": 0.5469
+        },
+        "irrelevant_scores": {
+            "gaming": 0.382,
+            "sports": 0.3799,
+            "entertainment": 0.4081,
+            "lifestyle": 0.3155,
+            "minor_technology": 0.3249,
+            "local_news": 0.4256,
+            "offbeat": 0.3149,
+            "personal_stories": 0.3865,
+            "misc_noise": 0.3869,
+            "culture": 0.402
         }
     },
     {
@@ -5194,6 +5145,57 @@
             "personal_stories": 0.4365,
             "misc_noise": 0.4478,
             "culture": 0.4295
+        }
+    },
+    {
+        "uuid": "05f00670-c172-58ac-b4d4-faa5d69c5ef5",
+        "title": "Seven missing after fire breaks out on tanker off Djibouti's coast",
+        "published_at": "2026-12-17T14:42:20+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Djibouti says the cause of the fire on the tanker is unknown, but India says it was attacked and two Indian seafarers are among those missing.",
+        "body": "",
+        "category": "disaster",
+        "secondary_category": "conflict",
+        "best_relevant_category": "disaster",
+        "relevance_prob": 0.9974,
+        "peak": 0.1462,
+        "semantic_score": 0.5574,
+        "category_margin": 0.0395,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4385,
+        "semantic_margin": 0.1189,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5179,
+            "politics": 0.4361,
+            "economy": 0.4966,
+            "technology": 0.4106,
+            "disaster": 0.5574,
+            "environment": 0.4256,
+            "energy": 0.5112,
+            "society": 0.5029
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3401,
+            "sports": 0.4385,
+            "entertainment": 0.4005,
+            "lifestyle": 0.369,
+            "minor_technology": 0.3188,
+            "local_news": 0.3971,
+            "offbeat": 0.3463,
+            "personal_stories": 0.4083,
+            "misc_noise": 0.3614,
+            "culture": 0.4119
         }
     },
     {
@@ -5815,7 +5817,7 @@
     {
         "uuid": "256b14a2-634e-504b-84d3-15503cd4c0aa",
         "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
-        "published_at": "2026-12-17T14:04:38+00:00",
+        "published_at": "2026-12-17T14:44:56+00:00",
         "publisher": "CNBC",
         "topics": [
             "world"
@@ -5966,105 +5968,105 @@
         }
     },
     {
-        "uuid": "b1203225-13eb-56d5-a96b-caa5f555cc97",
-        "title": "High-speed chase uncovers $200m in stolen Nvidia chips",
-        "published_at": "2026-12-17T09:20:46+00:00",
+        "uuid": "07ab5500-d564-5e7d-8596-c36dfa2add2c",
+        "title": "‘Different faces, same policies’: How Israel approved 3,000 West Bank units",
+        "published_at": "2026-12-17T14:13:23+00:00",
         "publisher": "Al Jazeera",
         "topics": [
-            "show types"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/high-speed-chase-uncovers-200m-in-stolen-nvidia-chips?traffic_source=rss",
-        "incipit": "Police in California recovered more than $200m worth of Nvidia chips following a high-speed chase.",
+        "original_url": "https://www.aljazeera.com/news/2026/12/17/different-faces-same-policies-how-israel-approved-3000-west-bank-units?traffic_source=rss",
+        "incipit": "New prime minister Eisenkot pledged to rein in settler violence, but his government is expanding illegal settlements.",
         "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9956,
-        "peak": 0.1421,
-        "semantic_score": 0.5843,
-        "category_margin": 0.1068,
+        "category": "politics",
+        "secondary_category": "conflict",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9957,
+        "peak": 0.1297,
+        "semantic_score": 0.5912,
+        "category_margin": 0.0329,
         "classification_uncertain": false,
         "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4758,
-        "semantic_margin": 0.1085,
+        "irrelevant_score": 0.4822,
+        "semantic_margin": 0.1091,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4662,
-            "politics": 0.4195,
-            "economy": 0.4698,
-            "technology": 0.5843,
-            "disaster": 0.4209,
-            "environment": 0.4599,
-            "energy": 0.4775,
-            "society": 0.4361
+            "conflict": 0.5584,
+            "politics": 0.5912,
+            "economy": 0.4782,
+            "technology": 0.5087,
+            "disaster": 0.4507,
+            "environment": 0.5135,
+            "energy": 0.4938,
+            "society": 0.5259
         },
         "irrelevant_scores": {
-            "gaming": 0.456,
-            "sports": 0.4222,
-            "entertainment": 0.4004,
-            "lifestyle": 0.3903,
-            "minor_technology": 0.4606,
-            "local_news": 0.4083,
-            "offbeat": 0.4484,
-            "personal_stories": 0.4758,
-            "misc_noise": 0.4351,
-            "culture": 0.3664
+            "gaming": 0.4203,
+            "sports": 0.4452,
+            "entertainment": 0.4448,
+            "lifestyle": 0.3983,
+            "minor_technology": 0.4011,
+            "local_news": 0.4723,
+            "offbeat": 0.4037,
+            "personal_stories": 0.4822,
+            "misc_noise": 0.4205,
+            "culture": 0.4467
         }
     },
     {
-        "uuid": "7156c3b5-1a9b-57fa-a0d2-c3acde56ca91",
-        "title": "Thailand approves 50% export duty on some scrap metal",
-        "published_at": "2026-12-17T02:49:46+00:00",
-        "publisher": "CNA",
+        "uuid": "5a44d0f7-926f-589e-9523-b52e82f2aba8",
+        "title": "Kataib Hezbollah fighters leave central Iraq after order",
+        "published_at": "2026-12-17T14:31:47+00:00",
+        "publisher": "Al Jazeera",
         "topics": [
-            "business"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/thailand-approves-50-export-duty-some-scrap-metal-6722011",
-        "incipit": "",
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/kataib-hezbollah-fighters-leave-central-iraq-after-order?traffic_source=rss",
+        "incipit": "Kataib Hezbollah fighters leave central Iraq after order",
         "body": "",
-        "category": "politics",
-        "secondary_category": "technology",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9956,
-        "peak": 0.138,
-        "semantic_score": 0.5206,
-        "category_margin": 0.0121,
-        "classification_uncertain": true,
-        "irrelevant_category": "culture",
-        "irrelevant_score": 0.4121,
-        "semantic_margin": 0.1085,
+        "category": "conflict",
+        "secondary_category": "politics",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.9955,
+        "peak": 0.1256,
+        "semantic_score": 0.4948,
+        "category_margin": 0.0465,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.3869,
+        "semantic_margin": 0.1079,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.413,
-            "politics": 0.5206,
-            "economy": 0.4565,
-            "technology": 0.5085,
-            "disaster": 0.3789,
-            "environment": 0.4794,
-            "energy": 0.4354,
-            "society": 0.4475
+            "conflict": 0.4948,
+            "politics": 0.4483,
+            "economy": 0.4014,
+            "technology": 0.3717,
+            "disaster": 0.3948,
+            "environment": 0.3445,
+            "energy": 0.3885,
+            "society": 0.438
         },
         "irrelevant_scores": {
-            "gaming": 0.3333,
-            "sports": 0.3863,
-            "entertainment": 0.326,
-            "lifestyle": 0.3595,
-            "minor_technology": 0.3397,
-            "local_news": 0.3587,
-            "offbeat": 0.3219,
-            "personal_stories": 0.307,
-            "misc_noise": 0.3547,
-            "culture": 0.4121
+            "gaming": 0.3325,
+            "sports": 0.3869,
+            "entertainment": 0.3461,
+            "lifestyle": 0.3101,
+            "minor_technology": 0.2751,
+            "local_news": 0.3703,
+            "offbeat": 0.2649,
+            "personal_stories": 0.3682,
+            "misc_noise": 0.3138,
+            "culture": 0.3407
         }
     },
     {
@@ -6788,63 +6790,6 @@
         }
     },
     {
-        "uuid": "6bda5923-9a99-5a2b-bf73-16af2dabc453",
-        "title": "North Korean hackers stole a record $7.4B in cryptocurrency in 2026",
-        "published_at": "2026-12-16T16:03:47+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "security",
-            "binance",
-            "cryptocurrency",
-            "cybersecurity",
-            "in brief",
-            "north korea"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026",
-        "incipit": "That can fund a lot of nuclear weapons.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.994,
-        "peak": 0.1465,
-        "semantic_score": 0.5496,
-        "category_margin": 0.0686,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4474,
-        "semantic_margin": 0.1021,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4356,
-            "politics": 0.43,
-            "economy": 0.4502,
-            "technology": 0.5496,
-            "disaster": 0.4069,
-            "environment": 0.4475,
-            "energy": 0.481,
-            "society": 0.3993
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3929,
-            "sports": 0.3549,
-            "entertainment": 0.3788,
-            "lifestyle": 0.3356,
-            "minor_technology": 0.3893,
-            "local_news": 0.3604,
-            "offbeat": 0.4257,
-            "personal_stories": 0.3799,
-            "misc_noise": 0.4474,
-            "culture": 0.346
-        }
-    },
-    {
         "uuid": "697d4c66-1ee0-51fe-b0f5-98a3ad93e5d2",
         "title": "India-EU trade deal: The real test begins for Indian firms",
         "published_at": "2026-12-15T13:22:00+00:00",
@@ -7253,6 +7198,64 @@
         }
     },
     {
+        "uuid": "06628111-6dc2-5664-b2b7-685435edf76d",
+        "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
+        "published_at": "2026-12-17T14:30:22+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "ai",
+            "government & policy",
+            "ai chips",
+            "china",
+            "commerce department",
+            "howard lutnick",
+            "nvidia"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when",
+        "incipit": "Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on the Nvidia scandal as senators press him on why Commerce delayed blacklisting Megaspeed despite four agencies urging action.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "politics",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9921,
+        "peak": 0.1307,
+        "semantic_score": 0.5828,
+        "category_margin": 0.0829,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4862,
+        "semantic_margin": 0.0966,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4742,
+            "politics": 0.4999,
+            "economy": 0.4637,
+            "technology": 0.5828,
+            "disaster": 0.4186,
+            "environment": 0.4419,
+            "energy": 0.4573,
+            "society": 0.4701
+        },
+        "irrelevant_scores": {
+            "gaming": 0.412,
+            "sports": 0.4615,
+            "entertainment": 0.4469,
+            "lifestyle": 0.3521,
+            "minor_technology": 0.4137,
+            "local_news": 0.4862,
+            "offbeat": 0.3906,
+            "personal_stories": 0.4585,
+            "misc_noise": 0.4212,
+            "culture": 0.3702
+        }
+    },
+    {
         "uuid": "6ab4e6ec-a11a-5fb5-9d58-d0fda05e446c",
         "title": "Stellantis hits fresh low as China competition bites, investors question turnaround plan",
         "published_at": "2026-12-17T11:40:02+00:00",
@@ -7407,61 +7410,6 @@
         }
     },
     {
-        "uuid": "d5d6e690-b05b-59e2-98f8-6cce38cc9055",
-        "title": "Ramp’s valuation nearly doubles in 6 months with $3B raise",
-        "published_at": "2026-12-16T15:54:58+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "ai",
-            "fundraising",
-            "fintech",
-            "ramp"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise",
-        "incipit": "Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand its financial operations platform and growing suite of AI tools.",
-        "body": "",
-        "category": "energy",
-        "secondary_category": "economy",
-        "best_relevant_category": "energy",
-        "relevance_prob": 0.9904,
-        "peak": 0.1176,
-        "semantic_score": 0.5335,
-        "category_margin": 0.015,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4408,
-        "semantic_margin": 0.0927,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4281,
-            "politics": 0.3707,
-            "economy": 0.5185,
-            "technology": 0.5089,
-            "disaster": 0.4152,
-            "environment": 0.4207,
-            "energy": 0.5335,
-            "society": 0.4102
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4082,
-            "sports": 0.4294,
-            "entertainment": 0.4166,
-            "lifestyle": 0.4068,
-            "minor_technology": 0.4201,
-            "local_news": 0.4108,
-            "offbeat": 0.3961,
-            "personal_stories": 0.406,
-            "misc_noise": 0.4408,
-            "culture": 0.3891
-        }
-    },
-    {
         "uuid": "160bf2a1-842d-5707-8769-64a52603e4b5",
         "title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
         "published_at": "2026-12-16T02:54:29+00:00",
@@ -7511,6 +7459,55 @@
             "personal_stories": 0.394,
             "misc_noise": 0.3933,
             "culture": 0.3491
+        }
+    },
+    {
+        "uuid": "037eb6d4-c6aa-559f-8e90-01a5ce0ad315",
+        "title": "Fly-tippers dump 400 tonnes of waste in woodland",
+        "published_at": "2026-12-17T13:11:11+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c5zjrr4rdm4ro?at_campaign=rss&at_medium=RSS",
+        "incipit": "Seventy-five fridges and 45 mattresses were found among the junk left on private land in Redbridge.",
+        "body": "",
+        "category": "environment",
+        "secondary_category": "local_news",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.9893,
+        "peak": 0.1598,
+        "semantic_score": 0.5442,
+        "category_margin": 0.0905,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4537,
+        "semantic_margin": 0.0905,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3834,
+            "politics": 0.394,
+            "economy": 0.4156,
+            "technology": 0.3493,
+            "disaster": 0.4371,
+            "environment": 0.5442,
+            "energy": 0.3812,
+            "society": 0.4172
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3244,
+            "sports": 0.3853,
+            "entertainment": 0.3775,
+            "lifestyle": 0.3104,
+            "minor_technology": 0.3215,
+            "local_news": 0.4537,
+            "offbeat": 0.3468,
+            "personal_stories": 0.3912,
+            "misc_noise": 0.4071,
+            "culture": 0.3754
         }
     },
     {
@@ -7970,6 +7967,106 @@
             "personal_stories": 0.4524,
             "misc_noise": 0.3826,
             "culture": 0.3923
+        }
+    },
+    {
+        "uuid": "0c075720-de0f-5ed8-8cda-f168421fb1b4",
+        "title": "LIVE: Congress to vote as Trump pledges repeated vetoes of Epstein bills",
+        "published_at": "2026-12-17T14:00:16+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/liveblog/2026/12/17/live-trump-vows-repeated-vetoes-against-epstein-files-transparency-bills?traffic_source=rss",
+        "incipit": "Amid controversy, Trump opposes Epstein records bill, saying it won't enhance public transparency as intended.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "technology",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9849,
+        "peak": 0.122,
+        "semantic_score": 0.5361,
+        "category_margin": 0.0701,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4525,
+        "semantic_margin": 0.0836,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4163,
+            "politics": 0.5361,
+            "economy": 0.4246,
+            "technology": 0.466,
+            "disaster": 0.394,
+            "environment": 0.4452,
+            "energy": 0.412,
+            "society": 0.4486
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3783,
+            "sports": 0.4102,
+            "entertainment": 0.4269,
+            "lifestyle": 0.3924,
+            "minor_technology": 0.3547,
+            "local_news": 0.4233,
+            "offbeat": 0.3407,
+            "personal_stories": 0.3898,
+            "misc_noise": 0.4525,
+            "culture": 0.3605
+        }
+    },
+    {
+        "uuid": "6d08eff2-08e9-519b-a143-807e283f8c15",
+        "title": "Proptech funding falls in 2026, but construction is a clear winner",
+        "published_at": "2026-12-17T14:04:29+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/proptech-funding-falls-in-2026-but-construction-is-a-clear-winner.html",
+        "incipit": "Venture capital investment in property technology fell sharply in 2026, but construction tech attracted funding support.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "energy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9848,
+        "peak": 0.1077,
+        "semantic_score": 0.528,
+        "category_margin": 0.0215,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4446,
+        "semantic_margin": 0.0834,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3784,
+            "politics": 0.4416,
+            "economy": 0.5021,
+            "technology": 0.528,
+            "disaster": 0.4406,
+            "environment": 0.4092,
+            "energy": 0.5065,
+            "society": 0.4345
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3704,
+            "sports": 0.4335,
+            "entertainment": 0.4284,
+            "lifestyle": 0.4009,
+            "minor_technology": 0.3966,
+            "local_news": 0.4121,
+            "offbeat": 0.3516,
+            "personal_stories": 0.393,
+            "misc_noise": 0.4446,
+            "culture": 0.3745
         }
     },
     {
@@ -8993,57 +9090,6 @@
         }
     },
     {
-        "uuid": "3219dab9-9349-57e5-bdec-06e9295abf58",
-        "title": "Singaporean jailed 3½ years for joining Russia-Ukraine war after deserting NS",
-        "published_at": "2026-12-17T10:17:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/singaporean-nsf-medic-jailed-russia-ukraine-war-6722861",
-        "incipit": "Lance Corporal Donovan Liaw Wei Heng, 24, had been serving full-time National Service as a medic when he deserted his post and departed Singapore to participate in the war.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "conflict",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9745,
-        "peak": 0.1287,
-        "semantic_score": 0.5237,
-        "category_margin": 0.0004,
-        "classification_uncertain": true,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4509,
-        "semantic_margin": 0.0729,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5233,
-            "politics": 0.5237,
-            "economy": 0.4073,
-            "technology": 0.3874,
-            "disaster": 0.3843,
-            "environment": 0.4359,
-            "energy": 0.4026,
-            "society": 0.4699
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3348,
-            "sports": 0.426,
-            "entertainment": 0.4368,
-            "lifestyle": 0.3293,
-            "minor_technology": 0.3268,
-            "local_news": 0.3784,
-            "offbeat": 0.3724,
-            "personal_stories": 0.4509,
-            "misc_noise": 0.3719,
-            "culture": 0.3702
-        }
-    },
-    {
         "uuid": "3f828066-2fb0-56d0-94f5-5ead3c62dac6",
         "title": "Ukraine: Zelenskyy in Brussels as Trump takes 'Russia's side'",
         "published_at": "2026-12-17T14:00:00+00:00",
@@ -9818,57 +9864,6 @@
             "personal_stories": 0.3779,
             "misc_noise": 0.4186,
             "culture": 0.3797
-        }
-    },
-    {
-        "uuid": "0c075720-de0f-5ed8-8cda-f168421fb1b4",
-        "title": "LIVE: Trump vows repeated vetoes against Epstein files transparency bills",
-        "published_at": "2026-12-17T14:00:16+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/liveblog/2026/12/17/live-trump-vows-repeated-vetoes-against-epstein-files-transparency-bills?traffic_source=rss",
-        "incipit": "Amid controversy, Trump opposes Epstein records bill, insisting it won't enhance public transparency as intended.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "society",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9599,
-        "peak": 0.0884,
-        "semantic_score": 0.5146,
-        "category_margin": 0.0381,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.4511,
-        "semantic_margin": 0.0635,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4462,
-            "politics": 0.5146,
-            "economy": 0.4499,
-            "technology": 0.4539,
-            "disaster": 0.4066,
-            "environment": 0.4728,
-            "energy": 0.4326,
-            "society": 0.4764
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3992,
-            "sports": 0.4197,
-            "entertainment": 0.4511,
-            "lifestyle": 0.4014,
-            "minor_technology": 0.3768,
-            "local_news": 0.419,
-            "offbeat": 0.3569,
-            "personal_stories": 0.4172,
-            "misc_noise": 0.4427,
-            "culture": 0.3643
         }
     },
     {
@@ -10693,6 +10688,57 @@
         }
     },
     {
+        "uuid": "51a324f5-ca1b-52be-902a-2bff68373c61",
+        "title": "Pakistan's remote workers and the rights they never had",
+        "published_at": "2026-12-17T14:28:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/pakistan-s-remote-workers-and-the-rights-they-never-had/a-80253549?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Western companies rely on IT staff in Pakistan to keep labor costs low, but also because many of these workers can be fired in a heartbeat with no legal recourse.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "politics",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.9331,
+        "peak": 0.0829,
+        "semantic_score": 0.5382,
+        "category_margin": 0.0136,
+        "classification_uncertain": true,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4855,
+        "semantic_margin": 0.0527,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5029,
+            "politics": 0.5245,
+            "economy": 0.4561,
+            "technology": 0.4548,
+            "disaster": 0.4768,
+            "environment": 0.4863,
+            "energy": 0.4485,
+            "society": 0.5382
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3731,
+            "sports": 0.4522,
+            "entertainment": 0.4557,
+            "lifestyle": 0.3416,
+            "minor_technology": 0.3882,
+            "local_news": 0.4057,
+            "offbeat": 0.3928,
+            "personal_stories": 0.4855,
+            "misc_noise": 0.4051,
+            "culture": 0.4717
+        }
+    },
+    {
         "uuid": "ca6517f3-e949-509f-80fb-28d8afb2f36e",
         "title": "Meta launches changes for teens in US following $18bn settlement",
         "published_at": "2026-12-16T13:31:55+00:00",
@@ -10741,57 +10787,6 @@
             "personal_stories": 0.4167,
             "misc_noise": 0.4393,
             "culture": 0.3707
-        }
-    },
-    {
-        "uuid": "afb4f85f-2c50-58e8-a6f7-c7c7c04400da",
-        "title": "US Supreme Court to hear Trump appeal in E. Jean Carroll case",
-        "published_at": "2026-12-16T19:34:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/us-supreme-court-to-hear-trump-appeal-in-e-jean-carroll-case/a-80245201?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "The US president was ordered to pay $83 million in damages for defaming the writer by denying her claim that he had sexually assaulted her.",
-        "body": "",
-        "category": "society",
-        "secondary_category": "politics",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.9278,
-        "peak": 0.0683,
-        "semantic_score": 0.4589,
-        "category_margin": 0.0039,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4079,
-        "semantic_margin": 0.0511,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4467,
-            "politics": 0.455,
-            "economy": 0.4098,
-            "technology": 0.3856,
-            "disaster": 0.3906,
-            "environment": 0.404,
-            "energy": 0.3524,
-            "society": 0.4589
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3316,
-            "sports": 0.3952,
-            "entertainment": 0.3908,
-            "lifestyle": 0.3709,
-            "minor_technology": 0.3359,
-            "local_news": 0.3682,
-            "offbeat": 0.3898,
-            "personal_stories": 0.3937,
-            "misc_noise": 0.4079,
-            "culture": 0.3719
         }
     },
     {
@@ -12224,57 +12219,6 @@
         }
     },
     {
-        "uuid": "19c12d88-4905-5941-a430-d407e4d4abd5",
-        "title": "UK govt proposes BBC funding shakeup with universal levy",
-        "published_at": "2026-12-16T19:00:04+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/bbc-burnham-licence-fee-funding-government-uk-6721246",
-        "incipit": "The plan lowers the annual fee but requires all UK households to contribute towards funding the BBC.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.8047,
-        "peak": 0.1462,
-        "semantic_score": 0.5512,
-        "category_margin": 0.0283,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5229,
-        "semantic_margin": 0.0283,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3963,
-            "politics": 0.5512,
-            "economy": 0.4813,
-            "technology": 0.4428,
-            "disaster": 0.3882,
-            "environment": 0.4595,
-            "energy": 0.4135,
-            "society": 0.4587
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3845,
-            "sports": 0.4269,
-            "entertainment": 0.5229,
-            "lifestyle": 0.3691,
-            "minor_technology": 0.3407,
-            "local_news": 0.4429,
-            "offbeat": 0.3444,
-            "personal_stories": 0.3535,
-            "misc_noise": 0.3966,
-            "culture": 0.3579
-        }
-    },
-    {
         "uuid": "234630bf-8652-5d9f-b3c8-d00abc2580da",
         "title": "Rising demand for charity's food and fuel vouchers",
         "published_at": "2026-12-17T09:36:04+00:00",
@@ -12374,6 +12318,55 @@
             "personal_stories": 0.455,
             "misc_noise": 0.4621,
             "culture": 0.4733
+        }
+    },
+    {
+        "uuid": "08f35626-77cb-5fad-ae74-303090190fb1",
+        "title": "The VIP events topping the calendar for the ultra-wealthy in 2027",
+        "published_at": "2026-12-17T14:11:33+00:00",
+        "publisher": "CNBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/the-vip-events-topping-the-calendar-for-the-ultra-wealthy-in-2027.html",
+        "incipit": "CNBC is launching the Inside Wealth Calendar — your guide to the most intriguing events on the global wealth circuit in 2027.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "misc_noise",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.7757,
+        "peak": 0.1054,
+        "semantic_score": 0.5841,
+        "category_margin": 0.0248,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.5593,
+        "semantic_margin": 0.0248,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4153,
+            "politics": 0.454,
+            "economy": 0.5841,
+            "technology": 0.538,
+            "disaster": 0.439,
+            "environment": 0.4878,
+            "energy": 0.4775,
+            "society": 0.4678
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4798,
+            "sports": 0.477,
+            "entertainment": 0.5225,
+            "lifestyle": 0.5482,
+            "minor_technology": 0.4512,
+            "local_news": 0.5009,
+            "offbeat": 0.46,
+            "personal_stories": 0.4405,
+            "misc_noise": 0.5593,
+            "culture": 0.4928
         }
     },
     {
@@ -12738,7 +12731,7 @@
     {
         "uuid": "6aaf9739-3f6d-5530-9f14-b6befbf84e24",
         "title": "SBS Transit bus driver punched twice by passenger after reminding him to pay fare",
-        "published_at": "2026-12-17T11:06:34+00:00",
+        "published_at": "2026-12-17T11:06:00+00:00",
         "publisher": "CNA",
         "topics": [
             "singapore"

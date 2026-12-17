@@ -51,57 +51,6 @@
         }
     },
     {
-        "uuid": "781241f2-52b7-5dc4-994b-153a77dbcaff",
-        "title": "A Model Predator",
-        "published_at": "2026-12-17T13:00:00+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/fault-lines/2026/12/17/a-model-predator?traffic_source=rss",
-        "incipit": "Fault Lines investigates Jeffrey Epstein's links to the modelling industry and its role in his trafficking network.",
-        "body": "",
-        "category": "environment",
-        "secondary_category": "offbeat",
-        "best_relevant_category": "environment",
-        "relevance_prob": 0.6046,
-        "peak": 0.0874,
-        "semantic_score": 0.5689,
-        "category_margin": 0.0085,
-        "classification_uncertain": true,
-        "irrelevant_category": "offbeat",
-        "irrelevant_score": 0.5604,
-        "semantic_margin": 0.0085,
-        "status": "dropped",
-        "reason": "Non-specific (very short title, no key terms)",
-        "category_scores": {
-            "conflict": 0.4832,
-            "politics": 0.4411,
-            "economy": 0.4755,
-            "technology": 0.5085,
-            "disaster": 0.4797,
-            "environment": 0.5689,
-            "energy": 0.4711,
-            "society": 0.4882
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4836,
-            "sports": 0.4714,
-            "entertainment": 0.5083,
-            "lifestyle": 0.4799,
-            "minor_technology": 0.4744,
-            "local_news": 0.4285,
-            "offbeat": 0.5604,
-            "personal_stories": 0.5249,
-            "misc_noise": 0.5048,
-            "culture": 0.454
-        }
-    },
-    {
         "uuid": "bc60dccf-4c9a-5308-b7a0-2116812ce740",
         "title": "Universal is bringing a Sphere venue to its Orlando Epic Universe park",
         "published_at": "2026-12-16T19:02:28+00:00",
@@ -714,6 +663,57 @@
         }
     },
     {
+        "uuid": "781241f2-52b7-5dc4-994b-153a77dbcaff",
+        "title": "A Model Predator",
+        "published_at": "2026-12-17T13:00:00+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/fault-lines/2026/12/17/a-model-predator?traffic_source=rss",
+        "incipit": "Jeffrey Epstein's modelling industry ties and powerful figures accused of exploiting young women and girls.",
+        "body": "",
+        "category": "offbeat",
+        "secondary_category": "environment",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.2381,
+        "peak": 0.0998,
+        "semantic_score": 0.548,
+        "category_margin": 0.0233,
+        "classification_uncertain": false,
+        "irrelevant_category": "offbeat",
+        "irrelevant_score": 0.5712,
+        "semantic_margin": -0.0233,
+        "status": "dropped",
+        "reason": "Non-specific (very short title, no key terms)",
+        "category_scores": {
+            "conflict": 0.4896,
+            "politics": 0.4464,
+            "economy": 0.4642,
+            "technology": 0.4958,
+            "disaster": 0.4676,
+            "environment": 0.548,
+            "energy": 0.4589,
+            "society": 0.4811
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4698,
+            "sports": 0.4572,
+            "entertainment": 0.5105,
+            "lifestyle": 0.473,
+            "minor_technology": 0.463,
+            "local_news": 0.4176,
+            "offbeat": 0.5712,
+            "personal_stories": 0.5122,
+            "misc_noise": 0.5042,
+            "culture": 0.4402
+        }
+    },
+    {
         "uuid": "7e3f5b84-8305-56a4-9f49-291aa52a3424",
         "title": "Algeria rules out hosting AFCON 2028 or women’s tournament in blow to CAF",
         "published_at": "2026-12-17T09:59:35+00:00",
@@ -1165,57 +1165,6 @@
         }
     },
     {
-        "uuid": "6cc12e83-7896-5ad2-a03e-3daa355db415",
-        "title": "Napoli's McTominay apologises after red card for Fiorentina brawl",
-        "published_at": "2026-12-17T10:51:37+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/napolis-mctominay-apologises-after-red-card-fiorentina-brawl-6722931",
-        "incipit": "",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.0896,
-        "peak": 0.1264,
-        "semantic_score": 0.4353,
-        "category_margin": 0.0464,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4817,
-        "semantic_margin": -0.0464,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4011,
-            "politics": 0.4353,
-            "economy": 0.3478,
-            "technology": 0.2784,
-            "disaster": 0.3836,
-            "environment": 0.3356,
-            "energy": 0.3369,
-            "society": 0.3967
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3487,
-            "sports": 0.4817,
-            "entertainment": 0.3867,
-            "lifestyle": 0.3128,
-            "minor_technology": 0.2852,
-            "local_news": 0.3785,
-            "offbeat": 0.3371,
-            "personal_stories": 0.3618,
-            "misc_noise": 0.3484,
-            "culture": 0.3844
-        }
-    },
-    {
         "uuid": "a2c21666-9aa7-5c04-91af-181c588630cb",
         "title": "Jim Cramer's top 10 things to watch in the stock market Thursday",
         "published_at": "2026-12-17T14:04:01+00:00",
@@ -1262,104 +1211,6 @@
             "personal_stories": 0.3913,
             "misc_noise": 0.5782,
             "culture": 0.378
-        }
-    },
-    {
-        "uuid": "b1babeac-2109-5941-81a0-9881543d694e",
-        "title": "How much will the new BBC licence fee cost and who will pay?",
-        "published_at": "2026-12-16T15:56:17+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_campaign=rss&at_medium=RSS",
-        "incipit": "The annual cost will be reduced but all households will be required to pay, under an overhauled system.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "sports",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.0334,
-        "peak": 0.1197,
-        "semantic_score": 0.4618,
-        "category_margin": 0.0481,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5291,
-        "semantic_margin": -0.0673,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.3989,
-            "politics": 0.4593,
-            "economy": 0.4618,
-            "technology": 0.411,
-            "disaster": 0.3526,
-            "environment": 0.3991,
-            "energy": 0.4046,
-            "society": 0.4084
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4211,
-            "sports": 0.481,
-            "entertainment": 0.5291,
-            "lifestyle": 0.4104,
-            "minor_technology": 0.3709,
-            "local_news": 0.4161,
-            "offbeat": 0.3349,
-            "personal_stories": 0.3987,
-            "misc_noise": 0.4395,
-            "culture": 0.3704
-        }
-    },
-    {
-        "uuid": "3128c3bd-20f9-56c0-a586-46ec1357c195",
-        "title": "'We had a great chat': New Harry Potter on meeting Daniel Radcliffe",
-        "published_at": "2026-12-16T19:41:08+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/cqn83d823z4no?at_campaign=rss&at_medium=RSS",
-        "incipit": "The first two episodes of the new Harry Potter adaptation are being released on Christmas Day.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "gaming",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0316,
-        "peak": 0.0734,
-        "semantic_score": 0.4534,
-        "category_margin": 0.0417,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5219,
-        "semantic_margin": -0.0685,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.371,
-            "politics": 0.4204,
-            "economy": 0.391,
-            "technology": 0.4534,
-            "disaster": 0.3844,
-            "environment": 0.4038,
-            "energy": 0.3907,
-            "society": 0.3879
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4801,
-            "sports": 0.4728,
-            "entertainment": 0.5219,
-            "lifestyle": 0.4705,
-            "minor_technology": 0.3857,
-            "local_news": 0.4591,
-            "offbeat": 0.479,
-            "personal_stories": 0.4709,
-            "misc_noise": 0.4649,
-            "culture": 0.4436
         }
     },
     {
@@ -1670,54 +1521,57 @@
         }
     },
     {
-        "uuid": "e0bc9e8f-626d-5852-a4bd-cbd6a2e646fd",
-        "title": "Avengers Doomsday: Reviews pan Marvel's hyped reunion",
-        "published_at": "2026-12-16T04:54:22+00:00",
-        "publisher": "BBC",
+        "uuid": "a9555375-6f8c-5a1a-955e-6334e367d62c",
+        "title": "Spotify now lets users upload and stream their own audio across devices",
+        "published_at": "2026-12-17T14:39:21+00:00",
+        "publisher": "TechCrunch",
         "topics": [
-            "world"
+            "technology",
+            "apps",
+            "media & entertainment",
+            "spotify"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Critics have questioned if Marvel's multiverse crossover blockbuster is the worst ever film from the franchise.",
+        "original_url": "https://techcrunch.com/2026/12/17/spotify-now-lets-users-upload-and-stream-their-own-audio-across-devices",
+        "incipit": "With this update, Spotify is playing catchup with its rivals YouTube Music and Apple Music, both of which already offer ways for users to upload and access their personal music libraries across devices.",
         "body": "",
-        "category": "entertainment",
-        "secondary_category": "gaming",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.0059,
-        "peak": 0.1033,
-        "semantic_score": 0.4164,
-        "category_margin": 0.0434,
+        "category": "minor_technology",
+        "secondary_category": "entertainment",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.0063,
+        "peak": 0.1121,
+        "semantic_score": 0.4183,
+        "category_margin": 0.0377,
         "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5188,
-        "semantic_margin": -0.1024,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5196,
+        "semantic_margin": -0.1013,
         "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
+        "reason": "Irrelevant (minor_technology)",
         "category_scores": {
-            "conflict": 0.4164,
-            "politics": 0.3778,
-            "economy": 0.3965,
-            "technology": 0.4158,
-            "disaster": 0.4152,
-            "environment": 0.381,
-            "energy": 0.3608,
-            "society": 0.4013
+            "conflict": 0.3761,
+            "politics": 0.414,
+            "economy": 0.3617,
+            "technology": 0.4183,
+            "disaster": 0.3507,
+            "environment": 0.3923,
+            "energy": 0.4003,
+            "society": 0.354
         },
         "irrelevant_scores": {
-            "gaming": 0.4755,
-            "sports": 0.4294,
-            "entertainment": 0.5188,
-            "lifestyle": 0.4398,
-            "minor_technology": 0.4409,
-            "local_news": 0.3843,
-            "offbeat": 0.4087,
-            "personal_stories": 0.4587,
-            "misc_noise": 0.449,
-            "culture": 0.397
+            "gaming": 0.4661,
+            "sports": 0.4478,
+            "entertainment": 0.4819,
+            "lifestyle": 0.4308,
+            "minor_technology": 0.5196,
+            "local_news": 0.401,
+            "offbeat": 0.3982,
+            "personal_stories": 0.4506,
+            "misc_noise": 0.4708,
+            "culture": 0.3604
         }
     },
     {
@@ -1825,7 +1679,7 @@
     {
         "uuid": "cb8310a1-a99b-5962-a92b-31f50a22de0e",
         "title": "Live Aid promoter Harvey Goldsmith dies aged 80",
-        "published_at": "2026-12-17T13:59:53+00:00",
+        "published_at": "2026-12-17T14:33:15+00:00",
         "publisher": "BBC",
         "topics": [],
         "countries": [],
