@@ -9,7 +9,7 @@ def main(selected_feed_ids=None):
     from preprocessing.semantic_filter import analyze_news
     from preprocessing.event_cluster import cluster_events, print_events
 
-    # 1. BBC RSS 뉴스 수집
+    # 1. RSS 뉴스 수집
     print("\n===== NEWS COLLECTION =====")
 
     articles = fetch_news(selected_feed_ids=selected_feed_ids)
@@ -89,6 +89,34 @@ def main(selected_feed_ids=None):
         ) * 100
 
         print(f"[REDUCTION] {reduction:.1f}%")
+
+    # 6. 클러스터된 사건에서 개체 추출
+    print("\n===== ENTITY EXTRACTION =====")
+
+    from analysis.entity_extractor import (
+        DEFAULT_OUTPUT_PATH,
+        extract_entities,
+        save_entities,
+    )
+
+    enriched_events = extract_entities(events)
+    save_entities(enriched_events, DEFAULT_OUTPUT_PATH)
+
+    total_entities = sum(
+        len(event.get("entities", []))
+        for event in enriched_events
+    )
+    events_with_entities = sum(
+        bool(event.get("entities"))
+        for event in enriched_events
+    )
+
+    print(f"[NER] Extracted: {total_entities} event-entity records")
+    print(
+        f"[NER] Events with entities: "
+        f"{events_with_entities}/{len(enriched_events)}"
+    )
+    print(f"[NER] Saved: {DEFAULT_OUTPUT_PATH}")
 
 
 if __name__ == "__main__":

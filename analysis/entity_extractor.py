@@ -12,6 +12,9 @@ import spacy
 
 
 MODEL = "en_core_web_sm"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_INPUT_PATH = BASE_DIR / "data" / "raw" / "clustered_events.json"
+DEFAULT_OUTPUT_PATH = BASE_DIR / "data" / "raw" / "entity_enriched_events.json"
 
 LABELS = {
     "PERSON",
@@ -170,6 +173,9 @@ def extract_entities(
             "batch_size must be positive"
         )
 
+    if not events:
+        return []
+
     if nlp is None:
         nlp = load_model()
 
@@ -307,8 +313,6 @@ def save_entities(events, output_path):
 
 def main():
 
-    root = Path(__file__).resolve().parent.parent
-
     parser = argparse.ArgumentParser(
         description=__doc__
     )
@@ -316,13 +320,13 @@ def main():
     parser.add_argument(
         "--input",
         type=Path,
-        default=root / "data/raw/clustered_events.json"
+        default=DEFAULT_INPUT_PATH
     )
 
     parser.add_argument(
         "--output",
         type=Path,
-        default=root / "data/raw/entity_enriched_events.json"
+        default=DEFAULT_OUTPUT_PATH
     )
 
     parser.add_argument(
