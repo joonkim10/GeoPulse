@@ -1,4 +1,3 @@
-
 import argparse
 
 from run_logging import run_with_file_logging
