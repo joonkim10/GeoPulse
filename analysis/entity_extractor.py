@@ -618,20 +618,9 @@ def save_entities(events, output_path):
         exist_ok=True
     )
 
-    temporary = output_path.with_suffix(
-        output_path.suffix + ".tmp"
-    )
+    from pipeline.run_context import atomic_write_json
 
-    temporary.write_text(
-        json.dumps(
-            events,
-            ensure_ascii=False,
-            indent=2
-        ),
-        encoding="utf-8"
-    )
-
-    temporary.replace(output_path)
+    atomic_write_json(output_path, events, indent=2)
 
 
 # ==========================================

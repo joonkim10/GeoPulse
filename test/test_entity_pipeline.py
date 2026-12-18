@@ -65,8 +65,14 @@ class EntityExtractorTests(unittest.TestCase):
 
 class MainPipelineEntityIntegrationTests(unittest.TestCase):
     def test_main_saves_clustered_and_enriched_outputs_in_order(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
         trace = []
         article = {
+            "uuid": "article-uuid-1",
+            "original_url": "https://example.com/news/1",
             "title": "Acme Corp announces a launch",
             "incipit": "A new site opened.",
             "category": "technology",
@@ -76,6 +82,7 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
         event = {
             "event_id": "0123456789abcdef",
             "title": article["title"],
+            "article_count": 1,
             "related_event_ids": [],
             "articles": [article],
         }
@@ -91,8 +98,14 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
             self.assertTrue(use_grok)
             return [article]
 
-        def fake_save_news(data, filename):
-            trace.append(("save_news", filename, data))
+        def fake_save_news(data, filename, output_dir=None):
+            trace.append(("save_news", filename, output_dir, data))
+            if output_dir is not None:
+                Path(output_dir).mkdir(parents=True, exist_ok=True)
+                (Path(output_dir) / filename).write_text(
+                    json.dumps(data, ensure_ascii=False),
+                    encoding="utf-8",
+                )
 
         def fake_analyze_news(articles, show_all=False):
             trace.append("filter")
@@ -100,6 +113,29 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
 
         def fake_cluster_events(articles, **kwargs):
             trace.append("cluster")
+            output_dir = Path(kwargs["output_dir"])
+            run_id = kwargs["run_id"]
+            (output_dir / "event_relationships.json").write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "run_id": run_id,
+                    "relationship_count": 0,
+                    "relationships": [],
+                }),
+                encoding="utf-8",
+            )
+            (output_dir / "cluster_pair_audit.json").write_text(
+                json.dumps({
+                    "run_id": run_id,
+                    "statistics": {
+                        "run_id": run_id,
+                        "input_articles": len(articles),
+                        "output_events": 1,
+                    },
+                    "comparisons": [],
+                }),
+                encoding="utf-8",
+            )
             return [event]
 
         def fake_extract_entities(events):
@@ -108,34 +144,53 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
 
         def fake_save_entities(events, path):
             trace.append(("save_entities", path, events))
+            Path(path).write_text(
+                json.dumps(events, ensure_ascii=False),
+                encoding="utf-8",
+            )
 
-        with (
-            patch("collectors.news.fetch_news", side_effect=fake_fetch_news),
-            patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
-            patch("collectors.news.save_news", side_effect=fake_save_news),
-            patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze_news),
-            patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster_events),
-            patch("preprocessing.event_cluster.print_events"),
-            patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
-            patch("analysis.entity_extractor.save_entities", side_effect=fake_save_entities),
-            redirect_stdout(io.StringIO()),
-        ):
-            main.main(selected_feed_ids=["BBC:world"])
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            with (
+                patch("collectors.news.fetch_news", side_effect=fake_fetch_news),
+                patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
+                patch("collectors.news.save_news", side_effect=fake_save_news),
+                patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze_news),
+                patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster_events),
+                patch("preprocessing.event_cluster.print_events"),
+                patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
+                patch("analysis.location_resolution.run"),
+                patch("analysis.entity_extractor.save_entities", side_effect=fake_save_entities),
+                redirect_stdout(io.StringIO()),
+            ):
+                ctx = main.main(
+                    selected_feed_ids=["BBC:world"],
+                    run_id="test-run-order",
+                    data_dir=data_dir,
+                )
 
-        clustered_save_index = trace.index(
-            ("save_news", "clustered_events.json", [event])
-        )
-        extraction_index = trace.index("extract_entities")
-        enriched_save_index = next(
-            index
-            for index, item in enumerate(trace)
-            if isinstance(item, tuple) and item[0] == "save_entities"
-        )
+            clustered_save_index = next(
+                index
+                for index, item in enumerate(trace)
+                if isinstance(item, tuple)
+                and item[0] == "save_news"
+                and item[1] == "clustered_events.json"
+            )
+            extraction_index = trace.index("extract_entities")
+            enriched_save_index = next(
+                index
+                for index, item in enumerate(trace)
+                if isinstance(item, tuple) and item[0] == "save_entities"
+            )
 
-        self.assertLess(clustered_save_index, extraction_index)
-        self.assertLess(extraction_index, enriched_save_index)
-        self.assertEqual(trace[enriched_save_index][1], DEFAULT_OUTPUT_PATH)
-        self.assertEqual(trace[enriched_save_index][2], [enriched_event])
+            self.assertLess(clustered_save_index, extraction_index)
+            self.assertLess(extraction_index, enriched_save_index)
+            self.assertEqual(
+                trace[enriched_save_index][1],
+                ctx.run_dir / "entity_enriched_events.json",
+            )
+            self.assertEqual(trace[enriched_save_index][2], [enriched_event])
+            self.assertTrue((data_dir / "runs" / "latest.json").is_file())
 
 
 if __name__ == "__main__":

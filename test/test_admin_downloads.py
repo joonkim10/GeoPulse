@@ -12,17 +12,23 @@ import admin_server
 class AdminDownloadTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
-        self.raw_dir = Path(self.temp_dir.name)
+        self.raw_dir = Path(self.temp_dir.name) / "raw"
+        self.runs_dir = Path(self.temp_dir.name) / "runs"
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+        self.runs_dir.mkdir(parents=True, exist_ok=True)
         self.state_patch = patch.object(
             admin_server,
             "RUN_STATE",
             {"status": "completed"},
         )
         self.raw_patch = patch.object(admin_server, "RAW_DIR", self.raw_dir)
+        self.runs_patch = patch.object(admin_server, "RUNS_DIR", self.runs_dir)
         self.state_patch.start()
         self.raw_patch.start()
+        self.runs_patch.start()
         self.addCleanup(self.state_patch.stop)
         self.addCleanup(self.raw_patch.stop)
+        self.addCleanup(self.runs_patch.stop)
         self.addCleanup(self.temp_dir.cleanup)
 
     def test_manifest_marks_existing_and_missing_files(self):

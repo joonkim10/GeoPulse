@@ -926,15 +926,17 @@ def fetch_news(
 # ==========================================
 
 
-def save_news(articles, filename="news.json"):
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+def save_news(articles, filename="news.json", output_dir=None):
+    from pipeline.run_context import atomic_write_json
 
-    path = RAW_DIR / filename
+    target_dir = Path(output_dir) if output_dir is not None else RAW_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(articles, file, ensure_ascii=False, indent=4)
+    path = target_dir / filename
+    atomic_write_json(path, articles, indent=4)
 
     print(f"[SAVE] {path}")
+    return path
 
 
 # ==========================================

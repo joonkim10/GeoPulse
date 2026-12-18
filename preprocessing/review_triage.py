@@ -205,6 +205,7 @@ def select_approved_review_articles(
     approvals_path=DEFAULT_APPROVALS_PATH,
     enable_llm_triage=None,
     llm_client=None,
+    run_id=None,
 ):
     """Select only explicitly approved or bounded-triaged review articles."""
     if enable_llm_triage is None:
@@ -305,17 +306,15 @@ def select_approved_review_articles(
         "total_review_articles": len(review_articles),
         "decisions": decision_records,
     }
+    if run_id is not None:
+        report["run_id"] = run_id
     return approved_articles, report
 
 
 def save_review_decisions(report, output_path=DEFAULT_DECISIONS_PATH):
+    from pipeline.run_context import atomic_write_json
+
     output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = output_path.with_suffix(output_path.suffix + ".tmp")
-    temporary.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    temporary.replace(output_path)
+    atomic_write_json(output_path, report, indent=2)
     print(f"[SAVE] {output_path}")
     return output_path

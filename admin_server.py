@@ -19,6 +19,15 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from collectors.news import RSS_SOURCES, select_rss_sources
+from pipeline.integrity import (
+    ArtifactIntegrityError,
+    count_records,
+    verify_manifest_against_disk,
+)
+from pipeline.run_context import (
+    ARTIFACT_CATALOG,
+    resolve_published_run,
+)
 from preprocessing.review_triage import (
     DEFAULT_APPROVALS_PATH,
     article_review_key,
@@ -30,6 +39,7 @@ from preprocessing.review_triage import (
 ROOT_DIR = Path(__file__).resolve().parent
 WEB_DIR = ROOT_DIR / "web"
 RAW_DIR = ROOT_DIR / "data" / "raw"
+RUNS_DIR = ROOT_DIR / "data" / "runs"
 LOG_DIR = ROOT_DIR / "data" / "logs"
 PIPELINE_LOG = LOG_DIR / "geopulse.log"
 LOG_FILE_CATALOG = tuple(
@@ -109,6 +119,12 @@ JSON_FILE_CATALOG = (
         "description": "클러스터링 사건에 spaCy 개체 정보를 추가한 결과입니다.",
     },
     {
+        "id": "location_extraction_audit",
+        "filename": "location_extraction_audit.json",
+        "label": "사건 위치 판정 감사 자료",
+        "description": "위치 후보와 판정 및 호출 통계입니다.",
+    },
+    {
         "id": "cluster_pair_audit",
         "filename": "cluster_pair_audit.json",
         "label": "사건 쌍 판정 감사 자료",
@@ -119,6 +135,8 @@ JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
 
 CODE_FILE_CATALOG = (
     {"id": "main", "path": "main.py", "label": "메인 파이프라인", "language": "python", "category": "파이프라인"},
+    {"id": "run_context", "path": "pipeline/run_context.py", "label": "실행 컨텍스트·원자적 배포", "language": "python", "category": "파이프라인"},
+    {"id": "integrity", "path": "pipeline/integrity.py", "label": "산출물 무결성 검증", "language": "python", "category": "파이프라인"},
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
     {"id": "run_logging", "path": "run_logging.py", "label": "실행 로그", "language": "python", "category": "공통"},
@@ -227,20 +245,31 @@ def _safe_json(path):
         return None
 
 
-def _list_count(filename):
-    value = _safe_json(RAW_DIR / filename)
+def _resolve_artifact_source():
+    """Return (kind, run_id, directory, manifest) for latest valid published run or legacy RAW_DIR."""
+    published = resolve_published_run(RUNS_DIR)
+    if published is not None:
+        run_id, run_dir, manifest = published
+        return "published", run_id, run_dir, manifest
+    return "legacy", None, RAW_DIR, None
+
+
+def _list_count(filename, base_dir=None):
+    target_dir = base_dir if base_dir is not None else _resolve_artifact_source()[2]
+    value = _safe_json(target_dir / filename)
     return len(value) if isinstance(value, list) else None
 
 
 def _read_metrics():
+    _, _, artifact_dir, _ = _resolve_artifact_source()
     statistics = {}
-    audit = _safe_json(RAW_DIR / "cluster_pair_audit.json")
+    audit = _safe_json(artifact_dir / "cluster_pair_audit.json")
     if isinstance(audit, dict) and isinstance(audit.get("statistics"), dict):
         statistics = audit["statistics"]
 
-    passed = _list_count("semantic_filtered_news.json")
-    review = _list_count("review_news.json")
-    review_decisions = _safe_json(RAW_DIR / "review_decisions.json")
+    passed = _list_count("semantic_filtered_news.json", artifact_dir)
+    review = _list_count("review_news.json", artifact_dir)
+    review_decisions = _safe_json(artifact_dir / "review_decisions.json")
     approved_review = (
         review_decisions.get("counts", {}).get("approved")
         if isinstance(review_decisions, dict)
@@ -253,12 +282,12 @@ def _read_metrics():
             candidates = passed + approved_review
         elif review is not None:
             candidates = passed + review
-    events = _list_count("clustered_events.json")
+    events = _list_count("clustered_events.json", artifact_dir)
     merged_articles = statistics.get("merged_articles")
     if merged_articles is None and candidates is not None and events is not None:
         merged_articles = candidates - events
 
-    relationships_data = _safe_json(RAW_DIR / "event_relationships.json")
+    relationships_data = _safe_json(artifact_dir / "event_relationships.json")
     relationship_count = statistics.get("event_relationship_count")
     relationship_conflicts = statistics.get("event_relationship_conflict_count")
     if isinstance(relationships_data, dict):
@@ -270,7 +299,7 @@ def _read_metrics():
                 relationship_conflicts = sum(bool(item.get("conflicts")) for item in rels)
 
     data_files = [
-        RAW_DIR / name
+        artifact_dir / name
         for name in (
             "news.json",
             "semantic_filtered_news.json",
@@ -297,10 +326,10 @@ def _read_metrics():
     )
 
     metrics = {
-        "articles": _list_count("news.json"),
+        "articles": _list_count("news.json", artifact_dir),
         "passed": passed,
         "review": review,
-        "dropped": _list_count("dropped_news.json"),
+        "dropped": _list_count("dropped_news.json", artifact_dir),
         "candidates": candidates,
         "events": events,
         "merged_articles": merged_articles,
@@ -487,7 +516,8 @@ def _build_log_archive():
 
 
 def _relationships_payload(limit=50):
-    data = _safe_json(RAW_DIR / "event_relationships.json")
+    _, _, artifact_dir, _ = _resolve_artifact_source()
+    data = _safe_json(artifact_dir / "event_relationships.json")
     if not isinstance(data, dict) or not isinstance(data.get("relationships"), list):
         return {
             "available": False,
@@ -512,7 +542,8 @@ def _relationships_payload(limit=50):
 
 
 def _review_queue_payload():
-    review_articles = _safe_json(RAW_DIR / "review_news.json")
+    _, _, artifact_dir, _ = _resolve_artifact_source()
+    review_articles = _safe_json(artifact_dir / "review_news.json")
     if not isinstance(review_articles, list):
         review_articles = []
     approvals = load_review_approvals(DEFAULT_APPROVALS_PATH)
@@ -573,11 +604,22 @@ def _files_payload():
             )
         }
 
+    source_kind, published_run_id, artifact_dir, manifest = _resolve_artifact_source()
     run_active = run["status"] in ACTIVE_RUN_STATUSES
+    manifest_by_filename = {}
+    if isinstance(manifest, dict) and isinstance(manifest.get("files"), list):
+        manifest_by_filename = {
+            item["filename"]: item
+            for item in manifest["files"]
+            if isinstance(item, dict) and "filename" in item
+        }
+
     files = []
     for entry in JSON_FILE_CATALOG:
-        path = RAW_DIR / entry["filename"]
+        path = artifact_dir / entry["filename"]
         available = path.is_file() and not path.is_symlink()
+        if source_kind == "published":
+            available = available and entry["filename"] in manifest_by_filename
         size_bytes = None
         modified_at = None
 
@@ -592,7 +634,7 @@ def _files_payload():
             except OSError:
                 available = False
 
-        files.append({
+        record = {
             **entry,
             "available": available,
             "downloadable": (
@@ -612,9 +654,18 @@ def _files_payload():
                 if available
                 else None
             ),
-        })
+        }
+        if published_run_id is not None and entry["filename"] in manifest_by_filename:
+            m_entry = manifest_by_filename[entry["filename"]]
+            record["run_id"] = m_entry.get("run_id")
+            record["record_count"] = m_entry.get("record_count")
+            record["sha256"] = m_entry.get("sha256")
+        files.append(record)
 
-    return {"run": run, "files": files}
+    payload = {"run": run, "files": files}
+    if published_run_id is not None:
+        payload["published_run_id"] = published_run_id
+    return payload
 
 
 def _safe_code_path(entry):
@@ -760,12 +811,22 @@ def _load_allowlisted_json(file_id, max_bytes):
         if RUN_STATE.get("status") in ACTIVE_RUN_STATUSES:
             raise RuntimeError("Pipeline is active")
 
-        raw_dir = RAW_DIR.resolve()
-        path = RAW_DIR / entry["filename"]
+        source_kind, _, artifact_dir, manifest = _resolve_artifact_source()
+        if source_kind == "published":
+            allowed_names = {
+                item["filename"]
+                for item in (manifest.get("files") or [])
+                if isinstance(item, dict) and "filename" in item
+            }
+            if entry["filename"] not in allowed_names:
+                raise FileNotFoundError
+
+        resolved_root = artifact_dir.resolve()
+        path = artifact_dir / entry["filename"]
         if (
             not path.is_file()
             or path.is_symlink()
-            or path.resolve().parent != raw_dir
+            or path.resolve().parent != resolved_root
         ):
             raise FileNotFoundError
 
@@ -791,7 +852,7 @@ def _load_download_file(file_id):
 
 
 def _build_json_archive():
-    """Create one consistent ZIP of all available allowlisted JSON outputs."""
+    """Create one consistent ZIP strictly from one completed published run."""
     archive_files = []
     total_size = 0
     snapshot_run = None
@@ -800,76 +861,118 @@ def _build_json_archive():
         run_status = RUN_STATE.get("status")
         if run_status in ACTIVE_RUN_STATUSES:
             raise RuntimeError("Pipeline is active")
-        if run_status in {"interrupted", "failed"}:
-            raise RuntimeError("Latest pipeline run did not complete")
-        snapshot_run = {
-            key: RUN_STATE.get(key)
-            for key in (
-                "id",
-                "status",
-                "started_at",
-                "finished_at",
-            )
-        }
 
-        raw_dir = RAW_DIR.resolve()
-        for entry in JSON_FILE_CATALOG:
-            path = RAW_DIR / entry["filename"]
-            if (
-                not path.is_file()
-                or path.is_symlink()
-                or path.resolve().parent != raw_dir
-            ):
-                continue
-            size = path.stat().st_size
-            if size > MAX_DOWNLOAD_SIZE_BYTES:
-                raise OverflowError
-            content = path.read_bytes()
+        source_kind, published_run_id, artifact_dir, published_manifest = (
+            _resolve_artifact_source()
+        )
+        if source_kind == "published":
             try:
-                json.loads(content)
-            except (UnicodeDecodeError, json.JSONDecodeError) as error:
-                raise ValueError(
-                    f"Stored JSON is incomplete or invalid: {entry['filename']}"
-                ) from error
-            total_size += len(content)
-            if total_size > MAX_JSON_ARCHIVE_BYTES:
-                raise OverflowError
-            archive_files.append({
-                "id": entry["id"],
-                "filename": entry["filename"],
-                "label": entry["label"],
-                "content": content,
-                "size_bytes": len(content),
-                "sha256": hashlib.sha256(content).hexdigest(),
-                "modified_at": datetime.fromtimestamp(
-                    path.stat().st_mtime,
-                    timezone.utc,
-                ).isoformat(timespec="seconds"),
-            })
+                verify_manifest_against_disk(artifact_dir, published_manifest)
+            except ArtifactIntegrityError as error:
+                raise ValueError(str(error)) from error
 
-    if not archive_files:
-        raise FileNotFoundError
+            resolved_root = artifact_dir.resolve()
+            allowed_archive_names = {
+                item["filename"] for item in JSON_FILE_CATALOG
+            }
+            for m_entry in published_manifest["files"]:
+                filename = m_entry["filename"]
+                if filename not in allowed_archive_names:
+                    continue
+                path = artifact_dir / filename
+                if (
+                    not path.is_file()
+                    or path.is_symlink()
+                    or path.resolve().parent != resolved_root
+                ):
+                    raise ValueError(f"Missing published artifact: {filename}")
+                size = path.stat().st_size
+                if size > MAX_DOWNLOAD_SIZE_BYTES:
+                    raise OverflowError
+                content = path.read_bytes()
+                total_size += len(content)
+                if total_size > MAX_JSON_ARCHIVE_BYTES:
+                    raise OverflowError
+                archive_files.append({
+                    "filename": filename,
+                    "content": content,
+                })
 
-    manifest = {
-        "schema_version": 1,
-        "snapshot_id": snapshot_run.get("id") or "latest-available",
-        "created_at": _utc_now(),
-        "run": snapshot_run,
-        "files": [
-            {
-                key: item[key]
+            if not archive_files:
+                raise FileNotFoundError
+
+            manifest = dict(published_manifest)
+            manifest.setdefault("snapshot_id", published_run_id)
+        else:
+            if run_status in {"interrupted", "failed"}:
+                raise RuntimeError("Latest pipeline run did not complete")
+            snapshot_run = {
+                key: RUN_STATE.get(key)
                 for key in (
                     "id",
-                    "filename",
-                    "label",
-                    "size_bytes",
-                    "sha256",
-                    "modified_at",
+                    "status",
+                    "started_at",
+                    "finished_at",
                 )
             }
-            for item in archive_files
-        ],
-    }
+            resolved_root = artifact_dir.resolve()
+            created_at = _utc_now()
+            snapshot_id = snapshot_run.get("id") or "latest-available"
+            manifest_files = []
+            for entry in JSON_FILE_CATALOG:
+                path = artifact_dir / entry["filename"]
+                if (
+                    not path.is_file()
+                    or path.is_symlink()
+                    or path.resolve().parent != resolved_root
+                ):
+                    continue
+                size = path.stat().st_size
+                if size > MAX_DOWNLOAD_SIZE_BYTES:
+                    raise OverflowError
+                content = path.read_bytes()
+                try:
+                    parsed = json.loads(content)
+                except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                    raise ValueError(
+                        f"Stored JSON is incomplete or invalid: {entry['filename']}"
+                    ) from error
+                total_size += len(content)
+                if total_size > MAX_JSON_ARCHIVE_BYTES:
+                    raise OverflowError
+                modified_at = datetime.fromtimestamp(
+                    path.stat().st_mtime,
+                    timezone.utc,
+                ).isoformat(timespec="seconds")
+                archive_files.append({
+                    "filename": entry["filename"],
+                    "content": content,
+                })
+                manifest_files.append({
+                    "id": entry["id"],
+                    "filename": entry["filename"],
+                    "label": entry["label"],
+                    "run_id": snapshot_id,
+                    "size_bytes": len(content),
+                    "sha256": hashlib.sha256(content).hexdigest(),
+                    "record_count": count_records(entry["filename"], parsed),
+                    "schema_version": 1,
+                    "created_at": created_at,
+                    "modified_at": modified_at,
+                })
+
+            if not archive_files:
+                raise FileNotFoundError
+
+            manifest = {
+                "schema_version": 1,
+                "run_id": snapshot_id,
+                "snapshot_id": snapshot_id,
+                "created_at": created_at,
+                "run": snapshot_run,
+                "files": manifest_files,
+            }
+
     output = io.BytesIO()
     with zipfile.ZipFile(
         output,
@@ -960,9 +1063,12 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
 
     environment = os.environ.copy()
     environment["GEOPULSE_LOG_PATH"] = str(PIPELINE_LOG)
+    environment["GEOPULSE_RUN_ID"] = str(run_id)
     command = [
         sys.executable,
         str(ROOT_DIR / "main.py"),
+        "--run-id",
+        str(run_id),
     ]
     for feed_id in feed_ids:
         command.extend(["--feed-id", feed_id])

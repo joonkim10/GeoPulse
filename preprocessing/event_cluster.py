@@ -1160,22 +1160,34 @@ def build_event_relationships(articles, decisions, article_to_event, events):
     return records
 
 
-def save_event_relationships(articles, decisions, article_to_event, events):
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+def save_event_relationships(
+    articles,
+    decisions,
+    article_to_event,
+    events,
+    output_dir=None,
+    run_id=None,
+):
+    from pipeline.run_context import atomic_write_json
+
+    target_dir = Path(output_dir) if output_dir is not None else RAW_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
     relationships = build_event_relationships(
         articles, decisions, article_to_event, events
     )
-    path = RAW_DIR / "event_relationships.json"
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump({
-            "schema_version": 1,
-            "verification_note": (
-                "These records aggregate article-pair judgments. "
-                "They are not independently verified event-level conclusions."
-            ),
-            "relationship_count": len(relationships),
-            "relationships": relationships,
-        }, file, ensure_ascii=False, indent=2)
+    payload = {
+        "schema_version": 1,
+        "verification_note": (
+            "These records aggregate article-pair judgments. "
+            "They are not independently verified event-level conclusions."
+        ),
+        "relationship_count": len(relationships),
+        "relationships": relationships,
+    }
+    if run_id is not None:
+        payload["run_id"] = run_id
+    path = target_dir / "event_relationships.json"
+    atomic_write_json(path, payload, indent=2)
     print(f"[SAVE] {path}")
     return relationships
 
@@ -1185,10 +1197,14 @@ def save_audit(
     decisions,
     statistics,
     candidate_details=None,
-    article_to_event=None
+    article_to_event=None,
+    output_dir=None,
+    run_id=None,
 ):
+    from pipeline.run_context import atomic_write_json
 
-    RAW_DIR.mkdir(
+    target_dir = Path(output_dir) if output_dir is not None else RAW_DIR
+    target_dir.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -1227,23 +1243,19 @@ def save_audit(
             "retrieval_rrf": (candidate_details or {}).get((i, j), {}).get("rrf"),
         })
 
-    path = RAW_DIR / "cluster_pair_audit.json"
+    stats_payload = dict(statistics)
+    if run_id is not None:
+        stats_payload["run_id"] = run_id
 
-    with open(
-        path,
-        "w",
-        encoding="utf-8"
-    ) as file:
+    payload = {
+        "statistics": stats_payload,
+        "comparisons": comparisons,
+    }
+    if run_id is not None:
+        payload["run_id"] = run_id
 
-        json.dump(
-            {
-                "statistics": statistics,
-                "comparisons": comparisons
-            },
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
+    path = target_dir / "cluster_pair_audit.json"
+    atomic_write_json(path, payload, indent=4)
 
     print(f"[SAVE] {path}")
 
@@ -1257,10 +1269,52 @@ def cluster_events(
     similarity_threshold=SIMILARITY_THRESHOLD,
     max_time_gap_hours=MAX_TIME_GAP_HOURS,
     model_name=MODEL_NAME,
-    model=None
+    model=None,
+    output_dir=None,
+    run_id=None,
 ):
 
     if not articles:
+        if output_dir is not None:
+            empty_stats = {
+                "api_calls": 0,
+                "llm_pairs": 0,
+                "cache_hits": 0,
+                "input_tokens": 0,
+                "cached_input_tokens": 0,
+                "output_tokens": 0,
+                "retry_api_calls": 0,
+                "retry_pairs": 0,
+                "retry_pair_attempts": 0,
+                "retry_input_tokens": 0,
+                "retry_output_tokens": 0,
+                "estimated_cost_usd": 0.0,
+                "retry_estimated_cost_usd": 0.0,
+                "unverified_candidates": 0,
+                "relation_counts": {},
+                "input_articles": 0,
+                "output_events": 0,
+                "merged_articles": 0,
+                "event_relationship_count": 0,
+                "event_relationship_conflict_count": 0,
+            }
+            save_event_relationships(
+                [],
+                {},
+                {},
+                [],
+                output_dir=output_dir,
+                run_id=run_id,
+            )
+            save_audit(
+                [],
+                {},
+                empty_stats,
+                {},
+                {},
+                output_dir=output_dir,
+                run_id=run_id,
+            )
         return []
 
     print("\n===== HYBRID EVENT CLUSTERING =====")
@@ -1614,7 +1668,9 @@ def cluster_events(
             articles,
             decisions,
             article_to_event,
-            events
+            events,
+            output_dir=output_dir,
+            run_id=run_id,
         )
         statistics["event_relationship_count"] = len(relationship_records)
         statistics["event_relationship_conflict_count"] = sum(
@@ -1626,7 +1682,9 @@ def cluster_events(
             decisions,
             statistics,
             candidate_details,
-            article_to_event
+            article_to_event,
+            output_dir=output_dir,
+            run_id=run_id,
         )
 
         # ==================================
