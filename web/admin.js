@@ -12,6 +12,8 @@
     stateOnline: false,
     logsOnline: false,
     runPending: false,
+    stopPending: false,
+    stopSupported: false,
     search: "",
     toastTimer: null,
     logRequest: null,
@@ -20,7 +22,8 @@
 
   const numberFormat = new Intl.NumberFormat("ko-KR");
   const statusLabels = {
-    running: "진행 중", queued: "대기 중", pending: "대기 중",
+    running: "진행 중", stopping: "종료 중", stopped: "강제 종료됨",
+    queued: "대기 중", pending: "대기 중",
     starting: "시작 중", in_progress: "진행 중", completed: "완료",
     complete: "완료", success: "성공", succeeded: "성공",
     failed: "실패", error: "오류", cancelled: "취소됨", canceled: "취소됨",
@@ -38,7 +41,7 @@
     "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens",
     "retry_api_calls"
   ];
-  const activeStatuses = new Set(["running", "queued", "pending", "starting", "in_progress"]);
+  const activeStatuses = new Set(["running", "stopping", "queued", "pending", "starting", "in_progress"]);
 
   function safeText(value, fallback = "—") {
     return value === null || value === undefined || value === "" ? fallback : String(value);
@@ -60,6 +63,16 @@
 
   function isActiveRun(run) {
     return Boolean(run && activeStatuses.has(String(run.status || "").toLowerCase()));
+  }
+
+  function renderStopControl() {
+    const button = $("#force-stop");
+    const run = state.run;
+    const active = isActiveRun(run);
+    const stopping = Boolean(run && String(run.status || "").toLowerCase() === "stopping");
+    button.hidden = !active || !state.stopSupported;
+    button.disabled = !active || !state.stopSupported || stopping || state.stopPending || !run || !run.id;
+    button.textContent = stopping || state.stopPending ? "종료 요청됨…" : "강제 종료";
   }
 
   async function requestJson(url, options = {}) {
@@ -112,6 +125,7 @@
 
   function renderRun() {
     const run = state.run;
+    renderStopControl();
     const statusNode = $("#run-status");
     const orbit = $("#run-orbit");
     const active = isActiveRun(run);
@@ -145,7 +159,11 @@
       ? " · Grok 검색 켬"
       : run.use_grok === false ? " · Grok 검색 끔" : "";
     if (active) {
-      $("#run-description").textContent = `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${grokStatus}. 상태와 로그를 자동으로 확인합니다.`;
+      $("#run-description").textContent = normalized === "stopping"
+        ? `현재 파이프라인 종료를 요청했습니다${started ? ` · 시작 ${started}` : ""}. 대시보드는 계속 사용할 수 있습니다.`
+        : `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${grokStatus}. 상태와 로그를 자동으로 확인합니다.`;
+    } else if (normalized === "stopped") {
+      $("#run-description").textContent = `관리자 요청으로 파이프라인을 강제 종료했습니다${finished ? ` · ${finished}` : ""}. 이 실행은 정상 완료 결과로 배포되지 않았습니다.`;
     } else if (normalized === "failed" || normalized === "error") {
       $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 자세한 내용은 실행 로그를 확인하세요.`;
     } else if (normalized === "idle" && !run.id) {
@@ -356,6 +374,9 @@
       const response = await request;
       if (state.stateRequest !== request) return;
       state.stateOnline = true;
+      state.stopSupported = Boolean(
+        response.capabilities && response.capabilities.force_stop === true
+      );
       state.run = response.run || null;
       state.metrics = response.metrics || null;
       renderMetricsScope(response.metrics_scope);
@@ -439,6 +460,47 @@
       ? "Grok 웹 검색이 켜져 있습니다. 추가 API 사용료가 발생할 수 있습니다."
       : "Grok 웹 검색이 꺼져 있습니다. 선택한 RSS 피드만 수집합니다.";
     $("#confirm-dialog").showModal();
+  }
+
+  function openStopConfirmation() {
+    if (!isActiveRun(state.run) || !state.run || !state.run.id || state.stopPending) return;
+    $("#stop-run-id").textContent = String(state.run.id);
+    $("#stop-word").value = "";
+    $("#confirm-stop-pipeline").disabled = true;
+    $("#confirm-stop-pipeline").textContent = "파이프라인 종료";
+    $("#stop-dialog").showModal();
+    $("#stop-word").focus();
+  }
+
+  async function submitForceStop() {
+    const typed = $("#stop-word").value;
+    const run = state.run;
+    if (typed !== "STOP" || !isActiveRun(run) || !run || !run.id || state.stopPending) return;
+
+    const runId = String(run.id);
+    state.stopPending = true;
+    renderStopControl();
+    $("#confirm-stop-pipeline").disabled = true;
+    $("#confirm-stop-pipeline").textContent = "종료 요청 중…";
+    try {
+      const result = await requestJson("/api/admin/runs/stop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmation: "STOP", run_id: runId })
+      });
+      if (result.run) state.run = { ...state.run, ...result.run };
+      renderRun();
+      $("#stop-dialog").close();
+      showToast("강제 종료를 요청했습니다. 대시보드는 계속 사용할 수 있습니다.");
+      await Promise.allSettled([loadState(), loadLogs()]);
+    } catch (error) {
+      showToast(`파이프라인 종료에 실패했습니다: ${error.message}`);
+      await loadState();
+    } finally {
+      state.stopPending = false;
+      $("#confirm-stop-pipeline").textContent = "파이프라인 종료";
+      renderStopControl();
+    }
   }
 
   function selectVisible() {
@@ -613,6 +675,20 @@
   $("#select-visible").addEventListener("click", selectVisible);
   $("#grok-search-enabled").addEventListener("change", updateGrokToggleStatus);
   $("#start-run").addEventListener("click", openConfirmation);
+  $("#force-stop").addEventListener("click", openStopConfirmation);
+  $("#stop-word").addEventListener("input", (event) => {
+    $("#confirm-stop-pipeline").disabled = event.target.value !== "STOP" || state.stopPending;
+  });
+  $("#stop-form").addEventListener("submit", (event) => {
+    if (event.submitter && event.submitter.id === "confirm-stop-pipeline") {
+      event.preventDefault();
+      submitForceStop();
+    }
+  });
+  $("#stop-dialog").addEventListener("close", () => {
+    $("#stop-word").value = "";
+    $("#confirm-stop-pipeline").disabled = true;
+  });
   $("#confirm-form").addEventListener("submit", (event) => {
     if (event.submitter && event.submitter.id === "confirm-start") {
       event.preventDefault();

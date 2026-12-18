@@ -15,9 +15,9 @@ class FakeHeaders(dict):
 
 
 class FakeAdminHandler(admin_server.AdminHandler):
-    def __init__(self, payload):
+    def __init__(self, payload, path="/api/admin/runs"):
         body = json.dumps(payload).encode("utf-8")
-        self.path = "/api/admin/runs"
+        self.path = path
         self.headers = FakeHeaders({
             "Origin": "http://localhost:5000",
             "Host": "localhost:5000",
@@ -115,6 +115,88 @@ class AdminRunOptionTests(unittest.TestCase):
         command = popen.call_args.args[0]
         self.assertIn("--no-grok", command)
         self.assertEqual(run_state["status"], "completed")
+
+    def test_force_stop_requires_exact_confirmation_and_matching_active_run(self):
+        run_state = {"id": "run-active-1", "status": "running", "stop_requested": False}
+        process = Mock()
+        handler = FakeAdminHandler(
+            {"confirmation": "stop", "run_id": "run-active-1"},
+            path="/api/admin/runs/stop",
+        )
+        with (
+            patch.object(admin_server, "RUN_STATE", run_state),
+            patch.object(admin_server, "RUN_PROCESS", process),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+        self.assertEqual(handler.response[0], 400)
+        self.assertEqual(run_state["status"], "running")
+        worker_class.assert_not_called()
+
+        handler = FakeAdminHandler(
+            {"confirmation": "STOP", "run_id": "stale-run-id"},
+            path="/api/admin/runs/stop",
+        )
+        with (
+            patch.object(admin_server, "RUN_STATE", run_state),
+            patch.object(admin_server, "RUN_PROCESS", process),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+        self.assertEqual(handler.response[0], 409)
+        self.assertEqual(run_state["status"], "running")
+        worker_class.assert_not_called()
+
+    def test_force_stop_marks_only_matching_run_as_stopping(self):
+        run_state = {"id": "run-active-2", "status": "running", "stop_requested": False}
+        process = Mock()
+        handler = FakeAdminHandler(
+            {"confirmation": "STOP", "run_id": "run-active-2"},
+            path="/api/admin/runs/stop",
+        )
+        with (
+            patch.object(admin_server, "RUN_STATE", run_state),
+            patch.object(admin_server, "RUN_PROCESS", process),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 202)
+        self.assertEqual(handler.response[1]["run"]["status"], "stopping")
+        self.assertEqual(run_state["status"], "stopping")
+        self.assertTrue(run_state["stop_requested"])
+        worker_class.assert_called_once()
+        worker_class.return_value.start.assert_called_once()
+
+    def test_force_stop_sends_sigterm_then_sigkill_after_timeout(self):
+        import subprocess
+
+        run_state = {"id": "run-kill-1", "status": "stopping"}
+        process = Mock(
+            returncode=-9,
+            poll=Mock(side_effect=[None, -9]),
+            wait=Mock(side_effect=[
+                subprocess.TimeoutExpired(cmd="pipeline", timeout=2),
+                -9,
+            ]),
+        )
+        with (
+            patch.object(admin_server, "RUN_STATE", run_state),
+            patch.object(admin_server, "RUN_PROCESS", process),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+        ):
+            admin_server._terminate_pipeline_process("run-kill-1", process)
+
+        process.terminate.assert_called_once()
+        process.kill.assert_called_once()
+        self.assertEqual(run_state["status"], "stopped")
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ MAX_LOG_ARCHIVE_BYTES = 35 * 1024 * 1024
 MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_CODE_FILE_BYTES = 1024 * 1024
 MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
-ACTIVE_RUN_STATUSES = {"starting", "running"}
+ACTIVE_RUN_STATUSES = {"starting", "running", "stopping"}
 
 JSON_FILE_CATALOG = (
     {
@@ -215,17 +215,20 @@ def _load_run_state():
         "selected_feed_count": 0,
         "use_grok": None,
         "return_code": None,
+        "stop_requested": False,
         "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
     }
 
 
 RUN_LOCK = threading.Lock()
 RUN_STATE = _load_run_state()
+RUN_STATE.setdefault("stop_requested", False)
 RUN_PROCESS = None
 
-if RUN_STATE.get("status") in {"starting", "running"}:
+if RUN_STATE.get("status") in {"starting", "running", "stopping"}:
     RUN_STATE["status"] = "interrupted"
     RUN_STATE["finished_at"] = _utc_now()
+    RUN_STATE["stop_requested"] = False
 
 
 def _save_run_state():
@@ -1042,7 +1045,7 @@ def _state_payload():
     metrics, updated_at = _read_metrics()
     metrics_scope = "latest_saved_results"
 
-    if run["status"] in {"starting", "running"}:
+    if run["status"] in {"starting", "running", "stopping"}:
         api_calls, llm_pairs = _live_api_metrics()
         if metrics is None:
             metrics = {}
@@ -1055,6 +1058,9 @@ def _state_payload():
         "metrics": metrics,
         "metrics_scope": metrics_scope,
         "updated_at": updated_at,
+        "capabilities": {
+            "force_stop": True,
+        },
     }
 
 
@@ -1086,8 +1092,21 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
         )
         with RUN_LOCK:
             RUN_PROCESS = process
-            RUN_STATE["status"] = "running"
+            stop_requested = (
+                RUN_STATE.get("id") == run_id
+                and RUN_STATE.get("stop_requested") is True
+            )
+            RUN_STATE["status"] = "stopping" if stop_requested else "running"
             _save_run_state()
+
+        if stop_requested:
+            stop_worker = threading.Thread(
+                target=_terminate_pipeline_process,
+                args=(run_id, process),
+                name=f"geopulse-stop-{run_id}",
+                daemon=True,
+            )
+            stop_worker.start()
 
         output, _ = process.communicate()
         if output:
@@ -1095,8 +1114,14 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
                 log_file.write(output)
 
         with RUN_LOCK:
+            was_stop_requested = (
+                RUN_STATE.get("id") == run_id
+                and RUN_STATE.get("stop_requested") is True
+            )
             RUN_STATE["status"] = (
-                "completed" if process.returncode == 0 else "failed"
+                "stopped"
+                if was_stop_requested
+                else "completed" if process.returncode == 0 else "failed"
             )
             RUN_STATE["return_code"] = process.returncode
             RUN_STATE["finished_at"] = _utc_now()
@@ -1105,11 +1130,60 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
     except Exception:
         LOGGER.exception("Could not start or monitor pipeline run %s", run_id)
         with RUN_LOCK:
-            RUN_STATE["status"] = "failed"
+            was_stop_requested = (
+                RUN_STATE.get("id") == run_id
+                and RUN_STATE.get("stop_requested") is True
+            )
+            RUN_STATE["status"] = "stopped" if was_stop_requested else "failed"
             RUN_STATE["return_code"] = 1
             RUN_STATE["finished_at"] = _utc_now()
             RUN_PROCESS = None
             _save_run_state()
+
+
+def _terminate_pipeline_process(run_id, process):
+    """Send SIGTERM to only this pipeline process, then SIGKILL if needed."""
+    global RUN_PROCESS
+
+    try:
+        if process.poll() is None:
+            process.terminate()
+
+            try:
+                process.wait(timeout=2.0)
+            except subprocess.TimeoutExpired:
+                LOGGER.warning(
+                    "Pipeline run %s did not stop after SIGTERM; sending SIGKILL",
+                    run_id,
+                )
+                process.kill()
+                process.wait(timeout=2.0)
+    except Exception:
+        LOGGER.exception("Could not force-stop pipeline run %s", run_id)
+        with RUN_LOCK:
+            if RUN_STATE.get("id") == run_id and RUN_STATE.get("status") == "stopping":
+                RUN_STATE["status"] = "failed"
+                RUN_STATE["return_code"] = 1
+                RUN_STATE["finished_at"] = _utc_now()
+                RUN_PROCESS = None
+                _save_run_state()
+        return
+
+    with RUN_LOCK:
+        if RUN_STATE.get("id") != run_id:
+            return
+        if RUN_STATE.get("status") != "stopping":
+            return
+        if process.poll() is None:
+            RUN_STATE["status"] = "failed"
+            RUN_STATE["return_code"] = 1
+            LOGGER.error("Pipeline run %s remained alive after forced-stop signals", run_id)
+        else:
+            RUN_STATE["status"] = "stopped"
+            RUN_STATE["return_code"] = process.returncode
+        RUN_STATE["finished_at"] = _utc_now()
+        RUN_PROCESS = None
+        _save_run_state()
 
 
 class AdminHandler(BaseHTTPRequestHandler):
@@ -1444,7 +1518,11 @@ class AdminHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         route_path = urlsplit(self.path).path
-        if route_path not in {"/api/admin/runs", "/api/admin/review"}:
+        if route_path not in {
+            "/api/admin/runs",
+            "/api/admin/runs/stop",
+            "/api/admin/review",
+        }:
             self._send_error_json("Not found", 404)
             return
 
@@ -1508,6 +1586,53 @@ class AdminHandler(BaseHTTPRequestHandler):
             })
             return
 
+        if route_path == "/api/admin/runs/stop":
+            if request.get("confirmation") != "STOP":
+                self._send_error_json("Type STOP exactly to confirm forced termination", 400)
+                return
+
+            requested_run_id = request.get("run_id")
+            if not isinstance(requested_run_id, str) or not requested_run_id.strip():
+                self._send_error_json("An active run_id is required", 400)
+                return
+
+            process = None
+            already_stopping = False
+            with RUN_LOCK:
+                current_run_id = RUN_STATE.get("id")
+                current_status = RUN_STATE.get("status")
+                if requested_run_id != current_run_id:
+                    self._send_error_json("The requested run is no longer current", 409)
+                    return
+                if current_status == "stopping":
+                    already_stopping = True
+                elif current_status not in {"starting", "running"}:
+                    self._send_error_json("There is no active pipeline run to stop", 409)
+                    return
+                else:
+                    RUN_STATE["status"] = "stopping"
+                    RUN_STATE["stop_requested"] = True
+                    process = RUN_PROCESS
+                    _save_run_state()
+
+            if process is not None and not already_stopping:
+                stop_worker = threading.Thread(
+                    target=_terminate_pipeline_process,
+                    args=(requested_run_id, process),
+                    name=f"geopulse-stop-{requested_run_id}",
+                    daemon=True,
+                )
+                stop_worker.start()
+            LOGGER.warning("Forced stop requested for pipeline run %s", requested_run_id)
+            self._send_json({
+                "run": {
+                    "id": requested_run_id,
+                    "status": "stopping",
+                },
+                "already_stopping": already_stopping,
+            }, 202)
+            return
+
         if request.get("confirmed") is not True:
             self._send_error_json("Run confirmation is required", 400)
             return
@@ -1534,7 +1659,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         with RUN_LOCK:
-            if RUN_STATE.get("status") in {"starting", "running"}:
+            if RUN_STATE.get("status") in ACTIVE_RUN_STATUSES:
                 self._send_error_json("A pipeline run is already active", 409)
                 return
 
@@ -1547,6 +1672,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
                 "return_code": None,
+                "stop_requested": False,
                 "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
             })
             _save_run_state()

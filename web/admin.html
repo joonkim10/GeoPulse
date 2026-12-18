@@ -83,9 +83,14 @@
               <div id="run-description" class="run-description">파이프라인 상태에 연결하는 중…</div>
             </div>
           </div>
-          <div class="run-meta">
-            <div><span class="meta-label">실행 ID</span><span class="meta-value mono" id="run-id">—</span></div>
-            <div><span class="meta-label">선택 피드</span><span class="meta-value" id="run-feed-count">—</span></div>
+          <div class="run-strip-actions">
+            <div class="run-meta">
+              <div><span class="meta-label">실행 ID</span><span class="meta-value mono" id="run-id">—</span></div>
+              <div><span class="meta-label">선택 피드</span><span class="meta-value" id="run-feed-count">—</span></div>
+            </div>
+            <button id="force-stop" class="run-stop-button" type="button" hidden disabled>
+              강제 종료
+            </button>
           </div>
         </section>
 
@@ -296,6 +301,22 @@
       <div class="dialog-actions">
         <button class="secondary-button" value="cancel" type="submit">돌아가기</button>
         <button id="confirm-start" class="primary-button dialog-primary" value="confirm" type="submit">확인 후 실행 <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="stop-dialog" class="confirm-dialog force-stop-dialog">
+    <form method="dialog" id="stop-form">
+      <div class="dialog-overline"><span class="dialog-warning-mark">!</span> 실행을 중단합니다</div>
+      <h2>현재 파이프라인을 강제 종료할까요?</h2>
+      <p>실행 중인 파이프라인만 종료하며 관리자 대시보드는 계속 사용할 수 있습니다.</p>
+      <p class="dialog-note">현재 run_id <strong id="stop-run-id">—</strong>만 대상으로 합니다. 종료 신호 후 2초 안에 멈추지 않으면 강제 종료합니다. 이 실행은 완료 결과로 배포되지 않습니다.</p>
+      <label class="stop-confirm-label" for="stop-word">계속하려면 <strong>STOP</strong>을 입력하세요.</label>
+      <input id="stop-word" class="stop-confirm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="stop-word-help">
+      <span id="stop-word-help" class="stop-word-help">대문자 STOP을 정확히 입력해야 버튼이 활성화됩니다.</span>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel" type="submit">돌아가기</button>
+        <button id="confirm-stop-pipeline" class="danger-button" value="confirm" type="submit" disabled>파이프라인 종료</button>
       </div>
     </form>
   </dialog>

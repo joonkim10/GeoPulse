@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "90f160166537",
+  "run_dir": "90f160166537",
+  "manifest": "manifest.json",
+  "published_at": "2026-12-18T15:04:14+00:00",
+  "summary": {
+    "run_id": "90f160166537",
+    "articles": 305,
+    "passed": 233,
+    "review": 23,
+    "dropped": 49,
+    "approved_review": 0,
+    "clustering_input": 233,
+    "events": 191,
+    "enriched_events": 191,
+    "relationships": 154,
+    "audit_comparisons": 1622
+  }
+}
