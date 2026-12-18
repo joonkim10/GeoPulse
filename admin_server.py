@@ -32,12 +32,28 @@ WEB_DIR = ROOT_DIR / "web"
 RAW_DIR = ROOT_DIR / "data" / "raw"
 LOG_DIR = ROOT_DIR / "data" / "logs"
 PIPELINE_LOG = LOG_DIR / "geopulse.log"
+LOG_FILE_CATALOG = tuple(
+    {
+        "id": "pipeline-current" if index == 0 else f"pipeline-backup-{index}",
+        "filename": "geopulse.log" if index == 0 else f"geopulse.log.{index}",
+        "label": "현재 파이프라인 로그" if index == 0 else f"파이프라인 로그 백업 {index}",
+        "description": (
+            "최근 GeoPulse 파이프라인 실행의 로그입니다."
+            if index == 0
+            else "로그 회전으로 보관된 이전 파이프라인 기록입니다."
+        ),
+    }
+    for index in range(6)
+)
+LOG_FILES_BY_ID = {entry["id"]: entry for entry in LOG_FILE_CATALOG}
 RUN_STATE_PATH = LOG_DIR / "admin-run-state.json"
 HOST = "0.0.0.0"
 PORT = 5000
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
 MAX_JSON_ARCHIVE_BYTES = 50 * 1024 * 1024
+MAX_LOG_FILE_BYTES = 6 * 1024 * 1024
+MAX_LOG_ARCHIVE_BYTES = 35 * 1024 * 1024
 MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_CODE_FILE_BYTES = 1024 * 1024
 MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
@@ -121,10 +137,14 @@ CODE_FILE_CATALOG = (
     {"id": "files_html", "path": "web/files.html", "label": "JSON 다운로드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "files_js", "path": "web/files.js", "label": "JSON 다운로드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "files_css", "path": "web/files.css", "label": "JSON 다운로드 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "logs_html", "path": "web/logs.html", "label": "로그 다운로드 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "logs_js", "path": "web/logs.js", "label": "로그 다운로드 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "logs_css", "path": "web/logs.css", "label": "로그 다운로드 스타일", "language": "css", "category": "웹 화면"},
     {"id": "code_html", "path": "web/code.html", "label": "소스 코드 화면 HTML", "language": "html", "category": "웹 화면"},
     {"id": "code_js", "path": "web/code.js", "label": "소스 코드 화면 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "code_css", "path": "web/code.css", "label": "소스 코드 화면 스타일", "language": "css", "category": "웹 화면"},
     {"id": "test_admin_downloads", "path": "test/test_admin_downloads.py", "label": "다운로드 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_admin_logs", "path": "test/test_admin_logs_downloads.py", "label": "로그 다운로드 테스트", "language": "python", "category": "테스트"},
     {"id": "test_admin_code_viewer", "path": "test/test_admin_code_viewer.py", "label": "코드 뷰어 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity_pipeline", "path": "test/test_entity_pipeline.py", "label": "개체 파이프라인 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity", "path": "test/test_entity.py", "label": "개체 추출 테스트", "language": "python", "category": "테스트"},
@@ -314,14 +334,156 @@ def _read_tail(path, limit):
 
 def _redact(line):
     patterns = (
-        (r"(?i)(OPENAI_API_KEY|XAI_API_KEY|FREE_NEWS_API_KEY)\s*[:=]\s*\S+", r"\1=[REDACTED]"),
+        (
+            r"(?i)\b([A-Z0-9_]*(?:API_KEY|ACCESS_TOKEN|AUTH_TOKEN|"
+            r"SESSION_SECRET|SECRET_KEY|PRIVATE_KEY|TOKEN)\s*[:=]\s*)"
+            r"[^\s,;]+",
+            r"\1[REDACTED]",
+        ),
         (r"(?i)Bearer\s+\S+", "Bearer [REDACTED]"),
-        (r"\bsk-[A-Za-z0-9_-]{12,}\b", "[REDACTED_API_KEY]"),
-        (r"\bxai-[A-Za-z0-9_-]{12,}\b", "[REDACTED_API_KEY]"),
+        (
+            r"\b(?:sk-[A-Za-z0-9_-]{12,}|xai-[A-Za-z0-9_-]{12,}|"
+            r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+            r"xox[baprs]-[A-Za-z0-9-]{16,}|AKIA[A-Z0-9]{16}|"
+            r"AIza[0-9A-Za-z\-_]{35})\b",
+            "[REDACTED_API_KEY]",
+        ),
     )
     for pattern, replacement in patterns:
         line = re.sub(pattern, replacement, line)
     return line
+
+
+def _safe_log_path(entry):
+    path = LOG_DIR / entry["filename"]
+    try:
+        root = LOG_DIR.resolve(strict=True)
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(root)
+    except (OSError, ValueError):
+        raise FileNotFoundError from None
+    if path.is_symlink() or not resolved.is_file() or resolved.parent != root:
+        raise FileNotFoundError
+    return resolved
+
+
+def _read_redacted_log(entry):
+    path = _safe_log_path(entry)
+    if path.stat().st_size > MAX_LOG_FILE_BYTES:
+        raise OverflowError
+    raw = path.read_bytes()
+    if len(raw) > MAX_LOG_FILE_BYTES:
+        raise OverflowError
+    text = raw.decode("utf-8", errors="replace")
+    redacted = "\n".join(_redact(line) for line in text.splitlines())
+    if text.endswith(("\n", "\r")):
+        redacted += "\n"
+    return path, redacted.encode("utf-8")
+
+
+def _log_files_payload():
+    files = []
+    for entry in LOG_FILE_CATALOG:
+        item = {
+            **entry,
+            "available": False,
+            "size_bytes": None,
+            "modified_at": None,
+            "download_url": None,
+        }
+        try:
+            path = _safe_log_path(entry)
+            stat = path.stat()
+            item["available"] = stat.st_size <= MAX_LOG_FILE_BYTES
+            item["size_bytes"] = stat.st_size
+            item["modified_at"] = datetime.fromtimestamp(
+                stat.st_mtime,
+                timezone.utc,
+            ).isoformat(timespec="seconds")
+            if item["available"]:
+                item["download_url"] = (
+                    f"/api/admin/log-files/{entry['id']}/download"
+                )
+        except OSError:
+            pass
+        files.append(item)
+    return {
+        "files": files,
+        "available_count": sum(item["available"] for item in files),
+        "redacted": True,
+    }
+
+
+def _load_log_download(log_id):
+    entry = LOG_FILES_BY_ID.get(log_id)
+    if entry is None:
+        raise FileNotFoundError
+    _, content = _read_redacted_log(entry)
+    return entry, content
+
+
+def _build_log_archive():
+    log_files = []
+    total_size = 0
+    for entry in LOG_FILE_CATALOG:
+        try:
+            path, content = _read_redacted_log(entry)
+        except FileNotFoundError:
+            continue
+        total_size += len(content)
+        if total_size > MAX_LOG_ARCHIVE_BYTES:
+            raise OverflowError
+        log_files.append({
+            "id": entry["id"],
+            "filename": entry["filename"],
+            "label": entry["label"],
+            "size_bytes": len(content),
+            "modified_at": datetime.fromtimestamp(
+                path.stat().st_mtime,
+                timezone.utc,
+            ).isoformat(timespec="seconds"),
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "content": content,
+        })
+    if not log_files:
+        raise FileNotFoundError
+
+    manifest = {
+        "schema_version": 1,
+        "created_at": _utc_now(),
+        "redacted": True,
+        "files": [
+            {
+                key: item[key]
+                for key in (
+                    "id",
+                    "filename",
+                    "label",
+                    "size_bytes",
+                    "modified_at",
+                    "sha256",
+                )
+            }
+            for item in log_files
+        ],
+    }
+    output = io.BytesIO()
+    with zipfile.ZipFile(
+        output,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=6,
+    ) as archive:
+        for item in log_files:
+            archive.writestr(item["filename"], item["content"])
+        archive.writestr(
+            "manifest.json",
+            json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+        )
+    compressed = output.getvalue()
+    if len(compressed) > MAX_LOG_ARCHIVE_BYTES:
+        raise OverflowError
+    return compressed
 
 
 def _relationships_payload(limit=50):
@@ -891,6 +1053,19 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
+    def _send_text_attachment(self, entry, content):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header(
+            "Content-Disposition",
+            f'attachment; filename="{entry["filename"]}"',
+        )
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(content)
+
     def _send_zip_attachment(self, content, filename="geopulse-source.zip"):
         self.send_response(200)
         self.send_header("Content-Type", "application/zip")
@@ -916,6 +1091,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("files.html", "text/html; charset=utf-8")
             return
 
+        if path in {"/logs", "/logs/"}:
+            self._serve_file("logs.html", "text/html; charset=utf-8")
+            return
+
         if path in {"/code", "/code/"}:
             self._serve_file("code.html", "text/html; charset=utf-8")
             return
@@ -930,6 +1109,10 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/files.css":
             self._serve_file("files.css", "text/css; charset=utf-8")
+            return
+
+        if path == "/logs.css":
+            self._serve_file("logs.css", "text/css; charset=utf-8")
             return
 
         if path == "/code.css":
@@ -950,6 +1133,13 @@ class AdminHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if path == "/logs.js":
+            self._serve_file(
+                "logs.js",
+                "text/javascript; charset=utf-8",
+            )
+            return
+
         if path == "/code.js":
             self._serve_file(
                 "code.js",
@@ -959,6 +1149,43 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/api/admin/files":
             self._send_json(_files_payload())
+            return
+
+        if path == "/api/admin/log-files":
+            self._send_json(_log_files_payload())
+            return
+
+        if path == "/api/admin/log-files/download.zip":
+            try:
+                archive = _build_log_archive()
+            except FileNotFoundError:
+                self._send_error_json("No pipeline logs are available", 404)
+                return
+            except OverflowError:
+                self._send_error_json("Log archive exceeds the download limit", 413)
+                return
+            self._send_zip_attachment(
+                archive,
+                filename="geopulse-logs.zip",
+            )
+            return
+
+        log_route = path.strip("/").split("/")
+        if (
+            len(log_route) == 5
+            and log_route[:3] == ["api", "admin", "log-files"]
+            and log_route[4] == "download"
+        ):
+            log_id = unquote(log_route[3])
+            try:
+                entry, content = _load_log_download(log_id)
+            except FileNotFoundError:
+                self._send_error_json("Log file is not available", 404)
+                return
+            except OverflowError:
+                self._send_error_json("Log file exceeds the download limit", 413)
+                return
+            self._send_text_attachment(entry, content)
             return
 
         if path == "/api/admin/files/download.zip":
