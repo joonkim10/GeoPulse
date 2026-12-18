@@ -358,8 +358,9 @@ def fetch_public_article_bodies(
     """Fill blank bodies from a small allowlist of public publisher pages."""
     stats = {"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}
     request_limit = max(0, min(int(max_requests), MAX_BODY_FETCHES_PER_RUN))
-    own_session = session is None
-    session = session or requests.Session()
+    if session is None:
+        with requests.Session() as client:
+            return fetch_public_article_bodies(articles,max_requests=max_requests,session=client)
     session.headers.update({
         "User-Agent": "GeoPulse public article text fetcher/1.0",
         "Accept": "text/html,application/xhtml+xml",
@@ -438,11 +439,11 @@ def fetch_public_article_bodies(
             stats["fetched"] += 1
         except (requests.RequestException, OSError, ValueError) as error:
             stats["failed"] += 1
-            print(f"[BODY] Public article fetch failed: {type(error).__name__}")
+            print(f"[WARNING] Public article fetch failed: {type(error).__name__}")
         except Exception as error:
             # Extraction failures are non-fatal; the RSS summary remains usable.
             stats["failed"] += 1
-            print(f"[BODY] Article extraction failed: {type(error).__name__}")
+            print(f"[WARNING] Article extraction failed: {type(error).__name__}")
         finally:
             if response is not None:
                 response.close()
@@ -722,6 +723,8 @@ def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
         "include": ["no_inline_citations"],
     }
 
+    from pipeline.runtime import metric
+    metric(grok=dict(api_calls=1,estimated_cost_usd=None))
     print(f"[API CALL] Grok web search ({GROK_MODEL})")
     try:
         response = requests.post(
@@ -734,7 +737,16 @@ def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
             timeout=GROK_REQUEST_TIMEOUT,
         )
         response.raise_for_status()
-        articles = _clean_grok_articles(response.json(), article_limit)
+        payload=response.json()
+        if not isinstance(payload,dict) or payload.get("status","completed")!="completed":
+            raise ValueError("incomplete search")
+        usage=payload.get("usage") or {}
+        if not isinstance(usage,dict):
+            usage={}
+        cost=usage.get("cost_in_usd_ticks")
+        metric(grok=dict(api_calls=1,input_tokens=usage.get("input_tokens",0),output_tokens=usage.get("output_tokens",0),
+            estimated_cost_usd=cost/1e10 if type(cost) in (int,float) else None))
+        articles = _clean_grok_articles(payload, article_limit)
     except (requests.RequestException, ValueError, TypeError, json.JSONDecodeError) as error:
         print(f"[GROK ERROR] Web search failed; continuing with RSS ({type(error).__name__})")
         return []
@@ -865,6 +877,8 @@ def fetch_news(
         for article in articles
     }
     for article in grok_articles:
+        publisher=" ".join(article["publisher"].split())
+        article["publisher"]=next((p for p in grouped_articles if p.casefold()==publisher.casefold()),publisher)
         url = article["original_url"]
         if url in articles_by_url:
             merge_duplicate(articles_by_url[url], article)
@@ -912,6 +926,8 @@ def fetch_news(
 
         print(f"[SOURCE] {publisher}: {count}개")
 
+    from pipeline.runtime import metric
+    metric(duplicates=duplicate_count, sources=len(source_counts))
     print(f"[DUPLICATES] {duplicate_count}개")
 
     print(f"[SOURCES] {len(source_counts)}개")
@@ -927,9 +943,10 @@ def fetch_news(
 
 
 def save_news(articles, filename="news.json"):
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-
-    path = RAW_DIR / filename
+    from pipeline.runtime import output
+    directory=output(RAW_DIR)
+    directory.mkdir(parents=True,exist_ok=True)
+    path=directory / filename
 
     with open(path, "w", encoding="utf-8") as file:
         json.dump(articles, file, ensure_ascii=False, indent=4)

@@ -1,7 +1,7 @@
 import io
 import unittest
 from contextlib import redirect_stdout
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 import main
 from analysis.entity_extractor import (
@@ -100,7 +100,8 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
 
         def fake_cluster_events(articles, **kwargs):
             trace.append("cluster")
-            return [event]
+            self.assertTrue(kwargs["return_state"])
+            return [event], None
 
         def fake_extract_entities(events):
             trace.append("extract_entities")
@@ -116,11 +117,14 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
             patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze_news),
             patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster_events),
             patch("preprocessing.event_cluster.print_events"),
+            patch("analysis.event_relationship_verifier.verify", side_effect=lambda events: trace.append("verify")),
+            patch("analysis.cluster_reconciliation.reconcile", side_effect=lambda events, state: trace.append("reconcile") or events),
+            patch("analysis.location_resolution.run", side_effect=lambda events: trace.append("locations")),
             patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
             patch("analysis.entity_extractor.save_entities", side_effect=fake_save_entities),
             redirect_stdout(io.StringIO()),
         ):
-            main.main(selected_feed_ids=["BBC:world"])
+            main._process(MagicMock(), selected_feed_ids=["BBC:world"])
 
         clustered_save_index = trace.index(
             ("save_news", "clustered_events.json", [event])
@@ -134,6 +138,9 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
 
         self.assertLess(clustered_save_index, extraction_index)
         self.assertLess(extraction_index, enriched_save_index)
+        self.assertLess(trace.index("verify"), trace.index("reconcile"))
+        self.assertLess(trace.index("reconcile"), trace.index("locations"))
+        self.assertLess(trace.index("locations"), enriched_save_index)
         self.assertEqual(trace[enriched_save_index][1], DEFAULT_OUTPUT_PATH)
         self.assertEqual(trace[enriched_save_index][2], [enriched_event])
 

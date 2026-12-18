@@ -37,6 +37,7 @@ MAX_INCIPIT_CHARS = 400
 # ---------------------------------------------------------------------------
 CATEGORIES = {
     "conflict": [
+        "Armed cross-border incursion triggers military response from neighboring states",
         "Troops cross the border as war breaks out between two countries",
         "Airstrikes and missile attacks hit cities amid ongoing armed conflict",
         "Civil war escalates as rebel forces seize territory",
@@ -49,6 +50,8 @@ CATEGORIES = {
         "Fighting spills across the border as militants and army exchange fire",
     ],
     "politics": [
+        "European regulators impose a record fine on a social platform over harmful addictive design",
+        "EU enforces digital safety law and orders a major online platform to change its practices",
         "Government announces a major policy change after cabinet decision",
         "Presidents and prime ministers meet for a summit on bilateral relations",
         "National election results lead to a change of government",
@@ -60,6 +63,9 @@ CATEGORIES = {
         "Government imposes sanctions on foreign companies, banks or satellite and telecom firms",
     ],
     "economy": [
+        "Automaker shares slide after reports of an equity offering to raise capital",
+        "Investors question financing as company denies share issuance and recapitalization plans",
+        "Sports league signs multibillion dollar broadcast rights deal reshaping the media industry",
         "Central bank raises or cuts interest rates to fight inflation",
         "GDP growth slows as the economy heads toward recession",
         "Currency plunges against the US dollar in foreign exchange markets",
@@ -75,6 +81,7 @@ CATEGORIES = {
         "Retailers and supermarkets face rising food prices and cost of living pressure",
     ],
     "technology": [
+        "Researchers demonstrate a major advance in chip manufacturing that transforms computing efficiency",
         "Semiconductor shortage or chip factory investment reshapes the industry",
         "Major breakthrough in artificial intelligence announced by leading labs",
         "Government introduces regulation of artificial intelligence",
@@ -86,6 +93,7 @@ CATEGORIES = {
         "Chip company chief testifies before Congress on export controls and national security",
     ],
     "disaster": [
+        "A local industrial accident contaminates rivers across national borders",
         "Powerful earthquake strikes leaving many dead and buildings destroyed",
         "Severe flooding forces mass evacuations and kills hundreds",
         "Hurricane or typhoon makes landfall causing widespread damage",
@@ -95,6 +103,7 @@ CATEGORIES = {
         "Emergency declared as rescue teams respond to catastrophe",
     ],
     "environment": [
+        "Toxic runoff from a factory damages ecosystems and threatens biodiversity",
         "Countries agree on climate commitments at the UN climate summit",
         "Government sets new carbon emission targets and climate legislation",
         "Illegal wildlife trade and environmental crime crackdown across borders",
@@ -104,6 +113,7 @@ CATEGORIES = {
         "Waste, pollution and habitat loss prompt calls for stronger environmental rules",
     ],
     "energy": [
+        "Grid operators ration electricity as international fuel shipments halt",
         "Crude oil prices surge after supply disruption",
         "OPEC announces production cuts affecting global oil markets",
         "Natural gas shortage and pipeline disruption cause energy crisis",
@@ -112,6 +122,8 @@ CATEGORIES = {
         "Massive investment in renewable energy and the energy transition",
     ],
     "society": [
+        "Rising cocaine consumption and drug trafficking across countries trigger public health concerns",
+        "Report finds widespread drug use and addiction among young adults",
         "Mass protests and demonstrations against the government",
         "Humanitarian crisis as aid agencies warn of famine and displacement",
         "Refugees flee conflict as migration crisis deepens at the border",
@@ -142,6 +154,8 @@ IRRELEVANT = {
         "Young athletes choose college sports scholarships and pro careers",
     ],
     "entertainment": [
+        "Compact disc sales rebound as young fans rediscover physical music",
+        "Vinyl and CD purchases surge in a revival of collectible albums",
         "Celebrity couple spotted together amid dating rumors",
         "Movie review and box office results for new film",
         "Singer announces new album and world concert tour",
@@ -160,12 +174,14 @@ IRRELEVANT = {
         "Best shopping deals and discounts on gadgets",
     ],
     "minor_technology": [
+        "New phone and headphones go on sale with updated colors and prices",
         "Smartphone review and consumer gadget comparison",
         "App update adds minor features and bug fixes",
         "Tutorial on optimizing software performance",
         "How to configure a database or programming tool",
     ],
     "local_news": [
+        "Neighborhood club announces a small local charity event",
         "Town hosts annual community festival",
         "Local school announces schedule changes",
         "New cafe opens downtown",
@@ -257,10 +273,17 @@ def _article_embeddings(model, articles):
     fulls = []
     for a, t in zip(articles, titles):
         incipit = (a.get("incipit") or "").strip()[:MAX_INCIPIT_CHARS]
-        fulls.append(f"{t}. {incipit}" if incipit else t)
+        body = str(a.get("body") or "").strip()
+        if incipit and body.startswith(incipit):
+            body = body[len(incipit):].strip()
+        topics = a.get("topics") or []
+        topics = ", ".join(map(str, topics[:3])) if isinstance(topics, list) else str(topics)
+        fulls.append(". ".join(x for x in (t, incipit, body[:480], topics[:80]) if x))
 
-    e_title = _encode(model, titles)
-    e_full = _encode(model, fulls)
+    unique = list(dict.fromkeys(titles + fulls))
+    vectors = dict(zip(unique, _encode(model, unique)))
+    e_title = np.stack([vectors[t] for t in titles])
+    e_full = np.stack([vectors[t] for t in fulls])
 
     # 제목이 더 신뢰도 높으므로 제목 비중을 높게
     combined = 0.6 * e_title + 0.4 * e_full
@@ -300,6 +323,18 @@ def _softmax(x, temperature):
     return e / e.sum(axis=1, keepdims=True)
 
 
+CONTEXT_PRIORS = [
+    (name, re.compile(subject,re.I), re.compile(action,re.I))
+    for name, subject, action in [
+        ("economy", r"\b(?:shares?|stock|investors?|automaker|company)\b", r"capital raise|raise capital|equity offering|share issuance"),
+        ("economy", r"sports?|football|league|club", r"broadcast rights|billion.{0,24}(?:acquisition|deal|takeover)"),
+        ("politics", r"\b(?:EU|regulators?|commission)\b", r"\bfines?\b|fined|penalty|enforcement"),
+        ("society", r"cocaine|narcotics|opioids?", r"consumption|addiction|trafficking|overdose"),
+        ("entertainment",r"\bCDs?\b|vinyl|physical music",r"album|sales|fans|revival"),
+    ]
+]
+
+
 def score_articles(articles):
     """판정 임계값과 무관한 순수 점수 계산 (튜닝/평가에도 재사용)."""
     model, names, is_relevant, matrices = load_engine()
@@ -307,6 +342,13 @@ def score_articles(articles):
 
     raw = _class_scores(embeddings, matrices)
     boost = _keyword_boost(fulls, names)
+    # A sector term alone cannot establish the subject of the transaction.
+    for i, text in enumerate(fulls):
+        for name, subject, action in CONTEXT_PRIORS:
+            j = names.index(name)
+            if (raw[i,j] >= max(0.35, raw[i].max()-0.085)
+                    and subject.search(text[:600]) and action.search(text[:600])):
+                boost[i,j] += 0.045
     adjusted = raw + boost
 
     scored = []

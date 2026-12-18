@@ -1,0 +1,132 @@
+[
+  {
+    "article": {
+      "uuid": "29e16848-76de-50bf-9c52-c2ae9eacc09c",
+      "title": "Stellantis stock rebounds as automaker ‘firmly denies’ plans for a capital raise",
+      "incipit": "Stellantis said it \"firmly denies the rumors of a capital increase\" and is \"not considering a capital increase.\"",
+      "topics": [
+        "world",
+        "business"
+      ],
+      "publisher": "CNBC",
+      "original_url": "https://www.cnbc.com/2026/12/17/stellantis-stla-stock-capital-raise.html",
+      "published_at": "2026-12-17T21:13:23+00:00"
+    },
+    "original_status": "passed",
+    "original_category": "energy",
+    "label_source": "automatic",
+    "relevant": true,
+    "category": "economy"
+  },
+  {
+    "article": {
+      "uuid": "1dc8c35f-29b3-5773-aa92-0ef36d90cfbc",
+      "title": "Cocaine consumption on the rise in Europe, US, Australia",
+      "incipit": "Never before has so much cocaine been produced, consumed and seized worldwide. Europe's major cities face rising trafficking and drug abuse on the streets. Policymakers are struggling to find solutions.",
+      "topics": [
+        "world"
+      ],
+      "publisher": "DW",
+      "original_url": "https://www.dw.com/en/cocaine-consumption-on-the-rise-in-europe-us-australia/a-80231650?maca=en-rss-en-all-1573-xml-mrss",
+      "published_at": "2026-12-16T07:08:00+00:00"
+    },
+    "original_status": "passed",
+    "original_category": "environment",
+    "label_source": "automatic",
+    "relevant": true,
+    "category": "society"
+  },
+  {
+    "article": {
+      "uuid": "8ae4c242-554a-54c5-b62e-cdce65c1c9a3",
+      "title": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+      "incipit": "\"Gen Z have a greater mistrust of the streaming services,\" Flashback Records owner Mark Burgess told CNBC regarding the rise of physical music sales.",
+      "topics": [
+        "world",
+        "technology"
+      ],
+      "publisher": "CNBC",
+      "original_url": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html",
+      "published_at": "2026-12-18T07:24:26+00:00"
+    },
+    "original_status": "passed",
+    "original_category": "technology",
+    "label_source": "automatic",
+    "relevant": false,
+    "category": "entertainment"
+  },
+  {
+    "article": {
+      "uuid": "72e3a574-bc5f-56e7-86f9-1faa187dd906",
+      "title": "TikTok fined $2 billion by EU over ‘harmful’ addictive app design",
+      "incipit": "The European Commission accused TikTok of \"neglecting the harmful impact of its addictive design\" on the well-being of users.",
+      "topics": [
+        "world",
+        "technology"
+      ],
+      "publisher": "CNBC",
+      "original_url": "https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html",
+      "published_at": "2026-12-17T12:17:23+00:00"
+    },
+    "original_status": "review",
+    "original_category": "minor_technology",
+    "label_source": "automatic",
+    "relevant": true,
+    "category": "politics"
+  },
+  {
+    "article": {
+      "uuid": "16ca8d3a-aba0-5e7d-b70b-60ca232a7d22",
+      "title": "BBC Inside Science",
+      "incipit": "Backstage at the Ig Nobel Prizes where science first makes you laugh, then makes you think",
+      "topics": [
+        "environment"
+      ],
+      "publisher": "BBC",
+      "original_url": "https://www.bbc.co.uk/sounds/play/w3ct978r?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-17T21:00:00+00:00"
+    },
+    "original_status": "dropped",
+    "original_category": "technology",
+    "label_source": "automatic",
+    "relevant": false,
+    "category": "technology"
+  },
+  {
+    "article": {
+      "uuid": "f02daa54-47d1-59e3-b37c-f405433bf6a1",
+      "title": "England's esports team crowned champions of Europe",
+      "incipit": "It is the first individual title in six years for Donovan \"Tekkz\" Hunt, one of the biggest names in gaming.",
+      "topics": [
+        "technology"
+      ],
+      "publisher": "BBC",
+      "original_url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-17T13:05:17+00:00"
+    },
+    "original_status": "dropped",
+    "original_category": "sports",
+    "label_source": "automatic",
+    "relevant": false,
+    "category": "sports"
+  },
+  {
+    "article": {
+      "uuid": "3593e069-887b-5cdc-9777-d997f30ef8f7",
+      "title": "India mine blast toll rises to 36 as search for missing workers continues",
+      "incipit": "The death toll from an explosion at the Chinakuri coal mine in West Bengal rose to 36, with about two dozen workers still feared trapped. Rescuers were slowed by poisonous gases and damaged tunnels, and unions alleged safety warnings had been ignored.",
+      "topics": [
+        "mining disaster",
+        "rescue"
+      ],
+      "publisher": "BBC News",
+      "original_url": "https://www.bbc.com/news/articles/c9zr55xdvexlo",
+      "published_at": "2026-12-18T06:13:00+00:00"
+    },
+    "original_status": "passed",
+    "original_category": "disaster",
+    "label_source": "automatic",
+    "relevant": true,
+    "category": "disaster"
+  }
+]
