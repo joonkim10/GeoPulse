@@ -78,10 +78,15 @@
             <strong id="file-count">—</strong>
             <span>개 파일</span>
           </div>
-          <label class="search-wrap files-search">
-            <span class="search-icon" aria-hidden="true"></span>
-            <input id="file-search" type="search" placeholder="파일명 또는 설명 검색" autocomplete="off" aria-label="파일 검색">
-          </label>
+          <div class="files-toolbar-actions">
+            <label class="search-wrap files-search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="file-search" type="search" placeholder="파일명 또는 설명 검색" autocomplete="off" aria-label="파일 검색">
+            </label>
+            <button id="download-all" class="bulk-download-button" type="button" disabled aria-label="현재 JSON 산출물 모두 ZIP 다운로드">
+              <span>전체 JSON ZIP</span><span class="bulk-download-count">—개</span><span aria-hidden="true">↓</span>
+            </button>
+          </div>
         </section>
 
         <div id="files-state" class="files-state" aria-label="파일 목록 불러오는 중">

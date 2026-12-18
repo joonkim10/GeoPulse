@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
+from io import BytesIO
 
 import admin_server
 
@@ -113,6 +115,66 @@ class AdminDownloadTests(unittest.TestCase):
         admin_server.RUN_STATE["status"] = "starting"
         with self.assertRaises(RuntimeError):
             admin_server._load_download_file("news")
+
+    def test_json_zip_contains_available_catalog_outputs_and_snapshot_manifest(self):
+        expected_news = [{"title": "Current-run news"}]
+        expected_events = [{"event_id": "event-1"}]
+        (self.raw_dir / "news.json").write_text(
+            json.dumps(expected_news),
+            encoding="utf-8",
+        )
+        (self.raw_dir / "clustered_events.json").write_text(
+            json.dumps(expected_events),
+            encoding="utf-8",
+        )
+        # Internal approval state is deliberately outside the export allowlist.
+        (self.raw_dir.parent / "review_approvals.json").write_text(
+            '{"private":true}',
+            encoding="utf-8",
+        )
+
+        archive_bytes, manifest = admin_server._build_json_archive()
+
+        with ZipFile(BytesIO(archive_bytes)) as archive:
+            names = set(archive.namelist())
+            self.assertEqual(
+                names,
+                {"news.json", "clustered_events.json", "manifest.json"},
+            )
+            self.assertEqual(
+                json.loads(archive.read("news.json")),
+                expected_news,
+            )
+            self.assertEqual(
+                json.loads(archive.read("clustered_events.json")),
+                expected_events,
+            )
+            zipped_manifest = json.loads(archive.read("manifest.json"))
+
+        self.assertEqual(manifest["snapshot_id"], "latest-available")
+        self.assertEqual(len(manifest["files"]), 2)
+        self.assertEqual(zipped_manifest["files"], manifest["files"])
+
+    def test_json_zip_rejects_active_runs_invalid_json_and_empty_catalog(self):
+        (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
+        admin_server.RUN_STATE["status"] = "running"
+        with self.assertRaises(RuntimeError):
+            admin_server._build_json_archive()
+
+        admin_server.RUN_STATE["status"] = "completed"
+        (self.raw_dir / "news.json").write_text("{ broken", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            admin_server._build_json_archive()
+
+        (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
+        admin_server.RUN_STATE["status"] = "interrupted"
+        with self.assertRaises(RuntimeError):
+            admin_server._build_json_archive()
+
+        admin_server.RUN_STATE["status"] = "completed"
+        (self.raw_dir / "news.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            admin_server._build_json_archive()
 
 
 if __name__ == "__main__":

@@ -24,6 +24,11 @@
     return Boolean(state.run && activeStatuses.has(String(state.run.status || "").toLowerCase()));
   }
 
+  function isArchiveUnavailable() {
+    const status = String(state.run && state.run.status || "").toLowerCase();
+    return isActiveRun() || status === "interrupted" || status === "failed";
+  }
+
   async function requestFiles() {
     const response = await fetch("/api/admin/files", {
       cache: "no-store",
@@ -233,6 +238,16 @@
     const files = visibleFiles();
     const availableCount = state.files.filter((file) => Boolean(file.available)).length;
     $("#file-count").textContent = formatNumber(availableCount);
+    const archiveButton = $("#download-all");
+    archiveButton.disabled = !state.loaded || isArchiveUnavailable() || availableCount === 0;
+    archiveButton.querySelector(".bulk-download-count").textContent = `${formatNumber(availableCount)}개`;
+    archiveButton.title = isActiveRun()
+      ? "파이프라인 실행 중에는 ZIP을 다운로드할 수 없습니다."
+      : ["interrupted", "failed"].includes(String(state.run && state.run.status || "").toLowerCase())
+        ? "최근 파이프라인이 완료되지 않아 결과가 일관되지 않을 수 있습니다."
+      : availableCount
+        ? `${formatNumber(availableCount)}개 JSON 산출물을 한 번에 다운로드합니다.`
+        : "다운로드할 JSON 파일이 없습니다.";
     list.replaceChildren();
     list.hidden = !state.loaded || availableCount === 0 || !files.length;
     empty.hidden = !state.loaded || availableCount > 0;
@@ -278,6 +293,10 @@
   }
 
   $("#refresh-button").addEventListener("click", loadFiles);
+  $("#download-all").addEventListener("click", () => {
+    if ($("#download-all").disabled) return;
+    window.location.assign("/api/admin/files/download.zip");
+  });
   $("#retry-files").addEventListener("click", loadFiles);
   $("#preview-close").addEventListener("click", closePreview);
   $("#preview-retry").addEventListener("click", loadPreview);

@@ -51,55 +51,6 @@
         }
     },
     {
-        "uuid": "8dbcad62-c9c1-5846-a2d0-bd4e5eae4071",
-        "title": "Fiona Harvey denies antisemitic harassment of lawyer",
-        "published_at": "2026-12-17T17:21:41+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c38x00rw0qvxo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Fiona Harvey has pleaded not guilty to racially and religiously motivated harrassment.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "society",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.7214,
-        "peak": 0.0592,
-        "semantic_score": 0.4254,
-        "category_margin": 0.0007,
-        "classification_uncertain": true,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.4064,
-        "semantic_margin": 0.019,
-        "status": "review",
-        "reason": "Uncertain relevance",
-        "category_scores": {
-            "conflict": 0.4254,
-            "politics": 0.4221,
-            "economy": 0.3382,
-            "technology": 0.3615,
-            "disaster": 0.3286,
-            "environment": 0.3462,
-            "energy": 0.3231,
-            "society": 0.4247
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3048,
-            "sports": 0.3689,
-            "entertainment": 0.4064,
-            "lifestyle": 0.3348,
-            "minor_technology": 0.2809,
-            "local_news": 0.3709,
-            "offbeat": 0.3837,
-            "personal_stories": 0.3846,
-            "misc_noise": 0.3671,
-            "culture": 0.3653
-        }
-    },
-    {
         "uuid": "a28d48c0-b43b-537d-a13e-7ad34c3d6beb",
         "title": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
         "published_at": "2026-12-17T20:56:22+00:00",
@@ -304,54 +255,55 @@
         }
     },
     {
-        "uuid": "64ea7afc-ae21-5545-94a0-a50f7898dac1",
-        "title": "London judge pledges quick decision on Radiant World freezing order",
-        "published_at": "2026-12-17T17:57:35+00:00",
+        "uuid": "75102c73-d37d-5942-9ebe-63565300be76",
+        "title": "Musk, SpaceX sued over claims Grok's advice pushed a man into gambling debt, suicide",
+        "published_at": "2026-12-17T20:43:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "business"
+            "world",
+            "world ,business"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/london-judge-pledges-quick-decision-radiant-world-freezing-order-6723846",
-        "incipit": "",
+        "original_url": "https://www.channelnewsasia.com/world/musk-spacex-sued-claims-grok-pushed-man-gambling-debt-suicide-6724091",
+        "incipit": "The family of a 27-year-old father of two alleges that Grok encouraged him to gamble and later provided advice on suicide.",
         "body": "",
-        "category": "politics",
-        "secondary_category": "gaming",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.6726,
-        "peak": 0.0496,
-        "semantic_score": 0.4903,
-        "category_margin": 0.0144,
+        "category": "economy",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.6529,
+        "peak": 0.0649,
+        "semantic_score": 0.4983,
+        "category_margin": 0.0126,
         "classification_uncertain": true,
-        "irrelevant_category": "gaming",
-        "irrelevant_score": 0.4759,
-        "semantic_margin": 0.0144,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4857,
+        "semantic_margin": 0.0126,
         "status": "review",
         "reason": "Uncertain relevance",
         "category_scores": {
-            "conflict": 0.4546,
-            "politics": 0.4903,
-            "economy": 0.4597,
-            "technology": 0.4434,
-            "disaster": 0.4202,
-            "environment": 0.4466,
-            "energy": 0.4425,
-            "society": 0.439
+            "conflict": 0.4173,
+            "politics": 0.4325,
+            "economy": 0.4983,
+            "technology": 0.4354,
+            "disaster": 0.442,
+            "environment": 0.4579,
+            "energy": 0.4684,
+            "society": 0.4297
         },
         "irrelevant_scores": {
-            "gaming": 0.4759,
-            "sports": 0.4308,
-            "entertainment": 0.4339,
-            "lifestyle": 0.3995,
-            "minor_technology": 0.4024,
-            "local_news": 0.4599,
-            "offbeat": 0.3673,
-            "personal_stories": 0.3838,
-            "misc_noise": 0.4757,
-            "culture": 0.3785
+            "gaming": 0.3917,
+            "sports": 0.4061,
+            "entertainment": 0.4344,
+            "lifestyle": 0.4,
+            "minor_technology": 0.3886,
+            "local_news": 0.3896,
+            "offbeat": 0.4382,
+            "personal_stories": 0.4857,
+            "misc_noise": 0.4407,
+            "culture": 0.3527
         }
     },
     {
@@ -403,57 +355,6 @@
             "personal_stories": 0.4001,
             "misc_noise": 0.4842,
             "culture": 0.3506
-        }
-    },
-    {
-        "uuid": "d6d6e127-1709-5b05-b60e-0c9f910d0d9b",
-        "title": "Exclusive-Kazakhstan's Lavrentyev Group considered Raiffeisen Russia buy, document shows",
-        "published_at": "2026-12-17T17:48:40+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/exclusive-kazakhstans-lavrentyev-group-considered-raiffeisen-russia-buy-document-shows-6723831",
-        "incipit": "",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "economy",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.5878,
-        "peak": 0.0756,
-        "semantic_score": 0.4555,
-        "category_margin": 0.0039,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4484,
-        "semantic_margin": 0.0071,
-        "status": "review",
-        "reason": "Uncertain relevance",
-        "category_scores": {
-            "conflict": 0.4006,
-            "politics": 0.4555,
-            "economy": 0.4517,
-            "technology": 0.4287,
-            "disaster": 0.3489,
-            "environment": 0.4168,
-            "energy": 0.4217,
-            "society": 0.3712
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3791,
-            "sports": 0.4484,
-            "entertainment": 0.3808,
-            "lifestyle": 0.3335,
-            "minor_technology": 0.3031,
-            "local_news": 0.3254,
-            "offbeat": 0.3928,
-            "personal_stories": 0.3465,
-            "misc_noise": 0.3399,
-            "culture": 0.3701
         }
     },
     {
@@ -554,106 +455,6 @@
             "personal_stories": 0.5159,
             "misc_noise": 0.4758,
             "culture": 0.4784
-        }
-    },
-    {
-        "uuid": "cea06006-744e-5f99-ace8-00e7171690d3",
-        "title": "Netflix wins US rights for 2030 and 2034 World Cup, FIFA confirms",
-        "published_at": "2026-12-17T22:01:35+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/netflix-wins-us-rights-2030-and-2034-world-cup-fifa-confirms-6724216",
-        "incipit": "",
-        "body": "",
-        "category": "environment",
-        "secondary_category": "sports",
-        "best_relevant_category": "environment",
-        "relevance_prob": 0.5539,
-        "peak": 0.0699,
-        "semantic_score": 0.4704,
-        "category_margin": 0.0043,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4661,
-        "semantic_margin": 0.0043,
-        "status": "review",
-        "reason": "Uncertain relevance",
-        "category_scores": {
-            "conflict": 0.4093,
-            "politics": 0.4525,
-            "economy": 0.4054,
-            "technology": 0.4396,
-            "disaster": 0.3533,
-            "environment": 0.4704,
-            "energy": 0.3956,
-            "society": 0.3798
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4415,
-            "sports": 0.4661,
-            "entertainment": 0.4391,
-            "lifestyle": 0.3635,
-            "minor_technology": 0.3782,
-            "local_news": 0.3696,
-            "offbeat": 0.325,
-            "personal_stories": 0.2937,
-            "misc_noise": 0.4143,
-            "culture": 0.3416
-        }
-    },
-    {
-        "uuid": "6ac3eb1a-f9ce-5eed-b736-e63fa306776d",
-        "title": "Medical experts submit new report to challenge Letby appeal evidence",
-        "published_at": "2026-12-17T15:52:53+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cwkgrr3y0zreo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The Criminal Cases Review Commission is examining Letby's application for an appeal against her convictions.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "personal_stories",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.5487,
-        "peak": 0.065,
-        "semantic_score": 0.5122,
-        "category_margin": 0.0039,
-        "classification_uncertain": true,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.5082,
-        "semantic_margin": 0.0039,
-        "status": "review",
-        "reason": "Uncertain relevance",
-        "category_scores": {
-            "conflict": 0.5122,
-            "politics": 0.4717,
-            "economy": 0.4409,
-            "technology": 0.4704,
-            "disaster": 0.4428,
-            "environment": 0.4775,
-            "energy": 0.3946,
-            "society": 0.5034
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4096,
-            "sports": 0.4583,
-            "entertainment": 0.4879,
-            "lifestyle": 0.4253,
-            "minor_technology": 0.4178,
-            "local_news": 0.4487,
-            "offbeat": 0.4246,
-            "personal_stories": 0.5082,
-            "misc_noise": 0.4455,
-            "culture": 0.4259
         }
     },
     {
@@ -1216,6 +1017,368 @@
             "personal_stories": 0.4155,
             "misc_noise": 0.4864,
             "culture": 0.3766
+        }
+    },
+    {
+        "uuid": "13dbd02c-eaeb-560f-85fd-54f4661e2674",
+        "title": "EU hits TikTok with record fine over addictive design",
+        "published_at": "2026-12-17T13:38:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "The EU has imposed a record €1.91 billion fine on TikTok over its addictive design. Regulators want the video-sharing platform to disable features that encourage compulsive use and disrupt children's sleep.",
+        "body": "",
+        "category": "misc_noise",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.3991,
+        "peak": 0.0719,
+        "semantic_score": 0.4884,
+        "category_margin": 0.0082,
+        "classification_uncertain": true,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4966,
+        "semantic_margin": -0.0082,
+        "status": "review",
+        "reason": "Borderline category conflict (politics vs misc_noise)",
+        "category_scores": {
+            "conflict": 0.4193,
+            "politics": 0.4884,
+            "economy": 0.4291,
+            "technology": 0.4617,
+            "disaster": 0.372,
+            "environment": 0.4651,
+            "energy": 0.4334,
+            "society": 0.4302
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4025,
+            "sports": 0.418,
+            "entertainment": 0.4197,
+            "lifestyle": 0.4203,
+            "minor_technology": 0.4814,
+            "local_news": 0.3874,
+            "offbeat": 0.4457,
+            "personal_stories": 0.4108,
+            "misc_noise": 0.4966,
+            "culture": 0.4132
+        }
+    },
+    {
+        "uuid": "32db450f-22f2-5fa0-80a0-6957dfc7af28",
+        "title": "Saxony-Anhalt's AfD government moves to defund public broadcaster",
+        "published_at": "2026-12-15T09:34:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "germany"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/saxony-anhalt-s-afd-government-moves-to-defund-public-broadcaster/a-80227523?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Just days after assuming control, the far-right Alternative for Germany government in Saxony-Anhalt has begun its long-cherished plan to cancel the state's contract with the regional public broadcaster.",
+        "body": "",
+        "category": "entertainment",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.3979,
+        "peak": 0.1412,
+        "semantic_score": 0.546,
+        "category_margin": 0.0083,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5543,
+        "semantic_margin": -0.0083,
+        "status": "review",
+        "reason": "Borderline category conflict (politics vs entertainment)",
+        "category_scores": {
+            "conflict": 0.4271,
+            "politics": 0.546,
+            "economy": 0.4534,
+            "technology": 0.4206,
+            "disaster": 0.406,
+            "environment": 0.4181,
+            "energy": 0.4308,
+            "society": 0.5063
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3306,
+            "sports": 0.4191,
+            "entertainment": 0.5543,
+            "lifestyle": 0.3367,
+            "minor_technology": 0.3451,
+            "local_news": 0.4079,
+            "offbeat": 0.3461,
+            "personal_stories": 0.3859,
+            "misc_noise": 0.3818,
+            "culture": 0.3852
+        }
+    },
+    {
+        "uuid": "1bee1a8a-639c-5c0d-a436-a82bb63b488c",
+        "title": "Britain considers advising smartphone ban for under-11s",
+        "published_at": "2026-12-17T12:17:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world",
+            "business ,world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/britain-considers-smartphone-ban-under-11-6723201",
+        "incipit": "The proposed guidance comes as Britain prepares to ban under-16s from social media, amid concerns over smartphone addiction and conflicts between parents and children.",
+        "body": "",
+        "category": "minor_technology",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.3924,
+        "peak": 0.0877,
+        "semantic_score": 0.4951,
+        "category_margin": 0.0087,
+        "classification_uncertain": true,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5038,
+        "semantic_margin": -0.0087,
+        "status": "review",
+        "reason": "Borderline category conflict (politics vs minor_technology)",
+        "category_scores": {
+            "conflict": 0.4141,
+            "politics": 0.4951,
+            "economy": 0.4031,
+            "technology": 0.4768,
+            "disaster": 0.3623,
+            "environment": 0.4416,
+            "energy": 0.3904,
+            "society": 0.4092
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3568,
+            "sports": 0.4248,
+            "entertainment": 0.4247,
+            "lifestyle": 0.441,
+            "minor_technology": 0.5038,
+            "local_news": 0.4182,
+            "offbeat": 0.4029,
+            "personal_stories": 0.4,
+            "misc_noise": 0.4357,
+            "culture": 0.3601
+        }
+    },
+    {
+        "uuid": "ab96511e-bfbd-583c-93f0-9a5a72f8f319",
+        "title": "Wales not consulted over Burnham's 10-year or BBC licence fee plans, ap Iorwerth says",
+        "published_at": "2026-12-17T11:09:00+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "politics",
+            "UK government",
+            "devolution",
+            "media"
+        ],
+        "countries": [
+            "United Kingdom",
+            "Wales"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.com/news/articles/c6d9110jd9pzo",
+        "incipit": "Wales' first minister Rhun ap Iorwerth says the UK government did not consult the Welsh government before Prime Minister Andy Burnham announced his 10-year plan or proposals to replace the BBC licence fee with a £150 household charge.",
+        "body": "",
+        "category": "entertainment",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.3855,
+        "peak": 0.1065,
+        "semantic_score": 0.456,
+        "category_margin": 0.0093,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4653,
+        "semantic_margin": -0.0093,
+        "status": "review",
+        "reason": "Borderline category conflict (politics vs entertainment)",
+        "category_scores": {
+            "conflict": 0.398,
+            "politics": 0.456,
+            "economy": 0.3859,
+            "technology": 0.3627,
+            "disaster": 0.3208,
+            "environment": 0.4027,
+            "energy": 0.3745,
+            "society": 0.3515
+        },
+        "irrelevant_scores": {
+            "gaming": 0.2978,
+            "sports": 0.3724,
+            "entertainment": 0.4653,
+            "lifestyle": 0.3145,
+            "minor_technology": 0.3007,
+            "local_news": 0.3919,
+            "offbeat": 0.2967,
+            "personal_stories": 0.3452,
+            "misc_noise": 0.3549,
+            "culture": 0.3178
+        }
+    },
+    {
+        "uuid": "3ce321a4-0b9f-55f1-95b0-658a68cb392d",
+        "title": "Can the Avengers assemble more job opportunities in the UK's film industry?",
+        "published_at": "2026-12-18T00:42:47+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6vg2y7zye99o?at_campaign=rss&at_medium=RSS",
+        "incipit": "There are hopes this year's blockbuster productions could mean more jobs in film for young people.",
+        "body": "",
+        "category": "entertainment",
+        "secondary_category": "technology",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.3588,
+        "peak": 0.0873,
+        "semantic_score": 0.4942,
+        "category_margin": 0.0116,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5058,
+        "semantic_margin": -0.0116,
+        "status": "review",
+        "reason": "Borderline category conflict (technology vs entertainment)",
+        "category_scores": {
+            "conflict": 0.4058,
+            "politics": 0.4381,
+            "economy": 0.4536,
+            "technology": 0.4942,
+            "disaster": 0.4099,
+            "environment": 0.4361,
+            "energy": 0.4185,
+            "society": 0.469
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3832,
+            "sports": 0.4611,
+            "entertainment": 0.5058,
+            "lifestyle": 0.3918,
+            "minor_technology": 0.3893,
+            "local_news": 0.4185,
+            "offbeat": 0.3705,
+            "personal_stories": 0.4131,
+            "misc_noise": 0.4302,
+            "culture": 0.4083
+        }
+    },
+    {
+        "uuid": "17285d05-3ad2-566f-9285-afef06cde4d5",
+        "title": "How Germany wants to attract more people to voluntary service",
+        "published_at": "2026-12-15T19:15:00+00:00",
+        "publisher": "DW",
+        "topics": [
+            "germany"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.dw.com/en/how-germany-wants-to-attract-more-people-to-voluntary-service/a-80220322?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "Each year, tens of thousands of young people in Germany participate in voluntary service programs. The number could be higher if conditions were better, but the government's reform plans have met met with skepticism.",
+        "body": "",
+        "category": "local_news",
+        "secondary_category": "society",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.3332,
+        "peak": 0.0657,
+        "semantic_score": 0.4771,
+        "category_margin": 0.0139,
+        "classification_uncertain": true,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.491,
+        "semantic_margin": -0.0139,
+        "status": "review",
+        "reason": "Borderline category conflict (society vs local_news)",
+        "category_scores": {
+            "conflict": 0.4374,
+            "politics": 0.4707,
+            "economy": 0.4141,
+            "technology": 0.4383,
+            "disaster": 0.4001,
+            "environment": 0.4609,
+            "energy": 0.4136,
+            "society": 0.4771
+        },
+        "irrelevant_scores": {
+            "gaming": 0.376,
+            "sports": 0.4723,
+            "entertainment": 0.384,
+            "lifestyle": 0.4014,
+            "minor_technology": 0.3676,
+            "local_news": 0.491,
+            "offbeat": 0.4246,
+            "personal_stories": 0.4666,
+            "misc_noise": 0.4261,
+            "culture": 0.4163
+        }
+    },
+    {
+        "uuid": "b750f8eb-1405-5321-92bd-46a3fa71b1f4",
+        "title": "Driver in Tampines chain collision that killed 2 forfeits car",
+        "published_at": "2026-12-18T03:52:10+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "singapore"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/singapore/driver-in-tampines-chain-collision-killed-2-forfeits-car-6724486",
+        "incipit": "Appearing in court via video link, Muhammad Syafie Ismail acknowledged that he owned the vehicle and raised no objections to forfeiting his car.",
+        "body": "",
+        "category": "personal_stories",
+        "secondary_category": "society",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.3073,
+        "peak": 0.1193,
+        "semantic_score": 0.5313,
+        "category_margin": 0.0163,
+        "classification_uncertain": true,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.5476,
+        "semantic_margin": -0.0163,
+        "status": "review",
+        "reason": "Borderline category conflict (society vs personal_stories)",
+        "category_scores": {
+            "conflict": 0.4684,
+            "politics": 0.4372,
+            "economy": 0.4575,
+            "technology": 0.4027,
+            "disaster": 0.4641,
+            "environment": 0.4263,
+            "energy": 0.415,
+            "society": 0.5313
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3721,
+            "sports": 0.4636,
+            "entertainment": 0.4279,
+            "lifestyle": 0.3701,
+            "minor_technology": 0.3706,
+            "local_news": 0.5261,
+            "offbeat": 0.4195,
+            "personal_stories": 0.5476,
+            "misc_noise": 0.4252,
+            "culture": 0.4287
         }
     }
 ]

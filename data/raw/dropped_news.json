@@ -153,257 +153,56 @@
         }
     },
     {
-        "uuid": "13dbd02c-eaeb-560f-85fd-54f4661e2674",
-        "title": "EU hits TikTok with record fine over addictive design",
-        "published_at": "2026-12-17T13:38:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "The EU has imposed a record €1.91 billion fine on TikTok over its addictive design. Regulators want the video-sharing platform to disable features that encourage compulsive use and disrupt children's sleep.",
-        "body": "",
-        "category": "misc_noise",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.3991,
-        "peak": 0.0719,
-        "semantic_score": 0.4884,
-        "category_margin": 0.0082,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4966,
-        "semantic_margin": -0.0082,
-        "status": "dropped",
-        "reason": "Irrelevant (misc_noise)",
-        "category_scores": {
-            "conflict": 0.4193,
-            "politics": 0.4884,
-            "economy": 0.4291,
-            "technology": 0.4617,
-            "disaster": 0.372,
-            "environment": 0.4651,
-            "energy": 0.4334,
-            "society": 0.4302
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4025,
-            "sports": 0.418,
-            "entertainment": 0.4197,
-            "lifestyle": 0.4203,
-            "minor_technology": 0.4814,
-            "local_news": 0.3874,
-            "offbeat": 0.4457,
-            "personal_stories": 0.4108,
-            "misc_noise": 0.4966,
-            "culture": 0.4132
-        }
-    },
-    {
-        "uuid": "32db450f-22f2-5fa0-80a0-6957dfc7af28",
-        "title": "Saxony-Anhalt's AfD government moves to defund public broadcaster",
-        "published_at": "2026-12-15T09:34:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "germany"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/saxony-anhalt-s-afd-government-moves-to-defund-public-broadcaster/a-80227523?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "Just days after assuming control, the far-right Alternative for Germany government in Saxony-Anhalt has begun its long-cherished plan to cancel the state's contract with the regional public broadcaster.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.3979,
-        "peak": 0.1412,
-        "semantic_score": 0.546,
-        "category_margin": 0.0083,
-        "classification_uncertain": true,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5543,
-        "semantic_margin": -0.0083,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.4271,
-            "politics": 0.546,
-            "economy": 0.4534,
-            "technology": 0.4206,
-            "disaster": 0.406,
-            "environment": 0.4181,
-            "energy": 0.4308,
-            "society": 0.5063
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3306,
-            "sports": 0.4191,
-            "entertainment": 0.5543,
-            "lifestyle": 0.3367,
-            "minor_technology": 0.3451,
-            "local_news": 0.4079,
-            "offbeat": 0.3461,
-            "personal_stories": 0.3859,
-            "misc_noise": 0.3818,
-            "culture": 0.3852
-        }
-    },
-    {
-        "uuid": "1bee1a8a-639c-5c0d-a436-a82bb63b488c",
-        "title": "Britain considers advising smartphone ban for under-11s",
-        "published_at": "2026-12-17T12:17:00+00:00",
+        "uuid": "f5224178-0cff-5fec-8596-96ea2449628a",
+        "title": "Netflix wins US rights for 2030 and 2034 World Cup, FIFA confirms",
+        "published_at": "2026-12-17T22:01:00+00:00",
         "publisher": "CNA",
         "topics": [
             "world",
-            "business ,world"
+            "business ,world ,sport",
+            "business"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/britain-considers-smartphone-ban-under-11-6723201",
-        "incipit": "The proposed guidance comes as Britain prepares to ban under-16s from social media, amid concerns over smartphone addiction and conflicts between parents and children.",
+        "original_url": "https://www.channelnewsasia.com/business/netflix-wins-us-rights-2030-2034-world-cup-6724216",
+        "incipit": "The deal puts the world's most-watched football tournament behind a paywall in the United States.",
         "body": "",
-        "category": "minor_technology",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.3924,
-        "peak": 0.0877,
-        "semantic_score": 0.4951,
-        "category_margin": 0.0087,
-        "classification_uncertain": true,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5038,
-        "semantic_margin": -0.0087,
+        "category": "sports",
+        "secondary_category": "environment",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.2443,
+        "peak": 0.0845,
+        "semantic_score": 0.4875,
+        "category_margin": 0.0226,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.5101,
+        "semantic_margin": -0.0226,
         "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
+        "reason": "Irrelevant (sports)",
         "category_scores": {
-            "conflict": 0.4141,
-            "politics": 0.4951,
-            "economy": 0.4031,
-            "technology": 0.4768,
-            "disaster": 0.3623,
-            "environment": 0.4416,
-            "energy": 0.3904,
-            "society": 0.4092
+            "conflict": 0.4338,
+            "politics": 0.4826,
+            "economy": 0.4294,
+            "technology": 0.4628,
+            "disaster": 0.3771,
+            "environment": 0.4875,
+            "energy": 0.4217,
+            "society": 0.4061
         },
         "irrelevant_scores": {
-            "gaming": 0.3568,
-            "sports": 0.4248,
-            "entertainment": 0.4247,
-            "lifestyle": 0.441,
-            "minor_technology": 0.5038,
-            "local_news": 0.4182,
-            "offbeat": 0.4029,
-            "personal_stories": 0.4,
-            "misc_noise": 0.4357,
-            "culture": 0.3601
-        }
-    },
-    {
-        "uuid": "3ce321a4-0b9f-55f1-95b0-658a68cb392d",
-        "title": "Can the Avengers assemble more job opportunities in the UK's film industry?",
-        "published_at": "2026-12-18T00:42:47+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/c6vg2y7zye99o?at_campaign=rss&at_medium=RSS",
-        "incipit": "There are hopes this year's blockbuster productions could mean more jobs in film for young people.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "technology",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.3588,
-        "peak": 0.0873,
-        "semantic_score": 0.4942,
-        "category_margin": 0.0116,
-        "classification_uncertain": true,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5058,
-        "semantic_margin": -0.0116,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.4058,
-            "politics": 0.4381,
-            "economy": 0.4536,
-            "technology": 0.4942,
-            "disaster": 0.4099,
-            "environment": 0.4361,
-            "energy": 0.4185,
-            "society": 0.469
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3832,
-            "sports": 0.4611,
-            "entertainment": 0.5058,
-            "lifestyle": 0.3918,
-            "minor_technology": 0.3893,
-            "local_news": 0.4185,
-            "offbeat": 0.3705,
-            "personal_stories": 0.4131,
-            "misc_noise": 0.4302,
-            "culture": 0.4083
-        }
-    },
-    {
-        "uuid": "17285d05-3ad2-566f-9285-afef06cde4d5",
-        "title": "How Germany wants to attract more people to voluntary service",
-        "published_at": "2026-12-15T19:15:00+00:00",
-        "publisher": "DW",
-        "topics": [
-            "germany"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.dw.com/en/how-germany-wants-to-attract-more-people-to-voluntary-service/a-80220322?maca=en-rss-en-all-1573-xml-mrss",
-        "incipit": "Each year, tens of thousands of young people in Germany participate in voluntary service programs. The number could be higher if conditions were better, but the government's reform plans have met met with skepticism.",
-        "body": "",
-        "category": "local_news",
-        "secondary_category": "society",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.3332,
-        "peak": 0.0657,
-        "semantic_score": 0.4771,
-        "category_margin": 0.0139,
-        "classification_uncertain": true,
-        "irrelevant_category": "local_news",
-        "irrelevant_score": 0.491,
-        "semantic_margin": -0.0139,
-        "status": "dropped",
-        "reason": "Irrelevant (local_news)",
-        "category_scores": {
-            "conflict": 0.4374,
-            "politics": 0.4707,
-            "economy": 0.4141,
-            "technology": 0.4383,
-            "disaster": 0.4001,
-            "environment": 0.4609,
-            "energy": 0.4136,
-            "society": 0.4771
-        },
-        "irrelevant_scores": {
-            "gaming": 0.376,
-            "sports": 0.4723,
-            "entertainment": 0.384,
-            "lifestyle": 0.4014,
-            "minor_technology": 0.3676,
-            "local_news": 0.491,
-            "offbeat": 0.4246,
-            "personal_stories": 0.4666,
-            "misc_noise": 0.4261,
-            "culture": 0.4163
+            "gaming": 0.4543,
+            "sports": 0.5101,
+            "entertainment": 0.4689,
+            "lifestyle": 0.4061,
+            "minor_technology": 0.3989,
+            "local_news": 0.3831,
+            "offbeat": 0.3428,
+            "personal_stories": 0.3246,
+            "misc_noise": 0.451,
+            "culture": 0.3612
         }
     },
     {
@@ -561,57 +360,6 @@
         }
     },
     {
-        "uuid": "2e475e12-e1a2-5544-b5ea-5fb92817981f",
-        "title": "'Guardian of the Amazon' - Chief Raoni Metuktire dies aged 94",
-        "published_at": "2026-12-15T04:14:31+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "environment"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/videos/c6gqxw2g0gydo?at_campaign=rss&at_medium=RSS",
-        "incipit": "The prominent Brazilian Indigenous leader first took his Amazon advocacy to the world when he toured with Sting in the 1980s.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "misc_noise",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.1921,
-        "peak": 0.0773,
-        "semantic_score": 0.4381,
-        "category_margin": 0.0081,
-        "classification_uncertain": true,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.4669,
-        "semantic_margin": -0.0287,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.3889,
-            "politics": 0.3994,
-            "economy": 0.383,
-            "technology": 0.3903,
-            "disaster": 0.422,
-            "environment": 0.4159,
-            "energy": 0.3678,
-            "society": 0.4381
-        },
-        "irrelevant_scores": {
-            "gaming": 0.311,
-            "sports": 0.3692,
-            "entertainment": 0.4669,
-            "lifestyle": 0.3403,
-            "minor_technology": 0.3343,
-            "local_news": 0.3476,
-            "offbeat": 0.3992,
-            "personal_stories": 0.3843,
-            "misc_noise": 0.4588,
-            "culture": 0.4209
-        }
-    },
-    {
         "uuid": "1e9dd9c6-9203-5a84-9b9f-d623497d40f2",
         "title": "Google Finance lands on iPhone with a dedicated iOS app",
         "published_at": "2026-12-17T19:01:29+00:00",
@@ -765,54 +513,59 @@
         }
     },
     {
-        "uuid": "46f48abb-83a1-5a4b-96f8-b191eabbcd6f",
-        "title": "BTS Arirang Singapore concert: K-pop royalty and ARMYs bring finesse and fun to the National Stadium",
-        "published_at": "2026-12-17T23:31:00+00:00",
-        "publisher": "CNA",
+        "uuid": "88243729-8c8e-5220-8fbb-787ae5faad81",
+        "title": "Meta’s Muse wants to be the voice of your app",
+        "published_at": "2026-12-17T18:00:31+00:00",
+        "publisher": "TechCrunch",
         "topics": [
-            "entertainment ,cna lifestyle ,singapore"
+            "technology",
+            "ai",
+            "meta",
+            "meta superintelligence lab",
+            "artificial intelligence",
+            "voice"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-arirang-singapore-concert-review-6723891",
-        "incipit": "BTS staged the first show of their highly anticipated Arirang concert in Singapore on Thursday (Dec 17).",
+        "original_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
+        "incipit": "Meta opened its Muse Realtime Voice speech-to-speech model to developers through its API, offering low-latency replies and more than 200 preset voices. The release follows new voice features from OpenAI and Anthropic as companies compete to put voice controls in apps.",
         "body": "",
-        "category": "culture",
-        "secondary_category": "sports",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.1051,
-        "peak": 0.0639,
-        "semantic_score": 0.4523,
-        "category_margin": 0.0091,
+        "category": "minor_technology",
+        "secondary_category": "entertainment",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.109,
+        "peak": 0.0837,
+        "semantic_score": 0.4677,
+        "category_margin": 0.0013,
         "classification_uncertain": true,
-        "irrelevant_category": "culture",
-        "irrelevant_score": 0.4951,
-        "semantic_margin": -0.0428,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5097,
+        "semantic_margin": -0.042,
         "status": "dropped",
-        "reason": "Irrelevant (culture)",
+        "reason": "Irrelevant (minor_technology)",
         "category_scores": {
-            "conflict": 0.4522,
-            "politics": 0.4327,
-            "economy": 0.4084,
-            "technology": 0.3934,
-            "disaster": 0.4297,
-            "environment": 0.3749,
-            "energy": 0.402,
-            "society": 0.4523
+            "conflict": 0.3855,
+            "politics": 0.3831,
+            "economy": 0.4156,
+            "technology": 0.4677,
+            "disaster": 0.3607,
+            "environment": 0.4267,
+            "energy": 0.4241,
+            "society": 0.4013
         },
         "irrelevant_scores": {
-            "gaming": 0.3989,
-            "sports": 0.4861,
-            "entertainment": 0.4634,
-            "lifestyle": 0.415,
-            "minor_technology": 0.3815,
-            "local_news": 0.4413,
-            "offbeat": 0.4513,
-            "personal_stories": 0.4197,
-            "misc_noise": 0.4352,
-            "culture": 0.4951
+            "gaming": 0.4625,
+            "sports": 0.4243,
+            "entertainment": 0.5083,
+            "lifestyle": 0.4809,
+            "minor_technology": 0.5097,
+            "local_news": 0.4118,
+            "offbeat": 0.4904,
+            "personal_stories": 0.5023,
+            "misc_noise": 0.4868,
+            "culture": 0.4251
         }
     },
     {
@@ -971,62 +724,6 @@
         }
     },
     {
-        "uuid": "54482549-7a40-574d-a524-6438e5adfce4",
-        "title": "Claude will now let you trigger tasks and write emails by voice",
-        "published_at": "2026-12-17T18:00:08+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "ai",
-            "apps",
-            "voice ai",
-            "anthropic",
-            "claude"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice",
-        "incipit": "Claude can also now live translate a conversation with another person",
-        "body": "",
-        "category": "minor_technology",
-        "secondary_category": "gaming",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0562,
-        "peak": 0.1208,
-        "semantic_score": 0.5062,
-        "category_margin": 0.0563,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5626,
-        "semantic_margin": -0.0564,
-        "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
-        "category_scores": {
-            "conflict": 0.3801,
-            "politics": 0.432,
-            "economy": 0.4333,
-            "technology": 0.5062,
-            "disaster": 0.3919,
-            "environment": 0.4178,
-            "energy": 0.4138,
-            "society": 0.4074
-        },
-        "irrelevant_scores": {
-            "gaming": 0.5064,
-            "sports": 0.4635,
-            "entertainment": 0.4732,
-            "lifestyle": 0.4652,
-            "minor_technology": 0.5626,
-            "local_news": 0.4403,
-            "offbeat": 0.4434,
-            "personal_stories": 0.4712,
-            "misc_noise": 0.4468,
-            "culture": 0.3812
-        }
-    },
-    {
         "uuid": "851a7dea-022a-57da-90fc-76f71548945b",
         "title": "Gaming together could help families bond, spark conversations about online safety: Experts",
         "published_at": "2026-12-18T01:52:48+00:00",
@@ -1078,108 +775,6 @@
         }
     },
     {
-        "uuid": "0c761291-8419-527c-bc61-8fb307bf9561",
-        "title": "Dune 3: Why Hollywood embraces Islamic culture but erases its roots",
-        "published_at": "2026-12-17T20:22:32+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/aje-onl-nf_with-music-dnrexp-261216-is_dune_orientalist-171226?traffic_source=rss",
-        "incipit": "Dune draws heavily on Islamic history and Middle Eastern culture. But does the sci-fi franchise challenge colonialism?",
-        "body": "",
-        "category": "culture",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0543,
-        "peak": 0.0932,
-        "semantic_score": 0.4411,
-        "category_margin": 0.0109,
-        "classification_uncertain": true,
-        "irrelevant_category": "culture",
-        "irrelevant_score": 0.4983,
-        "semantic_margin": -0.0571,
-        "status": "dropped",
-        "reason": "Irrelevant (culture)",
-        "category_scores": {
-            "conflict": 0.4324,
-            "politics": 0.4006,
-            "economy": 0.4027,
-            "technology": 0.4411,
-            "disaster": 0.3657,
-            "environment": 0.3887,
-            "energy": 0.3958,
-            "society": 0.3893
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3953,
-            "sports": 0.4074,
-            "entertainment": 0.4874,
-            "lifestyle": 0.396,
-            "minor_technology": 0.4191,
-            "local_news": 0.3306,
-            "offbeat": 0.4385,
-            "personal_stories": 0.4451,
-            "misc_noise": 0.459,
-            "culture": 0.4983
-        }
-    },
-    {
-        "uuid": "b03fe9d7-6f1f-5e86-997a-0d77b62c7172",
-        "title": "‘Small and fat’: Ronaldo accused of body shaming stadium steward",
-        "published_at": "2026-12-17T20:11:10+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/17-12-clip-cristiano-ronaldo-bullying-remark-steward-controversy?traffic_source=rss",
-        "incipit": "Cristiano Ronaldo has come under fire after a viral video showed him appearing to mock a stadium steward in Saudi Arabia",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.049,
-        "peak": 0.1316,
-        "semantic_score": 0.4883,
-        "category_margin": 0.0589,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5476,
-        "semantic_margin": -0.0593,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4545,
-            "politics": 0.4327,
-            "economy": 0.4028,
-            "technology": 0.3506,
-            "disaster": 0.4115,
-            "environment": 0.4165,
-            "energy": 0.3842,
-            "society": 0.4883
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4135,
-            "sports": 0.5476,
-            "entertainment": 0.4886,
-            "lifestyle": 0.4154,
-            "minor_technology": 0.3929,
-            "local_news": 0.3889,
-            "offbeat": 0.4671,
-            "personal_stories": 0.4419,
-            "misc_noise": 0.4357,
-            "culture": 0.4149
-        }
-    },
-    {
         "uuid": "19afb13e-1387-5590-ae7e-13b77419603f",
         "title": "British equestrian stars 'blindsided' by Brisbane 2032 decision",
         "published_at": "2026-12-17T19:25:59+00:00",
@@ -1226,60 +821,6 @@
             "personal_stories": 0.3561,
             "misc_noise": 0.4153,
             "culture": 0.3459
-        }
-    },
-    {
-        "uuid": "88243729-8c8e-5220-8fbb-787ae5faad81",
-        "title": "Meta’s Muse wants to be the voice of your app",
-        "published_at": "2026-12-17T18:00:31+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "ai",
-            "meta",
-            "meta superintelligence lab"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
-        "incipit": "The same model powering Muse's voice interactions is now available to developers.",
-        "body": "",
-        "category": "minor_technology",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0348,
-        "peak": 0.0938,
-        "semantic_score": 0.4501,
-        "category_margin": 0.0143,
-        "classification_uncertain": true,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5165,
-        "semantic_margin": -0.0665,
-        "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
-        "category_scores": {
-            "conflict": 0.3736,
-            "politics": 0.3759,
-            "economy": 0.419,
-            "technology": 0.4501,
-            "disaster": 0.3447,
-            "environment": 0.4095,
-            "energy": 0.4136,
-            "society": 0.3798
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4715,
-            "sports": 0.4265,
-            "entertainment": 0.5023,
-            "lifestyle": 0.4822,
-            "minor_technology": 0.5165,
-            "local_news": 0.4068,
-            "offbeat": 0.494,
-            "personal_stories": 0.4866,
-            "misc_noise": 0.4821,
-            "culture": 0.4124
         }
     },
     {
@@ -1388,108 +929,6 @@
         }
     },
     {
-        "uuid": "a5cbb13e-42ed-560e-9caa-b2797f227a20",
-        "title": "Endrick seeks Real Madrid exit as Mourinho praise fails to ease frustration",
-        "published_at": "2026-12-17T23:22:30+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/endrick-seeks-real-madrid-exit-mourinho-praise-fails-ease-frustration-6724331",
-        "incipit": "",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "conflict",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.0302,
-        "peak": 0.131,
-        "semantic_score": 0.4284,
-        "category_margin": 0.0694,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4978,
-        "semantic_margin": -0.0694,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4284,
-            "politics": 0.4248,
-            "economy": 0.4197,
-            "technology": 0.3401,
-            "disaster": 0.3786,
-            "environment": 0.3596,
-            "energy": 0.3497,
-            "society": 0.4164
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3677,
-            "sports": 0.4978,
-            "entertainment": 0.4026,
-            "lifestyle": 0.361,
-            "minor_technology": 0.3419,
-            "local_news": 0.3409,
-            "offbeat": 0.3612,
-            "personal_stories": 0.4002,
-            "misc_noise": 0.3659,
-            "culture": 0.3591
-        }
-    },
-    {
-        "uuid": "074b6dc5-3174-5094-a3fe-3f68566f7a41",
-        "title": "Anthropic rolls out dictation tool for desktop, expands language support",
-        "published_at": "2026-12-17T18:00:38+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/anthropic-rolls-out-dictation-tool-desktop-expands-language-support-6723851",
-        "incipit": "",
-        "body": "",
-        "category": "minor_technology",
-        "secondary_category": "technology",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0296,
-        "peak": 0.1226,
-        "semantic_score": 0.4721,
-        "category_margin": 0.0698,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5419,
-        "semantic_margin": -0.0698,
-        "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
-        "category_scores": {
-            "conflict": 0.3869,
-            "politics": 0.3756,
-            "economy": 0.4049,
-            "technology": 0.4721,
-            "disaster": 0.3576,
-            "environment": 0.4538,
-            "energy": 0.3979,
-            "society": 0.3936
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4629,
-            "sports": 0.4,
-            "entertainment": 0.4297,
-            "lifestyle": 0.4329,
-            "minor_technology": 0.5419,
-            "local_news": 0.4238,
-            "offbeat": 0.4149,
-            "personal_stories": 0.4461,
-            "misc_noise": 0.4363,
-            "culture": 0.4099
-        }
-    },
-    {
         "uuid": "82f61d8f-ca5b-5b1e-9310-175c64aa2bd4",
         "title": "Weekly quiz: Which motorway inspired the poem that won this year's Turner Prize?",
         "published_at": "2026-12-17T18:27:05+00:00",
@@ -1536,6 +975,64 @@
             "personal_stories": 0.5115,
             "misc_noise": 0.4737,
             "culture": 0.5464
+        }
+    },
+    {
+        "uuid": "54482549-7a40-574d-a524-6438e5adfce4",
+        "title": "Claude will now let you trigger tasks and write emails by voice",
+        "published_at": "2026-12-17T18:00:08+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "ai",
+            "apps",
+            "voice ai",
+            "anthropic",
+            "claude",
+            "artificial intelligence",
+            "software"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice",
+        "incipit": "Anthropic updated Claude so users can trigger tasks such as writing documents, updating spreadsheets and drafting emails by voice, and can dictate in 60 languages. Task features are available on paid plans, while dictation also works on the free plan.",
+        "body": "",
+        "category": "minor_technology",
+        "secondary_category": "technology",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.0275,
+        "peak": 0.1262,
+        "semantic_score": 0.5014,
+        "category_margin": 0.0713,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5727,
+        "semantic_margin": -0.0713,
+        "status": "dropped",
+        "reason": "Irrelevant (minor_technology)",
+        "category_scores": {
+            "conflict": 0.4033,
+            "politics": 0.4329,
+            "economy": 0.4435,
+            "technology": 0.5014,
+            "disaster": 0.4091,
+            "environment": 0.45,
+            "energy": 0.4261,
+            "society": 0.4337
+        },
+        "irrelevant_scores": {
+            "gaming": 0.5,
+            "sports": 0.4494,
+            "entertainment": 0.4798,
+            "lifestyle": 0.4656,
+            "minor_technology": 0.5727,
+            "local_news": 0.4293,
+            "offbeat": 0.4265,
+            "personal_stories": 0.4715,
+            "misc_noise": 0.466,
+            "culture": 0.3961
         }
     },
     {
@@ -1587,57 +1084,6 @@
             "personal_stories": 0.5008,
             "misc_noise": 0.4263,
             "culture": 0.4125
-        }
-    },
-    {
-        "uuid": "393b30d9-b552-5f6e-80fb-7322f7e33a6b",
-        "title": "LA28 competition to begin with men's soccer match in New York",
-        "published_at": "2026-12-17T23:51:29+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/la28-competition-begin-mens-soccer-match-in-new-york-6724381",
-        "incipit": "",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "conflict",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.0175,
-        "peak": 0.1487,
-        "semantic_score": 0.4824,
-        "category_margin": 0.0806,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.563,
-        "semantic_margin": -0.0806,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4824,
-            "politics": 0.4135,
-            "economy": 0.4008,
-            "technology": 0.3926,
-            "disaster": 0.419,
-            "environment": 0.4089,
-            "energy": 0.3911,
-            "society": 0.4197
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4161,
-            "sports": 0.563,
-            "entertainment": 0.4151,
-            "lifestyle": 0.3896,
-            "minor_technology": 0.3372,
-            "local_news": 0.4767,
-            "offbeat": 0.3254,
-            "personal_stories": 0.3611,
-            "misc_noise": 0.4509,
-            "culture": 0.4601
         }
     },
     {
@@ -1995,6 +1441,57 @@
         }
     },
     {
+        "uuid": "14b7b6f3-c45c-53b7-b5cb-3993c193690c",
+        "title": "Cricket Australia 'very hopeful' the sport will make the cut for 2032 Games",
+        "published_at": "2026-12-18T03:37:18+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/cricket-australia-very-hopeful-sport-will-make-cut-2032-games-6724771",
+        "incipit": "",
+        "body": "",
+        "category": "sports",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.0016,
+        "peak": 0.1606,
+        "semantic_score": 0.4484,
+        "category_margin": 0.1291,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.5774,
+        "semantic_margin": -0.1291,
+        "status": "dropped",
+        "reason": "Irrelevant (sports)",
+        "category_scores": {
+            "conflict": 0.4225,
+            "politics": 0.4484,
+            "economy": 0.4198,
+            "technology": 0.4368,
+            "disaster": 0.3617,
+            "environment": 0.4396,
+            "energy": 0.4228,
+            "society": 0.4115
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4432,
+            "sports": 0.5774,
+            "entertainment": 0.4138,
+            "lifestyle": 0.3401,
+            "minor_technology": 0.3328,
+            "local_news": 0.4,
+            "offbeat": 0.2997,
+            "personal_stories": 0.3306,
+            "misc_noise": 0.4355,
+            "culture": 0.344
+        }
+    },
+    {
         "uuid": "19a8123d-1bac-5510-a7ea-93e1deb09186",
         "title": "The art of hosting: Your guide to cocktails, bar snacks and entertaining at home",
         "published_at": "2026-12-18T01:47:10+00:00",
@@ -2094,57 +1591,6 @@
             "personal_stories": 0.403,
             "misc_noise": 0.583,
             "culture": 0.5072
-        }
-    },
-    {
-        "uuid": "303d8ef7-b453-5fe3-a385-4b7d09d3ed0a",
-        "title": "Everton end Fleetwood's League Cup dream to reach semi-finals",
-        "published_at": "2026-12-17T22:25:08+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/sport/everton-end-fleetwoods-league-cup-dream-reach-semi-finals-6724256",
-        "incipit": "",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.0009,
-        "peak": 0.1789,
-        "semantic_score": 0.4092,
-        "category_margin": 0.1399,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5492,
-        "semantic_margin": -0.1399,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.394,
-            "politics": 0.4092,
-            "economy": 0.3651,
-            "technology": 0.3762,
-            "disaster": 0.3385,
-            "environment": 0.3443,
-            "energy": 0.3645,
-            "society": 0.3366
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3428,
-            "sports": 0.5492,
-            "entertainment": 0.4074,
-            "lifestyle": 0.3697,
-            "minor_technology": 0.3292,
-            "local_news": 0.3916,
-            "offbeat": 0.3314,
-            "personal_stories": 0.3853,
-            "misc_noise": 0.3886,
-            "culture": 0.3709
         }
     },
     {

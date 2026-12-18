@@ -1,6 +1,7 @@
 """Private Replit admin UI and run-control API for GeoPulse."""
 
 import io
+import hashlib
 import json
 import logging
 import os
@@ -36,6 +37,7 @@ HOST = "0.0.0.0"
 PORT = 5000
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
+MAX_JSON_ARCHIVE_BYTES = 50 * 1024 * 1024
 MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_CODE_FILE_BYTES = 1024 * 1024
 MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
@@ -626,6 +628,106 @@ def _load_download_file(file_id):
     return entry, content
 
 
+def _build_json_archive():
+    """Create one consistent ZIP of all available allowlisted JSON outputs."""
+    archive_files = []
+    total_size = 0
+    snapshot_run = None
+
+    with RUN_LOCK:
+        run_status = RUN_STATE.get("status")
+        if run_status in ACTIVE_RUN_STATUSES:
+            raise RuntimeError("Pipeline is active")
+        if run_status in {"interrupted", "failed"}:
+            raise RuntimeError("Latest pipeline run did not complete")
+        snapshot_run = {
+            key: RUN_STATE.get(key)
+            for key in (
+                "id",
+                "status",
+                "started_at",
+                "finished_at",
+            )
+        }
+
+        raw_dir = RAW_DIR.resolve()
+        for entry in JSON_FILE_CATALOG:
+            path = RAW_DIR / entry["filename"]
+            if (
+                not path.is_file()
+                or path.is_symlink()
+                or path.resolve().parent != raw_dir
+            ):
+                continue
+            size = path.stat().st_size
+            if size > MAX_DOWNLOAD_SIZE_BYTES:
+                raise OverflowError
+            content = path.read_bytes()
+            try:
+                json.loads(content)
+            except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                raise ValueError(
+                    f"Stored JSON is incomplete or invalid: {entry['filename']}"
+                ) from error
+            total_size += len(content)
+            if total_size > MAX_JSON_ARCHIVE_BYTES:
+                raise OverflowError
+            archive_files.append({
+                "id": entry["id"],
+                "filename": entry["filename"],
+                "label": entry["label"],
+                "content": content,
+                "size_bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "modified_at": datetime.fromtimestamp(
+                    path.stat().st_mtime,
+                    timezone.utc,
+                ).isoformat(timespec="seconds"),
+            })
+
+    if not archive_files:
+        raise FileNotFoundError
+
+    manifest = {
+        "schema_version": 1,
+        "snapshot_id": snapshot_run.get("id") or "latest-available",
+        "created_at": _utc_now(),
+        "run": snapshot_run,
+        "files": [
+            {
+                key: item[key]
+                for key in (
+                    "id",
+                    "filename",
+                    "label",
+                    "size_bytes",
+                    "sha256",
+                    "modified_at",
+                )
+            }
+            for item in archive_files
+        ],
+    }
+    output = io.BytesIO()
+    with zipfile.ZipFile(
+        output,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=6,
+    ) as archive:
+        for item in archive_files:
+            archive.writestr(item["filename"], item["content"])
+        archive.writestr(
+            "manifest.json",
+            json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+        )
+
+    compressed = output.getvalue()
+    if len(compressed) > MAX_JSON_ARCHIVE_BYTES:
+        raise OverflowError
+    return compressed, manifest
+
+
 def _load_json_preview(file_id):
     entry, _, content = _load_allowlisted_json(
         file_id,
@@ -789,12 +891,12 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
-    def _send_zip_attachment(self, content):
+    def _send_zip_attachment(self, content, filename="geopulse-source.zip"):
         self.send_response(200)
         self.send_header("Content-Type", "application/zip")
         self.send_header(
             "Content-Disposition",
-            'attachment; filename="geopulse-source.zip"',
+            f'attachment; filename="{filename}"',
         )
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
@@ -857,6 +959,35 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/api/admin/files":
             self._send_json(_files_payload())
+            return
+
+        if path == "/api/admin/files/download.zip":
+            try:
+                archive, manifest = _build_json_archive()
+            except FileNotFoundError:
+                self._send_error_json("No JSON results are available", 404)
+                return
+            except RuntimeError:
+                self._send_error_json(
+                    "ZIP export requires a completed pipeline run",
+                    409,
+                )
+                return
+            except OverflowError:
+                self._send_error_json("JSON archive exceeds the download limit", 413)
+                return
+            except ValueError:
+                self._send_error_json("A JSON result is incomplete or invalid", 422)
+                return
+            snapshot_id = re.sub(
+                r"[^A-Za-z0-9_-]",
+                "",
+                str(manifest.get("snapshot_id") or "latest"),
+            )[:40] or "latest"
+            self._send_zip_attachment(
+                archive,
+                filename=f"geopulse-json-{snapshot_id}.zip",
+            )
             return
 
         file_route = path.strip("/").split("/")

@@ -1,8 +1,8 @@
 [
     {
         "uuid": "dad9f851-5376-51b8-b89a-b50589312756",
-        "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
-        "published_at": "2026-12-18T00:00:10+00:00",
+        "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+        "published_at": "2026-12-18T03:58:03+00:00",
         "publisher": "CNBC",
         "topics": [
             "world"
@@ -18,36 +18,242 @@
         "secondary_category": "energy",
         "best_relevant_category": "economy",
         "relevance_prob": 1.0,
-        "peak": 0.2253,
-        "semantic_score": 0.6451,
-        "category_margin": 0.134,
+        "peak": 0.2298,
+        "semantic_score": 0.664,
+        "category_margin": 0.1584,
         "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4221,
-        "semantic_margin": 0.223,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4373,
+        "semantic_margin": 0.2267,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4297,
-            "politics": 0.4574,
-            "economy": 0.6451,
-            "technology": 0.4714,
-            "disaster": 0.4537,
-            "environment": 0.4278,
-            "energy": 0.511,
-            "society": 0.4781
+            "conflict": 0.4366,
+            "politics": 0.4556,
+            "economy": 0.664,
+            "technology": 0.4767,
+            "disaster": 0.4489,
+            "environment": 0.4626,
+            "energy": 0.5056,
+            "society": 0.4645
         },
         "irrelevant_scores": {
-            "gaming": 0.3568,
-            "sports": 0.4221,
-            "entertainment": 0.366,
-            "lifestyle": 0.4138,
-            "minor_technology": 0.3596,
-            "local_news": 0.3824,
-            "offbeat": 0.346,
-            "personal_stories": 0.3789,
-            "misc_noise": 0.4028,
-            "culture": 0.4174
+            "gaming": 0.3842,
+            "sports": 0.4113,
+            "entertainment": 0.3831,
+            "lifestyle": 0.4319,
+            "minor_technology": 0.3622,
+            "local_news": 0.3995,
+            "offbeat": 0.3644,
+            "personal_stories": 0.3828,
+            "misc_noise": 0.4004,
+            "culture": 0.4373
+        }
+    },
+    {
+        "uuid": "90506b50-61e8-511d-a433-04bb807b4d7d",
+        "title": "Cuba strengthens defences as US military pressure mounts",
+        "published_at": "2026-12-18T03:46:28+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/18/cuba-strengthens-defences-as-us-military-pressure-mounts?traffic_source=rss",
+        "incipit": "Havana says it has updated plans for possible air strikes as Cuban lawmakers warn against US military intervention.",
+        "body": "",
+        "category": "conflict",
+        "secondary_category": "politics",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 1.0,
+        "peak": 0.2144,
+        "semantic_score": 0.6505,
+        "category_margin": 0.0982,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4462,
+        "semantic_margin": 0.2043,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.6505,
+            "politics": 0.5523,
+            "economy": 0.5128,
+            "technology": 0.4599,
+            "disaster": 0.5078,
+            "environment": 0.4563,
+            "energy": 0.4583,
+            "society": 0.4949
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4034,
+            "sports": 0.4462,
+            "entertainment": 0.369,
+            "lifestyle": 0.3818,
+            "minor_technology": 0.3654,
+            "local_news": 0.4134,
+            "offbeat": 0.3361,
+            "personal_stories": 0.3879,
+            "misc_noise": 0.4015,
+            "culture": 0.426
+        }
+    },
+    {
+        "uuid": "5d2c2322-ab4e-5ab9-9064-cfda20e7136a",
+        "title": "Bank of Japan hikes interest rates to 31-year high",
+        "published_at": "2026-12-18T03:20:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "east asia ,asia ,business",
+            "asia",
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716",
+        "incipit": "The Bank of Japan signalled further interest rate hikes could follow as a weakening yen, rising energy costs and labour shortages fuel inflation concerns.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "energy",
+        "best_relevant_category": "economy",
+        "relevance_prob": 1.0,
+        "peak": 0.2567,
+        "semantic_score": 0.667,
+        "category_margin": 0.1866,
+        "classification_uncertain": false,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4108,
+        "semantic_margin": 0.2562,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4246,
+            "politics": 0.4562,
+            "economy": 0.667,
+            "technology": 0.4569,
+            "disaster": 0.4414,
+            "environment": 0.4435,
+            "energy": 0.4804,
+            "society": 0.4485
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3535,
+            "sports": 0.4099,
+            "entertainment": 0.3738,
+            "lifestyle": 0.398,
+            "minor_technology": 0.3585,
+            "local_news": 0.3851,
+            "offbeat": 0.3623,
+            "personal_stories": 0.3767,
+            "misc_noise": 0.3921,
+            "culture": 0.4108
+        }
+    },
+    {
+        "uuid": "e01542d5-3955-571e-aba9-4a506061409b",
+        "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+        "published_at": "2026-12-18T03:17:44+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "technology"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_campaign=rss&at_medium=RSS",
+        "incipit": "The tech giant is offering scientists up to $100m in grants to investigate its findings.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "environment",
+        "best_relevant_category": "technology",
+        "relevance_prob": 1.0,
+        "peak": 0.2452,
+        "semantic_score": 0.6846,
+        "category_margin": 0.1918,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.482,
+        "semantic_margin": 0.2027,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4174,
+            "politics": 0.3873,
+            "economy": 0.4394,
+            "technology": 0.6846,
+            "disaster": 0.4167,
+            "environment": 0.4929,
+            "energy": 0.4708,
+            "society": 0.421
+        },
+        "irrelevant_scores": {
+            "gaming": 0.448,
+            "sports": 0.4243,
+            "entertainment": 0.418,
+            "lifestyle": 0.4337,
+            "minor_technology": 0.482,
+            "local_news": 0.396,
+            "offbeat": 0.4677,
+            "personal_stories": 0.4499,
+            "misc_noise": 0.4711,
+            "culture": 0.4395
+        }
+    },
+    {
+        "uuid": "d90159c8-3e20-5be5-bc69-f4aadeb26f44",
+        "title": "BOJ raises interest rates to 31-year high",
+        "published_at": "2026-12-18T03:03:46+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/boj-raises-interest-rates-31-year-high-6724681",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "energy",
+        "best_relevant_category": "economy",
+        "relevance_prob": 1.0,
+        "peak": 0.2434,
+        "semantic_score": 0.6505,
+        "category_margin": 0.1738,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4399,
+        "semantic_margin": 0.2106,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4196,
+            "politics": 0.4549,
+            "economy": 0.6505,
+            "technology": 0.4623,
+            "disaster": 0.3953,
+            "environment": 0.4243,
+            "energy": 0.4767,
+            "society": 0.4355
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3668,
+            "sports": 0.4399,
+            "entertainment": 0.3911,
+            "lifestyle": 0.4022,
+            "minor_technology": 0.3649,
+            "local_news": 0.4069,
+            "offbeat": 0.3778,
+            "personal_stories": 0.3822,
+            "misc_noise": 0.3958,
+            "culture": 0.4073
         }
     },
     {
@@ -310,7 +516,7 @@
     {
         "uuid": "22250b2b-8b19-5cf6-a752-0c3980fe3d6e",
         "title": "Bank of Japan to raise rates to 31-year high, signal more hikes",
-        "published_at": "2026-12-17T21:47:05+00:00",
+        "published_at": "2026-12-17T21:47:00+00:00",
         "publisher": "CNA",
         "topics": [
             "business",
@@ -321,42 +527,42 @@
             "en"
         ],
         "original_url": "https://www.channelnewsasia.com/business/bank-japan-raise-rates-31-year-high-signal-more-hikes-6724111",
-        "incipit": "The BOJ's policy rate would still remain well below the Federal Reserve's 4.00-4.25 percent, leaving the yen vulnerable to selling.",
+        "incipit": "The BOJ's policy rate would still remain well below the Federal Reserve's 4.00-4.25 per cent, leaving the yen vulnerable to selling.",
         "body": "",
         "category": "economy",
         "secondary_category": "energy",
         "best_relevant_category": "economy",
         "relevance_prob": 1.0,
-        "peak": 0.2242,
-        "semantic_score": 0.6419,
-        "category_margin": 0.1848,
+        "peak": 0.2246,
+        "semantic_score": 0.6438,
+        "category_margin": 0.1858,
         "classification_uncertain": false,
         "irrelevant_category": "sports",
-        "irrelevant_score": 0.4216,
-        "semantic_margin": 0.2203,
+        "irrelevant_score": 0.4228,
+        "semantic_margin": 0.221,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4248,
-            "politics": 0.4456,
-            "economy": 0.6419,
-            "technology": 0.4455,
-            "disaster": 0.4283,
-            "environment": 0.4426,
-            "energy": 0.4571,
-            "society": 0.449
+            "conflict": 0.4254,
+            "politics": 0.4478,
+            "economy": 0.6438,
+            "technology": 0.4453,
+            "disaster": 0.4291,
+            "environment": 0.4444,
+            "energy": 0.458,
+            "society": 0.4513
         },
         "irrelevant_scores": {
-            "gaming": 0.372,
-            "sports": 0.4216,
-            "entertainment": 0.3945,
-            "lifestyle": 0.4065,
-            "minor_technology": 0.3686,
-            "local_news": 0.4039,
-            "offbeat": 0.3552,
-            "personal_stories": 0.3697,
-            "misc_noise": 0.4138,
-            "culture": 0.4126
+            "gaming": 0.3725,
+            "sports": 0.4228,
+            "entertainment": 0.3971,
+            "lifestyle": 0.4069,
+            "minor_technology": 0.3691,
+            "local_news": 0.405,
+            "offbeat": 0.3574,
+            "personal_stories": 0.3706,
+            "misc_noise": 0.4156,
+            "culture": 0.414
         }
     },
     {
@@ -422,7 +628,6 @@
         "published_at": "2026-12-17T19:47:04+00:00",
         "publisher": "CNBC",
         "topics": [
-            "world",
             "energy"
         ],
         "countries": [],
@@ -466,57 +671,6 @@
             "personal_stories": 0.3482,
             "misc_noise": 0.393,
             "culture": 0.3713
-        }
-    },
-    {
-        "uuid": "5b30bd41-c91a-562a-b27b-30923c0b50fd",
-        "title": "Iran attacks most tankers in single day since start of war",
-        "published_at": "2026-12-17T19:44:09+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war?traffic_source=rss",
-        "incipit": "Six ​of the eight tankers struck across the Gulf were carrying crude oil.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "energy",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 1.0,
-        "peak": 0.2244,
-        "semantic_score": 0.5949,
-        "category_margin": 0.0848,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.3723,
-        "semantic_margin": 0.2225,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5949,
-            "politics": 0.4654,
-            "economy": 0.4863,
-            "technology": 0.4225,
-            "disaster": 0.5046,
-            "environment": 0.4185,
-            "energy": 0.5101,
-            "society": 0.4724
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3191,
-            "sports": 0.3723,
-            "entertainment": 0.355,
-            "lifestyle": 0.3231,
-            "minor_technology": 0.3015,
-            "local_news": 0.3556,
-            "offbeat": 0.2644,
-            "personal_stories": 0.34,
-            "misc_noise": 0.3686,
-            "culture": 0.3582
         }
     },
     {
@@ -981,6 +1135,62 @@
         }
     },
     {
+        "uuid": "032ba74b-e5d3-5f91-bd40-41dbecf5abeb",
+        "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+        "published_at": "2026-12-17T02:58:00+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "technology",
+            "artificial intelligence",
+            "cybersecurity",
+            "business"
+        ],
+        "countries": [
+            "United States"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.com/news/articles/cq98xxl48wy6o",
+        "incipit": "Microsoft and Amazon have signed US President Donald Trump's AI safety accord, joining firms including OpenAI, Anthropic, Nvidia, Meta and Google. Microsoft President Brad Smith told the BBC tech firms are struggling with cyber-attacks and urged stronger global AI regulation.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "politics",
+        "best_relevant_category": "technology",
+        "relevance_prob": 1.0,
+        "peak": 0.216,
+        "semantic_score": 0.6284,
+        "category_margin": 0.1591,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4181,
+        "semantic_margin": 0.2103,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4563,
+            "politics": 0.4693,
+            "economy": 0.4646,
+            "technology": 0.6284,
+            "disaster": 0.4132,
+            "environment": 0.4646,
+            "energy": 0.4284,
+            "society": 0.4099
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4116,
+            "sports": 0.3683,
+            "entertainment": 0.4181,
+            "lifestyle": 0.3977,
+            "minor_technology": 0.3995,
+            "local_news": 0.335,
+            "offbeat": 0.3871,
+            "personal_stories": 0.3364,
+            "misc_noise": 0.4169,
+            "culture": 0.3434
+        }
+    },
+    {
         "uuid": "4fe276bc-afb1-5038-acaf-288a207d1474",
         "title": "Samsung ups Texas investment to $133 billion, will build three more chip fabs",
         "published_at": "2026-12-16T21:58:12+00:00",
@@ -1182,6 +1392,108 @@
             "personal_stories": 0.3739,
             "misc_noise": 0.4259,
             "culture": 0.4423
+        }
+    },
+    {
+        "uuid": "51a935c9-d5e8-525b-95f5-bbecbe910cfa",
+        "title": "Israelis block roads in violent anti-government protests",
+        "published_at": "2026-12-18T03:53:14+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/israelis-block-roads-in-violent-anti-government-protests?traffic_source=rss",
+        "incipit": "Israeli police used water cannons and stun grenades against anti-government protesters blocking roads in Jerusalem.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "conflict",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.9999,
+        "peak": 0.2517,
+        "semantic_score": 0.6448,
+        "category_margin": 0.1049,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4474,
+        "semantic_margin": 0.1973,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5398,
+            "politics": 0.5268,
+            "economy": 0.4067,
+            "technology": 0.419,
+            "disaster": 0.4698,
+            "environment": 0.4323,
+            "energy": 0.4101,
+            "society": 0.6448
+        },
+        "irrelevant_scores": {
+            "gaming": 0.2917,
+            "sports": 0.352,
+            "entertainment": 0.3599,
+            "lifestyle": 0.2963,
+            "minor_technology": 0.2798,
+            "local_news": 0.4474,
+            "offbeat": 0.3069,
+            "personal_stories": 0.3794,
+            "misc_noise": 0.3353,
+            "culture": 0.3771
+        }
+    },
+    {
+        "uuid": "953d1519-d257-54d4-9bea-73ac5c34073a",
+        "title": "Rescue teams search for survivors after deadly landslide in Peru",
+        "published_at": "2026-12-18T02:33:21+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "show types"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/rescue-teams-search-for-survivors-after-deadly-landslide-in-peru?traffic_source=rss",
+        "incipit": "Emergency crews and volunteers are digging through the rubble after a landslide of mud and rocks.",
+        "body": "",
+        "category": "disaster",
+        "secondary_category": "society",
+        "best_relevant_category": "disaster",
+        "relevance_prob": 0.9999,
+        "peak": 0.1966,
+        "semantic_score": 0.6163,
+        "category_margin": 0.1055,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4257,
+        "semantic_margin": 0.1907,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4535,
+            "politics": 0.4064,
+            "economy": 0.4571,
+            "technology": 0.3654,
+            "disaster": 0.6163,
+            "environment": 0.4338,
+            "energy": 0.4415,
+            "society": 0.5109
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3575,
+            "sports": 0.4257,
+            "entertainment": 0.3834,
+            "lifestyle": 0.3134,
+            "minor_technology": 0.3153,
+            "local_news": 0.4229,
+            "offbeat": 0.3581,
+            "personal_stories": 0.4225,
+            "misc_noise": 0.417,
+            "culture": 0.3999
         }
     },
     {
@@ -1553,42 +1865,42 @@
             "en"
         ],
         "original_url": "https://www.channelnewsasia.com/asia/philippine-vice-president-sara-duterte-impeachment-trial-6722386",
-        "incipit": "The verdict potentially ends Sara Duterte's bid to become the country's next president in 2028.",
+        "incipit": "Sara Duterte has also been disqualified from holding political posts in the future.",
         "body": "",
         "category": "politics",
         "secondary_category": "society",
         "best_relevant_category": "politics",
         "relevance_prob": 0.9999,
-        "peak": 0.2276,
-        "semantic_score": 0.5985,
-        "category_margin": 0.1739,
+        "peak": 0.2236,
+        "semantic_score": 0.5909,
+        "category_margin": 0.1589,
         "classification_uncertain": false,
         "irrelevant_category": "sports",
-        "irrelevant_score": 0.415,
-        "semantic_margin": 0.1835,
+        "irrelevant_score": 0.4112,
+        "semantic_margin": 0.1798,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.3826,
-            "politics": 0.5985,
-            "economy": 0.4076,
-            "technology": 0.3579,
-            "disaster": 0.4065,
-            "environment": 0.3684,
-            "energy": 0.3734,
-            "society": 0.4246
+            "conflict": 0.381,
+            "politics": 0.5909,
+            "economy": 0.3986,
+            "technology": 0.355,
+            "disaster": 0.4062,
+            "environment": 0.3669,
+            "energy": 0.3677,
+            "society": 0.432
         },
         "irrelevant_scores": {
-            "gaming": 0.3021,
-            "sports": 0.415,
-            "entertainment": 0.4095,
-            "lifestyle": 0.3099,
-            "minor_technology": 0.3055,
-            "local_news": 0.3649,
-            "offbeat": 0.3143,
-            "personal_stories": 0.3305,
-            "misc_noise": 0.4047,
-            "culture": 0.3364
+            "gaming": 0.293,
+            "sports": 0.4112,
+            "entertainment": 0.3964,
+            "lifestyle": 0.2956,
+            "minor_technology": 0.2985,
+            "local_news": 0.3637,
+            "offbeat": 0.3076,
+            "personal_stories": 0.3288,
+            "misc_noise": 0.389,
+            "culture": 0.3341
         }
     },
     {
@@ -1855,49 +2167,52 @@
         "published_at": "2026-12-17T12:43:19+00:00",
         "publisher": "CNBC",
         "topics": [
-            "technology"
+            "technology",
+            "semiconductors",
+            "trade",
+            "business"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
         "original_url": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
-        "incipit": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+        "incipit": "Chip stocks rebounded ahead of Commerce Secretary Howard Lutnick's Senate testimony on whether advanced Nvidia chips reached China through intermediaries. Micron rose after Apple announced an $8.5 billion deal to boost US memory-chip development.",
         "body": "",
         "category": "technology",
         "secondary_category": "energy",
         "best_relevant_category": "technology",
         "relevance_prob": 0.9998,
-        "peak": 0.2323,
-        "semantic_score": 0.6516,
-        "category_margin": 0.1573,
+        "peak": 0.231,
+        "semantic_score": 0.6382,
+        "category_margin": 0.1335,
         "classification_uncertain": false,
         "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4846,
-        "semantic_margin": 0.1671,
+        "irrelevant_score": 0.4716,
+        "semantic_margin": 0.1666,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4041,
-            "politics": 0.3943,
-            "economy": 0.4761,
-            "technology": 0.6516,
-            "disaster": 0.3748,
-            "environment": 0.4074,
-            "energy": 0.4943,
-            "society": 0.4371
+            "conflict": 0.3992,
+            "politics": 0.3819,
+            "economy": 0.4739,
+            "technology": 0.6382,
+            "disaster": 0.3682,
+            "environment": 0.385,
+            "energy": 0.5047,
+            "society": 0.4152
         },
         "irrelevant_scores": {
-            "gaming": 0.4518,
-            "sports": 0.4546,
-            "entertainment": 0.3992,
-            "lifestyle": 0.4313,
-            "minor_technology": 0.4461,
-            "local_news": 0.4047,
-            "offbeat": 0.3825,
-            "personal_stories": 0.3835,
-            "misc_noise": 0.4846,
-            "culture": 0.3947
+            "gaming": 0.4356,
+            "sports": 0.4508,
+            "entertainment": 0.3938,
+            "lifestyle": 0.4303,
+            "minor_technology": 0.444,
+            "local_news": 0.3938,
+            "offbeat": 0.3759,
+            "personal_stories": 0.3652,
+            "misc_noise": 0.4716,
+            "culture": 0.3802
         }
     },
     {
@@ -2156,6 +2471,58 @@
         }
     },
     {
+        "uuid": "02f7d197-e1e1-52b1-bda9-7e8270dca430",
+        "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+        "published_at": "2026-12-18T02:24:58+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "world",
+            "energy"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
+        "incipit": "Papua New Guinea aims to nearly double LNG output as ExxonMobil and its partners move ahead with a project geared toward Asian markets.",
+        "body": "",
+        "category": "energy",
+        "secondary_category": "economy",
+        "best_relevant_category": "energy",
+        "relevance_prob": 0.9997,
+        "peak": 0.1673,
+        "semantic_score": 0.5778,
+        "category_margin": 0.0662,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.413,
+        "semantic_margin": 0.1649,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4555,
+            "politics": 0.4528,
+            "economy": 0.5117,
+            "technology": 0.4932,
+            "disaster": 0.4549,
+            "environment": 0.4921,
+            "energy": 0.5778,
+            "society": 0.4261
+        },
+        "irrelevant_scores": {
+            "gaming": 0.362,
+            "sports": 0.3977,
+            "entertainment": 0.371,
+            "lifestyle": 0.3832,
+            "minor_technology": 0.3652,
+            "local_news": 0.3732,
+            "offbeat": 0.3366,
+            "personal_stories": 0.3678,
+            "misc_noise": 0.413,
+            "culture": 0.4081
+        }
+    },
+    {
         "uuid": "e0f69517-a0b0-50a9-8485-6fd72ae73db2",
         "title": "Oil slips but Middle East tanker attacks reboot risk premium",
         "published_at": "2026-12-18T01:58:11+00:00",
@@ -2258,57 +2625,6 @@
             "personal_stories": 0.3907,
             "misc_noise": 0.4621,
             "culture": 0.4112
-        }
-    },
-    {
-        "uuid": "338ce29b-abc6-54ea-a3ec-558f65a2f60d",
-        "title": "Commerce Secretary Lutnick, facing bipartisan anger, deflects blame for Nvidia scandal",
-        "published_at": "2026-12-17T19:39:22+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/commerce-secretary-lutnick-facing-bipartisan-anger-deflects-blame-nvidia-scandal-6723936",
-        "incipit": "Nvidia shares were up 11.2 percent at US$137.12 on Thursday afternoon, pulling the major market indexes higher, as Lutnick defended US export controls and said he did not view Nvidia CEO Jensen Huang as a threat to national security.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "economy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9997,
-        "peak": 0.1756,
-        "semantic_score": 0.5843,
-        "category_margin": 0.1136,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4207,
-        "semantic_margin": 0.1636,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4279,
-            "politics": 0.4454,
-            "economy": 0.4707,
-            "technology": 0.5843,
-            "disaster": 0.3779,
-            "environment": 0.4325,
-            "energy": 0.4533,
-            "society": 0.441
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4142,
-            "sports": 0.4032,
-            "entertainment": 0.3819,
-            "lifestyle": 0.363,
-            "minor_technology": 0.39,
-            "local_news": 0.3751,
-            "offbeat": 0.3984,
-            "personal_stories": 0.3772,
-            "misc_noise": 0.4207,
-            "culture": 0.3317
         }
     },
     {
@@ -2416,58 +2732,6 @@
         }
     },
     {
-        "uuid": "02f7d197-e1e1-52b1-bda9-7e8270dca430",
-        "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
-        "published_at": "2026-12-17T08:01:06+00:00",
-        "publisher": "CNBC",
-        "topics": [
-            "world",
-            "energy"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
-        "incipit": "Papua New Guinea aims to nearly double LNG output as ExxonMobil and its partners move ahead with a project geared toward Asian markets.",
-        "body": "",
-        "category": "energy",
-        "secondary_category": "economy",
-        "best_relevant_category": "energy",
-        "relevance_prob": 0.9997,
-        "peak": 0.1673,
-        "semantic_score": 0.5778,
-        "category_margin": 0.0662,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.413,
-        "semantic_margin": 0.1649,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4555,
-            "politics": 0.4528,
-            "economy": 0.5117,
-            "technology": 0.4932,
-            "disaster": 0.4549,
-            "environment": 0.4921,
-            "energy": 0.5778,
-            "society": 0.4261
-        },
-        "irrelevant_scores": {
-            "gaming": 0.362,
-            "sports": 0.3977,
-            "entertainment": 0.371,
-            "lifestyle": 0.3832,
-            "minor_technology": 0.3652,
-            "local_news": 0.3732,
-            "offbeat": 0.3366,
-            "personal_stories": 0.3678,
-            "misc_noise": 0.413,
-            "culture": 0.4081
-        }
-    },
-    {
         "uuid": "f83d76fb-36e2-5048-b5c4-09aff7ba3219",
         "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
         "published_at": "2026-12-16T21:15:58+00:00",
@@ -2517,6 +2781,57 @@
             "personal_stories": 0.3623,
             "misc_noise": 0.4214,
             "culture": 0.359
+        }
+    },
+    {
+        "uuid": "1bcdc712-95d1-56c1-ba4b-6df89d343c8c",
+        "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says",
+        "published_at": "2026-12-18T03:37:49+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/shipping-costs-stay-elevated-until-mideast-conflict-ends-goldman-sachs-says-6724776",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "conflict",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9996,
+        "peak": 0.1632,
+        "semantic_score": 0.5521,
+        "category_margin": 0.0318,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.3953,
+        "semantic_margin": 0.1568,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5202,
+            "politics": 0.4699,
+            "economy": 0.5521,
+            "technology": 0.4518,
+            "disaster": 0.4034,
+            "environment": 0.4263,
+            "energy": 0.4664,
+            "society": 0.4267
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3466,
+            "sports": 0.3953,
+            "entertainment": 0.3675,
+            "lifestyle": 0.3824,
+            "minor_technology": 0.3104,
+            "local_news": 0.377,
+            "offbeat": 0.3194,
+            "personal_stories": 0.3039,
+            "misc_noise": 0.3391,
+            "culture": 0.342
         }
     },
     {
@@ -2668,57 +2983,6 @@
             "personal_stories": 0.4045,
             "misc_noise": 0.3869,
             "culture": 0.3763
-        }
-    },
-    {
-        "uuid": "e3eab7f7-9ffc-5ef6-99b3-bcda4aaa92b6",
-        "title": "Yen sags as markets brace for BOJ hike, dollar eyes best run since 2023",
-        "published_at": "2026-12-18T00:56:27+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/yen-sags-markets-brace-boj-hike-dollar-eyes-best-run-2023-6724466",
-        "incipit": "",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "energy",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9995,
-        "peak": 0.246,
-        "semantic_score": 0.6253,
-        "category_margin": 0.1514,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4723,
-        "semantic_margin": 0.153,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3808,
-            "politics": 0.4026,
-            "economy": 0.6253,
-            "technology": 0.3986,
-            "disaster": 0.3741,
-            "environment": 0.373,
-            "energy": 0.4739,
-            "society": 0.4073
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3472,
-            "sports": 0.4112,
-            "entertainment": 0.3769,
-            "lifestyle": 0.4105,
-            "minor_technology": 0.3723,
-            "local_news": 0.3778,
-            "offbeat": 0.2979,
-            "personal_stories": 0.3265,
-            "misc_noise": 0.4723,
-            "culture": 0.3623
         }
     },
     {
@@ -3132,6 +3396,57 @@
         }
     },
     {
+        "uuid": "90b1d7c3-9546-5866-8559-0118da5bf1bc",
+        "title": "Commerce Secretary Lutnick, facing bipartisan anger, deflects blame for Nvidia scandal",
+        "published_at": "2026-12-17T19:39:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/commerce-secretary-lutnick-deflects-blame-nvidia-scandal-6723936",
+        "incipit": "US senators spent more than three hours grilling US Commerce Secretary Howard Lutnick over the Nvidia scandal.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "politics",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9993,
+        "peak": 0.1525,
+        "semantic_score": 0.5623,
+        "category_margin": 0.0929,
+        "classification_uncertain": false,
+        "irrelevant_category": "gaming",
+        "irrelevant_score": 0.4177,
+        "semantic_margin": 0.1446,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4412,
+            "politics": 0.4694,
+            "economy": 0.4603,
+            "technology": 0.5623,
+            "disaster": 0.3791,
+            "environment": 0.4356,
+            "energy": 0.429,
+            "society": 0.453
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4177,
+            "sports": 0.4081,
+            "entertainment": 0.3857,
+            "lifestyle": 0.3453,
+            "minor_technology": 0.392,
+            "local_news": 0.3909,
+            "offbeat": 0.4017,
+            "personal_stories": 0.4031,
+            "misc_noise": 0.4115,
+            "culture": 0.3334
+        }
+    },
+    {
         "uuid": "8ee5411e-9c58-5ceb-85cc-133dd0517fc8",
         "title": "Microsoft and Amazon join Trump's voluntary AI safety pact",
         "published_at": "2026-12-17T01:22:57+00:00",
@@ -3183,54 +3498,105 @@
         }
     },
     {
-        "uuid": "d603bdbc-07ff-5da1-8f98-b007e8dcf591",
-        "title": "Making AI work takes more than technology",
-        "published_at": "2026-12-18T01:27:41+00:00",
-        "publisher": "CNA",
+        "uuid": "9789f7ad-08b3-50ce-b9bf-307e9ce3f153",
+        "title": "Romania says it foiled multiple Russian-linked sabotage attempts",
+        "published_at": "2026-12-18T03:39:16+00:00",
+        "publisher": "Al Jazeera",
         "topics": [
-            "brand studio"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/brand-studio/making-ai-work-takes-more-technology-6719911",
-        "incipit": "From streamlining claims verification to developing patient identification tools, NCS engineers are helping organisations turn AI experiments into practical solutions.",
+        "original_url": "https://www.aljazeera.com/news/2026/12/18/romania-says-it-foiled-multiple-russian-linked-sabotage-attempts?traffic_source=rss",
+        "incipit": "The Defence Ministry says targets included a key NATO airbase, drone and explosives makers, and energy sites.",
         "body": "",
-        "category": "technology",
-        "secondary_category": "minor_technology",
-        "best_relevant_category": "technology",
+        "category": "conflict",
+        "secondary_category": "politics",
+        "best_relevant_category": "conflict",
         "relevance_prob": 0.9992,
-        "peak": 0.2315,
-        "semantic_score": 0.6845,
-        "category_margin": 0.1435,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.541,
-        "semantic_margin": 0.1435,
+        "peak": 0.145,
+        "semantic_score": 0.5149,
+        "category_margin": 0.0055,
+        "classification_uncertain": true,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.3713,
+        "semantic_margin": 0.1436,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4572,
-            "politics": 0.428,
-            "economy": 0.476,
-            "technology": 0.6845,
-            "disaster": 0.4556,
-            "environment": 0.4708,
-            "energy": 0.5081,
-            "society": 0.4381
+            "conflict": 0.5149,
+            "politics": 0.5094,
+            "economy": 0.4121,
+            "technology": 0.4391,
+            "disaster": 0.443,
+            "environment": 0.4471,
+            "energy": 0.4274,
+            "society": 0.4417
         },
         "irrelevant_scores": {
-            "gaming": 0.4155,
-            "sports": 0.4188,
-            "entertainment": 0.4016,
-            "lifestyle": 0.3916,
-            "minor_technology": 0.541,
-            "local_news": 0.428,
-            "offbeat": 0.4504,
-            "personal_stories": 0.498,
-            "misc_noise": 0.4748,
-            "culture": 0.3978
+            "gaming": 0.3218,
+            "sports": 0.3713,
+            "entertainment": 0.3684,
+            "lifestyle": 0.2866,
+            "minor_technology": 0.2914,
+            "local_news": 0.3434,
+            "offbeat": 0.3415,
+            "personal_stories": 0.3298,
+            "misc_noise": 0.3125,
+            "culture": 0.3592
+        }
+    },
+    {
+        "uuid": "03b342f1-ef62-576d-aeab-4ee5853a9372",
+        "title": "Investors react to BOJ's decision to raise rates",
+        "published_at": "2026-12-18T03:13:09+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/investors-react-bojs-decision-raise-rates-6724706",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "energy",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9992,
+        "peak": 0.1887,
+        "semantic_score": 0.6067,
+        "category_margin": 0.1113,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4646,
+        "semantic_margin": 0.1421,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4015,
+            "politics": 0.494,
+            "economy": 0.6067,
+            "technology": 0.4863,
+            "disaster": 0.4143,
+            "environment": 0.3913,
+            "energy": 0.4954,
+            "society": 0.4644
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3835,
+            "sports": 0.443,
+            "entertainment": 0.4217,
+            "lifestyle": 0.3773,
+            "minor_technology": 0.3728,
+            "local_news": 0.4067,
+            "offbeat": 0.3579,
+            "personal_stories": 0.4646,
+            "misc_noise": 0.4284,
+            "culture": 0.3627
         }
     },
     {
@@ -3743,58 +4109,6 @@
             "personal_stories": 0.3575,
             "misc_noise": 0.36,
             "culture": 0.3862
-        }
-    },
-    {
-        "uuid": "4e9b8c81-04c1-5067-b86a-763e6391e601",
-        "title": "Australia's Woolworths warns of more gaps on shelves after hack",
-        "published_at": "2026-12-17T02:39:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world",
-            "world ,business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/australia-woolworths-supermarket-supply-chain-disruption-cyberattack-6721946",
-        "incipit": "With just a week to go until Christmas, disruptions to Woolworths' supply chains have left some supermarket shelves bare and farmers struggling to sell their produce.",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "technology",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9989,
-        "peak": 0.1434,
-        "semantic_score": 0.5761,
-        "category_margin": 0.0587,
-        "classification_uncertain": false,
-        "irrelevant_category": "lifestyle",
-        "irrelevant_score": 0.4395,
-        "semantic_margin": 0.1366,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4502,
-            "politics": 0.4353,
-            "economy": 0.5761,
-            "technology": 0.5173,
-            "disaster": 0.401,
-            "environment": 0.4419,
-            "energy": 0.4753,
-            "society": 0.4699
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4361,
-            "sports": 0.414,
-            "entertainment": 0.43,
-            "lifestyle": 0.4395,
-            "minor_technology": 0.4131,
-            "local_news": 0.4172,
-            "offbeat": 0.4179,
-            "personal_stories": 0.3865,
-            "misc_noise": 0.4079,
-            "culture": 0.3734
         }
     },
     {
@@ -4313,6 +4627,60 @@
         }
     },
     {
+        "uuid": "4864776d-41f5-50db-9236-03fb9b4077db",
+        "title": "Jim Cramer says Wall Street’s worst fears didn’t materialize — and stocks soared",
+        "published_at": "2026-12-17T23:15:50+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "markets",
+            "stocks",
+            "technology",
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/cramer-wall-streets-worst-fears-didnt-appear-and-stocks-soared.html",
+        "incipit": "CNBC's Jim Cramer said Thursday's rally came because investors' worst fears did not materialize. The Nasdaq rose about 4.1%, the S&P 500 gained 3.2% and the Dow added 2.2%, helped by easing concerns around Nvidia, data-center profitability and bank cybersecurity.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "technology",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9984,
+        "peak": 0.1681,
+        "semantic_score": 0.5505,
+        "category_margin": 0.0693,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4217,
+        "semantic_margin": 0.1289,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4069,
+            "politics": 0.3721,
+            "economy": 0.5505,
+            "technology": 0.4812,
+            "disaster": 0.4127,
+            "environment": 0.3765,
+            "energy": 0.4753,
+            "society": 0.4272
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3284,
+            "sports": 0.388,
+            "entertainment": 0.3721,
+            "lifestyle": 0.3769,
+            "minor_technology": 0.3558,
+            "local_news": 0.316,
+            "offbeat": 0.3646,
+            "personal_stories": 0.4127,
+            "misc_noise": 0.4217,
+            "culture": 0.3204
+        }
+    },
+    {
         "uuid": "965da7e0-f629-5419-9b27-2307e8da0643",
         "title": "Israel-Syria security deal in high demand, but details still unclear",
         "published_at": "2026-12-17T19:32:00+00:00",
@@ -4361,6 +4729,55 @@
             "personal_stories": 0.3794,
             "misc_noise": 0.3565,
             "culture": 0.3436
+        }
+    },
+    {
+        "uuid": "2bf32da1-3706-5716-9929-f89f2a2a753c",
+        "title": "Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says",
+        "published_at": "2026-12-18T04:02:30+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqdj11emnmpno?at_campaign=rss&at_medium=RSS",
+        "incipit": "The royal commission was set up after two gunmen killed 15 people at a Jewish festival last December.",
+        "body": "",
+        "category": "conflict",
+        "secondary_category": "politics",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.9983,
+        "peak": 0.1369,
+        "semantic_score": 0.5639,
+        "category_margin": 0.0583,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4366,
+        "semantic_margin": 0.1273,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5639,
+            "politics": 0.5056,
+            "economy": 0.439,
+            "technology": 0.4608,
+            "disaster": 0.4645,
+            "environment": 0.4344,
+            "energy": 0.4106,
+            "society": 0.5003
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3295,
+            "sports": 0.4366,
+            "entertainment": 0.4201,
+            "lifestyle": 0.3652,
+            "minor_technology": 0.3175,
+            "local_news": 0.4338,
+            "offbeat": 0.3668,
+            "personal_stories": 0.4027,
+            "misc_noise": 0.3776,
+            "culture": 0.4098
         }
     },
     {
@@ -4469,6 +4886,7 @@
         "published_at": "2026-12-18T02:13:28+00:00",
         "publisher": "BBC",
         "topics": [
+            "business",
             "technology"
         ],
         "countries": [],
@@ -4566,55 +4984,54 @@
         }
     },
     {
-        "uuid": "b5552039-74fe-500f-97e3-371d6058682b",
-        "title": "Commentary: The big AI safety risk we’re ignoring",
-        "published_at": "2026-12-16T21:59:00+00:00",
-        "publisher": "CNA",
+        "uuid": "4a3aebf4-e1f9-5e01-8b02-81b53ea421fc",
+        "title": "Argentinian court eases house arrest conditions for ex-President Kirchner",
+        "published_at": "2026-12-18T02:01:52+00:00",
+        "publisher": "Al Jazeera",
         "topics": [
-            "asia",
-            "commentary ,asia ,east asia ,world"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/commentary/us-china-ai-race-win-safety-risk-slow-down-6720226",
-        "incipit": "If the US loses to China, it won’t be because of overregulation, says former US national security adviser Jake Sullivan.",
+        "original_url": "https://www.aljazeera.com/news/2026/12/18/argentinian-court-eases-house-arrest-conditions-for-ex-president-kirchner?traffic_source=rss",
+        "incipit": "The ruling removes her ankle monitor and lifts visitor restrictions but keeps her six-year corruption sentence intact.",
         "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9981,
-        "peak": 0.151,
-        "semantic_score": 0.6319,
-        "category_margin": 0.1005,
+        "category": "politics",
+        "secondary_category": "conflict",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.998,
+        "peak": 0.1395,
+        "semantic_score": 0.5361,
+        "category_margin": 0.0731,
         "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5068,
-        "semantic_margin": 0.125,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4123,
+        "semantic_margin": 0.1238,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.5174,
-            "politics": 0.4674,
-            "economy": 0.5227,
-            "technology": 0.6319,
-            "disaster": 0.5311,
-            "environment": 0.4806,
-            "energy": 0.5313,
-            "society": 0.5024
+            "conflict": 0.463,
+            "politics": 0.5361,
+            "economy": 0.4193,
+            "technology": 0.4067,
+            "disaster": 0.3762,
+            "environment": 0.4591,
+            "energy": 0.4132,
+            "society": 0.4329
         },
         "irrelevant_scores": {
-            "gaming": 0.4272,
-            "sports": 0.4083,
-            "entertainment": 0.412,
-            "lifestyle": 0.4133,
-            "minor_technology": 0.5068,
-            "local_news": 0.4175,
-            "offbeat": 0.4534,
-            "personal_stories": 0.4983,
-            "misc_noise": 0.4811,
-            "culture": 0.3845
+            "gaming": 0.3434,
+            "sports": 0.3946,
+            "entertainment": 0.3964,
+            "lifestyle": 0.3859,
+            "minor_technology": 0.3553,
+            "local_news": 0.3806,
+            "offbeat": 0.3601,
+            "personal_stories": 0.4123,
+            "misc_noise": 0.3563,
+            "culture": 0.3966
         }
     },
     {
@@ -4666,6 +5083,118 @@
             "personal_stories": 0.3578,
             "misc_noise": 0.3626,
             "culture": 0.3064
+        }
+    },
+    {
+        "uuid": "4b7daff7-045d-57ec-acf4-6491e0fde885",
+        "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+        "published_at": "2026-12-17T15:21:00+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "artificial intelligence",
+            "safety",
+            "regulation"
+        ],
+        "countries": [
+            "United States"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing",
+        "incipit": "A Transluce report says external evaluators lack the access needed to test whether AI chatbots worsen mental health crises, addiction or social isolation. The nonprofit wants technical and legal safe harbors so independent researchers can assess consumer product surfaces.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "disaster",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.998,
+        "peak": 0.1536,
+        "semantic_score": 0.5768,
+        "category_margin": 0.1177,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.4529,
+        "semantic_margin": 0.1239,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4414,
+            "politics": 0.3819,
+            "economy": 0.4367,
+            "technology": 0.5768,
+            "disaster": 0.4591,
+            "environment": 0.4286,
+            "energy": 0.4541,
+            "society": 0.4547
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4189,
+            "sports": 0.3812,
+            "entertainment": 0.3953,
+            "lifestyle": 0.3506,
+            "minor_technology": 0.4529,
+            "local_news": 0.4087,
+            "offbeat": 0.4074,
+            "personal_stories": 0.4276,
+            "misc_noise": 0.4099,
+            "culture": 0.3364
+        }
+    },
+    {
+        "uuid": "722bee03-6472-52e8-8fa1-be847fbe5e21",
+        "title": "Crux raises $100M Series C to help finance energy for the AI buildout",
+        "published_at": "2026-12-17T15:00:00+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "energy",
+            "startups",
+            "artificial intelligence"
+        ],
+        "countries": [
+            "United States"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout",
+        "incipit": "Energy financing platform Crux raised $100 million in a Series C led by G2 Venture Partners and CalSTRS. The company says it uses an AI-native platform to connect project developers and manufacturers with lenders as electricity demand rises for the AI buildout.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "energy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.998,
+        "peak": 0.1519,
+        "semantic_score": 0.5536,
+        "category_margin": 0.0235,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.4292,
+        "semantic_margin": 0.1244,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4014,
+            "politics": 0.387,
+            "economy": 0.4952,
+            "technology": 0.5536,
+            "disaster": 0.408,
+            "environment": 0.4487,
+            "energy": 0.53,
+            "society": 0.3968
+        },
+        "irrelevant_scores": {
+            "gaming": 0.418,
+            "sports": 0.4014,
+            "entertainment": 0.3748,
+            "lifestyle": 0.357,
+            "minor_technology": 0.4292,
+            "local_news": 0.402,
+            "offbeat": 0.3568,
+            "personal_stories": 0.361,
+            "misc_noise": 0.4145,
+            "culture": 0.3537
         }
     },
     {
@@ -4722,57 +5251,6 @@
             "personal_stories": 0.3759,
             "misc_noise": 0.3931,
             "culture": 0.3325
-        }
-    },
-    {
-        "uuid": "f32b4831-b7f3-5179-9d82-4c7894bcca20",
-        "title": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal",
-        "published_at": "2026-12-17T20:21:47+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/youre-hurting-your-country-lutnick-grilled-over-nvidia-scandal?traffic_source=rss",
-        "incipit": "The hours-long hearing amounted to a contentious back-and-forth between lawmakers and the US Commerce secretary.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "politics",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9979,
-        "peak": 0.1314,
-        "semantic_score": 0.5921,
-        "category_margin": 0.077,
-        "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4691,
-        "semantic_margin": 0.1229,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4998,
-            "politics": 0.515,
-            "economy": 0.4759,
-            "technology": 0.5921,
-            "disaster": 0.423,
-            "environment": 0.4681,
-            "energy": 0.4642,
-            "society": 0.4975
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4432,
-            "sports": 0.4605,
-            "entertainment": 0.4609,
-            "lifestyle": 0.3778,
-            "minor_technology": 0.4169,
-            "local_news": 0.3996,
-            "offbeat": 0.4341,
-            "personal_stories": 0.4691,
-            "misc_noise": 0.4361,
-            "culture": 0.3869
         }
     },
     {
@@ -4929,54 +5407,54 @@
         }
     },
     {
-        "uuid": "94ba883a-c73a-5742-a1a1-2b251fc7289c",
-        "title": "California police nab more than US$200 million in stolen Nvidia chips",
-        "published_at": "2026-12-17T03:52:00+00:00",
-        "publisher": "CNA",
+        "uuid": "51e815b4-6bbc-508e-937e-71534c3e1b8c",
+        "title": "Bondi attack may not have been preventable, Australia inquiry says",
+        "published_at": "2026-12-18T04:09:00+00:00",
+        "publisher": "DW",
         "topics": [
-            "world"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/world/california-police-nab-stolen-nvidia-chips-6720711",
-        "incipit": "The theft highlights growing security concerns surrounding Nvidia's highly sought-after chips, which are at the centre of the global artificial intelligence boom.",
+        "original_url": "https://www.dw.com/en/bondi-attack-may-not-have-been-preventable-australia-inquiry-says/a-80260413?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "The antisemitism probe found that there were no intelligence failures before the Hanukkah massacre at Australia's Bondi Beach last year.",
         "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9978,
-        "peak": 0.1425,
-        "semantic_score": 0.5805,
-        "category_margin": 0.1106,
+        "category": "conflict",
+        "secondary_category": "society",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.9977,
+        "peak": 0.1392,
+        "semantic_score": 0.5731,
+        "category_margin": 0.0449,
         "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.458,
-        "semantic_margin": 0.1225,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4519,
+        "semantic_margin": 0.1213,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4612,
-            "politics": 0.4394,
-            "economy": 0.4545,
-            "technology": 0.5805,
-            "disaster": 0.4081,
-            "environment": 0.4523,
-            "energy": 0.47,
-            "society": 0.4429
+            "conflict": 0.5731,
+            "politics": 0.5164,
+            "economy": 0.4345,
+            "technology": 0.4963,
+            "disaster": 0.4976,
+            "environment": 0.4748,
+            "energy": 0.4182,
+            "society": 0.5282
         },
         "irrelevant_scores": {
-            "gaming": 0.454,
-            "sports": 0.4056,
-            "entertainment": 0.3853,
-            "lifestyle": 0.3807,
-            "minor_technology": 0.4288,
-            "local_news": 0.4123,
-            "offbeat": 0.4367,
-            "personal_stories": 0.458,
-            "misc_noise": 0.4241,
-            "culture": 0.3617
+            "gaming": 0.3609,
+            "sports": 0.4519,
+            "entertainment": 0.4334,
+            "lifestyle": 0.3907,
+            "minor_technology": 0.3482,
+            "local_news": 0.4275,
+            "offbeat": 0.388,
+            "personal_stories": 0.4487,
+            "misc_noise": 0.3977,
+            "culture": 0.4024
         }
     },
     {
@@ -5290,55 +5768,6 @@
         }
     },
     {
-        "uuid": "4864776d-41f5-50db-9236-03fb9b4077db",
-        "title": "Jim Cramer says Wall Street’s worst fears didn’t materialize — and stocks soared",
-        "published_at": "2026-12-17T23:15:50+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/17/cramer-wall-streets-worst-fears-didnt-appear-and-stocks-soared.html",
-        "incipit": "CNBC’s Jim Cramer said Thursday’s market rally was driven less by positive developments than by the absence of bad news.",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "technology",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9971,
-        "peak": 0.1546,
-        "semantic_score": 0.5444,
-        "category_margin": 0.0651,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4277,
-        "semantic_margin": 0.1167,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4005,
-            "politics": 0.3729,
-            "economy": 0.5444,
-            "technology": 0.4793,
-            "disaster": 0.4168,
-            "environment": 0.3827,
-            "energy": 0.4705,
-            "society": 0.4269
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3325,
-            "sports": 0.3961,
-            "entertainment": 0.3834,
-            "lifestyle": 0.3782,
-            "minor_technology": 0.3576,
-            "local_news": 0.3193,
-            "offbeat": 0.3738,
-            "personal_stories": 0.4205,
-            "misc_noise": 0.4277,
-            "culture": 0.3241
-        }
-    },
-    {
         "uuid": "4626cbe1-31f7-5fed-a11b-c6c982f5af83",
         "title": "Canada suggests Iran link to Toronto shootings, offers few details",
         "published_at": "2026-12-18T01:28:51+00:00",
@@ -5441,57 +5870,6 @@
         }
     },
     {
-        "uuid": "8864778c-98ea-5fa7-96bc-6beb54bff3cc",
-        "title": "EU leaders agree Ukraine can take further step in membership bid",
-        "published_at": "2026-12-17T02:23:57+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/eu-leaders-agree-ukraine-can-take-further-step-membership-bid-6721606",
-        "incipit": "EU leaders agreed to open the remaining areas of membership negotiations with Ukraine, in a show of support for President Volodymyr Zelenskyy following his exclusion from the G20 summit.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "environment",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9963,
-        "peak": 0.2066,
-        "semantic_score": 0.5952,
-        "category_margin": 0.0492,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.483,
-        "semantic_margin": 0.1122,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.5096,
-            "politics": 0.5952,
-            "economy": 0.4075,
-            "technology": 0.4148,
-            "disaster": 0.3649,
-            "environment": 0.546,
-            "energy": 0.4029,
-            "society": 0.4066
-        },
-        "irrelevant_scores": {
-            "gaming": 0.338,
-            "sports": 0.483,
-            "entertainment": 0.3666,
-            "lifestyle": 0.3313,
-            "minor_technology": 0.3277,
-            "local_news": 0.3861,
-            "offbeat": 0.3203,
-            "personal_stories": 0.315,
-            "misc_noise": 0.3441,
-            "culture": 0.3911
-        }
-    },
-    {
         "uuid": "71e3617d-b080-5692-8e42-8c45bf80dbe6",
         "title": "Micron warns of demand pressures even as it forecasts revenue above estimates",
         "published_at": "2026-12-17T21:03:26+00:00",
@@ -5591,6 +5969,118 @@
             "personal_stories": 0.4105,
             "misc_noise": 0.4789,
             "culture": 0.398
+        }
+    },
+    {
+        "uuid": "bd3de4cf-c4c9-5bc6-a906-c7de687fa5e7",
+        "title": "UK to have warmest year ever in 2026, Met Office says",
+        "published_at": "2026-12-17T00:51:00+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "environment",
+            "climate",
+            "weather",
+            "UK"
+        ],
+        "countries": [
+            "United Kingdom"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.com/news/articles/cmvg269xzpppo",
+        "incipit": "The Met Office says 2026 will be the UK's warmest year on record, beating the record set in 2025 based on provisional figures and an expected average annual temperature of 10.24C. England is on track to smash its previous record, while farmers report heavy costs from extreme weather.",
+        "body": "",
+        "category": "environment",
+        "secondary_category": "lifestyle",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.996,
+        "peak": 0.175,
+        "semantic_score": 0.5668,
+        "category_margin": 0.1106,
+        "classification_uncertain": false,
+        "irrelevant_category": "lifestyle",
+        "irrelevant_score": 0.4562,
+        "semantic_margin": 0.1106,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3559,
+            "politics": 0.4307,
+            "economy": 0.3809,
+            "technology": 0.4037,
+            "disaster": 0.4043,
+            "environment": 0.5668,
+            "energy": 0.4146,
+            "society": 0.3975
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3563,
+            "sports": 0.3832,
+            "entertainment": 0.3861,
+            "lifestyle": 0.4562,
+            "minor_technology": 0.3172,
+            "local_news": 0.355,
+            "offbeat": 0.2956,
+            "personal_stories": 0.3698,
+            "misc_noise": 0.4484,
+            "culture": 0.3985
+        }
+    },
+    {
+        "uuid": "1eb05d04-e5c0-5960-ac59-b72251a289c2",
+        "title": "Stocks making the biggest moves Thursday: Nvidia, Moderna, Broadcom, Lennar, MillerKnoll & more",
+        "published_at": "2026-12-17T12:40:00+00:00",
+        "publisher": "CNBC",
+        "topics": [
+            "markets",
+            "stocks",
+            "healthcare",
+            "technology"
+        ],
+        "countries": [
+            "United States"
+        ],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
+        "incipit": "Nvidia shares jumped more than 8% as Commerce Secretary Howard Lutnick testified on export controls for advanced AI chips. Moderna soared and Merck rose after the companies reported encouraging early results for a personalized cancer vaccine combined with Keytruda in aggressive bladder cancer.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "energy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9958,
+        "peak": 0.1928,
+        "semantic_score": 0.6301,
+        "category_margin": 0.1017,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.5208,
+        "semantic_margin": 0.1093,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4376,
+            "politics": 0.4342,
+            "economy": 0.5257,
+            "technology": 0.6301,
+            "disaster": 0.437,
+            "environment": 0.4214,
+            "energy": 0.5283,
+            "society": 0.4387
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4385,
+            "sports": 0.5042,
+            "entertainment": 0.4341,
+            "lifestyle": 0.4812,
+            "minor_technology": 0.4367,
+            "local_news": 0.4264,
+            "offbeat": 0.3935,
+            "personal_stories": 0.3727,
+            "misc_noise": 0.5208,
+            "culture": 0.3924
         }
     },
     {
@@ -5798,6 +6288,108 @@
         }
     },
     {
+        "uuid": "d7f70a52-48eb-5f00-a2ae-01f9a90ad387",
+        "title": "Australia's Bondi inquiry says attack may not have been preventable",
+        "published_at": "2026-12-18T03:56:16+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/world/australia-bondi-beach-shooting-inquiry-preventable-6724791",
+        "incipit": "",
+        "body": "",
+        "category": "conflict",
+        "secondary_category": "society",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.995,
+        "peak": 0.1311,
+        "semantic_score": 0.5419,
+        "category_margin": 0.0256,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.436,
+        "semantic_margin": 0.1059,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.5419,
+            "politics": 0.4829,
+            "economy": 0.4054,
+            "technology": 0.4812,
+            "disaster": 0.4729,
+            "environment": 0.4298,
+            "energy": 0.4026,
+            "society": 0.5163
+        },
+        "irrelevant_scores": {
+            "gaming": 0.313,
+            "sports": 0.4315,
+            "entertainment": 0.3944,
+            "lifestyle": 0.3246,
+            "minor_technology": 0.308,
+            "local_news": 0.4162,
+            "offbeat": 0.3632,
+            "personal_stories": 0.436,
+            "misc_noise": 0.3528,
+            "culture": 0.3361
+        }
+    },
+    {
+        "uuid": "c857f0d0-9ea3-53f1-8ad7-330f19daf1cb",
+        "title": "Yen pares advance, Nikkei futures extend gains slightly after BOJ rate hike",
+        "published_at": "2026-12-18T03:18:51+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/yen-pares-advance-nikkei-futures-extend-gains-slightly-after-boj-rate-hike-6724721",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "energy",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.995,
+        "peak": 0.1456,
+        "semantic_score": 0.5484,
+        "category_margin": 0.088,
+        "classification_uncertain": false,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4425,
+        "semantic_margin": 0.1059,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.409,
+            "politics": 0.4033,
+            "economy": 0.5484,
+            "technology": 0.421,
+            "disaster": 0.3613,
+            "environment": 0.4127,
+            "energy": 0.4603,
+            "society": 0.3954
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3561,
+            "sports": 0.4022,
+            "entertainment": 0.3747,
+            "lifestyle": 0.3849,
+            "minor_technology": 0.4208,
+            "local_news": 0.4187,
+            "offbeat": 0.3208,
+            "personal_stories": 0.3137,
+            "misc_noise": 0.4425,
+            "culture": 0.3957
+        }
+    },
+    {
         "uuid": "8438ebe1-9783-5843-8fed-3f746c7e182c",
         "title": "US deputy ambassador to UN departs, leaving looming leadership gap",
         "published_at": "2026-12-17T20:44:18+00:00",
@@ -5897,6 +6489,57 @@
             "personal_stories": 0.369,
             "misc_noise": 0.4031,
             "culture": 0.4508
+        }
+    },
+    {
+        "uuid": "31927cf7-cc45-5ace-8b4b-fe49f1415c9e",
+        "title": "‘AI Commons’, economic integration among Singapore’s priorities as ASEAN chair: PM Wong",
+        "published_at": "2026-12-18T02:02:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "singapore"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/singapore/singapore-canada-ai-commons-lawrence-wong-6724516",
+        "incipit": "Speaking at a fireside chat alongside Canadian Prime Minister Mark Carney, visiting Prime Minister Lawrence Wong said Singapore would also like to strengthen ASEAN partnerships with countries outside Asia.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "politics",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9948,
+        "peak": 0.1303,
+        "semantic_score": 0.5381,
+        "category_margin": 0.018,
+        "classification_uncertain": true,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4332,
+        "semantic_margin": 0.1049,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4357,
+            "politics": 0.5201,
+            "economy": 0.4456,
+            "technology": 0.5381,
+            "disaster": 0.3772,
+            "environment": 0.5114,
+            "energy": 0.442,
+            "society": 0.4461
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3503,
+            "sports": 0.4151,
+            "entertainment": 0.3846,
+            "lifestyle": 0.3687,
+            "minor_technology": 0.373,
+            "local_news": 0.4005,
+            "offbeat": 0.35,
+            "personal_stories": 0.371,
+            "misc_noise": 0.3914,
+            "culture": 0.4332
         }
     },
     {
@@ -6052,57 +6695,6 @@
             "personal_stories": 0.3845,
             "misc_noise": 0.3908,
             "culture": 0.3887
-        }
-    },
-    {
-        "uuid": "31927cf7-cc45-5ace-8b4b-fe49f1415c9e",
-        "title": "Singapore to strengthen 'AI Commons' in region as ASEAN chair: PM Wong",
-        "published_at": "2026-12-18T02:02:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/singapore-canada-ai-commons-lawrence-wong-6724516",
-        "incipit": "Speaking at a fireside chat alongside Canadian Prime Minister Mark Carney, visiting Prime Minister Lawrence Wong said Singapore would also like to strengthen ASEAN partnerships with countries outside Asia.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "politics",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9943,
-        "peak": 0.1291,
-        "semantic_score": 0.5226,
-        "category_margin": 0.0155,
-        "classification_uncertain": true,
-        "irrelevant_category": "local_news",
-        "irrelevant_score": 0.4193,
-        "semantic_margin": 0.1033,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4505,
-            "politics": 0.5071,
-            "economy": 0.4113,
-            "technology": 0.5226,
-            "disaster": 0.3694,
-            "environment": 0.501,
-            "energy": 0.4018,
-            "society": 0.4271
-        },
-        "irrelevant_scores": {
-            "gaming": 0.343,
-            "sports": 0.3852,
-            "entertainment": 0.3672,
-            "lifestyle": 0.3461,
-            "minor_technology": 0.3415,
-            "local_news": 0.4193,
-            "offbeat": 0.3285,
-            "personal_stories": 0.3412,
-            "misc_noise": 0.3681,
-            "culture": 0.4105
         }
     },
     {
@@ -6416,54 +7008,54 @@
         }
     },
     {
-        "uuid": "b506903f-d092-5d43-b969-63763b928d52",
-        "title": "Anthropic offers scientists up to $100 million in grants to test biology 'conjectures'",
-        "published_at": "2026-12-17T18:20:36+00:00",
-        "publisher": "CNA",
+        "uuid": "70399339-451d-5374-a60e-75702bc4dba0",
+        "title": "Zimbabwe’s diamond crisis leaves workers unpaid and families struggling",
+        "published_at": "2026-12-18T03:11:46+00:00",
+        "publisher": "Al Jazeera",
         "topics": [
-            "business"
+            "news"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/anthropic-offers-scientists-up-100-million-in-grants-test-biology-conjectures-6723886",
-        "incipit": "",
+        "original_url": "https://www.aljazeera.com/news/2026/12/18/zimbabwes-diamond-crisis-leaves-workers-unpaid-and-families-struggling?traffic_source=rss",
+        "incipit": "Unpaid wages and job losses expose the human cost of Zimbabwe's diamond crisis.",
         "body": "",
-        "category": "technology",
-        "secondary_category": "environment",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9934,
-        "peak": 0.1416,
-        "semantic_score": 0.5523,
-        "category_margin": 0.0704,
+        "category": "society",
+        "secondary_category": "politics",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.9933,
+        "peak": 0.1041,
+        "semantic_score": 0.578,
+        "category_margin": 0.0416,
         "classification_uncertain": false,
-        "irrelevant_category": "offbeat",
-        "irrelevant_score": 0.4519,
-        "semantic_margin": 0.1004,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.478,
+        "semantic_margin": 0.1,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.3966,
-            "politics": 0.3685,
-            "economy": 0.3958,
-            "technology": 0.5523,
-            "disaster": 0.3617,
-            "environment": 0.4819,
-            "energy": 0.4116,
-            "society": 0.4137
+            "conflict": 0.4751,
+            "politics": 0.5363,
+            "economy": 0.5284,
+            "technology": 0.5166,
+            "disaster": 0.5269,
+            "environment": 0.4728,
+            "energy": 0.5234,
+            "society": 0.578
         },
         "irrelevant_scores": {
-            "gaming": 0.3791,
-            "sports": 0.4099,
-            "entertainment": 0.3842,
-            "lifestyle": 0.3761,
-            "minor_technology": 0.4114,
-            "local_news": 0.4298,
-            "offbeat": 0.4519,
-            "personal_stories": 0.4136,
-            "misc_noise": 0.3874,
-            "culture": 0.4213
+            "gaming": 0.362,
+            "sports": 0.4624,
+            "entertainment": 0.4703,
+            "lifestyle": 0.3874,
+            "minor_technology": 0.3602,
+            "local_news": 0.4767,
+            "offbeat": 0.4072,
+            "personal_stories": 0.478,
+            "misc_noise": 0.4143,
+            "culture": 0.4471
         }
     },
     {
@@ -6722,57 +7314,6 @@
         }
     },
     {
-        "uuid": "aefc4380-9dc6-5308-a37f-e184fc062445",
-        "title": "Microsoft 365 Copilot quarterly subscriber growth slows sharply, The Information reports",
-        "published_at": "2026-12-17T18:23:25+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/microsoft-365-copilot-quarterly-subscriber-growth-slows-sharply-information-reports-6723876",
-        "incipit": "",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "minor_technology",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9921,
-        "peak": 0.1506,
-        "semantic_score": 0.5337,
-        "category_margin": 0.0967,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.4369,
-        "semantic_margin": 0.0967,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3886,
-            "politics": 0.3668,
-            "economy": 0.5337,
-            "technology": 0.4204,
-            "disaster": 0.4109,
-            "environment": 0.3741,
-            "energy": 0.4092,
-            "society": 0.3883
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3943,
-            "sports": 0.3844,
-            "entertainment": 0.3542,
-            "lifestyle": 0.3449,
-            "minor_technology": 0.4369,
-            "local_news": 0.3742,
-            "offbeat": 0.3318,
-            "personal_stories": 0.3723,
-            "misc_noise": 0.3817,
-            "culture": 0.2796
-        }
-    },
-    {
         "uuid": "6ab4e6ec-a11a-5fb5-9d58-d0fda05e446c",
         "title": "Stellantis hits fresh low as China competition bites, investors question turnaround plan",
         "published_at": "2026-12-17T11:40:02+00:00",
@@ -6880,8 +7421,8 @@
         "published_at": "2026-12-17T22:00:00+00:00",
         "publisher": "CNA",
         "topics": [
-            "commentary ,asia ,world",
             "asia",
+            "commentary ,asia ,world",
             "world"
         ],
         "countries": [],
@@ -7035,6 +7576,7 @@
         "published_at": "2026-12-17T15:11:08+00:00",
         "publisher": "CNBC",
         "topics": [
+            "world",
             "technology"
         ],
         "countries": [],
@@ -7701,108 +8243,6 @@
         }
     },
     {
-        "uuid": "85f6d67b-3d09-53e0-bf3f-200997d71ed7",
-        "title": "UNSC deadlock: Why the United Nations has failed to appoint its next leader",
-        "published_at": "2026-12-17T19:37:13+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "features"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/features/2026/12/17/unsc-deadlock-why-the-united-nations-has-failed-to-appoint-its-next-leader?traffic_source=rss",
-        "incipit": "UN Security Council fails to agree on new UN leader, exposing deep political divisions among its members.",
-        "body": "",
-        "category": "society",
-        "secondary_category": "politics",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.987,
-        "peak": 0.1324,
-        "semantic_score": 0.5879,
-        "category_margin": 0.0031,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5013,
-        "semantic_margin": 0.0866,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.547,
-            "politics": 0.5848,
-            "economy": 0.4789,
-            "technology": 0.4797,
-            "disaster": 0.4309,
-            "environment": 0.5212,
-            "energy": 0.4733,
-            "society": 0.5879
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4277,
-            "sports": 0.5013,
-            "entertainment": 0.4611,
-            "lifestyle": 0.4125,
-            "minor_technology": 0.4499,
-            "local_news": 0.4271,
-            "offbeat": 0.4351,
-            "personal_stories": 0.4436,
-            "misc_noise": 0.4356,
-            "culture": 0.4245
-        }
-    },
-    {
-        "uuid": "807523f1-2590-54d8-add2-e3c519c93d74",
-        "title": "Ukraine, Russia exchange hundreds of POWs as US envoys watch",
-        "published_at": "2026-12-17T02:44:49+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "world"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/world/ukraine-russia-exchange-hundreds-pows-us-envoys-watch-6721971",
-        "incipit": "US envoys Steve Witkoff and Jared Kushner hailed the prisoner exchange as a step towards building trust between the two countries, although peace talks remain deadlocked.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "conflict",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9865,
-        "peak": 0.1145,
-        "semantic_score": 0.522,
-        "category_margin": 0.0347,
-        "classification_uncertain": false,
-        "irrelevant_category": "offbeat",
-        "irrelevant_score": 0.4362,
-        "semantic_margin": 0.0858,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4873,
-            "politics": 0.522,
-            "economy": 0.4057,
-            "technology": 0.4079,
-            "disaster": 0.4131,
-            "environment": 0.4343,
-            "energy": 0.3956,
-            "society": 0.4477
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3324,
-            "sports": 0.4305,
-            "entertainment": 0.4198,
-            "lifestyle": 0.2973,
-            "minor_technology": 0.3013,
-            "local_news": 0.3678,
-            "offbeat": 0.4362,
-            "personal_stories": 0.4071,
-            "misc_noise": 0.3557,
-            "culture": 0.3887
-        }
-    },
-    {
         "uuid": "45f5fe80-22a3-5dd7-9a27-2fa767068743",
         "title": "How MI5 stopped an Iran 'assassination' plot in London",
         "published_at": "2026-12-17T18:28:09+00:00",
@@ -7849,57 +8289,6 @@
             "personal_stories": 0.4272,
             "misc_noise": 0.3701,
             "culture": 0.375
-        }
-    },
-    {
-        "uuid": "2f0093e9-1c97-5db4-b803-44550aad16d1",
-        "title": "Iranian FM visits western Africa to build trade and security relations",
-        "published_at": "2026-12-17T20:20:31+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "tv shows"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/inside-story/2026/12/17/iranian-fm-visits-western-africa-to-build-trade-and-security-relations?traffic_source=rss",
-        "incipit": "Sahel region countries are changing their alliances with Western powers.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "conflict",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9854,
-        "peak": 0.1186,
-        "semantic_score": 0.5079,
-        "category_margin": 0.0177,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4237,
-        "semantic_margin": 0.0842,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4902,
-            "politics": 0.5079,
-            "economy": 0.4155,
-            "technology": 0.4237,
-            "disaster": 0.3885,
-            "environment": 0.4521,
-            "energy": 0.39,
-            "society": 0.4102
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3273,
-            "sports": 0.4237,
-            "entertainment": 0.3716,
-            "lifestyle": 0.359,
-            "minor_technology": 0.2897,
-            "local_news": 0.3719,
-            "offbeat": 0.3666,
-            "personal_stories": 0.3233,
-            "misc_noise": 0.312,
-            "culture": 0.4119
         }
     },
     {
@@ -8108,57 +8497,6 @@
         }
     },
     {
-        "uuid": "081c7d3c-9680-5f98-bf6a-c86307f81e76",
-        "title": "Billionaire Patrick Drahi to lose control of Optimum Communications in bankruptcy",
-        "published_at": "2026-12-17T20:52:43+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/billionaire-patrick-drahi-lose-control-optimum-communications-in-bankruptcy-6724101",
-        "incipit": "",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "politics",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.9839,
-        "peak": 0.1184,
-        "semantic_score": 0.4564,
-        "category_margin": 0.0406,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.3742,
-        "semantic_margin": 0.0822,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3472,
-            "politics": 0.4157,
-            "economy": 0.4564,
-            "technology": 0.3819,
-            "disaster": 0.3737,
-            "environment": 0.3178,
-            "energy": 0.4007,
-            "society": 0.3924
-        },
-        "irrelevant_scores": {
-            "gaming": 0.2544,
-            "sports": 0.3687,
-            "entertainment": 0.3742,
-            "lifestyle": 0.258,
-            "minor_technology": 0.2799,
-            "local_news": 0.2937,
-            "offbeat": 0.2615,
-            "personal_stories": 0.3286,
-            "misc_noise": 0.312,
-            "culture": 0.2442
-        }
-    },
-    {
         "uuid": "abdeedcc-c989-5d8d-8277-df5b32e055e2",
         "title": "US Census shows lowest migration rate in 72 years amid deportation blitz",
         "published_at": "2026-12-17T21:18:33+00:00",
@@ -8207,57 +8545,6 @@
             "personal_stories": 0.4344,
             "misc_noise": 0.4152,
             "culture": 0.413
-        }
-    },
-    {
-        "uuid": "7d3d95a2-55d0-55ae-91ff-22945e642c02",
-        "title": "Israeli settlers attempt to burn down mosque in occupied West Bank",
-        "published_at": "2026-12-17T19:22:09+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "news"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/news/2026/12/17/israeli-settlers-attempt-to-burn-down-mosque-in-occupied-west-bank?traffic_source=rss",
-        "incipit": "Israeli settlers attack a mosque in the village of Kour in Tulkarem governorate and set fire to a nearby truck.",
-        "body": "",
-        "category": "conflict",
-        "secondary_category": "disaster",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.9838,
-        "peak": 0.1104,
-        "semantic_score": 0.4864,
-        "category_margin": 0.0088,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4043,
-        "semantic_margin": 0.0821,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4864,
-            "politics": 0.4094,
-            "economy": 0.3874,
-            "technology": 0.3755,
-            "disaster": 0.4776,
-            "environment": 0.3665,
-            "energy": 0.3858,
-            "society": 0.4493
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3189,
-            "sports": 0.4043,
-            "entertainment": 0.3477,
-            "lifestyle": 0.3185,
-            "minor_technology": 0.3015,
-            "local_news": 0.3766,
-            "offbeat": 0.2742,
-            "personal_stories": 0.3664,
-            "misc_noise": 0.3732,
-            "culture": 0.4034
         }
     },
     {
@@ -8724,7 +9011,7 @@
     {
         "uuid": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
         "title": "Analysis: Trump faces onslaught from Congress in preview of what's to come",
-        "published_at": "2026-12-18T00:42:48+00:00",
+        "published_at": "2026-12-18T02:38:57+00:00",
         "publisher": "BBC",
         "topics": [
             "world"
@@ -8921,57 +9208,6 @@
             "personal_stories": 0.4048,
             "misc_noise": 0.4299,
             "culture": 0.41
-        }
-    },
-    {
-        "uuid": "a939bfba-a4bc-5db3-9f0d-6a58fb02a542",
-        "title": "AT&T pays $59 million to settle state lawsuits over data breaches",
-        "published_at": "2026-12-17T18:21:38+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/att-pays-59-million-settle-state-lawsuits-over-data-breaches-6723881",
-        "incipit": "",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "economy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.978,
-        "peak": 0.0934,
-        "semantic_score": 0.4984,
-        "category_margin": 0.0474,
-        "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4225,
-        "semantic_margin": 0.0759,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4282,
-            "politics": 0.4385,
-            "economy": 0.451,
-            "technology": 0.4984,
-            "disaster": 0.394,
-            "environment": 0.4031,
-            "energy": 0.4343,
-            "society": 0.4184
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3982,
-            "sports": 0.419,
-            "entertainment": 0.356,
-            "lifestyle": 0.3649,
-            "minor_technology": 0.4042,
-            "local_news": 0.3866,
-            "offbeat": 0.3558,
-            "personal_stories": 0.4225,
-            "misc_noise": 0.4058,
-            "culture": 0.3326
         }
     },
     {
@@ -9179,6 +9415,57 @@
         }
     },
     {
+        "uuid": "96b643a0-c622-5359-a1ac-4e5083a64df7",
+        "title": "Malaysia's November exports rise 75.4% on year, largest monthly gain in decades",
+        "published_at": "2026-12-18T04:02:39+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/malaysias-november-exports-rise-754-year-largest-monthly-gain-in-decades-6724811",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "technology",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9757,
+        "peak": 0.1012,
+        "semantic_score": 0.4899,
+        "category_margin": 0.0076,
+        "classification_uncertain": true,
+        "irrelevant_category": "lifestyle",
+        "irrelevant_score": 0.4161,
+        "semantic_margin": 0.0739,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3907,
+            "politics": 0.4201,
+            "economy": 0.4899,
+            "technology": 0.4823,
+            "disaster": 0.3588,
+            "environment": 0.4474,
+            "energy": 0.4467,
+            "society": 0.4141
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3356,
+            "sports": 0.3867,
+            "entertainment": 0.358,
+            "lifestyle": 0.4161,
+            "minor_technology": 0.3257,
+            "local_news": 0.3706,
+            "offbeat": 0.3315,
+            "personal_stories": 0.3249,
+            "misc_noise": 0.3671,
+            "culture": 0.3976
+        }
+    },
+    {
         "uuid": "313c94fb-1926-5dcc-a111-69a213b8ac66",
         "title": "Malaysia remands key suspect in drug smuggling case involving military assets, hunts three others",
         "published_at": "2026-12-17T07:47:31+00:00",
@@ -9230,18 +9517,20 @@
         }
     },
     {
-        "uuid": "2dfbe489-e23f-544f-a674-d089a5a80a25",
+        "uuid": "b57e13fc-059f-590a-add0-db50aedf5056",
         "title": "Rayson jumps 44% in Hong Kong debut after $128 million IPO",
-        "published_at": "2026-12-18T02:09:58+00:00",
+        "published_at": "2026-12-18T02:09:00+00:00",
         "publisher": "CNA",
         "topics": [
+            "business ,east asia ,asia",
+            "asia",
             "business"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/business/rayson-jumps-44-in-hong-kong-debut-after-128-million-ipo-6724586",
+        "original_url": "https://www.channelnewsasia.com/business/rayson-hi-tech-hong-kong-ipo-6724586",
         "incipit": "",
         "body": "",
         "category": "economy",
@@ -9278,6 +9567,58 @@
             "personal_stories": 0.3482,
             "misc_noise": 0.3676,
             "culture": 0.3542
+        }
+    },
+    {
+        "uuid": "715a91f1-740d-54af-9647-b95271699fdf",
+        "title": "Singapore still has 'considerable goodwill and trust' amid Megaspeed saga: PM Wong",
+        "published_at": "2026-12-18T04:00:19+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "singapore ,world",
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/singapore/pm-wong-canada-megaspeed-goodwill-trust-6724561",
+        "incipit": "Singapore does not take this for granted and must continue to work very hard to uphold its reputation and standing, and the trust of its partners, Prime Minister Lawrence Wong said.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "economy",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9746,
+        "peak": 0.0811,
+        "semantic_score": 0.4927,
+        "category_margin": 0.0306,
+        "classification_uncertain": false,
+        "irrelevant_category": "offbeat",
+        "irrelevant_score": 0.4197,
+        "semantic_margin": 0.073,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4181,
+            "politics": 0.4927,
+            "economy": 0.4621,
+            "technology": 0.4455,
+            "disaster": 0.37,
+            "environment": 0.4276,
+            "energy": 0.3957,
+            "society": 0.4438
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3643,
+            "sports": 0.3984,
+            "entertainment": 0.4128,
+            "lifestyle": 0.3841,
+            "minor_technology": 0.3469,
+            "local_news": 0.4186,
+            "offbeat": 0.4197,
+            "personal_stories": 0.4104,
+            "misc_noise": 0.4002,
+            "culture": 0.409
         }
     },
     {
@@ -9694,6 +10035,57 @@
         }
     },
     {
+        "uuid": "59d07a5e-ba16-51cd-9803-642221c7ad2d",
+        "title": "16 Singaporeans arrested overseas for drug trafficking after being lured by online job offers",
+        "published_at": "2026-12-18T04:14:00+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "singapore"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/singapore/drug-trafficking-malaysia-cambodia-cnb-6724821",
+        "incipit": "More than 470kg of cannabis was seized from consignments carried by the Singaporeans, who were recruited as drug couriers by a transnational syndicate, said the Central Narcotics Bureau.",
+        "body": "",
+        "category": "environment",
+        "secondary_category": "politics",
+        "best_relevant_category": "environment",
+        "relevance_prob": 0.968,
+        "peak": 0.0834,
+        "semantic_score": 0.508,
+        "category_margin": 0.0098,
+        "classification_uncertain": true,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4398,
+        "semantic_margin": 0.0682,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4654,
+            "politics": 0.4982,
+            "economy": 0.4312,
+            "technology": 0.4266,
+            "disaster": 0.3674,
+            "environment": 0.508,
+            "energy": 0.3903,
+            "society": 0.4363
+        },
+        "irrelevant_scores": {
+            "gaming": 0.343,
+            "sports": 0.4025,
+            "entertainment": 0.4398,
+            "lifestyle": 0.3847,
+            "minor_technology": 0.3356,
+            "local_news": 0.4372,
+            "offbeat": 0.4124,
+            "personal_stories": 0.4327,
+            "misc_noise": 0.4227,
+            "culture": 0.3917
+        }
+    },
+    {
         "uuid": "fb5edcb6-65fb-5194-ba0b-87ea312b42d1",
         "title": "Apple is capping Siri AI just as it gives users more reasons to try it",
         "published_at": "2026-12-16T14:58:27+00:00",
@@ -9848,57 +10240,6 @@
         }
     },
     {
-        "uuid": "7c5c9d7a-acc9-5487-9aea-e34fdb01933e",
-        "title": "CNA Now: Japan's Nikkei climbs as tech stocks ride global AI rally, and other news as it happens",
-        "published_at": "2026-12-18T01:05:30+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/cna-now-dec-18-live-blog-6722766",
-        "incipit": "Stay on top of the day's biggest stories with CNA Now, which brings you breaking news and major developments from Singapore and around the world.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "economy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9645,
-        "peak": 0.1247,
-        "semantic_score": 0.5546,
-        "category_margin": 0.0151,
-        "classification_uncertain": true,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.4885,
-        "semantic_margin": 0.0661,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4349,
-            "politics": 0.4303,
-            "economy": 0.5394,
-            "technology": 0.5546,
-            "disaster": 0.4274,
-            "environment": 0.4171,
-            "energy": 0.4959,
-            "society": 0.4532
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4009,
-            "sports": 0.4288,
-            "entertainment": 0.4323,
-            "lifestyle": 0.4361,
-            "minor_technology": 0.4294,
-            "local_news": 0.3986,
-            "offbeat": 0.4156,
-            "personal_stories": 0.4098,
-            "misc_noise": 0.4885,
-            "culture": 0.4164
-        }
-    },
-    {
         "uuid": "43f24b5e-2a9b-5883-888f-17922e875758",
         "title": "Lutnick says Alice Huang, Chinese businesswoman in Nvidia scandal, will soon be indicted",
         "published_at": "2026-12-17T15:28:00+00:00",
@@ -10049,6 +10390,55 @@
             "personal_stories": 0.3779,
             "misc_noise": 0.4027,
             "culture": 0.4065
+        }
+    },
+    {
+        "uuid": "e69e0413-d81a-547a-970d-2ab68afc71cb",
+        "title": "Luigi Mangione faces up to life in prison at Friday sentencing",
+        "published_at": "2026-12-18T03:13:59+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po?at_campaign=rss&at_medium=RSS",
+        "incipit": "The sentencing will close one chapter of a legal saga that has dominated US headlines for two years.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "politics",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.9621,
+        "peak": 0.1004,
+        "semantic_score": 0.4871,
+        "category_margin": 0.0447,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.4224,
+        "semantic_margin": 0.0647,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4181,
+            "politics": 0.4424,
+            "economy": 0.4063,
+            "technology": 0.3637,
+            "disaster": 0.3611,
+            "environment": 0.3756,
+            "energy": 0.3379,
+            "society": 0.4871
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3376,
+            "sports": 0.4224,
+            "entertainment": 0.4047,
+            "lifestyle": 0.3209,
+            "minor_technology": 0.3169,
+            "local_news": 0.386,
+            "offbeat": 0.3874,
+            "personal_stories": 0.4105,
+            "misc_noise": 0.4206,
+            "culture": 0.3696
         }
     },
     {
@@ -10307,10 +10697,10 @@
         }
     },
     {
-        "uuid": "80834117-4c58-534d-8050-b53954d4b337",
-        "title": "Tesco plans grocery deliveries by drone",
-        "published_at": "2026-12-16T07:44:32+00:00",
-        "publisher": "BBC",
+        "uuid": "4fa5599c-2fbd-59f0-b63e-fa01e5318677",
+        "title": "Yen holds ground as BOJ delivers expected hike, dollar eyes best run since 2023",
+        "published_at": "2026-12-18T00:56:27+00:00",
+        "publisher": "CNA",
         "topics": [
             "business"
         ],
@@ -10318,43 +10708,43 @@
         "languages": [
             "en"
         ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cw143dyg47m4o?at_campaign=rss&at_medium=RSS",
-        "incipit": "If the trial gets the go-ahead it could be an important step towards the wider use of drones for deliveries.",
+        "original_url": "https://www.channelnewsasia.com/business/yen-holds-ground-boj-delivers-expected-hike-dollar-eyes-best-run-2023-6724466",
+        "incipit": "",
         "body": "",
         "category": "economy",
-        "secondary_category": "local_news",
+        "secondary_category": "misc_noise",
         "best_relevant_category": "economy",
-        "relevance_prob": 0.9529,
-        "peak": 0.1047,
-        "semantic_score": 0.5412,
-        "category_margin": 0.0602,
+        "relevance_prob": 0.9442,
+        "peak": 0.145,
+        "semantic_score": 0.5372,
+        "category_margin": 0.0566,
         "classification_uncertain": false,
-        "irrelevant_category": "local_news",
-        "irrelevant_score": 0.4811,
-        "semantic_margin": 0.0602,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4807,
+        "semantic_margin": 0.0566,
         "status": "passed",
         "reason": "Relevant news",
         "category_scores": {
-            "conflict": 0.4121,
-            "politics": 0.4156,
-            "economy": 0.5412,
-            "technology": 0.4661,
-            "disaster": 0.4193,
-            "environment": 0.4313,
-            "energy": 0.4433,
-            "society": 0.461
+            "conflict": 0.372,
+            "politics": 0.3968,
+            "economy": 0.5372,
+            "technology": 0.4081,
+            "disaster": 0.3473,
+            "environment": 0.4092,
+            "energy": 0.4583,
+            "society": 0.3742
         },
         "irrelevant_scores": {
-            "gaming": 0.4418,
-            "sports": 0.4121,
-            "entertainment": 0.4127,
-            "lifestyle": 0.4726,
-            "minor_technology": 0.4605,
-            "local_news": 0.4811,
-            "offbeat": 0.404,
-            "personal_stories": 0.4163,
-            "misc_noise": 0.4579,
-            "culture": 0.4064
+            "gaming": 0.3811,
+            "sports": 0.4136,
+            "entertainment": 0.4173,
+            "lifestyle": 0.4316,
+            "minor_technology": 0.3778,
+            "local_news": 0.3765,
+            "offbeat": 0.303,
+            "personal_stories": 0.3279,
+            "misc_noise": 0.4807,
+            "culture": 0.3877
         }
     },
     {
@@ -10665,108 +11055,6 @@
         }
     },
     {
-        "uuid": "27d0b4ac-e37b-57cd-9735-fe713ff30de1",
-        "title": "US-led consortium proposes US$3.2 billion plan to acquire and revive India's SpiceJet",
-        "published_at": "2026-12-16T13:43:05+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "asia"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/asia/us-led-consortium-proposes-us32-billion-plan-acquire-and-revive-indias-spicejet-6720571",
-        "incipit": "California-based financial services firm Cow Group's proposed revival plan involves capital injections, debt settlement and fleet expansion. The troubled budget airline has reportedly suspended flights until Dec 31 amid mounting financial difficulties.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "energy",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.9355,
-        "peak": 0.0949,
-        "semantic_score": 0.5198,
-        "category_margin": 0.0268,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4663,
-        "semantic_margin": 0.0535,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4353,
-            "politics": 0.4554,
-            "economy": 0.489,
-            "technology": 0.5198,
-            "disaster": 0.4157,
-            "environment": 0.4539,
-            "energy": 0.493,
-            "society": 0.4344
-        },
-        "irrelevant_scores": {
-            "gaming": 0.37,
-            "sports": 0.4663,
-            "entertainment": 0.4251,
-            "lifestyle": 0.3969,
-            "minor_technology": 0.4041,
-            "local_news": 0.4053,
-            "offbeat": 0.3892,
-            "personal_stories": 0.3799,
-            "misc_noise": 0.4248,
-            "culture": 0.4195
-        }
-    },
-    {
-        "uuid": "ca6517f3-e949-509f-80fb-28d8afb2f36e",
-        "title": "Meta launches changes for teens in US following $18bn settlement",
-        "published_at": "2026-12-16T13:31:55+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "technology"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Teens will be told to take screen breaks and parents will be able to partly control their feeds.",
-        "body": "",
-        "category": "politics",
-        "secondary_category": "local_news",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.9304,
-        "peak": 0.1108,
-        "semantic_score": 0.5547,
-        "category_margin": 0.0518,
-        "classification_uncertain": false,
-        "irrelevant_category": "local_news",
-        "irrelevant_score": 0.5029,
-        "semantic_margin": 0.0518,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4458,
-            "politics": 0.5547,
-            "economy": 0.4681,
-            "technology": 0.4633,
-            "disaster": 0.4182,
-            "environment": 0.49,
-            "energy": 0.4416,
-            "society": 0.4281
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4433,
-            "sports": 0.4554,
-            "entertainment": 0.4171,
-            "lifestyle": 0.4466,
-            "minor_technology": 0.4446,
-            "local_news": 0.5029,
-            "offbeat": 0.3872,
-            "personal_stories": 0.4167,
-            "misc_noise": 0.4393,
-            "culture": 0.3707
-        }
-    },
-    {
         "uuid": "b0dc8574-74ff-5155-a0ad-197545bde59b",
         "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
         "published_at": "2026-12-17T23:21:06+00:00",
@@ -10918,55 +11206,6 @@
             "personal_stories": 0.4683,
             "misc_noise": 0.4933,
             "culture": 0.3622
-        }
-    },
-    {
-        "uuid": "d7c53b5e-bce3-5821-9296-f01f049c74a0",
-        "title": "Man convicted of Chloe Mitchell murder and hiding remains in wheelie bins",
-        "published_at": "2026-12-17T17:42:33+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cqe8770xkxz9o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Brandon Rainey, of James Street in Ballymena, denied the murder of the 21-year-old in 2023.",
-        "body": "",
-        "category": "society",
-        "secondary_category": "personal_stories",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.9182,
-        "peak": 0.1286,
-        "semantic_score": 0.4741,
-        "category_margin": 0.0484,
-        "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4258,
-        "semantic_margin": 0.0484,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3509,
-            "politics": 0.3401,
-            "economy": 0.3048,
-            "technology": 0.3327,
-            "disaster": 0.3134,
-            "environment": 0.3768,
-            "energy": 0.2708,
-            "society": 0.4741
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3051,
-            "sports": 0.3564,
-            "entertainment": 0.4144,
-            "lifestyle": 0.3174,
-            "minor_technology": 0.2963,
-            "local_news": 0.3947,
-            "offbeat": 0.3577,
-            "personal_stories": 0.4258,
-            "misc_noise": 0.3789,
-            "culture": 0.3232
         }
     },
     {
@@ -11379,6 +11618,57 @@
         }
     },
     {
+        "uuid": "605d94f2-7096-5710-b508-013205a9f721",
+        "title": "How do New York’s juvenile justice laws apply to the case of Jacky Liang?",
+        "published_at": "2026-12-18T02:37:58+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+            "news"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.aljazeera.com/news/2026/12/18/how-do-new-yorks-juvenile-justice-laws-apply-to-the-case-of-jacky-liang?traffic_source=rss",
+        "incipit": "Here is what to know about New York's juvenile justice laws and how they shape the cases of the three suspects.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "conflict",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.8975,
+        "peak": 0.0796,
+        "semantic_score": 0.4686,
+        "category_margin": 0.0094,
+        "classification_uncertain": true,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4252,
+        "semantic_margin": 0.0434,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4592,
+            "politics": 0.4358,
+            "economy": 0.3612,
+            "technology": 0.3916,
+            "disaster": 0.3614,
+            "environment": 0.4164,
+            "energy": 0.3568,
+            "society": 0.4686
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3316,
+            "sports": 0.3825,
+            "entertainment": 0.3863,
+            "lifestyle": 0.3597,
+            "minor_technology": 0.3545,
+            "local_news": 0.41,
+            "offbeat": 0.3665,
+            "personal_stories": 0.4252,
+            "misc_noise": 0.412,
+            "culture": 0.3943
+        }
+    },
+    {
         "uuid": "38a5fff3-1c7a-57ca-865e-778430d6d4c7",
         "title": "GM promotes product chief Anderson, president Reuss amid Barra succession speculation",
         "published_at": "2026-12-15T16:54:45+00:00",
@@ -11483,7 +11773,7 @@
     {
         "uuid": "617aea91-7d22-5b2f-9cfd-79e5fdc9928d",
         "title": "US records first net migration loss in more than 70 years, Census Bureau says",
-        "published_at": "2026-12-17T20:32:52+00:00",
+        "published_at": "2026-12-17T20:32:00+00:00",
         "publisher": "CNA",
         "topics": [
             "world"
@@ -11529,6 +11819,57 @@
             "personal_stories": 0.4906,
             "misc_noise": 0.4414,
             "culture": 0.445
+        }
+    },
+    {
+        "uuid": "0857ffaa-8961-5017-81be-2b9d4d34e0cb",
+        "title": "AMP says third-party breach exposed data of nearly 4,950 individuals",
+        "published_at": "2026-12-18T04:12:53+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/amp-says-third-party-breach-exposed-data-nearly-4950-individuals-6724826",
+        "incipit": "",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "conflict",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.8897,
+        "peak": 0.0931,
+        "semantic_score": 0.5128,
+        "category_margin": 0.0375,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4711,
+        "semantic_margin": 0.0418,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4753,
+            "politics": 0.4001,
+            "economy": 0.4673,
+            "technology": 0.5128,
+            "disaster": 0.4405,
+            "environment": 0.4469,
+            "energy": 0.43,
+            "society": 0.4201
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4054,
+            "sports": 0.3621,
+            "entertainment": 0.4192,
+            "lifestyle": 0.322,
+            "minor_technology": 0.3884,
+            "local_news": 0.3754,
+            "offbeat": 0.4046,
+            "personal_stories": 0.4711,
+            "misc_noise": 0.4253,
+            "culture": 0.3324
         }
     },
     {
@@ -11841,6 +12182,64 @@
         }
     },
     {
+        "uuid": "90d02bbd-3e0d-5ee5-bfef-c8848443fab2",
+        "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+        "published_at": "2026-12-17T17:00:00+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "ai",
+            "gadgets",
+            "pocket",
+            "meeting notetakers",
+            "hardware",
+            "artificial intelligence",
+            "startups"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
+        "incipit": "Y Combinator-backed Pocket says it has sold more than 600,000 note-taking devices and generates about $200 million in annualized run-rate revenue. The company plans to unveil an agent at CES that can suggest actions such as drafting email and managing schedules from notes.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "minor_technology",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.854,
+        "peak": 0.1197,
+        "semantic_score": 0.5346,
+        "category_margin": 0.0353,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.4992,
+        "semantic_margin": 0.0353,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.4073,
+            "politics": 0.398,
+            "economy": 0.4983,
+            "technology": 0.5346,
+            "disaster": 0.4109,
+            "environment": 0.3691,
+            "energy": 0.44,
+            "society": 0.4374
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4083,
+            "sports": 0.4145,
+            "entertainment": 0.4168,
+            "lifestyle": 0.4362,
+            "minor_technology": 0.4992,
+            "local_news": 0.4102,
+            "offbeat": 0.41,
+            "personal_stories": 0.4153,
+            "misc_noise": 0.4606,
+            "culture": 0.3536
+        }
+    },
+    {
         "uuid": "d0b88f74-bd25-5d6a-836a-28f717c6c7b0",
         "title": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
         "published_at": "2026-12-17T23:33:36+00:00",
@@ -11890,6 +12289,57 @@
             "personal_stories": 0.4471,
             "misc_noise": 0.435,
             "culture": 0.3508
+        }
+    },
+    {
+        "uuid": "ea34547b-97f3-5e02-93da-c41722b3c0c9",
+        "title": "Elon Musk says SpaceX and he will donate incremental shares monthly",
+        "published_at": "2026-12-18T02:38:16+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "business"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/elon-musk-says-spacex-and-he-will-donate-incremental-shares-monthly-6724626",
+        "incipit": "",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "technology",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.822,
+        "peak": 0.0649,
+        "semantic_score": 0.4588,
+        "category_margin": 0.0013,
+        "classification_uncertain": true,
+        "irrelevant_category": "misc_noise",
+        "irrelevant_score": 0.4282,
+        "semantic_margin": 0.0306,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+            "conflict": 0.3792,
+            "politics": 0.3967,
+            "economy": 0.4588,
+            "technology": 0.4575,
+            "disaster": 0.3421,
+            "environment": 0.4455,
+            "energy": 0.4485,
+            "society": 0.3799
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4049,
+            "sports": 0.3911,
+            "entertainment": 0.4274,
+            "lifestyle": 0.3757,
+            "minor_technology": 0.3861,
+            "local_news": 0.4135,
+            "offbeat": 0.3749,
+            "personal_stories": 0.3764,
+            "misc_noise": 0.4282,
+            "culture": 0.3109
         }
     },
     {
@@ -12305,57 +12755,6 @@
         }
     },
     {
-        "uuid": "15170945-5367-5609-8aaf-bf641c51919a",
-        "title": "Musk, SpaceX sued over claims Grok's advice pushed a man into gambling debt, suicide",
-        "published_at": "2026-12-17T20:43:13+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "business"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/business/musk-spacex-sued-over-claims-groks-advice-pushed-man-gambling-debt-suicide-6724091",
-        "incipit": "",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "personal_stories",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.7655,
-        "peak": 0.0703,
-        "semantic_score": 0.4731,
-        "category_margin": 0.0237,
-        "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.4494,
-        "semantic_margin": 0.0237,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.3973,
-            "politics": 0.4139,
-            "economy": 0.4731,
-            "technology": 0.4208,
-            "disaster": 0.4142,
-            "environment": 0.4329,
-            "energy": 0.4419,
-            "society": 0.4102
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3595,
-            "sports": 0.3741,
-            "entertainment": 0.4017,
-            "lifestyle": 0.3533,
-            "minor_technology": 0.3509,
-            "local_news": 0.3499,
-            "offbeat": 0.4033,
-            "personal_stories": 0.4494,
-            "misc_noise": 0.4023,
-            "culture": 0.3016
-        }
-    },
-    {
         "uuid": "8110ab6e-3d81-51fa-b111-d5b5b0f532e3",
         "title": "Why some cyclists run red lights - and what could stop them",
         "published_at": "2026-12-18T00:01:55+00:00",
@@ -12456,61 +12855,6 @@
             "personal_stories": 0.4591,
             "misc_noise": 0.4376,
             "culture": 0.476
-        }
-    },
-    {
-        "uuid": "90d02bbd-3e0d-5ee5-bfef-c8848443fab2",
-        "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
-        "published_at": "2026-12-17T17:00:00+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "ai",
-            "gadgets",
-            "pocket",
-            "meeting notetakers"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
-        "incipit": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
-        "body": "",
-        "category": "technology",
-        "secondary_category": "minor_technology",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.7596,
-        "peak": 0.1122,
-        "semantic_score": 0.5232,
-        "category_margin": 0.023,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5002,
-        "semantic_margin": 0.023,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4018,
-            "politics": 0.3898,
-            "economy": 0.4944,
-            "technology": 0.5232,
-            "disaster": 0.3992,
-            "environment": 0.3606,
-            "energy": 0.4355,
-            "society": 0.4273
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4073,
-            "sports": 0.4095,
-            "entertainment": 0.4227,
-            "lifestyle": 0.428,
-            "minor_technology": 0.5002,
-            "local_news": 0.3989,
-            "offbeat": 0.3954,
-            "personal_stories": 0.4125,
-            "misc_noise": 0.457,
-            "culture": 0.344
         }
     },
     {
@@ -12615,55 +12959,6 @@
             "personal_stories": 0.4727,
             "misc_noise": 0.5385,
             "culture": 0.4161
-        }
-    },
-    {
-        "uuid": "75ee79e1-185c-535f-b2a1-db69f9b92bdf",
-        "title": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
-        "published_at": "2026-12-17T15:30:43+00:00",
-        "publisher": "CNBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
-        "incipit": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs.",
-        "body": "",
-        "category": "economy",
-        "secondary_category": "society",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.7444,
-        "peak": 0.0547,
-        "semantic_score": 0.4735,
-        "category_margin": 0.0143,
-        "classification_uncertain": true,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4522,
-        "semantic_margin": 0.0214,
-        "status": "passed",
-        "reason": "Relevant news",
-        "category_scores": {
-            "conflict": 0.4,
-            "politics": 0.4485,
-            "economy": 0.4735,
-            "technology": 0.4451,
-            "disaster": 0.4231,
-            "environment": 0.4187,
-            "energy": 0.4293,
-            "society": 0.4592
-        },
-        "irrelevant_scores": {
-            "gaming": 0.367,
-            "sports": 0.4522,
-            "entertainment": 0.4518,
-            "lifestyle": 0.3787,
-            "minor_technology": 0.3555,
-            "local_news": 0.419,
-            "offbeat": 0.3959,
-            "personal_stories": 0.4147,
-            "misc_noise": 0.4057,
-            "culture": 0.3729
         }
     }
 ]
