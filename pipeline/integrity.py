@@ -9,7 +9,7 @@ from analysis.geocoder import valid
 FILES = """news semantic_filtered_news review_news dropped_news review_decisions
 clustered_events entity_enriched_events cluster_pair_audit event_relationships
 verified_event_relationships event_relationship_verification_audit event_merge_review
-cluster_reconciliation_audit location_extraction_audit""".split()
+cluster_reconciliation_audit location_extraction_audit event_stock_relations stock_extraction_audit""".split()
 
 
 def require(condition, message):
@@ -77,6 +77,9 @@ def validate(directory):
         r["article_id"] for r in decisions if r["decision"] == "approved"
     }
     events = read(directory, "entity_enriched_events")
+    from analysis.stock_extractor import validate_files
+
+    validate_files(directory, events)
     base = read(directory, "clustered_events")
     require(isinstance(events, list) and len(base) == len(events), "event schema")
     ids = {e["event_id"] for e in events}

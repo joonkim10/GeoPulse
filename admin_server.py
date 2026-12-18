@@ -61,6 +61,8 @@ MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
 ACTIVE_RUN_STATUSES = {"starting", "running"}
 
 JSON_FILE_CATALOG = (
+    {"id":"event_stock_relations","filename":"event_stock_relations.json","label":"사건별 관련주","description":"최종 사건별 종목과 관계 근거 및 검증 상태입니다."},
+    {"id":"stock_extraction_audit","filename":"stock_extraction_audit.json","label":"관련주 추출 감사","description":"검색 출처, 제외 사유, 호출·재시도 기록 및 비용입니다."},
     {"id":"run_manifest","filename":"run_manifest.json","label":"실행 결과","description":"실행 ID, 단계별 지표, 무결성 및 파일 해시입니다."},
     {
         "id": "news",
@@ -151,6 +153,7 @@ JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
 
 CODE_FILE_CATALOG = (
     {"id": "main", "path": "main.py", "label": "메인 파이프라인", "language": "python", "category": "파이프라인"},
+    {"id": "frontend_server", "path": "frontend_server.py", "label": "공개 프론트엔드 서버", "language": "python", "category": "웹 서버"},
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
     {"id": "run_logging", "path": "run_logging.py", "label": "실행 로그", "language": "python", "category": "공통"},
@@ -169,6 +172,9 @@ CODE_FILE_CATALOG = (
     {"id": "files_html", "path": "web/files.html", "label": "JSON 다운로드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "files_js", "path": "web/files.js", "label": "JSON 다운로드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "files_css", "path": "web/files.css", "label": "JSON 다운로드 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "public_frontend_html", "path": "frontend/index.html", "label": "공개 화면 HTML", "language": "html", "category": "공개 프론트엔드"},
+    {"id": "public_frontend_js", "path": "frontend/app.js", "label": "공개 화면 동작", "language": "javascript", "category": "공개 프론트엔드"},
+    {"id": "public_frontend_css", "path": "frontend/styles.css", "label": "공개 화면 스타일", "language": "css", "category": "공개 프론트엔드"},
     {"id": "logs_html", "path": "web/logs.html", "label": "로그 다운로드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "logs_js", "path": "web/logs.js", "label": "로그 다운로드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "logs_css", "path": "web/logs.css", "label": "로그 다운로드 스타일", "language": "css", "category": "웹 화면"},
@@ -177,6 +183,7 @@ CODE_FILE_CATALOG = (
     {"id": "code_css", "path": "web/code.css", "label": "소스 코드 화면 스타일", "language": "css", "category": "웹 화면"},
     {"id": "test_admin_downloads", "path": "test/test_admin_downloads.py", "label": "다운로드 테스트", "language": "python", "category": "테스트"},
     {"id": "test_admin_logs", "path": "test/test_admin_logs_downloads.py", "label": "로그 다운로드 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_frontend_server", "path": "test/test_frontend_server.py", "label": "공개 프론트엔드 테스트", "language": "python", "category": "테스트"},
     {"id": "test_admin_code_viewer", "path": "test/test_admin_code_viewer.py", "label": "코드 뷰어 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity_pipeline", "path": "test/test_entity_pipeline.py", "label": "개체 파이프라인 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity", "path": "test/test_entity.py", "label": "개체 추출 테스트", "language": "python", "category": "테스트"},

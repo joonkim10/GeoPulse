@@ -57,6 +57,7 @@ class Pipeline(unittest.TestCase):
         stack.enter_context(
             patch.dict(
                 os.environ,
+                GEOPULSE_STOCK_EXTRACTION="0",
                 GEOPULSE_REVIEW_LLM_TRIAGE="0",
                 GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1",
                 GEOPULSE_RECONCILIATION_MAX_ROUNDS="2",
@@ -174,6 +175,56 @@ class Pipeline(unittest.TestCase):
         self.rows[0]["incipit"] = "Tokyo port reopens after inspection"
         self.execute()
         self.assertGreater(self.api.responses.create.call_count, calls)
+
+    def test_stock_failure_isolated_after_merge(self):
+        with patch("analysis.stock_extractor.extract", side_effect=RuntimeError):
+            result = self.execute()
+        self.assertEqual(result["stages"]["stocks"]["statistics"]["failed_events"], 2)
+        self.assertTrue(result["integrity"]["passed"])
+        integrity.verify_manifest(self.raw)
+
+    def test_stock_postmerge_payload_and_usage(self):
+        def search(prompt, name, schema):
+            contexts = json.loads(prompt.split("\nEvents:\n")[1])
+            self.assertEqual(len(contexts), 2)
+            self.assertTrue(all(e["verified_related_events"] for e in contexts))
+            return dict(
+                status="completed",
+                usage=dict(
+                    input_tokens=100, output_tokens=10, cost_in_usd_ticks=10000000
+                ),
+                output=[
+                    dict(type="web_search_call", status="completed"),
+                    dict(
+                        type="message",
+                        content=[
+                            dict(
+                                type="output_text",
+                                text=json.dumps(
+                                    dict(
+                                        results=[
+                                            dict(event_id=e["event_id"], candidates=[])
+                                            for e in contexts
+                                        ]
+                                    )
+                                ),
+                            )
+                        ],
+                    ),
+                ],
+            )
+
+        with (
+            patch.dict(os.environ, GEOPULSE_STOCK_EXTRACTION="1", XAI_API_KEY="mock"),
+            patch("collectors.news.grok_search", side_effect=search),
+        ):
+            result = self.execute()
+        self.assertEqual(result["providers"]["xai"]["api_calls"], 1)
+        self.assertEqual(result["providers"]["xai"]["estimated_cost_usd"], 0.001)
+        self.assertEqual(result["stages"]["stocks"]["statistics"]["analyzed_events"], 2)
+        rows = integrity.read(self.raw, "event_stock_relations")
+        events = integrity.read(self.raw, "entity_enriched_events")
+        self.assertEqual([e["event_id"] for e in events], [r["event_id"] for r in rows])
 
     def test_failures_keep_last_good(self):
         self.execute()

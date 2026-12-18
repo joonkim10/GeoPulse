@@ -36,6 +36,20 @@ Use `--no-grok` to collect only from RSS feeds.
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
 
+## Public frontend
+
+The public GeoPulse event atlas lives in `frontend/` and reads a safe, read-only
+projection of the current `entity_enriched_events.json` and
+`event_relationships.json` files from `GET /api/public/data`. It excludes article
+bodies and internal scoring fields. Relationship records retain their article-pair
+verification level and any recorded conflicting claims; they are not presented as
+fully verified event-level conclusions. Locations are plotted only when numeric
+coordinates are present.
+
+The development workflow continues to open the admin page. Publishing is
+configured to run `python frontend_server.py`, so the published root serves only
+the public frontend and does not expose the unauthenticated admin routes.
+
 ## Logs
 
 Intermediate output and errors are written to `data/logs/geopulse.log`. The file

@@ -1,0 +1,305 @@
+"""Synthetic securities and mocked xAI Responses. No market data calls."""
+
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch, Mock
+import requests
+from analysis import stock_extractor as sx
+from pipeline.integrity import read
+from pipeline.runtime import write
+
+A = "https://paper.example/story"
+B = "https://wire.example/event"
+L = "https://www.nasdaq.com/example/company"
+K = "https://kind.krx.co.kr/example/issuer"
+
+
+def candidate(**overrides):
+    return (
+        dict(
+            company_name="Example Components",
+            ticker="XAMP",
+            exchange="NASDAQ",
+            country_code="US",
+            relationship_type="DIRECT",
+            relevance_score=0.91,
+            reason="The issuer owns the plant damaged by this event.",
+            listing_status="ACTIVE",
+            listing_fact="Example Components NASDAQ XAMP",
+            listing_url=L,
+            event_urls=[A],
+        )
+        | overrides
+    )
+
+
+def row(key, *companies):
+    return {"event_id": key, "candidates": list(companies)}
+
+
+def response(*rows):
+    return dict(
+        status="completed",
+        citations=[A, B, L, K],
+        usage=dict(input_tokens=120, output_tokens=30, cost_in_usd_ticks=15000000),
+        output=[
+            dict(type="web_search_call", status="completed"),
+            dict(
+                type="message",
+                content=[dict(type="output_text", text=json.dumps({"results": rows}))],
+            ),
+        ],
+    )
+
+
+class StockTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.directory = Path(tmp.name) / "raw"
+        self.directory.mkdir()
+        self.events = [
+            dict(
+                event_id="a",
+                category="disaster",
+                title="Plant damage",
+                summary="Storm",
+                first_published_at="2026-01-02",
+                entities=[dict(name="Example", label="ORG", salience="core")],
+                articles=[dict(title="Plant report", body="Original body")],
+            )
+        ]
+        self.links = []
+        for p in (
+            patch.dict(
+                os.environ, XAI_API_KEY="unit-key", GEOPULSE_STOCK_EXTRACTION="1"
+            ),
+            patch("analysis.stock_extractor.time.sleep"),
+        ):
+            p.start()
+            self.addCleanup(p.stop)
+        patcher = patch("collectors.news.requests.post")
+        self.api = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def execute(self, *responses, **kw):
+        self.api.side_effect = [
+            r if isinstance(r, Exception) else Mock(json=Mock(return_value=r))
+            for r in responses
+        ]
+        stats = sx.extract(
+            self.events, self.links, self.directory, sx.Settings(enabled=True, **kw)
+        )
+        sx.validate_files(self.directory, self.events)
+        self.data = read(self.directory, "event_stock_relations")
+        self.audit = read(self.directory, "stock_extraction_audit")
+        self.stocks = self.data[0]["related_stocks"]
+        self.entry = self.audit["events"][0]
+        return stats
+
+    def test_direct_and_context(self):
+        self.events.append(dict(event_id="b", title="Port shutdown", articles=[]))
+        self.links = [
+            dict(
+                event_a_id="a",
+                event_b_id="b",
+                event_level_verified=True,
+                verification_level="event_level",
+                relation="RELATED_EVENT",
+                direction="A_TO_B",
+                relationship_type="IMPACT",
+            ),
+            dict(event_level_verified=False, reason="do not send"),
+        ]
+        stats = self.execute(response(row("a", candidate()), row("b")))
+        self.assertEqual(self.stocks[0]["verification_status"], "VERIFIED")
+        self.assertEqual(stats["events_without_stocks"], 1)
+        self.assertEqual(stats["estimated_cost_usd"], 0.0015)
+        req = self.api.call_args.kwargs
+        self.assertEqual(req["json"]["tools"], [{"type": "web_search"}])
+        self.assertEqual(req["json"]["model"], sx.news.GROK_MODEL)
+        self.assertTrue(req["json"]["text"]["format"]["strict"])
+        text = req["json"]["input"][0]["content"]
+        for part in [
+            "2026-01-02",
+            "Original body",
+            "Plant report",
+            "Example",
+            "IMPACT",
+            "Storm",
+        ]:
+            self.assertIn(part, text)
+        self.assertNotIn("do not send", text)
+        self.assertNotIn("unit-key", json.dumps(self.audit))
+        self.assertEqual(self.data[1]["related_stocks"], [])
+
+    def test_indirect_evidence(self):
+        candidates = [
+            candidate(
+                relationship_type=r,
+                ticker="X" + chr(65 + i),
+                event_urls=[A, B],
+                listing_fact=f"Example Components NASDAQ X{chr(65 + i)}",
+            )
+            for i, r in enumerate(
+                ["SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
+            )
+        ]
+        self.execute(
+            response(
+                row(
+                    "a",
+                    *candidates,
+                    candidate(relationship_type="SUPPLIER"),
+                    candidate(
+                        relationship_type="INDIRECT",
+                        event_urls=[A, B],
+                        reason="Only in the same industry as the plant.",
+                    ),
+                )
+            )
+        )
+        self.assertEqual(len(self.stocks), 5)
+        self.assertEqual(len(self.entry["excluded"]), 2)
+
+    def test_invalid_and_private(self):
+        choices = [
+            candidate(listing_status=k) for k in ["DELISTED", "PRIVATE", "SUSPENDED"]
+        ]
+        self.execute(
+            response(
+                row(
+                    "a",
+                    *choices,
+                    candidate(ticker="123"),
+                    candidate(country_code="KR"),
+                    candidate(exchange="LSE"),
+                    candidate(event_urls=["https://invented.example/item"]),
+                )
+            )
+        )
+        self.assertFalse(self.stocks)
+        self.assertEqual(len(self.entry["excluded"]), 7)
+
+    def test_multimarket_kr_and_duplicate(self):
+        kr = candidate(
+            ticker="000123",
+            exchange="KOSDAQ",
+            country_code="KR",
+            listing_url=K,
+            listing_fact="Example Components KOSDAQ 000123",
+        )
+        kp = kr | dict(
+            exchange="KOSPI",
+            ticker="001234",
+            listing_fact="Example Components KOSPI 001234",
+        )
+        us = candidate(
+            exchange="NYSE", ticker="X.B", listing_url="", listing_status="UNKNOWN"
+        )
+        stats = self.execute(
+            response(row("a", kr, kp, us, candidate(), candidate(relevance_score=0.21)))
+        )
+        self.assertEqual(stats["unique_stocks"], 4)
+        self.assertEqual(stats["verified_stocks"], 3)
+        self.assertEqual(
+            {p["yahoo_ticker"] for p in self.stocks},
+            {"000123.KQ", "001234.KS", "X-B", "XAMP"},
+        )
+        self.assertEqual(self.entry["excluded"][0]["reason"], "duplicate listing")
+        self.assertTrue(all(type(p["ticker"]) is str for p in self.stocks))
+
+    def test_uncited_listing(self):
+        self.execute(
+            response(row("a", candidate(listing_url="https://www.nasdaq.com/no-proof")))
+        )
+        self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
+
+    def test_failed_retry(self):
+        stats = self.execute(requests.Timeout("secret"), requests.Timeout("secret"))
+        self.assertEqual((stats["failed_events"], stats["retry_calls"]), (1, 1))
+        self.assertEqual(stats["events_without_stocks"], 0)
+        self.assertEqual(len(self.entry["failures"]), 2)
+        self.assertNotIn("secret", json.dumps(self.audit))
+        self.assertEqual(self.execute(response(row("a")))["cache_hits"], 0)
+
+    def test_malformed(self):
+        bad = response()
+        bad["output"][1]["content"][0]["text"] = "{"
+        stats = self.execute(bad, response(row("a", candidate(ticker=123))))
+        self.assertEqual(stats["failed_events"], 1)
+        self.assertFalse(self.stocks)
+        self.assertEqual(stats["input_tokens"], 240)
+
+    def test_partial_retry_cache_and_invalidation(self):
+        self.events.append(dict(event_id="b", title="Second", articles=[]))
+        stats = self.execute(response(row("a"), row("wrong")), response(row("b")))
+        self.assertEqual(stats["retry_calls"], 1)
+        self.assertEqual(self.audit["calls"][1]["event_ids"], ["b"])
+        self.assertEqual(self.execute()["cache_hits"], 2)
+        self.events[0]["articles"][0]["body"] = "Updated"
+        stats = self.execute(response(row("a")))
+        self.assertEqual(stats["cache_hits"], 1)
+        with patch.object(sx, "PROMPT", "new prompt"):
+            self.assertEqual(
+                self.execute(response(row("a"), row("b")))["cache_hits"], 0
+            )
+
+    def test_id_integrity(self):
+        self.execute(response(row("unknown")), retries=0)
+        self.assertEqual(self.entry["status"], "failed")
+        self.data[0]["event_id"] = "old"
+        write(self.directory / "event_stock_relations.json", self.data)
+        with self.assertRaises(ValueError):
+            sx.validate_files(self.directory, self.events)
+
+    def test_disabled_and_budget(self):
+        self.assertEqual(self.execute(limit=0)["api_calls"], 0)
+        sx.extract(self.events, [], self.directory, sx.Settings())
+        self.assertEqual(
+            read(self.directory, "stock_extraction_audit")["events"][0]["status"],
+            "disabled",
+        )
+        self.api.assert_not_called()
+
+    def test_no_web_search(self):
+        bad = response(row("a", candidate()))
+        bad["output"].pop(0)
+        bad["citations"] = []
+        self.assertEqual(self.execute(bad, retries=0)["failed_events"], 1)
+
+    def test_http_limits(self):
+        http = requests.Response()
+        http.status_code = 429
+        http.headers["Retry-After"] = "120"
+        error = requests.HTTPError(response=http)
+        stats = self.execute(error)
+        self.assertEqual(stats["api_calls"], 1)
+        self.assertEqual(self.audit["calls"][0]["http_status"], 429)
+        http.status_code = 401
+        self.assertEqual(self.execute(error)["retry_calls"], 0)
+
+    def test_missing_credentials(self):
+        with patch.dict(os.environ, XAI_API_KEY=""):
+            self.assertEqual(self.execute()["failed_events"], 1)
+            self.assertEqual(self.entry["failure"], "missing_credentials")
+            self.api.assert_not_called()
+
+    def test_untrusted_listing_host(self):
+        url = "https://nasdaq.com.example.org/issuer"
+        data = response(row("a", candidate(listing_url=url)))
+        data["citations"].append(url)
+        self.execute(data)
+        self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
+
+    def test_strict_event_and_stock_schema(self):
+        self.execute(response(row("a", candidate())))
+        self.data[0]["related_stocks"][0]["ticker"] = 123
+        write(self.directory / "event_stock_relations.json", self.data)
+        with self.assertRaises(ValueError):
+            sx.validate_files(self.directory, self.events)
+        with self.assertRaises(ValueError):
+            sx.extract(self.events * 2, [], self.directory)

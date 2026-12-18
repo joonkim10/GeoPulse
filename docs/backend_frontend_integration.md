@@ -16,8 +16,9 @@
 | relationships | 개체 및 기사 증거를 사용해 후보 관계를 검증한다. | verified_event_relationships, event_merge_review, event_relationship_verification_audit |
 | reconciliation | 미병합 동일 사건 후보를 재검토한다. 병합하면 새 ID로 사건과 개체를 재생성하고 방향과 관계를 다시 계산한다. 바뀌지 않은 검증 결과는 재사용한다. | cluster_reconciliation_audit, 최신 사건과 관계 |
 | locations | 최종 사건의 지명 역할과 동명 후보를 판별하고 지오코딩한다. | entity_enriched_events, location_extraction_audit |
-| integrity | 기사 소속, UUID, 사건과 관계, 수량, 증거, 좌표, 스키마를 대조한다. | integrity |
-| publication | 14개 산출물의 SHA-256과 통계를 기록하고 해시를 재검사한 뒤 결과 디렉터리를 교체한다. | run_manifest 및 최종 JSON |
+| stocks | 최종 사건과 검증된 관계를 바탕으로 선택적 Grok 검색을 실행한다. [관련주 연동 가이드](stock_extraction_integration.md)를 참조한다. | event_stock_relations, stock_extraction_audit |
+| integrity | 기사 소속, UUID, 사건과 관계, 수량, 증거, 좌표, 종목과 스키마를 대조한다. | integrity |
+| publication | 16개 산출물의 SHA-256과 통계를 기록하고 해시를 재검사한 뒤 결과 디렉터리를 교체한다. | run_manifest 및 최종 JSON |
 
 관계 검증의 SAME_EVENT 결과가 병합 검토의 입력이므로 최초 검증이 병합에 앞선다. 기사 쌍 감사 및 병합 이력에는 당시 ID가 남는다. 현재 사건을 표시할 때는 반드시 최종 사건 배열과 검증된 관계를 사용한다.
 

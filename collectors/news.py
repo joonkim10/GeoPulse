@@ -677,6 +677,44 @@ def _clean_grok_articles(response_data, max_articles):
     return articles
 
 
+def grok_search(prompt, name, schema):
+    """Shared xAI Responses transport. Retries belong to the calling stage."""
+    api_key = os.getenv("XAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Missing xAI credentials")
+    response = requests.post(
+        "https://api.x.ai/v1/responses",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        json={
+            "model": GROK_MODEL,
+            "input": [{"role": "user", "content": prompt}],
+            "tools": [{"type": "web_search"}],
+            "text": {"format": {"type": "json_schema", "name": name,
+                                "strict": True, "schema": schema}},
+            "include": ["no_inline_citations"],
+            "store": False,
+        },
+        timeout=GROK_REQUEST_TIMEOUT,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict):
+        raise ValueError("Invalid search response")
+    return payload
+
+
+def grok_usage(payload):
+    usage = payload.get("usage")
+    if not isinstance(usage, dict):
+        usage = {}
+    cost = usage.get("cost_in_usd_ticks")
+    counts = {name: value if type(value) is int and value >= 0 else 0
+              for name in ("input_tokens", "output_tokens")
+              for value in (usage.get(name),)}
+    return {**counts, "estimated_cost_usd": cost / 1e10
+            if type(cost) in (float, int) and 0 <= cost < float("inf") else None}
+
+
 def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
     """Supplement RSS results with recent articles found through Grok web search."""
     api_key = os.getenv("XAI_API_KEY")
@@ -708,44 +746,14 @@ def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
         "for each article in incipit. "
         "Return only the requested article data."
     )
-    request_body = {
-        "model": GROK_MODEL,
-        "input": [{"role": "user", "content": prompt}],
-        "tools": [{"type": "web_search"}],
-        "text": {
-            "format": {
-                "type": "json_schema",
-                "name": "geopulse_news",
-                "strict": True,
-                "schema": _grok_news_schema(article_limit),
-            },
-        },
-        "include": ["no_inline_citations"],
-    }
-
     from pipeline.runtime import metric
     metric(grok=dict(api_calls=1,estimated_cost_usd=None))
     print(f"[API CALL] Grok web search ({GROK_MODEL})")
     try:
-        response = requests.post(
-            "https://api.x.ai/v1/responses",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            json=request_body,
-            timeout=GROK_REQUEST_TIMEOUT,
-        )
-        response.raise_for_status()
-        payload=response.json()
-        if not isinstance(payload,dict) or payload.get("status","completed")!="completed":
+        payload=grok_search(prompt,"geopulse_news",_grok_news_schema(article_limit))
+        metric(grok=dict(api_calls=1,**grok_usage(payload)))
+        if payload.get("status", "completed") != "completed":
             raise ValueError("incomplete search")
-        usage=payload.get("usage") or {}
-        if not isinstance(usage,dict):
-            usage={}
-        cost=usage.get("cost_in_usd_ticks")
-        metric(grok=dict(api_calls=1,input_tokens=usage.get("input_tokens",0),output_tokens=usage.get("output_tokens",0),
-            estimated_cost_usd=cost/1e10 if type(cost) in (int,float) else None))
         articles = _clean_grok_articles(payload, article_limit)
     except (requests.RequestException, ValueError, TypeError, json.JSONDecodeError) as error:
         print(f"[GROK ERROR] Web search failed; continuing with RSS ({type(error).__name__})")

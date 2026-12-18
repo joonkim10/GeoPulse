@@ -168,6 +168,10 @@ def _process(run, selected_feed_ids=None, use_grok=True):
     save_entities(
         enriched_events, output(DEFAULT_OUTPUT_PATH.parent) / DEFAULT_OUTPUT_PATH.name
     )
+    from analysis.stock_extractor import run_stage
+
+    run.begin("stocks", len(enriched_events))
+    metric(statistics=run_stage(enriched_events, run.directory))
     print(f"[FINAL EVENTS] {len(events)}개")
 
     total_entities = sum(len(event.get("entities", [])) for event in enriched_events)

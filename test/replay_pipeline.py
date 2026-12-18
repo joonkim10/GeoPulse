@@ -14,6 +14,7 @@ os.environ.update(
     HF_HOME=str(ROOT / ".cache/huggingface"),
     HF_HUB_OFFLINE="1",
     GEOPULSE_MAX_API_CALLS="0",
+    GEOPULSE_STOCK_EXTRACTION="0",
     GEOPULSE_REVIEW_LLM_TRIAGE="0",
     LOCATION_LLM_LIMIT="0",
     GEONAMES_USERNAME="",

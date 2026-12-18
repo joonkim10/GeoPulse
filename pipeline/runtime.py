@@ -141,9 +141,16 @@ class Run:
             else None
         )
         grok = collection.get("grok", {"api_calls": 0, "estimated_cost_usd": 0})
+        stocks = stages["stocks"]["statistics"]
+        xai = {
+            field: grok.get(field, 0) + stocks[field]
+            for field in ("api_calls", "input_tokens", "output_tokens")
+        }
+        costs = [grok["estimated_cost_usd"], stocks["estimated_cost_usd"]]
+        xai["estimated_cost_usd"] = None if None in costs else sum(costs)
         providers = {
             "openai": totals,
-            "xai": grok,
+            "xai": xai,
             "geonames": {
                 "api_calls": geo["geocoding_api_calls"],
                 "estimated_cost_usd": 0,
@@ -157,6 +164,7 @@ class Run:
             review=review["counts"],
             events=geo["input_events"],
             entities=stages["entities"]["entities"],
+            stock_relations=stocks["extracted_stock_relations"],
         )
         self.meta.update(
             counts=counts,
@@ -164,6 +172,9 @@ class Run:
             providers=providers,
             api_calls=sum(p["api_calls"] for p in providers.values()),
             cache_hit_rates={
+                "stocks": stocks["cache_hits"] / stocks["input_events"]
+                if stocks["input_events"] and stocks["analyzed_events"]
+                else None,
                 "article_pairs": cluster.get("cache_hits", 0) / probes
                 if probes
                 else None,
