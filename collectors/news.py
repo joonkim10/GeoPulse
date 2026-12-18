@@ -308,6 +308,8 @@ def build_article(entry, publisher, feed_category):
         key=len,
         default="",
     )[:MAX_RSS_BODY_CHARS]
+    if rss_body and summary and rss_body.casefold() == summary.casefold():
+        rss_body = ""
 
     topics = extract_topics(entry, feed_category)
 

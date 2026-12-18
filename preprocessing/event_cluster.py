@@ -431,7 +431,7 @@ def call_llm(pairs, statistics):
                     }
                 }
             )
-        except APIConnectionError as error:
+        except (APIConnectionError, TimeoutError) as error:
             print(f"[CONNECTION ERROR] {error}")
             retryable_error = True
         except APIStatusError as error:
@@ -1072,6 +1072,8 @@ def build_event_relationships(articles, decisions, article_to_event, events):
     records = []
     for (event_a_id, event_b_id), edge in grouped.items():
         evidence = list(edge["evidence"].values())
+        if not any(item["relation"] == "RELATED_EVENT" for item in evidence):
+            continue
         claims = []
         for claim_key, claim_data in edge["claims"].items():
             claim_evidence = list(claim_data["evidence"].values())

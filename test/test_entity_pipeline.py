@@ -111,6 +111,7 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
 
         with (
             patch("collectors.news.fetch_news", side_effect=fake_fetch_news),
+            patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
             patch("collectors.news.save_news", side_effect=fake_save_news),
             patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze_news),
             patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster_events),

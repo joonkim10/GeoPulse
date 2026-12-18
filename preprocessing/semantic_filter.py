@@ -379,6 +379,19 @@ def decide(s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
     if s["peak"] < min_peak and s["relevance_prob"] < 0.5:
         return "dropped", "Non-specific (title too generic to classify)"
     if s["relevance_prob"] <= drop_prob:
+        # 잘못된 무관 카테고리 점수가 근소하게 앞선 경우 바로 버리지 않고 검토 대상으로 보존
+        if (
+            s["relevance_prob"] > 0.25
+            and (
+                s["semantic_margin"] >= -0.02
+                or (s["kw_hit"] and s["semantic_score"] >= floor)
+            )
+        ):
+            return (
+                "review",
+                f"Borderline category conflict "
+                f"({s['best_relevant_category']} vs {s['irrelevant_category']})",
+            )
         return "dropped", f"Irrelevant ({s['irrelevant_category']})"
     return "review", "Uncertain relevance"
 

@@ -18,6 +18,12 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from collectors.news import RSS_SOURCES, select_rss_sources
+from preprocessing.review_triage import (
+    DEFAULT_APPROVALS_PATH,
+    article_review_key,
+    load_review_approvals,
+    set_review_approval,
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -67,6 +73,18 @@ JSON_FILE_CATALOG = (
         "description": "사건별 기사와 사건 간 연관 ID가 포함된 결과입니다.",
     },
     {
+        "id": "event_relationships",
+        "filename": "event_relationships.json",
+        "label": "사건 간 관계 데이터",
+        "description": "사건 쌍별 관계 유형, 방향, 판단 근거, 근거 기사 수와 기사 쌍 검증 수준을 담은 결과입니다.",
+    },
+    {
+        "id": "review_decisions",
+        "filename": "review_decisions.json",
+        "label": "검토 기사 선별 기록",
+        "description": "검토 대상 기사의 원본 사유와 승인·제외·보류 선별 결과를 담은 파일입니다.",
+    },
+    {
         "id": "entity_enriched_events",
         "filename": "entity_enriched_events.json",
         "label": "개체 추출 사건",
@@ -89,8 +107,12 @@ CODE_FILE_CATALOG = (
     {"id": "requirements", "path": "requirements.txt", "label": "Python 의존성", "language": "text", "category": "설정"},
     {"id": "news_collector", "path": "collectors/news.py", "label": "뉴스 수집", "language": "python", "category": "수집"},
     {"id": "semantic_filter", "path": "preprocessing/semantic_filter.py", "label": "의미 기반 필터", "language": "python", "category": "분석"},
+    {"id": "review_triage", "path": "preprocessing/review_triage.py", "label": "검토 기사 선별", "language": "python", "category": "분석"},
+    {"id": "candidate_search", "path": "preprocessing/candidate_search.py", "label": "후보 쌍 검색", "language": "python", "category": "분석"},
     {"id": "event_cluster", "path": "preprocessing/event_cluster.py", "label": "사건 클러스터링", "language": "python", "category": "분석"},
     {"id": "entity_extractor", "path": "analysis/entity_extractor.py", "label": "개체 추출", "language": "python", "category": "분석"},
+    {"id": "prompt_event_cluster", "path": "prompts/event_cluster.txt", "label": "사건 관계 기본 프롬프트", "language": "text", "category": "프롬프트"},
+    {"id": "prompt_event_cluster_precision", "path": "prompts/event_cluster_precision.txt", "label": "사건 관계 정밀 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "admin_html", "path": "web/admin.html", "label": "관리 대시보드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "admin_js", "path": "web/admin.js", "label": "관리 대시보드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "admin_css", "path": "web/admin.css", "label": "관리 대시보드 스타일", "language": "css", "category": "웹 화면"},
@@ -196,15 +218,34 @@ def _read_metrics():
 
     passed = _list_count("semantic_filtered_news.json")
     review = _list_count("review_news.json")
-    candidates = (
-        passed + review
-        if passed is not None and review is not None
+    review_decisions = _safe_json(RAW_DIR / "review_decisions.json")
+    approved_review = (
+        review_decisions.get("counts", {}).get("approved")
+        if isinstance(review_decisions, dict)
+        and isinstance(review_decisions.get("counts"), dict)
         else None
     )
+    candidates = statistics.get("input_articles")
+    if candidates is None and passed is not None:
+        if approved_review is not None:
+            candidates = passed + approved_review
+        elif review is not None:
+            candidates = passed + review
     events = _list_count("clustered_events.json")
     merged_articles = statistics.get("merged_articles")
     if merged_articles is None and candidates is not None and events is not None:
         merged_articles = candidates - events
+
+    relationships_data = _safe_json(RAW_DIR / "event_relationships.json")
+    relationship_count = statistics.get("event_relationship_count")
+    relationship_conflicts = statistics.get("event_relationship_conflict_count")
+    if isinstance(relationships_data, dict):
+        rels = relationships_data.get("relationships")
+        if isinstance(rels, list):
+            if relationship_count is None:
+                relationship_count = len(rels)
+            if relationship_conflicts is None:
+                relationship_conflicts = sum(bool(item.get("conflicts")) for item in rels)
 
     data_files = [
         RAW_DIR / name
@@ -212,8 +253,10 @@ def _read_metrics():
             "news.json",
             "semantic_filtered_news.json",
             "review_news.json",
+            "review_decisions.json",
             "dropped_news.json",
             "clustered_events.json",
+            "event_relationships.json",
             "cluster_pair_audit.json",
         )
     ]
@@ -246,6 +289,11 @@ def _read_metrics():
         "cached_input_tokens": statistics.get("cached_input_tokens"),
         "output_tokens": statistics.get("output_tokens"),
         "estimated_cost_usd": statistics.get("estimated_cost_usd"),
+        "retry_api_calls": statistics.get("retry_api_calls"),
+        "retry_pairs": statistics.get("retry_pairs"),
+        "retry_estimated_cost_usd": statistics.get("retry_estimated_cost_usd"),
+        "event_relationship_count": relationship_count,
+        "event_relationship_conflict_count": relationship_conflicts,
         "unverified_candidates": statistics.get("unverified_candidates"),
         "relation_counts": statistics.get("relation_counts", {}),
     }
@@ -272,6 +320,68 @@ def _redact(line):
     for pattern, replacement in patterns:
         line = re.sub(pattern, replacement, line)
     return line
+
+
+def _relationships_payload(limit=50):
+    data = _safe_json(RAW_DIR / "event_relationships.json")
+    if not isinstance(data, dict) or not isinstance(data.get("relationships"), list):
+        return {
+            "available": False,
+            "relationship_count": 0,
+            "conflict_count": 0,
+            "verification_level": "article_pair_only",
+            "event_level_verified": False,
+            "verification_note": "사건 간 관계 파일이 아직 생성되지 않았습니다.",
+            "relationships": [],
+        }
+    relationships = data["relationships"]
+    conflict_count = sum(bool(item.get("conflicts")) for item in relationships)
+    return {
+        "available": True,
+        "relationship_count": len(relationships),
+        "conflict_count": conflict_count,
+        "verification_level": "article_pair_only",
+        "event_level_verified": False,
+        "verification_note": data.get("verification_note", ""),
+        "relationships": relationships[:limit],
+    }
+
+
+def _review_queue_payload():
+    review_articles = _safe_json(RAW_DIR / "review_news.json")
+    if not isinstance(review_articles, list):
+        review_articles = []
+    approvals = load_review_approvals(DEFAULT_APPROVALS_PATH)
+    items = []
+    counts = {"approve": 0, "reject": 0, "pending": 0}
+    for article in review_articles:
+        if not isinstance(article, dict):
+            continue
+        key = article_review_key(article)
+        saved = approvals.get(key)
+        decision = saved["decision"] if saved else "pending"
+        counts[decision] += 1
+        items.append({
+            "article_id": key,
+            "title": article.get("title"),
+            "publisher": article.get("publisher"),
+            "original_url": article.get("original_url"),
+            "published_at": article.get("published_at"),
+            "category": article.get("category"),
+            "best_relevant_category": article.get("best_relevant_category"),
+            "irrelevant_category": article.get("irrelevant_category"),
+            "relevance_prob": article.get("relevance_prob"),
+            "semantic_margin": article.get("semantic_margin"),
+            "filter_reason": article.get("reason"),
+            "decision": decision,
+            "decision_reason": saved["reason"] if saved else "",
+            "decided_at": saved.get("decided_at") if saved else None,
+        })
+    return {
+        "total": len(items),
+        "counts": counts,
+        "items": items,
+    }
 
 
 def _feed_list():
@@ -839,6 +949,20 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_json(_state_payload())
             return
 
+        if path == "/api/admin/relationships":
+            query = parse_qs(parsed.query)
+            try:
+                limit = int(query.get("limit", ["50"])[0])
+            except (TypeError, ValueError):
+                limit = 50
+            limit = max(1, min(limit, 200))
+            self._send_json(_relationships_payload(limit=limit))
+            return
+
+        if path == "/api/admin/review":
+            self._send_json(_review_queue_payload())
+            return
+
         if path == "/api/admin/logs":
             query = parse_qs(parsed.query)
             try:
@@ -855,7 +979,8 @@ class AdminHandler(BaseHTTPRequestHandler):
         self._send_error_json("Not found", 404)
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/api/admin/runs":
+        route_path = urlsplit(self.path).path
+        if route_path not in {"/api/admin/runs", "/api/admin/review"}:
             self._send_error_json("Not found", 404)
             return
 
@@ -885,7 +1010,41 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_error_json("Invalid JSON body", 400)
             return
 
-        if not isinstance(request, dict) or request.get("confirmed") is not True:
+        if not isinstance(request, dict):
+            self._send_error_json("Invalid JSON object", 400)
+            return
+
+        if route_path == "/api/admin/review":
+            article_id = request.get("article_id")
+            decision = request.get("decision")
+            reason = request.get("reason", "")
+            if (
+                not isinstance(article_id, str)
+                or not article_id.strip()
+                or not isinstance(decision, str)
+                or not isinstance(reason, str)
+            ):
+                self._send_error_json("Invalid review decision payload", 400)
+                return
+            try:
+                saved = set_review_approval(
+                    article_id,
+                    decision,
+                    reason=reason,
+                    path=DEFAULT_APPROVALS_PATH,
+                )
+            except ValueError as error:
+                self._send_error_json(str(error), 400)
+                return
+            self._send_json({
+                "article_id": article_id.strip(),
+                "decision": saved["decision"] if saved else "pending",
+                "saved": saved,
+                "review": _review_queue_payload(),
+            })
+            return
+
+        if request.get("confirmed") is not True:
             self._send_error_json("Run confirmation is required", 400)
             return
 

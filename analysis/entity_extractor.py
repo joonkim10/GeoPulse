@@ -98,6 +98,21 @@ GENERIC_CONCEPTS = {
     "deep learning",
     "technology",
 }
+AMBIGUOUS_LOCATIONS = {
+    "ai",
+    "meta",
+    "amazon",
+    "apple",
+    "alphabet",
+    "nvidia",
+    "openai",
+    "samsung",
+    "anthropic",
+    "pfizer",
+    "spacex",
+    "tesla",
+    "uber",
+}
 
 COUNTRY_CANONICAL = {
     "afghanistan": "Afghanistan",
@@ -314,12 +329,14 @@ def event_documents(events):
         for j, article in enumerate(
             event.get("articles") or []
         ):
-
-            text = join_text(
-                article.get("title"),
-                article.get("incipit"),
-                str(article.get("body") or "")[:4000]
-            )
+            incipit = str(article.get("incipit") or "").strip()
+            body = str(article.get("body") or "").strip()[:4000]
+            if body and incipit and incipit in body:
+                text = join_text(article.get("title"), body)
+            elif body:
+                text = join_text(article.get("title"), incipit, body)
+            else:
+                text = join_text(article.get("title"), incipit)
 
             if text:
 
@@ -471,6 +488,13 @@ def extract_entities(
     enriched = []
 
     for event, entities in zip(events, records):
+        _merge_unambiguous_person_surnames(entities)
+
+        non_location_names = {
+            record["normalized"]
+            for record in entities.values()
+            if record["label"] not in {"GPE", "LOC"}
+        }
 
         output = []
 
@@ -500,12 +524,85 @@ def extract_entities(
             )
         )
 
+        map_locations = _reliable_map_locations(output, non_location_names)
+
         enriched.append({
             **event,
-            "entities": output
+            "entities": output,
+            "map_locations": map_locations,
         })
 
     return enriched
+
+
+def _merge_unambiguous_person_surnames(entities):
+    """Merge a single-token PERSON surname into a full name only when unambiguous in the event."""
+    full_persons_by_surname = {}
+    for key, record in list(entities.items()):
+        label, _ = key
+        if label != "PERSON":
+            continue
+        tokens = [tok for tok in re.split(r"\s+", record["name"].strip()) if tok]
+        if len(tokens) >= 2:
+            surname = _entity_key(tokens[-1])
+            if surname:
+                full_persons_by_surname.setdefault(surname, []).append(key)
+
+    for key in list(entities.keys()):
+        label, _ = key
+        if label != "PERSON":
+            continue
+        record = entities.get(key)
+        if record is None:
+            continue
+        tokens = [tok for tok in re.split(r"\s+", record["name"].strip()) if tok]
+        if len(tokens) != 1:
+            continue
+        surname = _entity_key(tokens[0])
+        candidates = full_persons_by_surname.get(surname, [])
+        if len(candidates) != 1:
+            continue
+        target_key = candidates[0]
+        if target_key == key or target_key not in entities:
+            continue
+        target = entities[target_key]
+        target["aliases"].update(record["aliases"])
+        target["mentions"] += record["mentions"]
+        target["article_ids"].update(record["article_ids"])
+        target["in_event_summary"] = (
+            target["in_event_summary"] or record["in_event_summary"]
+        )
+        del entities[key]
+
+
+def _reliable_map_locations(entities, non_location_names):
+    """Select only reliable GPE/LOC entities suitable for map placement."""
+    locations = []
+    seen = set()
+    for record in entities:
+        if record["label"] not in {"GPE", "LOC"}:
+            continue
+        key = _entity_key(record["name"])
+        if not key or key in seen:
+            continue
+        if (
+            key in ORG_CANONICAL
+            or key in PERSON_CANONICAL
+            or key in GENERIC_CONCEPTS
+            or key in AMBIGUOUS_LOCATIONS
+            or record["normalized"] in non_location_names
+        ):
+            continue
+        is_country = key in COUNTRY_CANONICAL
+        locations.append({
+            "name": record["name"],
+            "label": record["label"],
+            "reliability": "high" if is_country else "medium",
+            "mentions": record["mentions"],
+            "article_count": record["article_count"],
+        })
+        seen.add(key)
+    return locations
 
 
 # ==========================================

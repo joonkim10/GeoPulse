@@ -236,12 +236,44 @@
             <div class="usage-cell"><span class="usage-label">입력 토큰</span><strong id="metric-input_tokens">—</strong></div>
             <div class="usage-cell"><span class="usage-label">캐시 입력 토큰</span><strong id="metric-cached_input_tokens">—</strong></div>
             <div class="usage-cell"><span class="usage-label">출력 토큰</span><strong id="metric-output_tokens">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">재시도 호출</span><strong id="metric-retry_api_calls">—</strong></div>
             <div class="usage-cell"><span class="usage-label">미검증 후보</span><strong id="metric-unverified_candidates">—</strong></div>
             <div class="usage-cell cost-cell"><span class="usage-label">예상 비용</span><strong id="metric-estimated_cost_usd">—</strong></div>
           </div>
           <div class="relation-row">
             <span class="usage-label">관계 판정 수</span>
             <div id="relation-counts" class="relation-counts"><span class="no-relation-data">관계 데이터 없음</span></div>
+          </div>
+        </section>
+
+        <section class="panel ops-panel" aria-labelledby="relationships-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">05</span>
+              <h2 id="relationships-heading">사건 간 관계 데이터</h2>
+            </div>
+            <div class="ops-meta">
+              <span id="relationships-verification-badge" class="ops-badge">기사 쌍 기준 · 사건 단위 미검증</span>
+              <a href="/files" class="text-button">JSON 다운로드 ↗</a>
+            </div>
+          </div>
+          <p id="relationships-summary" class="panel-intro">사건 쌍별 관계 유형, 방향, 판단 근거, 근거 기사 수와 상반된 판정 여부를 불러오는 중입니다.</p>
+          <div id="relationships-list" class="ops-list">
+            <div class="ops-empty">사건 간 관계 데이터를 불러오는 중…</div>
+          </div>
+        </section>
+
+        <section class="panel ops-panel" aria-labelledby="review-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">06</span>
+              <h2 id="review-heading">검토 대기 기사 선별</h2>
+            </div>
+            <span class="panel-count" id="review-summary-count">검토 대상 —건</span>
+          </div>
+          <p class="panel-intro">검토(REVIEW) 기사는 자동으로 통과되지 않습니다. 원본 분류와 판단 근거를 확인한 뒤 다음 실행에 포함할 기사를 명시적으로 승인하거나 제외하세요.</p>
+          <div id="review-list" class="ops-list">
+            <div class="ops-empty">검토 대기 기사 목록을 불러오는 중…</div>
           </div>
         </section>
 

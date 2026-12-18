@@ -35,7 +35,8 @@
   const metricFields = [
     "articles", "passed", "review", "dropped", "candidates", "events",
     "merged_articles", "unverified_candidates", "api_calls", "llm_pairs",
-    "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens"
+    "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens",
+    "retry_api_calls"
   ];
   const activeStatuses = new Set(["running", "queued", "pending", "starting", "in_progress"]);
 
@@ -461,7 +462,147 @@
     }
   }
 
-  $("#refresh-button").addEventListener("click", refreshAll);
+  async function loadRelationships() {
+    const list = $("#relationships-list");
+    const summary = $("#relationships-summary");
+    if (!list || !summary) return;
+    try {
+      const data = await requestJson("/api/admin/relationships?limit=30");
+      list.replaceChildren();
+      if (!data.available || !Array.isArray(data.relationships) || !data.relationships.length) {
+        summary.textContent = "아직 저장된 사건 간 관계 데이터가 없습니다. 파이프라인 실행 후 event_relationships.json이 생성됩니다.";
+        const empty = document.createElement("div");
+        empty.className = "ops-empty";
+        empty.textContent = "표시할 사건 간 관계가 없습니다.";
+        list.append(empty);
+        return;
+      }
+      summary.textContent = `총 ${formatNumber(data.relationship_count)}건의 사건 간 관계 중 상위 ${formatNumber(data.relationships.length)}건을 표시합니다 · 상반된 근거 ${formatNumber(data.conflict_count)}건 · 검증 수준: 기사 쌍 기준(사건 단위 미검증).`;
+      data.relationships.forEach((rel) => {
+        const card = document.createElement("article");
+        card.className = "ops-item";
+
+        const head = document.createElement("div");
+        head.className = "ops-item-head";
+        const titles = document.createElement("strong");
+        titles.className = "ops-item-title";
+        titles.textContent = `${safeText(rel.event_a_title, rel.event_a_id)} ↔ ${safeText(rel.event_b_title, rel.event_b_id)}`;
+
+        const badges = document.createElement("div");
+        badges.className = "ops-badges";
+        const typeBadge = document.createElement("span");
+        typeBadge.className = "ops-chip";
+        typeBadge.textContent = `${safeText(rel.relationship_type)} · ${safeText(rel.direction)}`;
+        const countBadge = document.createElement("span");
+        countBadge.className = "ops-chip";
+        countBadge.textContent = `근거 ${formatNumber(rel.evidence_count)}쌍`;
+        badges.append(typeBadge, countBadge);
+
+        if (Array.isArray(rel.conflicts) && rel.conflicts.length) {
+          const conflictBadge = document.createElement("span");
+          conflictBadge.className = "ops-chip ops-chip-warn";
+          conflictBadge.textContent = `상반된 근거 ${formatNumber(rel.conflicts.length)}건`;
+          badges.append(conflictBadge);
+        }
+
+        head.append(titles, badges);
+        const reason = document.createElement("p");
+        reason.className = "ops-item-reason";
+        reason.textContent = safeText(rel.reason, "판단 근거 없음");
+        card.append(head, reason);
+        list.append(card);
+      });
+    } catch {
+      summary.textContent = "사건 간 관계 데이터를 불러오지 못했습니다.";
+    }
+  }
+
+  function renderReviewQueue(data) {
+    const list = $("#review-list");
+    const countNode = $("#review-summary-count");
+    if (!list || !countNode) return;
+    list.replaceChildren();
+    const items = Array.isArray(data.items) ? data.items : [];
+    const counts = data.counts || { approve: 0, reject: 0, pending: 0 };
+    countNode.textContent = `전체 ${formatNumber(items.length)} · 승인 ${formatNumber(counts.approve)} · 제외 ${formatNumber(counts.reject)} · 보류 ${formatNumber(counts.pending)}`;
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "ops-empty";
+      empty.textContent = "검토 대기 중인 기사가 없습니다.";
+      list.append(empty);
+      return;
+    }
+
+    items.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "ops-item";
+
+      const head = document.createElement("div");
+      head.className = "ops-item-head";
+      const title = document.createElement("strong");
+      title.className = "ops-item-title";
+      title.textContent = safeText(item.title, item.article_id);
+
+      const meta = document.createElement("span");
+      meta.className = "ops-chip";
+      const prob = typeof item.relevance_prob === "number" ? item.relevance_prob.toFixed(2) : "—";
+      meta.textContent = `${safeText(item.publisher)} · ${safeText(item.category)} · prob ${prob}`;
+      head.append(title, meta);
+
+      const reason = document.createElement("p");
+      reason.className = "ops-item-reason";
+      reason.textContent = `필터 사유: ${safeText(item.filter_reason, "—")}${item.best_relevant_category ? ` · 최고 관련 분류: ${item.best_relevant_category}` : ""}`;
+
+      const actions = document.createElement("div");
+      actions.className = "review-actions";
+      [
+        { value: "approve", label: "승인" },
+        { value: "reject", label: "제외" },
+        { value: "pending", label: "보류" }
+      ].forEach(({ value, label }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `review-btn${item.decision === value ? " active" : ""}`;
+        button.textContent = label;
+        button.addEventListener("click", () => submitReviewDecision(item.article_id, value));
+        actions.append(button);
+      });
+
+      card.append(head, reason, actions);
+      list.append(card);
+    });
+  }
+
+  async function loadReviewQueue() {
+    try {
+      const data = await requestJson("/api/admin/review");
+      renderReviewQueue(data);
+    } catch {
+      const list = $("#review-list");
+      if (list) list.textContent = "검토 대기 기사 목록을 불러오지 못했습니다.";
+    }
+  }
+
+  async function submitReviewDecision(articleId, decision) {
+    try {
+      const data = await requestJson("/api/admin/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ article_id: articleId, decision })
+      });
+      if (data.review) renderReviewQueue(data.review);
+      const label = decision === "approve" ? "승인" : decision === "reject" ? "제외" : "보류";
+      showToast(`검토 기사를 '${label}' 상태로 저장했습니다.`);
+    } catch (error) {
+      showToast(error.message || "검토 상태 저장에 실패했습니다.");
+    }
+  }
+
+  $("#refresh-button").addEventListener("click", () => {
+    refreshAll();
+    loadRelationships();
+    loadReviewQueue();
+  });
   $("#dismiss-alert").addEventListener("click", clearAlert);
   $("#retry-feeds").addEventListener("click", loadFeeds);
   $("#retry-logs").addEventListener("click", loadLogs);
@@ -484,6 +625,8 @@
   setInterval(updateClock, 1000);
   loadFeeds();
   refreshAll();
+  loadRelationships();
+  loadReviewQueue();
   setInterval(() => {
     loadState();
     loadLogs();

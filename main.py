@@ -4,8 +4,15 @@ from run_logging import run_with_file_logging
 
 
 def main(selected_feed_ids=None, use_grok=True):
-    from collectors.news import fetch_news, save_news
+    from collectors.news import (
+        fetch_news,
+        fetch_public_article_bodies,
+        save_news,
+    )
     from preprocessing.semantic_filter import analyze_news
+    from preprocessing.review_triage import (
+        select_approved_review_articles,
+    )
     from preprocessing.event_cluster import cluster_events, print_events
 
     # 1. RSS 뉴스 수집
@@ -59,14 +66,32 @@ def main(selected_feed_ids=None, use_grok=True):
             )
 
     # ======================================
+    # REVIEW SELECTION & BODY ENRICHMENT
+    # ======================================
+
+    print("\n===== REVIEW SELECTION =====")
+
+    approved_review, review_report = select_approved_review_articles(
+        results["review"]
+    )
+    save_news(review_report, "review_decisions.json")
+    print(
+        f"[REVIEW] total={review_report['total_review_articles']} "
+        f"approved={review_report['counts']['approved']} "
+        f"rejected={review_report['counts']['rejected']} "
+        f"pending={review_report['counts']['pending_review']}"
+    )
+
+    candidates = results["passed"] + approved_review
+
+    print("\n===== PUBLIC ARTICLE BODY ENRICHMENT =====")
+    fetch_public_article_bodies(candidates)
+
+    # ======================================
     # EVENT CLUSTERING
     # ======================================
 
     print("\n===== EVENT CLUSTERING =====")
-
-    candidates = (
-        results["passed"] + results["review"]
-    )
 
     events = cluster_events(
         candidates,
