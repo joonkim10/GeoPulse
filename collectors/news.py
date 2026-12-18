@@ -358,9 +358,8 @@ def fetch_public_article_bodies(
     """Fill blank bodies from a small allowlist of public publisher pages."""
     stats = {"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}
     request_limit = max(0, min(int(max_requests), MAX_BODY_FETCHES_PER_RUN))
-    if session is None:
-        with requests.Session() as client:
-            return fetch_public_article_bodies(articles,max_requests=max_requests,session=client)
+    own_session = session is None
+    session = session or requests.Session()
     session.headers.update({
         "User-Agent": "GeoPulse public article text fetcher/1.0",
         "Accept": "text/html,application/xhtml+xml",
@@ -439,11 +438,11 @@ def fetch_public_article_bodies(
             stats["fetched"] += 1
         except (requests.RequestException, OSError, ValueError) as error:
             stats["failed"] += 1
-            print(f"[WARNING] Public article fetch failed: {type(error).__name__}")
+            print(f"[BODY] Public article fetch failed: {type(error).__name__}")
         except Exception as error:
             # Extraction failures are non-fatal; the RSS summary remains usable.
             stats["failed"] += 1
-            print(f"[WARNING] Article extraction failed: {type(error).__name__}")
+            print(f"[BODY] Article extraction failed: {type(error).__name__}")
         finally:
             if response is not None:
                 response.close()
@@ -677,44 +676,6 @@ def _clean_grok_articles(response_data, max_articles):
     return articles
 
 
-def grok_search(prompt, name, schema):
-    """Shared xAI Responses transport. Retries belong to the calling stage."""
-    api_key = os.getenv("XAI_API_KEY")
-    if not api_key:
-        raise RuntimeError("Missing xAI credentials")
-    response = requests.post(
-        "https://api.x.ai/v1/responses",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "model": GROK_MODEL,
-            "input": [{"role": "user", "content": prompt}],
-            "tools": [{"type": "web_search"}],
-            "text": {"format": {"type": "json_schema", "name": name,
-                                "strict": True, "schema": schema}},
-            "include": ["no_inline_citations"],
-            "store": False,
-        },
-        timeout=GROK_REQUEST_TIMEOUT,
-    )
-    response.raise_for_status()
-    payload = response.json()
-    if not isinstance(payload, dict):
-        raise ValueError("Invalid search response")
-    return payload
-
-
-def grok_usage(payload):
-    usage = payload.get("usage")
-    if not isinstance(usage, dict):
-        usage = {}
-    cost = usage.get("cost_in_usd_ticks")
-    counts = {name: value if type(value) is int and value >= 0 else 0
-              for name in ("input_tokens", "output_tokens")
-              for value in (usage.get(name),)}
-    return {**counts, "estimated_cost_usd": cost / 1e10
-            if type(cost) in (float, int) and 0 <= cost < float("inf") else None}
-
-
 def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
     """Supplement RSS results with recent articles found through Grok web search."""
     api_key = os.getenv("XAI_API_KEY")
@@ -746,15 +707,34 @@ def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):
         "for each article in incipit. "
         "Return only the requested article data."
     )
-    from pipeline.runtime import metric
-    metric(grok=dict(api_calls=1,estimated_cost_usd=None))
+    request_body = {
+        "model": GROK_MODEL,
+        "input": [{"role": "user", "content": prompt}],
+        "tools": [{"type": "web_search"}],
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "geopulse_news",
+                "strict": True,
+                "schema": _grok_news_schema(article_limit),
+            },
+        },
+        "include": ["no_inline_citations"],
+    }
+
     print(f"[API CALL] Grok web search ({GROK_MODEL})")
     try:
-        payload=grok_search(prompt,"geopulse_news",_grok_news_schema(article_limit))
-        metric(grok=dict(api_calls=1,**grok_usage(payload)))
-        if payload.get("status", "completed") != "completed":
-            raise ValueError("incomplete search")
-        articles = _clean_grok_articles(payload, article_limit)
+        response = requests.post(
+            "https://api.x.ai/v1/responses",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json=request_body,
+            timeout=GROK_REQUEST_TIMEOUT,
+        )
+        response.raise_for_status()
+        articles = _clean_grok_articles(response.json(), article_limit)
     except (requests.RequestException, ValueError, TypeError, json.JSONDecodeError) as error:
         print(f"[GROK ERROR] Web search failed; continuing with RSS ({type(error).__name__})")
         return []
@@ -885,8 +865,6 @@ def fetch_news(
         for article in articles
     }
     for article in grok_articles:
-        publisher=" ".join(article["publisher"].split())
-        article["publisher"]=next((p for p in grouped_articles if p.casefold()==publisher.casefold()),publisher)
         url = article["original_url"]
         if url in articles_by_url:
             merge_duplicate(articles_by_url[url], article)
@@ -934,8 +912,6 @@ def fetch_news(
 
         print(f"[SOURCE] {publisher}: {count}개")
 
-    from pipeline.runtime import metric
-    metric(duplicates=duplicate_count, sources=len(source_counts))
     print(f"[DUPLICATES] {duplicate_count}개")
 
     print(f"[SOURCES] {len(source_counts)}개")
@@ -951,10 +927,9 @@ def fetch_news(
 
 
 def save_news(articles, filename="news.json"):
-    from pipeline.runtime import output
-    directory=output(RAW_DIR)
-    directory.mkdir(parents=True,exist_ok=True)
-    path=directory / filename
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    path = RAW_DIR / filename
 
     with open(path, "w", encoding="utf-8") as file:
         json.dump(articles, file, ensure_ascii=False, indent=4)

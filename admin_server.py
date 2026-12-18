@@ -1,7 +1,6 @@
 """Private Replit admin UI and run-control API for GeoPulse."""
 
 import io
-from run_logging import redact as _redact
 import hashlib
 import json
 import logging
@@ -61,9 +60,6 @@ MAX_CODE_ARCHIVE_BYTES = 10 * 1024 * 1024
 ACTIVE_RUN_STATUSES = {"starting", "running"}
 
 JSON_FILE_CATALOG = (
-    {"id":"event_stock_relations","filename":"event_stock_relations.json","label":"사건별 관련주","description":"최종 사건별 종목과 관계 근거 및 검증 상태입니다."},
-    {"id":"stock_extraction_audit","filename":"stock_extraction_audit.json","label":"관련주 추출 감사","description":"검색 출처, 제외 사유, 호출·재시도 기록 및 비용입니다."},
-    {"id":"run_manifest","filename":"run_manifest.json","label":"실행 결과","description":"실행 ID, 단계별 지표, 무결성 및 파일 해시입니다."},
     {
         "id": "news",
         "filename": "news.json",
@@ -101,24 +97,6 @@ JSON_FILE_CATALOG = (
         "description": "사건 쌍별 관계 유형, 방향, 판단 근거, 근거 기사 수와 기사 쌍 검증 수준을 담은 결과입니다.",
     },
     {
-        "id": "verified_event_relationships",
-        "filename": "verified_event_relationships.json",
-        "label": "검증된 사건 관계",
-        "description": "사건 단위 검증을 통과한 시각화용 연결입니다.",
-    },
-    {
-        "id": "event_relationship_verification_audit",
-        "filename": "event_relationship_verification_audit.json",
-        "label": "사건 관계 검증 기록",
-        "description": "검증 전후 판정, 근거와 실패 기록입니다.",
-    },
-    {
-        "id": "event_merge_review",
-        "filename": "event_merge_review.json",
-        "label": "사건 병합 검토",
-        "description": "동일 사건으로 판정된 병합 검토 후보입니다.",
-    },
-    {
         "id": "review_decisions",
         "filename": "review_decisions.json",
         "label": "검토 기사 선별 기록",
@@ -131,18 +109,6 @@ JSON_FILE_CATALOG = (
         "description": "클러스터링 사건에 spaCy 개체 정보를 추가한 결과입니다.",
     },
     {
-        "id": "location_extraction_audit",
-        "filename": "location_extraction_audit.json",
-        "label": "사건 위치 판정 기록",
-        "description": "위치별 근거, 좌표 출처, 모호성 및 호출 통계입니다.",
-    },
-    {
-        "id": "cluster_reconciliation_audit",
-        "filename": "cluster_reconciliation_audit.json",
-        "label": "클러스터 병합 재검증 기록",
-        "description": "사건 쌍 판정, 병합 전후 정보, 사건 ID 매핑과 관계 재검증 결과입니다.",
-    },
-    {
         "id": "cluster_pair_audit",
         "filename": "cluster_pair_audit.json",
         "label": "사건 쌍 판정 감사 자료",
@@ -153,7 +119,6 @@ JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
 
 CODE_FILE_CATALOG = (
     {"id": "main", "path": "main.py", "label": "메인 파이프라인", "language": "python", "category": "파이프라인"},
-    {"id": "frontend_server", "path": "frontend_server.py", "label": "공개 프론트엔드 서버", "language": "python", "category": "웹 서버"},
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
     {"id": "run_logging", "path": "run_logging.py", "label": "실행 로그", "language": "python", "category": "공통"},
@@ -172,9 +137,6 @@ CODE_FILE_CATALOG = (
     {"id": "files_html", "path": "web/files.html", "label": "JSON 다운로드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "files_js", "path": "web/files.js", "label": "JSON 다운로드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "files_css", "path": "web/files.css", "label": "JSON 다운로드 스타일", "language": "css", "category": "웹 화면"},
-    {"id": "public_frontend_html", "path": "frontend/index.html", "label": "공개 화면 HTML", "language": "html", "category": "공개 프론트엔드"},
-    {"id": "public_frontend_js", "path": "frontend/app.js", "label": "공개 화면 동작", "language": "javascript", "category": "공개 프론트엔드"},
-    {"id": "public_frontend_css", "path": "frontend/styles.css", "label": "공개 화면 스타일", "language": "css", "category": "공개 프론트엔드"},
     {"id": "logs_html", "path": "web/logs.html", "label": "로그 다운로드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "logs_js", "path": "web/logs.js", "label": "로그 다운로드 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "logs_css", "path": "web/logs.css", "label": "로그 다운로드 스타일", "language": "css", "category": "웹 화면"},
@@ -183,7 +145,6 @@ CODE_FILE_CATALOG = (
     {"id": "code_css", "path": "web/code.css", "label": "소스 코드 화면 스타일", "language": "css", "category": "웹 화면"},
     {"id": "test_admin_downloads", "path": "test/test_admin_downloads.py", "label": "다운로드 테스트", "language": "python", "category": "테스트"},
     {"id": "test_admin_logs", "path": "test/test_admin_logs_downloads.py", "label": "로그 다운로드 테스트", "language": "python", "category": "테스트"},
-    {"id": "test_frontend_server", "path": "test/test_frontend_server.py", "label": "공개 프론트엔드 테스트", "language": "python", "category": "테스트"},
     {"id": "test_admin_code_viewer", "path": "test/test_admin_code_viewer.py", "label": "코드 뷰어 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity_pipeline", "path": "test/test_entity_pipeline.py", "label": "개체 파이프라인 테스트", "language": "python", "category": "테스트"},
     {"id": "test_entity", "path": "test/test_entity.py", "label": "개체 추출 테스트", "language": "python", "category": "테스트"},
@@ -294,7 +255,7 @@ def _read_metrics():
             candidates = passed + review
     events = _list_count("clustered_events.json")
     merged_articles = statistics.get("merged_articles")
-    if candidates is not None and events is not None:
+    if merged_articles is None and candidates is not None and events is not None:
         merged_articles = candidates - events
 
     relationships_data = _safe_json(RAW_DIR / "event_relationships.json")
@@ -303,8 +264,10 @@ def _read_metrics():
     if isinstance(relationships_data, dict):
         rels = relationships_data.get("relationships")
         if isinstance(rels, list):
-            relationship_count = len(rels)
-            relationship_conflicts = sum(bool(item.get("conflicts")) for item in rels)
+            if relationship_count is None:
+                relationship_count = len(rels)
+            if relationship_conflicts is None:
+                relationship_conflicts = sum(bool(item.get("conflicts")) for item in rels)
 
     data_files = [
         RAW_DIR / name
@@ -367,6 +330,28 @@ def _read_tail(path, limit):
     except OSError:
         return []
     return [_redact(line.rstrip("\r\n")) for line in lines[-limit:]]
+
+
+def _redact(line):
+    patterns = (
+        (
+            r"(?i)\b([A-Z0-9_]*(?:API_KEY|ACCESS_TOKEN|AUTH_TOKEN|"
+            r"SESSION_SECRET|SECRET_KEY|PRIVATE_KEY|TOKEN)\s*[:=]\s*)"
+            r"[^\s,;]+",
+            r"\1[REDACTED]",
+        ),
+        (r"(?i)Bearer\s+\S+", "Bearer [REDACTED]"),
+        (
+            r"\b(?:sk-[A-Za-z0-9_-]{12,}|xai-[A-Za-z0-9_-]{12,}|"
+            r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+            r"xox[baprs]-[A-Za-z0-9-]{16,}|AKIA[A-Z0-9]{16}|"
+            r"AIza[0-9A-Za-z\-_]{35})\b",
+            "[REDACTED_API_KEY]",
+        ),
+    )
+    for pattern, replacement in patterns:
+        line = re.sub(pattern, replacement, line)
+    return line
 
 
 def _safe_log_path(entry):
@@ -865,14 +850,9 @@ def _build_json_archive():
     if not archive_files:
         raise FileNotFoundError
 
-    saved=next((json.loads(f["content"]) for f in archive_files if f["id"]=="run_manifest"),None)
-    if saved:
-        actual={f["filename"]:f["sha256"] for f in archive_files}
-        if not isinstance(saved,dict) or not isinstance(saved.get("sha256"),dict) or any(actual.get(k)!=v for k,v in saved["sha256"].items()):
-            raise ValueError("Run manifest mismatch")
     manifest = {
         "schema_version": 1,
-        "snapshot_id": (saved or {}).get("run_id") or snapshot_run.get("id") or "latest-available",
+        "snapshot_id": snapshot_run.get("id") or "latest-available",
         "created_at": _utc_now(),
         "run": snapshot_run,
         "files": [
@@ -971,8 +951,6 @@ def _state_payload():
         "run": run,
         "metrics": metrics,
         "metrics_scope": metrics_scope,
-        "pipeline": _safe_json(LOG_DIR/"pipeline_status.json"),
-        "last_success":_safe_json(RAW_DIR/"run_manifest.json"),
         "updated_at": updated_at,
     }
 
@@ -981,7 +959,6 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
     global RUN_PROCESS
 
     environment = os.environ.copy()
-    environment["GEOPULSE_RUN_ID"]=run_id
     environment["GEOPULSE_LOG_PATH"] = str(PIPELINE_LOG)
     command = [
         sys.executable,
@@ -1009,7 +986,7 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
         output, _ = process.communicate()
         if output:
             with PIPELINE_LOG.open("a", encoding="utf-8") as log_file:
-                log_file.write(_redact(output))
+                log_file.write(output)
 
         with RUN_LOCK:
             RUN_STATE["status"] = (

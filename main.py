@@ -1,17 +1,9 @@
 import argparse
 
 from run_logging import run_with_file_logging
-from pipeline.runtime import DATA, transaction, metric, output
 
 
-def main(selected_feed_ids=None, use_grok=True, *, data_dir=DATA):
-    with transaction(data_dir) as run:
-        _process(run, selected_feed_ids, use_grok)
-    return run.meta
-
-
-def _process(run, selected_feed_ids=None, use_grok=True):
-    run.begin("initialization", 0)
+def main(selected_feed_ids=None, use_grok=True):
     from collectors.news import (
         fetch_news,
         fetch_public_article_bodies,
@@ -23,12 +15,6 @@ def _process(run, selected_feed_ids=None, use_grok=True):
     )
     from preprocessing.event_cluster import cluster_events, print_events
 
-    from collectors.news import select_rss_sources
-
-    run.finish(0)
-    run.begin(
-        "collection", sum(map(len, select_rss_sources(selected_feed_ids).values()))
-    )
     # 1. RSS 뉴스 수집
     print("\n===== NEWS COLLECTION =====")
 
@@ -48,15 +34,13 @@ def _process(run, selected_feed_ids=None, use_grok=True):
     # 3. 의미 기반 필터링
     print("\n===== SEMANTIC FILTERING =====")
 
-    run.begin("filter", len(articles))
     results = analyze_news(articles, show_all=False)
 
-    metric(counts={k: len(v) for k, v in results.items()})
     # 4. 분석 결과 저장
     filenames = {
         "passed": "semantic_filtered_news.json",
         "review": "review_news.json",
-        "dropped": "dropped_news.json",
+        "dropped": "dropped_news.json"
     }
 
     for status, filename in filenames.items():
@@ -64,15 +48,21 @@ def _process(run, selected_feed_ids=None, use_grok=True):
 
     # 5. 분석 결과 출력
     for status in ["passed", "review", "dropped"]:
+
         print(f"\n===== {status.upper()} =====")
 
         for article in results[status]:
+
             print(
                 f"[{article['relevance_prob']:.2f}] "
                 f"[{article['semantic_margin']:+.3f}] "
                 f"[{article['category']}] "
                 f"{article['title']}"
-                + (f"  ({article['reason']})" if status == "dropped" else "")
+                + (
+                    f"  ({article['reason']})"
+                    if status == "dropped"
+                    else ""
+                )
             )
 
     # ======================================
@@ -81,9 +71,9 @@ def _process(run, selected_feed_ids=None, use_grok=True):
 
     print("\n===== REVIEW SELECTION =====")
 
-    run.finish(len(articles))
-    run.begin("review", len(results["review"]))
-    approved_review, review_report = select_approved_review_articles(results["review"])
+    approved_review, review_report = select_approved_review_articles(
+        results["review"]
+    )
     save_news(review_report, "review_decisions.json")
     print(
         f"[REVIEW] total={review_report['total_review_articles']} "
@@ -95,10 +85,7 @@ def _process(run, selected_feed_ids=None, use_grok=True):
     candidates = results["passed"] + approved_review
 
     print("\n===== PUBLIC ARTICLE BODY ENRICHMENT =====")
-    run.finish(len(approved_review))
-    run.begin("bodies", len(candidates))
-    metric(fetch=fetch_public_article_bodies(candidates))
-    run.begin("clustering", len(candidates))
+    fetch_public_article_bodies(candidates)
 
     # ======================================
     # EVENT CLUSTERING
@@ -106,22 +93,13 @@ def _process(run, selected_feed_ids=None, use_grok=True):
 
     print("\n===== EVENT CLUSTERING =====")
 
-    events, cluster_state = cluster_events(
+    events = cluster_events(
         candidates,
         similarity_threshold=0.65,
-        max_time_gap_hours=72,
-        return_state=True,
+        max_time_gap_hours=72#,
+        #debug_similarity=True
     )
 
-    from analysis.event_relationship_verifier import synchronize, verify
-
-    if not candidates:
-        save_news({"statistics": {}, "comparisons": []}, "cluster_pair_audit.json")
-        save_news(
-            {"schema_version": 1, "relationship_count": 0, "relationships": []},
-            "event_relationships.json",
-        )
-    synchronize(events, [])
     save_news(events, "clustered_events.json")
 
     print_events(events)
@@ -132,7 +110,10 @@ def _process(run, selected_feed_ids=None, use_grok=True):
     print(f"[MERGED] {len(candidates) - len(events)}개")
 
     if candidates:
-        reduction = (1 - len(events) / len(candidates)) * 100
+
+        reduction = (
+            1 - len(events) / len(candidates)
+        ) * 100
 
         print(f"[REDUCTION] {reduction:.1f}%")
 
@@ -144,42 +125,24 @@ def _process(run, selected_feed_ids=None, use_grok=True):
         extract_entities,
         save_entities,
     )
-    from analysis.cluster_reconciliation import reconcile
 
-    run.begin("entities", len(events))
     enriched_events = extract_entities(events)
-    run.begin("relationships", len(events))
-    verify(enriched_events)
-    run.begin("reconciliation", len(events))
-    enriched_events = reconcile(enriched_events, cluster_state)
-    events = [
-        {
-            key: value
-            for key, value in event.items()
-            if key not in ("entities", "map_locations", "entity_extraction_trace")
-        }
+    save_entities(enriched_events, DEFAULT_OUTPUT_PATH)
+
+    total_entities = sum(
+        len(event.get("entities", []))
         for event in enriched_events
-    ]
-    save_news(events, "clustered_events.json")
-    from analysis.location_resolution import run as resolve_locations
-
-    run.begin("locations", len(events))
-    resolve_locations(enriched_events)
-    save_entities(
-        enriched_events, output(DEFAULT_OUTPUT_PATH.parent) / DEFAULT_OUTPUT_PATH.name
     )
-    from analysis.stock_extractor import run_stage
-
-    run.begin("stocks", len(enriched_events))
-    metric(statistics=run_stage(enriched_events, run.directory))
-    print(f"[FINAL EVENTS] {len(events)}개")
-
-    total_entities = sum(len(event.get("entities", [])) for event in enriched_events)
-    run.meta["stages"]["entities"]["entities"] = total_entities
-    events_with_entities = sum(bool(event.get("entities")) for event in enriched_events)
+    events_with_entities = sum(
+        bool(event.get("entities"))
+        for event in enriched_events
+    )
 
     print(f"[NER] Extracted: {total_entities} event-entity records")
-    print(f"[NER] Events with entities: {events_with_entities}/{len(enriched_events)}")
+    print(
+        f"[NER] Events with entities: "
+        f"{events_with_entities}/{len(enriched_events)}"
+    )
     print(f"[NER] Saved: {DEFAULT_OUTPUT_PATH}")
 
 
@@ -203,6 +166,6 @@ if __name__ == "__main__":
     raise SystemExit(
         run_with_file_logging(
             lambda: main(arguments.selected_feed_ids, arguments.use_grok),
-            run_name="GeoPulse pipeline",
+            run_name="GeoPulse pipeline"
         )
     )

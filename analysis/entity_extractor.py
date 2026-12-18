@@ -50,10 +50,6 @@ ALIASES = {
 }
 
 ORG_CANONICAL = {
-    "megaspeed":"Megaspeed",
-    "megaspeed pte ltd":"Megaspeed",
-    "charles schwab corporation":"Charles Schwab",
-    "the charles schwab corporation":"Charles Schwab",
     "nvidia": "Nvidia",
     "nvidia corporation": "Nvidia",
     "nvidia corp": "Nvidia",
@@ -229,29 +225,6 @@ def _clean_entity_name(text):
 
 def _entity_key(text):
     return re.sub(r"[^a-z0-9]+", " ", text.casefold()).strip()
-
-
-def contextual_entity(text,label,context,publisher):
-    key=_entity_key(_clean_entity_name(text))
-    if key in {"gen z","generation z"}:
-        return None,"demographic group"
-    if key=="epstein" and label in ("PRODUCT","ORG") and not re.search(r"Epstein[- ]Barr",context,re.I):
-        return ("Epstein","PERSON"),"surname"
-    if key in ("charles schwab","schwab"):
-        if re.search(r"\b(?:founder|billionaire|mr[.]?|born|he said)\b",context,re.I):
-            return (_clean_entity_name(text),"PERSON"),"personal context"
-        if re.search(r"thinkorswim|desktop app|brokerage|trading|assets|shares|earnings|bank|investors|accounts|analysts|financial services|stock|securities|corp\b",context,re.I):
-            return ("Charles Schwab","ORG"),"financial institution"
-    if key in {"jordan","georgia","chad"} and label=="PERSON" and re.search(r"\b(?:Mr|Ms|Dr|actor|singer|player)\.?\s+"+re.escape(text),context,re.I):
-        return (text,"PERSON"),"personal title"
-    if re.fullmatch(r"(?:iphone|galaxy s|gpt[- ]?)\s*\d+[.\w -]*",text,re.I):
-        return (text,"PRODUCT"),"model number"
-    if key and key in {_entity_key(publisher),"reuters","bbc","associated press","cnbc","cnn"}:
-        if re.search(r"(?:according to|reported by|told|via|reports? from)\s+(?:the )?"+re.escape(text)+r"|"+re.escape(text)+r"\s+(?:reported|reports|news agency)",context,re.I):
-            return None,"source attribution"
-        return (text,"ORG"),"publisher as subject"
-    result=canonical_entity(text,label)
-    return result, "model" if result==(text,label) else "canonical dictionary"
 
 
 def canonical_entity(text, label):
@@ -446,11 +419,6 @@ def extract_entities(
 
     records = [{} for _ in events]
     documents = list(event_documents(events))
-    texts={key:text for text,key in documents}
-    publishers={(i,str(a.get("uuid") or f"article-{j}")):a.get("publisher") or ""
-        for i,e in enumerate(events) for j,a in enumerate(e.get("articles",[]))}
-    traces=[[] for _ in events]
-    personal=set()
 
     for doc, (i, article_id) in nlp.pipe(
         documents,
@@ -465,38 +433,39 @@ def extract_entities(
             if label not in LABELS:
                 continue
 
-            text=texts[i,article_id]
-            start=getattr(ent,"start_char",max(0,text.find(ent.text)))
-            context=text[max(0,start-65):start+len(ent.text)+85]
-            canonical,reason=contextual_entity(ent.text,label,context,publishers.get((i,article_id),""))
-            if reason=="personal title":
-                personal.add((i,article_id,_entity_key(ent.text)))
-            traces[i].append({"article_id":article_id,"offset":start,"surface":ent.text,"original_label":label,
-                "name":canonical[0] if canonical else None,"label":canonical[1] if canonical else None,"reason":reason})
-    from analysis.entity_review import resolve_conflicts
-    for i,trace in enumerate(traces):
-        if events[i].get("event_id"):
-            resolve_conflicts(trace,texts,i)
-        for row in trace:
-            name,label=row["name"],row["label"]
-            if not name:
+            canonical = canonical_entity(ent.text, label)
+            if canonical is None:
                 continue
-            record=records[i].setdefault((label,name.casefold()),_new_entity_record(name,label))
-            record["aliases"].add(row["surface"])
-            record["mentions"]+=1
-            if row["article_id"] is None:
-                record["in_event_summary"]=True
+            name, label = canonical
+
+            key = (
+                label,
+                name.casefold()
+            )
+
+            record = records[i].setdefault(
+                key,
+                _new_entity_record(name, label)
+            )
+
+            record["aliases"].add(ent.text)
+
+            record["mentions"] += 1
+
+            if article_id is None:
+
+                record["in_event_summary"] = True
+
             else:
-                record["article_ids"].add(row["article_id"])
+
+                record["article_ids"].add(
+                    article_id
+                )
 
     # Supplement spaCy when a clearly named country is missed, without adding
     # a second mention when spaCy already found it in the same document.
     for text, (i, article_id) in documents:
         for surface, country in _country_mentions(text):
-            if (i,article_id,_entity_key(surface)) in personal:
-                continue
-            if not any(r["article_id"]==article_id and r["label"]=="GPE" and r["name"]==country for r in traces[i]):
-                traces[i].append(dict(article_id=article_id,surface=surface,original_label=None,name=country,label="GPE",reason="country fallback"))
             key = ("GPE", country.casefold())
             record = records[i].setdefault(
                 key,
@@ -518,11 +487,8 @@ def extract_entities(
 
     enriched = []
 
-    for event, entities, trace in zip(events, records,traces):
+    for event, entities in zip(events, records):
         _merge_unambiguous_person_surnames(entities)
-        resolved={(r["label"],a):r["name"] for r in entities.values() for a in r["aliases"]}
-        for entry in trace:
-            entry["final_name"]=resolved.get((entry["label"],entry["surface"]),entry["name"])
 
         non_location_names = {
             record["normalized"]
@@ -547,7 +513,6 @@ def extract_entities(
                 record["article_ids"]
             )
 
-            record["salience"]="core" if record["in_event_summary"] or record["article_count"]>=max(2,len(event.get("articles",[]))*0.6) else "mention"
             output.append(record)
 
         output.sort(
@@ -564,7 +529,6 @@ def extract_entities(
         enriched.append({
             **event,
             "entities": output,
-            "entity_extraction_trace":trace,
             "map_locations": map_locations,
         })
 
@@ -719,8 +683,6 @@ def main():
         batch_size=args.batch_size
     )
 
-    from analysis.location_resolution import run as resolve_locations
-    resolve_locations(result, Path(args.output).with_name("location_extraction_audit.json"))
     save_entities(
         result,
         args.output

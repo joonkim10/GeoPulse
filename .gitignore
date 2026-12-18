@@ -3,10 +3,3 @@
 __pycache__/
 *.pyc
 /data/logs/
-/data/cache/geocoding.sqlite3*
-
-/data/.pipeline.lock
-/data/.stage-*/
-/data/cache/event_verification.sqlite3*
-/data/cache/decisions/
-/data/cache/stock_extraction/

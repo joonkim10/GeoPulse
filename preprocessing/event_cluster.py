@@ -10,9 +10,6 @@ import numpy as np
 
 from pathlib import Path
 from collections import Counter
-from functools import lru_cache
-from pipeline.runtime import output as output_directory
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from itertools import combinations
 
@@ -307,11 +304,14 @@ def canonical_order(article_a, article_b):
 
 def open_cache():
 
-    from pipeline.runtime import ACTIVE
-    run=ACTIVE.get()
-    path=run.directory.parent/"cache"/CACHE_PATH.name if run and CACHE_PATH.parent==CACHE_DIR else CACHE_PATH
-    path.parent.mkdir(parents=True,exist_ok=True)
-    connection = sqlite3.connect(path)
+    CACHE_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    connection = sqlite3.connect(
+        CACHE_PATH
+    )
 
     connection.execute("""
         CREATE TABLE IF NOT EXISTS pair_cache_v4 (
@@ -453,9 +453,6 @@ def call_llm(pairs, statistics):
             if not retryable_error:
                 raise
 
-        if response is None and not retryable_error:
-            print("[WARNING] Missing cluster response")
-            retryable_error=True
         if response is not None:
             usage = getattr(response, "usage", None)
             if usage is not None:
@@ -658,7 +655,6 @@ def classify_pairs(
             articles[j]
         )
 
-        statistics["cache_probes"]=statistics.get("cache_probes",0)+1
         cached = read_cache(
             connection,
             stored_key
@@ -1165,11 +1161,11 @@ def build_event_relationships(articles, decisions, article_to_event, events):
 
 
 def save_event_relationships(articles, decisions, article_to_event, events):
-    output_directory(RAW_DIR).mkdir(parents=True, exist_ok=True)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
     relationships = build_event_relationships(
         articles, decisions, article_to_event, events
     )
-    path = output_directory(RAW_DIR) / "event_relationships.json"
+    path = RAW_DIR / "event_relationships.json"
     with open(path, "w", encoding="utf-8") as file:
         json.dump({
             "schema_version": 1,
@@ -1192,7 +1188,7 @@ def save_audit(
     article_to_event=None
 ):
 
-    output_directory(RAW_DIR).mkdir(
+    RAW_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -1231,7 +1227,7 @@ def save_audit(
             "retrieval_rrf": (candidate_details or {}).get((i, j), {}).get("rrf"),
         })
 
-    path = output_directory(RAW_DIR) / "cluster_pair_audit.json"
+    path = RAW_DIR / "cluster_pair_audit.json"
 
     with open(
         path,
@@ -1256,40 +1252,16 @@ def save_audit(
 # MAIN CLUSTERING FUNCTION
 # ==========================================
 
-@dataclass
-class ClusterState:
-    """Original article indices and features retained only for reconciliation."""
-    articles: list
-    embeddings: np.ndarray
-    similarities: np.ndarray
-    dates: list
-    decisions: dict
-    article_to_event: dict
-    max_hours: float
-
-    def relationships(self, events, mapping):
-        owners = {i: mapping[old] for i, old in self.article_to_event.items()}
-        return build_event_relationships(self.articles, self.decisions, owners, events)
-
-
-@lru_cache(maxsize=1)
-def _embedding_model(name):
-    from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(name)
-
-
 def cluster_events(
     articles,
     similarity_threshold=SIMILARITY_THRESHOLD,
     max_time_gap_hours=MAX_TIME_GAP_HOURS,
     model_name=MODEL_NAME,
-    model=None,
-    *,
-    return_state=False
+    model=None
 ):
 
     if not articles:
-        return ([], None) if return_state else []
+        return []
 
     print("\n===== HYBRID EVENT CLUSTERING =====")
 
@@ -1324,7 +1296,8 @@ def cluster_events(
 
     if model is None:
 
-        model = _embedding_model(model_name)
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer(model_name)
 
     dates = [
         parse_date(
@@ -1745,11 +1718,6 @@ def cluster_events(
                 "could not be verified."
             )
 
-        if return_state:
-            return events, ClusterState(
-                articles, combined_embeddings, similarities, dates,
-                decisions, article_to_event, max_time_gap_hours
-            )
         return events
 
     finally:

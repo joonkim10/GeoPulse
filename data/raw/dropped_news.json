@@ -153,64 +153,14 @@
         }
     },
     {
-        "uuid": "1e647c34-30a1-54cd-9d95-cb5139a818c5",
-        "title": "26-year-old charged after car chase that left 2 traffic police officers injured",
-        "published_at": "2026-12-18T05:57:55+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/singapore/charged-traffic-police-chase-officer-injured-6723011",
-        "incipit": "Sern Kai Lun Bryan was charged with dangerous driving causing hurt, as well as traffic and drug-related offences on Friday (Dec 18).",
-        "body": "",
-        "category": "personal_stories",
-        "secondary_category": "society",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.2496,
-        "peak": 0.1133,
-        "semantic_score": 0.5128,
-        "category_margin": 0.022,
-        "classification_uncertain": false,
-        "irrelevant_category": "personal_stories",
-        "irrelevant_score": 0.5348,
-        "semantic_margin": -0.022,
-        "status": "dropped",
-        "reason": "Irrelevant (personal_stories)",
-        "category_scores": {
-            "conflict": 0.4594,
-            "politics": 0.4304,
-            "economy": 0.4022,
-            "technology": 0.3821,
-            "disaster": 0.449,
-            "environment": 0.4112,
-            "energy": 0.3989,
-            "society": 0.5128
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3741,
-            "sports": 0.4612,
-            "entertainment": 0.4425,
-            "lifestyle": 0.3694,
-            "minor_technology": 0.3503,
-            "local_news": 0.4993,
-            "offbeat": 0.4251,
-            "personal_stories": 0.5348,
-            "misc_noise": 0.4179,
-            "culture": 0.3838
-        }
-    },
-    {
         "uuid": "f5224178-0cff-5fec-8596-96ea2449628a",
         "title": "Netflix wins US rights for 2030 and 2034 World Cup, FIFA confirms",
         "published_at": "2026-12-17T22:01:00+00:00",
         "publisher": "CNA",
         "topics": [
             "world",
-            "business ,world ,sport"
+            "business ,world ,sport",
+            "business"
         ],
         "countries": [],
         "languages": [
@@ -310,105 +260,103 @@
         }
     },
     {
-        "uuid": "920365f1-1663-53d3-a4f2-7d6085f7c04b",
-        "title": "Grand Theft Auto VI release boosts UK retail sales",
-        "published_at": "2026-12-18T08:29:59+00:00",
+        "uuid": "35c7d67e-cfde-511c-b4c9-368b2274b92f",
+        "title": "How debutant Tribe seized the day in the Bullring",
+        "published_at": "2026-12-17T19:32:40+00:00",
         "publisher": "BBC",
-        "topics": [
-            "business"
-        ],
+        "topics": [],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Black Friday discounts also helped to boost demand, and sales volumes rose 0.3% in November from the previous month.",
-        "body": "",
-        "category": "gaming",
-        "secondary_category": "economy",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.1526,
-        "peak": 0.1017,
-        "semantic_score": 0.4778,
-        "category_margin": 0.0343,
-        "classification_uncertain": false,
-        "irrelevant_category": "gaming",
-        "irrelevant_score": 0.5121,
-        "semantic_margin": -0.0343,
-        "status": "dropped",
-        "reason": "Irrelevant (gaming)",
-        "category_scores": {
-            "conflict": 0.3932,
-            "politics": 0.4016,
-            "economy": 0.4778,
-            "technology": 0.4161,
-            "disaster": 0.3539,
-            "environment": 0.4378,
-            "energy": 0.4456,
-            "society": 0.4385
-        },
-        "irrelevant_scores": {
-            "gaming": 0.5121,
-            "sports": 0.3787,
-            "entertainment": 0.4048,
-            "lifestyle": 0.4592,
-            "minor_technology": 0.3925,
-            "local_news": 0.4259,
-            "offbeat": 0.3299,
-            "personal_stories": 0.384,
-            "misc_noise": 0.4339,
-            "culture": 0.3674
-        }
-    },
-    {
-        "uuid": "62a90f3c-29e4-5352-b5b0-2da8ba910d13",
-        "title": "FIFA confirms Netflix wins US broadcasting rights for 2030, 2034 World Cups",
-        "published_at": "2026-12-18T06:07:13+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/sports/2026/12/18/fifa-world-cup-2030-2034-netflix-broadcasting-rights-united-states-fox?traffic_source=rss",
-        "incipit": "Netflix wins US rights for the next two editions of the men's World Cup after a bidding war with broadcaster Fox.",
+        "original_url": "https://www.bbc.co.uk/sport/cricket/articles/cxlyll07zm1qo?at_campaign=rss&at_medium=RSS",
+        "incipit": "In little more than 24 hours, Asa Tribe went from being outside the England squad to scoring a half-century on his Test debut - this is how he seized the day in Johannesburg.",
         "body": "",
         "category": "sports",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.1522,
-        "peak": 0.0898,
-        "semantic_score": 0.4781,
-        "category_margin": 0.0135,
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.2275,
+        "peak": 0.0717,
+        "semantic_score": 0.5254,
+        "category_margin": 0.0189,
         "classification_uncertain": true,
         "irrelevant_category": "sports",
-        "irrelevant_score": 0.5124,
-        "semantic_margin": -0.0343,
+        "irrelevant_score": 0.5498,
+        "semantic_margin": -0.0244,
         "status": "dropped",
         "reason": "Irrelevant (sports)",
         "category_scores": {
-            "conflict": 0.455,
-            "politics": 0.4781,
-            "economy": 0.4221,
-            "technology": 0.46,
-            "disaster": 0.3725,
-            "environment": 0.4676,
-            "energy": 0.4231,
-            "society": 0.3953
+            "conflict": 0.5254,
+            "politics": 0.4776,
+            "economy": 0.4531,
+            "technology": 0.435,
+            "disaster": 0.5107,
+            "environment": 0.4787,
+            "energy": 0.4579,
+            "society": 0.4894
         },
         "irrelevant_scores": {
-            "gaming": 0.4567,
-            "sports": 0.5124,
-            "entertainment": 0.4989,
-            "lifestyle": 0.3991,
-            "minor_technology": 0.408,
-            "local_news": 0.3895,
-            "offbeat": 0.3396,
-            "personal_stories": 0.3249,
-            "misc_noise": 0.4653,
-            "culture": 0.3615
+            "gaming": 0.4275,
+            "sports": 0.5498,
+            "entertainment": 0.4712,
+            "lifestyle": 0.3952,
+            "minor_technology": 0.3738,
+            "local_news": 0.4789,
+            "offbeat": 0.468,
+            "personal_stories": 0.5309,
+            "misc_noise": 0.5003,
+            "culture": 0.5068
+        }
+    },
+    {
+        "uuid": "eea9dbae-0905-59b3-9e8b-1ff1b1c7488e",
+        "title": "A father’s anger, a family’s fear – and the decision to seek help",
+        "published_at": "2026-12-18T02:10:26+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "advertorial"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/advertorial/fathers-anger-familys-fear-and-decision-seek-help-6644201",
+        "incipit": "The new season of Mediacorp’s microdrama, Sunny Side Up: Let Help In, explores the less visible harm of domestic violence and the pressures that can contribute to abusive behaviour.",
+        "body": "",
+        "category": "personal_stories",
+        "secondary_category": "society",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.2047,
+        "peak": 0.1097,
+        "semantic_score": 0.5793,
+        "category_margin": 0.0271,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.6065,
+        "semantic_margin": -0.0271,
+        "status": "dropped",
+        "reason": "Irrelevant (personal_stories)",
+        "category_scores": {
+            "conflict": 0.5277,
+            "politics": 0.4975,
+            "economy": 0.4824,
+            "technology": 0.4538,
+            "disaster": 0.4939,
+            "environment": 0.4879,
+            "energy": 0.4591,
+            "society": 0.5793
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4356,
+            "sports": 0.4736,
+            "entertainment": 0.5115,
+            "lifestyle": 0.5098,
+            "minor_technology": 0.4425,
+            "local_news": 0.5439,
+            "offbeat": 0.5042,
+            "personal_stories": 0.6065,
+            "misc_noise": 0.5102,
+            "culture": 0.496
         }
     },
     {
@@ -514,57 +462,6 @@
         }
     },
     {
-        "uuid": "27335523-b481-5326-bf31-fafea7352a21",
-        "title": "How much can a stadium change in 50 years?",
-        "published_at": "2026-12-18T05:49:56+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "show types"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/how-much-can-a-stadium-change-in-50-years?traffic_source=rss",
-        "incipit": "Khalifa International Stadium, Qatar’s first international sports venue, began with 20,000-seats in the 70s.",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.1096,
-        "peak": 0.0786,
-        "semantic_score": 0.4962,
-        "category_margin": 0.0419,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5381,
-        "semantic_margin": -0.0419,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4696,
-            "politics": 0.4962,
-            "economy": 0.4555,
-            "technology": 0.4909,
-            "disaster": 0.4429,
-            "environment": 0.4956,
-            "energy": 0.4784,
-            "society": 0.4499
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3928,
-            "sports": 0.5381,
-            "entertainment": 0.425,
-            "lifestyle": 0.3966,
-            "minor_technology": 0.4168,
-            "local_news": 0.4668,
-            "offbeat": 0.3807,
-            "personal_stories": 0.4669,
-            "misc_noise": 0.4414,
-            "culture": 0.4635
-        }
-    },
-    {
         "uuid": "95c1d0e4-de7e-5b85-add8-5232e06f79fd",
         "title": "Two catchy songs, one familiar tune and a $10m dispute",
         "published_at": "2026-12-17T01:51:07+00:00",
@@ -613,6 +510,62 @@
             "personal_stories": 0.5048,
             "misc_noise": 0.5044,
             "culture": 0.429
+        }
+    },
+    {
+        "uuid": "88243729-8c8e-5220-8fbb-787ae5faad81",
+        "title": "Meta’s Muse wants to be the voice of your app",
+        "published_at": "2026-12-17T18:00:31+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+            "technology",
+            "ai",
+            "meta",
+            "meta superintelligence lab",
+            "artificial intelligence",
+            "voice"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
+        "incipit": "Meta opened its Muse Realtime Voice speech-to-speech model to developers through its API, offering low-latency replies and more than 200 preset voices. The release follows new voice features from OpenAI and Anthropic as companies compete to put voice controls in apps.",
+        "body": "",
+        "category": "minor_technology",
+        "secondary_category": "entertainment",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.109,
+        "peak": 0.0837,
+        "semantic_score": 0.4677,
+        "category_margin": 0.0013,
+        "classification_uncertain": true,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5097,
+        "semantic_margin": -0.042,
+        "status": "dropped",
+        "reason": "Irrelevant (minor_technology)",
+        "category_scores": {
+            "conflict": 0.3855,
+            "politics": 0.3831,
+            "economy": 0.4156,
+            "technology": 0.4677,
+            "disaster": 0.3607,
+            "environment": 0.4267,
+            "energy": 0.4241,
+            "society": 0.4013
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4625,
+            "sports": 0.4243,
+            "entertainment": 0.5083,
+            "lifestyle": 0.4809,
+            "minor_technology": 0.5097,
+            "local_news": 0.4118,
+            "offbeat": 0.4904,
+            "personal_stories": 0.5023,
+            "misc_noise": 0.4868,
+            "culture": 0.4251
         }
     },
     {
@@ -669,108 +622,6 @@
         }
     },
     {
-        "uuid": "f4b7f97b-7ef2-566d-9a7c-e8aa305bf3c6",
-        "title": "Volunteers claim secrecy is slowing nurdle clean up",
-        "published_at": "2026-12-18T06:10:03+00:00",
-        "publisher": "BBC",
-        "topics": [
-            "environment"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cqdj18kpj8rmo?at_campaign=rss&at_medium=RSS",
-        "incipit": "Nurdle clean-up volunteers say they are not being told how decisions are made or how they can help.",
-        "body": "",
-        "category": "local_news",
-        "secondary_category": "personal_stories",
-        "best_relevant_category": "environment",
-        "relevance_prob": 0.0805,
-        "peak": 0.0825,
-        "semantic_score": 0.4797,
-        "category_margin": 0.0152,
-        "classification_uncertain": true,
-        "irrelevant_category": "local_news",
-        "irrelevant_score": 0.5284,
-        "semantic_margin": -0.0487,
-        "status": "dropped",
-        "reason": "Irrelevant (local_news)",
-        "category_scores": {
-            "conflict": 0.446,
-            "politics": 0.453,
-            "economy": 0.4572,
-            "technology": 0.4098,
-            "disaster": 0.4449,
-            "environment": 0.4797,
-            "energy": 0.4555,
-            "society": 0.4459
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4225,
-            "sports": 0.404,
-            "entertainment": 0.4408,
-            "lifestyle": 0.4016,
-            "minor_technology": 0.4193,
-            "local_news": 0.5284,
-            "offbeat": 0.4654,
-            "personal_stories": 0.5132,
-            "misc_noise": 0.4553,
-            "culture": 0.4029
-        }
-    },
-    {
-        "uuid": "2ed7b1ff-6c1c-5222-899c-26bf88c43c7c",
-        "title": "BTS Arirang Singapore concert guide: Best hacks for toilets, water, fast data",
-        "published_at": "2026-12-18T06:45:02+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "entertainment ,cna lifestyle ,singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-arirang-singapore-concert-guide-hacks-6724836",
-        "incipit": "If you’re attending any of the remaining dates of BTS’ Arirang concerts in Singapore, here are some tips to elevate your concert experience.",
-        "body": "",
-        "category": "lifestyle",
-        "secondary_category": "minor_technology",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0758,
-        "peak": 0.0801,
-        "semantic_score": 0.451,
-        "category_margin": 0.0071,
-        "classification_uncertain": true,
-        "irrelevant_category": "lifestyle",
-        "irrelevant_score": 0.501,
-        "semantic_margin": -0.05,
-        "status": "dropped",
-        "reason": "Irrelevant (lifestyle)",
-        "category_scores": {
-            "conflict": 0.3716,
-            "politics": 0.4038,
-            "economy": 0.4037,
-            "technology": 0.451,
-            "disaster": 0.3945,
-            "environment": 0.4018,
-            "energy": 0.3997,
-            "society": 0.4046
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4211,
-            "sports": 0.447,
-            "entertainment": 0.4713,
-            "lifestyle": 0.501,
-            "minor_technology": 0.4938,
-            "local_news": 0.4123,
-            "offbeat": 0.4207,
-            "personal_stories": 0.4451,
-            "misc_noise": 0.4531,
-            "culture": 0.4696
-        }
-    },
-    {
         "uuid": "afc5679d-a5cb-56ca-a858-592ee8756302",
         "title": "FIFA confirms 2030 and 2034 men's World Cups will air on Netflix in the U.S.",
         "published_at": "2026-12-17T22:55:07+00:00",
@@ -822,167 +673,154 @@
         }
     },
     {
-        "uuid": "54482549-7a40-574d-a524-6438e5adfce4",
-        "title": "Claude will now let you trigger tasks and write emails by voice",
-        "published_at": "2026-12-17T18:00:08+00:00",
-        "publisher": "TechCrunch",
+        "uuid": "4cb73866-77f9-5613-895e-d75c60de2920",
+        "title": "Al Jazeera film on Hind Rajab’s killing makes Oscars shortlist",
+        "published_at": "2026-12-17T22:31:11+00:00",
+        "publisher": "Al Jazeera",
         "topics": [
-            "technology",
-            "ai",
-            "apps",
-            "voice ai",
-            "anthropic",
-            "claude",
-            "artificial intelligence",
-            "voice assistants",
-            "Anthropic"
+            "show types"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice",
-        "incipit": "Anthropic updated Claude so voice mode can trigger tasks such as writing documents, presentations and spreadsheets, and added dictation and Quick Write for drafting messages. The company said dictation works in 60 languages and voice mode in 50.",
-        "body": "",
-        "category": "minor_technology",
-        "secondary_category": "gaming",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.04,
-        "peak": 0.1222,
-        "semantic_score": 0.4976,
-        "category_margin": 0.0629,
-        "classification_uncertain": false,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5612,
-        "semantic_margin": -0.0636,
-        "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
-        "category_scores": {
-            "conflict": 0.3969,
-            "politics": 0.4295,
-            "economy": 0.4392,
-            "technology": 0.4976,
-            "disaster": 0.4063,
-            "environment": 0.4388,
-            "energy": 0.4217,
-            "society": 0.4279
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4983,
-            "sports": 0.4397,
-            "entertainment": 0.4832,
-            "lifestyle": 0.4581,
-            "minor_technology": 0.5612,
-            "local_news": 0.423,
-            "offbeat": 0.4217,
-            "personal_stories": 0.4706,
-            "misc_noise": 0.459,
-            "culture": 0.3902
-        }
-    },
-    {
-        "uuid": "88243729-8c8e-5220-8fbb-787ae5faad81",
-        "title": "Meta’s Muse wants to be the voice of your app",
-        "published_at": "2026-12-17T18:00:31+00:00",
-        "publisher": "TechCrunch",
-        "topics": [
-            "technology",
-            "ai",
-            "meta",
-            "meta superintelligence lab"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
-        "incipit": "The same model powering Muse's voice interactions is now available to developers.",
-        "body": "",
-        "category": "minor_technology",
-        "secondary_category": "entertainment",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0348,
-        "peak": 0.0938,
-        "semantic_score": 0.4501,
-        "category_margin": 0.0143,
-        "classification_uncertain": true,
-        "irrelevant_category": "minor_technology",
-        "irrelevant_score": 0.5165,
-        "semantic_margin": -0.0665,
-        "status": "dropped",
-        "reason": "Irrelevant (minor_technology)",
-        "category_scores": {
-            "conflict": 0.3736,
-            "politics": 0.3759,
-            "economy": 0.419,
-            "technology": 0.4501,
-            "disaster": 0.3447,
-            "environment": 0.4095,
-            "energy": 0.4136,
-            "society": 0.3798
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4715,
-            "sports": 0.4265,
-            "entertainment": 0.5023,
-            "lifestyle": 0.4822,
-            "minor_technology": 0.5165,
-            "local_news": 0.4068,
-            "offbeat": 0.494,
-            "personal_stories": 0.4866,
-            "misc_noise": 0.4821,
-            "culture": 0.4124
-        }
-    },
-    {
-        "uuid": "0dbd7e05-c605-5279-9c12-102ea6ea4a17",
-        "title": "From SM Lee's Instagram to Wok Hey, Singapore social media admins join in the BTS concert fever",
-        "published_at": "2026-12-18T04:58:17+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "entertainment ,cna lifestyle ,singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-singapore-concert-social-media-admins-instagram-6724816",
-        "incipit": "Several social media admins amused ARMYs with their online banter as k-pop stars BTS kicked off their four-night concert run on Thursday (Dec 17).",
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/al-jazeera-film-on-hind-rajabs-killing-makes-oscars-shortlist?traffic_source=rss",
+        "incipit": "A short film about Hind Rajab, a five-year-old girl Palestinian girl killed by Israeli forces in 2024.",
         "body": "",
         "category": "entertainment",
-        "secondary_category": "misc_noise",
-        "best_relevant_category": "society",
-        "relevance_prob": 0.0334,
-        "peak": 0.0942,
-        "semantic_score": 0.4427,
-        "category_margin": 0.0011,
-        "classification_uncertain": true,
+        "secondary_category": "conflict",
+        "best_relevant_category": "conflict",
+        "relevance_prob": 0.0619,
+        "peak": 0.1285,
+        "semantic_score": 0.4647,
+        "category_margin": 0.0544,
+        "classification_uncertain": false,
         "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5099,
-        "semantic_margin": -0.0673,
+        "irrelevant_score": 0.5191,
+        "semantic_margin": -0.0544,
         "status": "dropped",
         "reason": "Irrelevant (entertainment)",
         "category_scores": {
-            "conflict": 0.4006,
-            "politics": 0.4039,
-            "economy": 0.4093,
-            "technology": 0.4068,
-            "disaster": 0.4084,
-            "environment": 0.3674,
-            "energy": 0.3858,
-            "society": 0.4427
+            "conflict": 0.4647,
+            "politics": 0.4411,
+            "economy": 0.3705,
+            "technology": 0.3934,
+            "disaster": 0.4029,
+            "environment": 0.3816,
+            "energy": 0.3543,
+            "society": 0.4627
         },
         "irrelevant_scores": {
-            "gaming": 0.4181,
-            "sports": 0.4134,
-            "entertainment": 0.5099,
-            "lifestyle": 0.4541,
-            "minor_technology": 0.3981,
-            "local_news": 0.4453,
-            "offbeat": 0.4454,
-            "personal_stories": 0.434,
-            "misc_noise": 0.5088,
-            "culture": 0.4323
+            "gaming": 0.3472,
+            "sports": 0.4373,
+            "entertainment": 0.5191,
+            "lifestyle": 0.3649,
+            "minor_technology": 0.3459,
+            "local_news": 0.3878,
+            "offbeat": 0.3857,
+            "personal_stories": 0.402,
+            "misc_noise": 0.3842,
+            "culture": 0.4285
+        }
+    },
+    {
+        "uuid": "851a7dea-022a-57da-90fc-76f71548945b",
+        "title": "Gaming together could help families bond, spark conversations about online safety: Experts",
+        "published_at": "2026-12-18T01:52:48+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "singapore"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/singapore/gaming-together-families-bond-online-safety-experts-6722626",
+        "incipit": "Shared gaming experiences could also help bridge generational gaps and give parents a better understanding of their children’s digital lives.",
+        "body": "",
+        "category": "local_news",
+        "secondary_category": "gaming",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.0552,
+        "peak": 0.0833,
+        "semantic_score": 0.4846,
+        "category_margin": 0.0218,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.5414,
+        "semantic_margin": -0.0568,
+        "status": "dropped",
+        "reason": "Irrelevant (local_news)",
+        "category_scores": {
+            "conflict": 0.4445,
+            "politics": 0.4197,
+            "economy": 0.4061,
+            "technology": 0.4793,
+            "disaster": 0.4317,
+            "environment": 0.4444,
+            "energy": 0.444,
+            "society": 0.4846
+        },
+        "irrelevant_scores": {
+            "gaming": 0.5196,
+            "sports": 0.4524,
+            "entertainment": 0.4127,
+            "lifestyle": 0.4939,
+            "minor_technology": 0.4447,
+            "local_news": 0.5414,
+            "offbeat": 0.4705,
+            "personal_stories": 0.5055,
+            "misc_noise": 0.5008,
+            "culture": 0.4637
+        }
+    },
+    {
+        "uuid": "19afb13e-1387-5590-ae7e-13b77419603f",
+        "title": "British equestrian stars 'blindsided' by Brisbane 2032 decision",
+        "published_at": "2026-12-17T19:25:59+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/olympics/articles/cqpv99djj2rno?at_campaign=rss&at_medium=RSS",
+        "incipit": "British equestrian stars tell BBC Sport they are \"worried\" that the sport's disciplines have missed out on an automatic spot at the Brisbane 2032 Olympics.",
+        "body": "",
+        "category": "entertainment",
+        "secondary_category": "sports",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.0379,
+        "peak": 0.0999,
+        "semantic_score": 0.4479,
+        "category_margin": 0.0446,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5126,
+        "semantic_margin": -0.0647,
+        "status": "dropped",
+        "reason": "Irrelevant (entertainment)",
+        "category_scores": {
+            "conflict": 0.4212,
+            "politics": 0.4479,
+            "economy": 0.4251,
+            "technology": 0.3715,
+            "disaster": 0.415,
+            "environment": 0.4135,
+            "energy": 0.4119,
+            "society": 0.4265
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3647,
+            "sports": 0.468,
+            "entertainment": 0.5126,
+            "lifestyle": 0.3482,
+            "minor_technology": 0.2754,
+            "local_news": 0.3969,
+            "offbeat": 0.338,
+            "personal_stories": 0.3561,
+            "misc_noise": 0.4153,
+            "culture": 0.3459
         }
     },
     {
@@ -1040,6 +878,57 @@
         }
     },
     {
+        "uuid": "7f5f6c99-a868-50cb-9d08-9c3fd6dc25e3",
+        "title": "Former Bachelor Australia star pleads guilty to strangling wife",
+        "published_at": "2026-12-17T02:00:49+00:00",
+        "publisher": "BBC",
+        "topics": [
+            "world"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cmx288nrnrr2o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Sam Wood, who rose to fame in 2015 on the reality TV show, was charged with two domestic violence offences in October.",
+        "body": "",
+        "category": "entertainment",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.0304,
+        "peak": 0.1187,
+        "semantic_score": 0.4133,
+        "category_margin": 0.0581,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4826,
+        "semantic_margin": -0.0692,
+        "status": "dropped",
+        "reason": "Irrelevant (entertainment)",
+        "category_scores": {
+            "conflict": 0.3656,
+            "politics": 0.355,
+            "economy": 0.3705,
+            "technology": 0.3118,
+            "disaster": 0.3648,
+            "environment": 0.3686,
+            "energy": 0.3211,
+            "society": 0.4133
+        },
+        "irrelevant_scores": {
+            "gaming": 0.3194,
+            "sports": 0.4065,
+            "entertainment": 0.4826,
+            "lifestyle": 0.3622,
+            "minor_technology": 0.3101,
+            "local_news": 0.3589,
+            "offbeat": 0.363,
+            "personal_stories": 0.4245,
+            "misc_noise": 0.3708,
+            "culture": 0.3134
+        }
+    },
+    {
         "uuid": "82f61d8f-ca5b-5b1e-9310-175c64aa2bd4",
         "title": "Weekly quiz: Which motorway inspired the poem that won this year's Turner Prize?",
         "published_at": "2026-12-17T18:27:05+00:00",
@@ -1089,54 +978,61 @@
         }
     },
     {
-        "uuid": "53e86625-9327-5027-8652-e91d05121884",
-        "title": "Son to remain South Korea captain, says coach Moreno",
-        "published_at": "2026-12-18T07:36:58+00:00",
-        "publisher": "CNA",
+        "uuid": "54482549-7a40-574d-a524-6438e5adfce4",
+        "title": "Claude will now let you trigger tasks and write emails by voice",
+        "published_at": "2026-12-17T18:00:08+00:00",
+        "publisher": "TechCrunch",
         "topics": [
-            "sport"
+            "technology",
+            "ai",
+            "apps",
+            "voice ai",
+            "anthropic",
+            "claude",
+            "artificial intelligence",
+            "software"
         ],
         "countries": [],
         "languages": [
             "en"
         ],
-        "original_url": "https://www.channelnewsasia.com/sport/son-remain-south-korea-captain-says-coach-moreno-6725171",
-        "incipit": "",
+        "original_url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice",
+        "incipit": "Anthropic updated Claude so users can trigger tasks such as writing documents, updating spreadsheets and drafting emails by voice, and can dictate in 60 languages. Task features are available on paid plans, while dictation also works on the free plan.",
         "body": "",
-        "category": "sports",
-        "secondary_category": "conflict",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.0257,
-        "peak": 0.137,
-        "semantic_score": 0.4139,
-        "category_margin": 0.0727,
+        "category": "minor_technology",
+        "secondary_category": "technology",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.0275,
+        "peak": 0.1262,
+        "semantic_score": 0.5014,
+        "category_margin": 0.0713,
         "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.4866,
-        "semantic_margin": -0.0727,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.5727,
+        "semantic_margin": -0.0713,
         "status": "dropped",
-        "reason": "Irrelevant (sports)",
+        "reason": "Irrelevant (minor_technology)",
         "category_scores": {
-            "conflict": 0.4139,
-            "politics": 0.4098,
-            "economy": 0.3528,
-            "technology": 0.3929,
-            "disaster": 0.3181,
-            "environment": 0.3799,
-            "energy": 0.3486,
-            "society": 0.3406
+            "conflict": 0.4033,
+            "politics": 0.4329,
+            "economy": 0.4435,
+            "technology": 0.5014,
+            "disaster": 0.4091,
+            "environment": 0.45,
+            "energy": 0.4261,
+            "society": 0.4337
         },
         "irrelevant_scores": {
-            "gaming": 0.3459,
-            "sports": 0.4866,
-            "entertainment": 0.3853,
-            "lifestyle": 0.3244,
-            "minor_technology": 0.2915,
-            "local_news": 0.3495,
-            "offbeat": 0.3062,
-            "personal_stories": 0.3022,
-            "misc_noise": 0.3496,
-            "culture": 0.3627
+            "gaming": 0.5,
+            "sports": 0.4494,
+            "entertainment": 0.4798,
+            "lifestyle": 0.4656,
+            "minor_technology": 0.5727,
+            "local_news": 0.4293,
+            "offbeat": 0.4265,
+            "personal_stories": 0.4715,
+            "misc_noise": 0.466,
+            "culture": 0.3961
         }
     },
     {
@@ -1191,157 +1087,6 @@
         }
     },
     {
-        "uuid": "6125c7ad-07e0-50fd-ba57-0baad289ca37",
-        "title": "BTS sightings in Singapore: Where the members have been spotted (so far)",
-        "published_at": "2026-12-18T05:01:00+00:00",
-        "publisher": "CNA",
-        "topics": [
-            "entertainment ,cna lifestyle ,singapore"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-sightings-singapore-arirang-tour-6724491",
-        "incipit": "From Marina Bay Sands to Lau Pa Sat, here's where members of the K-pop group have been seen while in Singapore as part of their Arirang tour.",
-        "body": "",
-        "category": "entertainment",
-        "secondary_category": "personal_stories",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.015,
-        "peak": 0.0874,
-        "semantic_score": 0.468,
-        "category_margin": 0.0495,
-        "classification_uncertain": false,
-        "irrelevant_category": "entertainment",
-        "irrelevant_score": 0.5516,
-        "semantic_margin": -0.0836,
-        "status": "dropped",
-        "reason": "Irrelevant (entertainment)",
-        "category_scores": {
-            "conflict": 0.468,
-            "politics": 0.4206,
-            "economy": 0.4396,
-            "technology": 0.4374,
-            "disaster": 0.4429,
-            "environment": 0.4316,
-            "energy": 0.4076,
-            "society": 0.4497
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4442,
-            "sports": 0.4666,
-            "entertainment": 0.5516,
-            "lifestyle": 0.4905,
-            "minor_technology": 0.4638,
-            "local_news": 0.4646,
-            "offbeat": 0.4684,
-            "personal_stories": 0.5021,
-            "misc_noise": 0.4997,
-            "culture": 0.4877
-        }
-    },
-    {
-        "uuid": "b8e11b73-b5e4-5087-8d95-2bd64748f53e",
-        "title": "World Arabic Language Day: The push to promote Modern Standard Arabic",
-        "published_at": "2026-12-18T08:11:17+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "features"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/features/2026/12/18/world-arabic-language-day-the-push-to-promote-modern-standard-arabic?traffic_source=rss",
-        "incipit": "This year, the 'rich linguistic and cultural heritage' of the language spoken by 500 million is being celebrated.",
-        "body": "",
-        "category": "culture",
-        "secondary_category": "misc_noise",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.014,
-        "peak": 0.1162,
-        "semantic_score": 0.5091,
-        "category_margin": 0.0608,
-        "classification_uncertain": false,
-        "irrelevant_category": "culture",
-        "irrelevant_score": 0.5942,
-        "semantic_margin": -0.0851,
-        "status": "dropped",
-        "reason": "Irrelevant (culture)",
-        "category_scores": {
-            "conflict": 0.496,
-            "politics": 0.4844,
-            "economy": 0.4351,
-            "technology": 0.5091,
-            "disaster": 0.4487,
-            "environment": 0.4756,
-            "energy": 0.4573,
-            "society": 0.4858
-        },
-        "irrelevant_scores": {
-            "gaming": 0.424,
-            "sports": 0.4689,
-            "entertainment": 0.4942,
-            "lifestyle": 0.467,
-            "minor_technology": 0.4804,
-            "local_news": 0.4655,
-            "offbeat": 0.4336,
-            "personal_stories": 0.4971,
-            "misc_noise": 0.5334,
-            "culture": 0.5942
-        }
-    },
-    {
-        "uuid": "ccd9ba13-6fed-5602-979b-6e91c175220f",
-        "title": "Sutton's predictions v Mr Blobby & The Wild Things",
-        "published_at": "2026-12-17T17:35:39+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/football/articles/ck9870ey46d1o?at_campaign=rss&at_medium=RSS",
-        "incipit": "BBC Sport football expert Chris Sutton takes on Mr Blobby and rock band The Wild Things, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
-        "body": "",
-        "category": "misc_noise",
-        "secondary_category": "sports",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0139,
-        "peak": 0.1144,
-        "semantic_score": 0.4821,
-        "category_margin": 0.0241,
-        "classification_uncertain": false,
-        "irrelevant_category": "misc_noise",
-        "irrelevant_score": 0.5674,
-        "semantic_margin": -0.0853,
-        "status": "dropped",
-        "reason": "Irrelevant (misc_noise)",
-        "category_scores": {
-            "conflict": 0.3704,
-            "politics": 0.4123,
-            "economy": 0.4469,
-            "technology": 0.4821,
-            "disaster": 0.4133,
-            "environment": 0.4302,
-            "energy": 0.3825,
-            "society": 0.4031
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4639,
-            "sports": 0.5433,
-            "entertainment": 0.4926,
-            "lifestyle": 0.4597,
-            "minor_technology": 0.4464,
-            "local_news": 0.4646,
-            "offbeat": 0.4751,
-            "personal_stories": 0.4592,
-            "misc_noise": 0.5674,
-            "culture": 0.4416
-        }
-    },
-    {
         "uuid": "4b68d04f-fd93-5dd9-b117-fd3cbcffbab6",
         "title": "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
         "published_at": "2026-12-17T19:03:51+00:00",
@@ -1390,104 +1135,6 @@
             "personal_stories": 0.3553,
             "misc_noise": 0.4803,
             "culture": 0.3893
-        }
-    },
-    {
-        "uuid": "77dea441-464a-5310-bfab-d475e074af4f",
-        "title": "This year's whimsical Christmas trend is easy to create at home - here's how",
-        "published_at": "2026-12-18T07:47:59+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/news/articles/cjdx1py4dx2go?at_campaign=rss&at_medium=RSS",
-        "incipit": "Whimsical Christmas is one of the biggest festive decor trends of 2026 - here's how you can create it.",
-        "body": "",
-        "category": "lifestyle",
-        "secondary_category": "offbeat",
-        "best_relevant_category": "technology",
-        "relevance_prob": 0.0061,
-        "peak": 0.1379,
-        "semantic_score": 0.4635,
-        "category_margin": 0.0313,
-        "classification_uncertain": false,
-        "irrelevant_category": "lifestyle",
-        "irrelevant_score": 0.5655,
-        "semantic_margin": -0.1019,
-        "status": "dropped",
-        "reason": "Irrelevant (lifestyle)",
-        "category_scores": {
-            "conflict": 0.3127,
-            "politics": 0.3816,
-            "economy": 0.3794,
-            "technology": 0.4635,
-            "disaster": 0.3775,
-            "environment": 0.3979,
-            "energy": 0.3655,
-            "society": 0.3552
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4431,
-            "sports": 0.4141,
-            "entertainment": 0.4216,
-            "lifestyle": 0.5655,
-            "minor_technology": 0.4345,
-            "local_news": 0.5138,
-            "offbeat": 0.5342,
-            "personal_stories": 0.4335,
-            "misc_noise": 0.5277,
-            "culture": 0.4539
-        }
-    },
-    {
-        "uuid": "2a0da5a6-d6f4-59ea-b794-ba7df93fa405",
-        "title": "Better than Eriksson's start but ultras unhappy - Serie A's shock leaders",
-        "published_at": "2026-12-17T16:29:22+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/football/articles/cmn0d6wep3eko?at_campaign=rss&at_medium=RSS",
-        "incipit": "With fans boycotting their home matches and the team suffering a humiliating cup exit, Lazio were a team in crisis. Now they are top of Serie A and aiming for their first title since 2000.",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "politics",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.0052,
-        "peak": 0.1479,
-        "semantic_score": 0.4885,
-        "category_margin": 0.1052,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5937,
-        "semantic_margin": -0.1052,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4709,
-            "politics": 0.4885,
-            "economy": 0.4475,
-            "technology": 0.4442,
-            "disaster": 0.4713,
-            "environment": 0.4068,
-            "energy": 0.4438,
-            "society": 0.4821
-        },
-        "irrelevant_scores": {
-            "gaming": 0.4668,
-            "sports": 0.5937,
-            "entertainment": 0.4543,
-            "lifestyle": 0.4018,
-            "minor_technology": 0.3918,
-            "local_news": 0.4003,
-            "offbeat": 0.4251,
-            "personal_stories": 0.4644,
-            "misc_noise": 0.4357,
-            "culture": 0.4314
         }
     },
     {
@@ -1593,6 +1240,55 @@
         }
     },
     {
+        "uuid": "2a0da5a6-d6f4-59ea-b794-ba7df93fa405",
+        "title": "Better than Sven's start but ultras unhappy - meet Serie A's shock leaders",
+        "published_at": "2026-12-17T16:29:22+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/football/articles/cmn0d6wep3eko?at_campaign=rss&at_medium=RSS",
+        "incipit": "With fans boycotting their home matches and the team suffering a humiliating cup exit, Lazio were a team in crisis. Now they are top of Serie A and aiming for their first title since 2000.",
+        "body": "",
+        "category": "sports",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.0042,
+        "peak": 0.1469,
+        "semantic_score": 0.4838,
+        "category_margin": 0.1082,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.5931,
+        "semantic_margin": -0.1094,
+        "status": "dropped",
+        "reason": "Irrelevant (sports)",
+        "category_scores": {
+            "conflict": 0.4669,
+            "politics": 0.4838,
+            "economy": 0.4333,
+            "technology": 0.4469,
+            "disaster": 0.4699,
+            "environment": 0.4153,
+            "energy": 0.4299,
+            "society": 0.4815
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4721,
+            "sports": 0.5931,
+            "entertainment": 0.4578,
+            "lifestyle": 0.4068,
+            "minor_technology": 0.396,
+            "local_news": 0.4078,
+            "offbeat": 0.4456,
+            "personal_stories": 0.485,
+            "misc_noise": 0.4359,
+            "culture": 0.4345
+        }
+    },
+    {
         "uuid": "8c5e0e40-81b2-56c9-a317-8cd737084e96",
         "title": "Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll",
         "published_at": "2026-12-17T17:00:00+00:00",
@@ -1600,6 +1296,7 @@
         "topics": [
             "technology",
             "apps",
+            "tc",
             "developers"
         ],
         "countries": [],
@@ -1643,6 +1340,55 @@
             "personal_stories": 0.4694,
             "misc_noise": 0.485,
             "culture": 0.3865
+        }
+    },
+    {
+        "uuid": "2fb639ec-43ac-540d-b73d-2aed79f47ddd",
+        "title": "Vrancken's Hearts keep believing to secure landmark win",
+        "published_at": "2026-12-17T23:14:55+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/sport/football/articles/cw1mdd3m1mj8o?at_campaign=rss&at_medium=RSS",
+        "incipit": "Wouter Vrancken lavishes praise on his Hearts players for their belief as they secure a Conference League play-off tie in February.",
+        "body": "",
+        "category": "sports",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.0025,
+        "peak": 0.1398,
+        "semantic_score": 0.4769,
+        "category_margin": 0.1054,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.5968,
+        "semantic_margin": -0.1198,
+        "status": "dropped",
+        "reason": "Irrelevant (sports)",
+        "category_scores": {
+            "conflict": 0.4605,
+            "politics": 0.4679,
+            "economy": 0.456,
+            "technology": 0.4769,
+            "disaster": 0.4467,
+            "environment": 0.458,
+            "energy": 0.4473,
+            "society": 0.4288
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4347,
+            "sports": 0.5968,
+            "entertainment": 0.4436,
+            "lifestyle": 0.4287,
+            "minor_technology": 0.3994,
+            "local_news": 0.4908,
+            "offbeat": 0.452,
+            "personal_stories": 0.4914,
+            "misc_noise": 0.4868,
+            "culture": 0.4812
         }
     },
     {
@@ -1692,6 +1438,108 @@
             "personal_stories": 0.3578,
             "misc_noise": 0.4651,
             "culture": 0.4464
+        }
+    },
+    {
+        "uuid": "14b7b6f3-c45c-53b7-b5cb-3993c193690c",
+        "title": "Cricket Australia 'very hopeful' the sport will make the cut for 2032 Games",
+        "published_at": "2026-12-18T03:37:18+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "sport"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/sport/cricket-australia-very-hopeful-sport-will-make-cut-2032-games-6724771",
+        "incipit": "",
+        "body": "",
+        "category": "sports",
+        "secondary_category": "politics",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.0016,
+        "peak": 0.1606,
+        "semantic_score": 0.4484,
+        "category_margin": 0.1291,
+        "classification_uncertain": false,
+        "irrelevant_category": "sports",
+        "irrelevant_score": 0.5774,
+        "semantic_margin": -0.1291,
+        "status": "dropped",
+        "reason": "Irrelevant (sports)",
+        "category_scores": {
+            "conflict": 0.4225,
+            "politics": 0.4484,
+            "economy": 0.4198,
+            "technology": 0.4368,
+            "disaster": 0.3617,
+            "environment": 0.4396,
+            "energy": 0.4228,
+            "society": 0.4115
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4432,
+            "sports": 0.5774,
+            "entertainment": 0.4138,
+            "lifestyle": 0.3401,
+            "minor_technology": 0.3328,
+            "local_news": 0.4,
+            "offbeat": 0.2997,
+            "personal_stories": 0.3306,
+            "misc_noise": 0.4355,
+            "culture": 0.344
+        }
+    },
+    {
+        "uuid": "19a8123d-1bac-5510-a7ea-93e1deb09186",
+        "title": "The art of hosting: Your guide to cocktails, bar snacks and entertaining at home",
+        "published_at": "2026-12-18T01:47:10+00:00",
+        "publisher": "CNA",
+        "topics": [
+            "interactives ,experiences ,cna luxury ,dining"
+        ],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/luxury/interactives/art-hosting-home-bar-cocktails-snacks-6721881",
+        "incipit": "From setting up a home bar to mixing classic cocktails and preparing snacks to pair with your drinks, here’s how to bring people together in style.",
+        "body": "",
+        "category": "lifestyle",
+        "secondary_category": "culture",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.0013,
+        "peak": 0.1085,
+        "semantic_score": 0.4682,
+        "category_margin": 0.0298,
+        "classification_uncertain": false,
+        "irrelevant_category": "lifestyle",
+        "irrelevant_score": 0.6012,
+        "semantic_margin": -0.133,
+        "status": "dropped",
+        "reason": "Irrelevant (lifestyle)",
+        "category_scores": {
+            "conflict": 0.3987,
+            "politics": 0.4353,
+            "economy": 0.4682,
+            "technology": 0.4572,
+            "disaster": 0.3967,
+            "environment": 0.4283,
+            "energy": 0.4157,
+            "society": 0.4137
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4936,
+            "sports": 0.4963,
+            "entertainment": 0.5376,
+            "lifestyle": 0.6012,
+            "minor_technology": 0.5636,
+            "local_news": 0.4918,
+            "offbeat": 0.4945,
+            "personal_stories": 0.5299,
+            "misc_noise": 0.563,
+            "culture": 0.5714
         }
     },
     {
@@ -1746,106 +1594,6 @@
         }
     },
     {
-        "uuid": "15f072c3-c4d4-518b-9b43-9dd7e17f11c0",
-        "title": "Real Madrid advance to Copa del Rey last-16 as Vinicius Jr strikes",
-        "published_at": "2026-12-18T07:31:21+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/sports/2026/12/18/real-madrid-copa-del-rey-avila-vinicius-dumfries-espi-football?traffic_source=rss",
-        "incipit": "Los Blancos joined Barcelona, Atletico Madrid and defending champions Real Sociedad in the last 16 of the Spanish Cup.",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "conflict",
-        "best_relevant_category": "conflict",
-        "relevance_prob": 0.0011,
-        "peak": 0.1966,
-        "semantic_score": 0.4663,
-        "category_margin": 0.1368,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.6031,
-        "semantic_margin": -0.1368,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.4663,
-            "politics": 0.4394,
-            "economy": 0.4158,
-            "technology": 0.4096,
-            "disaster": 0.4257,
-            "environment": 0.3829,
-            "energy": 0.4012,
-            "society": 0.397
-        },
-        "irrelevant_scores": {
-            "gaming": 0.411,
-            "sports": 0.6031,
-            "entertainment": 0.4186,
-            "lifestyle": 0.3952,
-            "minor_technology": 0.37,
-            "local_news": 0.3864,
-            "offbeat": 0.3484,
-            "personal_stories": 0.3809,
-            "misc_noise": 0.4345,
-            "culture": 0.4034
-        }
-    },
-    {
-        "uuid": "46ffc4cb-a358-5575-afd0-388cc190e2ff",
-        "title": "Brazil striker Endrick wants to leave Real Madrid",
-        "published_at": "2026-12-18T08:02:40+00:00",
-        "publisher": "BBC",
-        "topics": [],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.bbc.co.uk/sport/football/articles/c64gnn74r9y3o?at_campaign=rss&at_medium=RSS",
-        "incipit": "Striker Endrick, who has started only two game for Real Madrid this season, says: \"I hope to leave in January or late December so I can play again.\"",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "economy",
-        "best_relevant_category": "economy",
-        "relevance_prob": 0.0009,
-        "peak": 0.1967,
-        "semantic_score": 0.4271,
-        "category_margin": 0.1395,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5666,
-        "semantic_margin": -0.1395,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.417,
-            "politics": 0.416,
-            "economy": 0.4271,
-            "technology": 0.3732,
-            "disaster": 0.3516,
-            "environment": 0.3698,
-            "energy": 0.3649,
-            "society": 0.392
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3533,
-            "sports": 0.5666,
-            "entertainment": 0.3887,
-            "lifestyle": 0.3786,
-            "minor_technology": 0.3197,
-            "local_news": 0.3334,
-            "offbeat": 0.3302,
-            "personal_stories": 0.37,
-            "misc_noise": 0.3458,
-            "culture": 0.3562
-        }
-    },
-    {
         "uuid": "aa462049-ea21-52d5-8360-490fc9327a3d",
         "title": "With one week to go will it be a white Christmas?",
         "published_at": "2026-12-18T00:37:14+00:00",
@@ -1892,57 +1640,6 @@
             "personal_stories": 0.4503,
             "misc_noise": 0.5832,
             "culture": 0.4797
-        }
-    },
-    {
-        "uuid": "6cee9801-fe4b-51dd-a282-9a3846a3871f",
-        "title": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
-        "published_at": "2026-12-18T06:21:35+00:00",
-        "publisher": "Al Jazeera",
-        "topics": [
-            "sport"
-        ],
-        "countries": [],
-        "languages": [
-            "en"
-        ],
-        "original_url": "https://www.aljazeera.com/sports/2026/12/18/everton-league-cup-fleetwood-town-semifinals-barry-tarkowski?traffic_source=rss",
-        "incipit": "Everton will face Man City in the last four as they seek to end a trophy drought stretching back more than 30 years.",
-        "body": "",
-        "category": "sports",
-        "secondary_category": "misc_noise",
-        "best_relevant_category": "politics",
-        "relevance_prob": 0.0007,
-        "peak": 0.1773,
-        "semantic_score": 0.4272,
-        "category_margin": 0.1355,
-        "classification_uncertain": false,
-        "irrelevant_category": "sports",
-        "irrelevant_score": 0.5716,
-        "semantic_margin": -0.1444,
-        "status": "dropped",
-        "reason": "Irrelevant (sports)",
-        "category_scores": {
-            "conflict": 0.397,
-            "politics": 0.4272,
-            "economy": 0.3857,
-            "technology": 0.3901,
-            "disaster": 0.3559,
-            "environment": 0.3719,
-            "energy": 0.3842,
-            "society": 0.3751
-        },
-        "irrelevant_scores": {
-            "gaming": 0.3915,
-            "sports": 0.5716,
-            "entertainment": 0.4302,
-            "lifestyle": 0.4201,
-            "minor_technology": 0.3543,
-            "local_news": 0.4155,
-            "offbeat": 0.3451,
-            "personal_stories": 0.3975,
-            "misc_noise": 0.4361,
-            "culture": 0.4147
         }
     },
     {
@@ -2098,6 +1795,55 @@
             "personal_stories": 0.4278,
             "misc_noise": 0.4356,
             "culture": 0.4356
+        }
+    },
+    {
+        "uuid": "77dea441-464a-5310-bfab-d475e074af4f",
+        "title": "Have yourself a whimsical Christmas with these cheap and cheerful decor tips",
+        "published_at": "2026-12-18T00:40:00+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+            "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cjdx1py4dx2go?at_campaign=rss&at_medium=RSS",
+        "incipit": "Whimsical Christmas is one of the biggest festive decor trends of 2026 - here's how you can create it.",
+        "body": "",
+        "category": "lifestyle",
+        "secondary_category": "offbeat",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.0001,
+        "peak": 0.1784,
+        "semantic_score": 0.4303,
+        "category_margin": 0.0561,
+        "classification_uncertain": false,
+        "irrelevant_category": "lifestyle",
+        "irrelevant_score": 0.6115,
+        "semantic_margin": -0.1813,
+        "status": "dropped",
+        "reason": "Irrelevant (lifestyle)",
+        "category_scores": {
+            "conflict": 0.3262,
+            "politics": 0.379,
+            "economy": 0.41,
+            "technology": 0.4303,
+            "disaster": 0.3756,
+            "environment": 0.3939,
+            "energy": 0.3689,
+            "society": 0.3813
+        },
+        "irrelevant_scores": {
+            "gaming": 0.4533,
+            "sports": 0.416,
+            "entertainment": 0.436,
+            "lifestyle": 0.6115,
+            "minor_technology": 0.46,
+            "local_news": 0.5385,
+            "offbeat": 0.5554,
+            "personal_stories": 0.4465,
+            "misc_noise": 0.5208,
+            "culture": 0.4894
         }
     }
 ]
