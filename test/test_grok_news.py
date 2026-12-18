@@ -152,6 +152,43 @@ class GrokNewsTests(unittest.TestCase):
         )
         fetch_grok.assert_called_once()
 
+    @patch("collectors.news.fetch_grok_news")
+    @patch("collectors.news.fetch_rss")
+    @patch("collectors.news.select_rss_sources")
+    @patch("collectors.news.requests.Session")
+    def test_fetch_news_skips_grok_when_disabled(
+        self,
+        session_class,
+        select_sources,
+        fetch_rss,
+        fetch_grok,
+    ):
+        article = {
+            "uuid": "rss-id",
+            "title": "RSS headline",
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "publisher": "BBC",
+            "topics": ["world"],
+            "countries": [],
+            "languages": ["en"],
+            "original_url": "https://news.example.com/rss-story",
+            "incipit": "RSS summary",
+            "body": "",
+        }
+        select_sources.return_value = {
+            "BBC": {"world": "https://example.com/rss"},
+        }
+        fetch_rss.return_value = [article]
+        session_class.return_value.__enter__.return_value = Mock()
+
+        articles = news.fetch_news(
+            selected_feed_ids=["BBC:world"],
+            use_grok=False,
+        )
+
+        self.assertEqual(articles, [article])
+        fetch_grok.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

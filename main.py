@@ -3,7 +3,7 @@ import argparse
 from run_logging import run_with_file_logging
 
 
-def main(selected_feed_ids=None):
+def main(selected_feed_ids=None, use_grok=True):
     from collectors.news import fetch_news, save_news
     from preprocessing.semantic_filter import analyze_news
     from preprocessing.event_cluster import cluster_events, print_events
@@ -11,7 +11,10 @@ def main(selected_feed_ids=None):
     # 1. RSS 뉴스 수집
     print("\n===== NEWS COLLECTION =====")
 
-    articles = fetch_news(selected_feed_ids=selected_feed_ids)
+    articles = fetch_news(
+        selected_feed_ids=selected_feed_ids,
+        use_grok=use_grok,
+    )
 
     if not articles:
         raise RuntimeError("선택한 RSS 피드에서 뉴스를 수집하지 못했습니다")
@@ -126,11 +129,18 @@ if __name__ == "__main__":
         dest="selected_feed_ids",
         help="RSS feed ID in publisher:category form; repeat to select multiple feeds.",
     )
+    parser.add_argument(
+        "--no-grok",
+        action="store_false",
+        dest="use_grok",
+        default=True,
+        help="Disable Grok web search and collect news from RSS feeds only.",
+    )
     arguments = parser.parse_args()
 
     raise SystemExit(
         run_with_file_logging(
-            lambda: main(arguments.selected_feed_ids),
+            lambda: main(arguments.selected_feed_ids, arguments.use_grok),
             run_name="GeoPulse pipeline"
         )
     )

@@ -86,8 +86,9 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
             "dropped": [],
         }
 
-        def fake_fetch_news(selected_feed_ids=None):
+        def fake_fetch_news(selected_feed_ids=None, use_grok=True):
             trace.append("fetch")
+            self.assertTrue(use_grok)
             return [article]
 
         def fake_save_news(data, filename):

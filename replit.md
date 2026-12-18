@@ -6,8 +6,9 @@ extracts named entities from the resulting event clusters.
 ## Run
 
 Start the **Run GeoPulse** workflow to open the admin page in the Replit preview.
-Select one or more RSS feeds, then confirm to start a pipeline run. A run calls
-RSS sources and OpenAI and overwrites generated JSON files under `data/raw/`.
+Select one or more RSS feeds and choose whether to use Grok web search, then
+confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
+OpenAI, and overwrites generated JSON files under `data/raw/`.
 The pipeline writes clustered events to `clustered_events.json` and the
 entity-enriched result to `entity_enriched_events.json`.
 Open **JSON 다운로드** in the admin navigation to download completed files.
@@ -30,6 +31,8 @@ Select specific feeds from the shell by repeating `--feed-id`:
 python main.py --feed-id BBC:world --feed-id CNA:business
 ```
 
+Use `--no-grok` to collect only from RSS feeds.
+
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
 
@@ -45,6 +48,6 @@ latest audit output.
 
 Event clustering requires the `OPENAI_API_KEY` secret. Add it in Replit's Secrets before running the pipeline. OpenAI usage may incur charges.
 
-News collection supplements the selected RSS feeds with one Grok web-search request per run when the `XAI_API_KEY` secret is configured. Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the key is missing or the request fails, collection continues with RSS results. Grok usage may incur charges.
+News collection supplements the selected RSS feeds with Grok web search by default. The admin page can turn it off per run, or use `--no-grok` from the shell. When enabled, Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the `XAI_API_KEY` secret is missing or the request fails, collection continues with RSS results. Grok usage may incur charges.
 
 The first run may take time while the sentence-transformers models download.

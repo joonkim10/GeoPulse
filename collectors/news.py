@@ -633,7 +633,8 @@ def balance_sources(grouped_articles, max_articles):
 
 def fetch_news(
     max_articles=MAX_TOTAL_ARTICLES,
-    selected_feed_ids=None
+    selected_feed_ids=None,
+    use_grok=True,
 ):
     if max_articles <= 0:
         return []
@@ -684,10 +685,14 @@ def fetch_news(
             print(f"[SOURCE TOTAL] {publisher}: {len(articles)}개")
 
     # Grok adds verified web-search results alongside the selected RSS feeds.
-    grok_articles = fetch_grok_news(
-        rss_sources,
-        max_articles=min(max_articles, MAX_GROK_ARTICLES),
-    )
+    if use_grok:
+        grok_articles = fetch_grok_news(
+            rss_sources,
+            max_articles=min(max_articles, MAX_GROK_ARTICLES),
+        )
+    else:
+        print("[GROK SKIP] Disabled for this run; collecting RSS only")
+        grok_articles = []
     articles_by_url = {
         article["original_url"]: article
         for articles in grouped_articles.values()

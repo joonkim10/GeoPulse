@@ -140,14 +140,17 @@
     statusNode.textContent = statusLabels[normalized] || `상태: ${safeText(run.status, "확인 불가")}`;
     const started = formatDate(run.started_at);
     const finished = formatDate(run.finished_at);
+    const grokStatus = run.use_grok === true
+      ? " · Grok 검색 켬"
+      : run.use_grok === false ? " · Grok 검색 끔" : "";
     if (active) {
-      $("#run-description").textContent = `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}. 상태와 로그를 자동으로 확인합니다.`;
+      $("#run-description").textContent = `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${grokStatus}. 상태와 로그를 자동으로 확인합니다.`;
     } else if (normalized === "failed" || normalized === "error") {
-      $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}. 자세한 내용은 실행 로그를 확인하세요.`;
+      $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 자세한 내용은 실행 로그를 확인하세요.`;
     } else if (normalized === "idle" && !run.id) {
       $("#run-description").textContent = "관리 페이지에서 실행한 기록이 없습니다. RSS 피드를 선택해 첫 실행을 시작할 수 있습니다.";
     } else {
-      $("#run-description").textContent = `최근 실행${finished ? ` 완료 ${finished}` : started ? ` 시작 ${started}` : " 상태 확인 가능"}.`;
+      $("#run-description").textContent = `최근 실행${finished ? ` 완료 ${finished}` : started ? ` 시작 ${started}` : " 상태 확인 가능"}${grokStatus}.`;
     }
     $("#run-id").textContent = safeText(run.id);
     $("#run-feed-count").textContent = run.selected_feed_count == null ? "—" : formatNumber(run.selected_feed_count);
@@ -398,15 +401,20 @@
     updateSelection();
   }
 
+  function updateGrokToggleStatus() {
+    $("#grok-switch-status").textContent = $("#grok-search-enabled").checked ? "켜짐" : "꺼짐";
+  }
+
   async function submitRun() {
     const feedIds = [...state.selected];
     if (!feedIds.length || state.runPending || isActiveRun(state.run)) return;
+    const useGrok = $("#grok-search-enabled").checked;
     setRunPending(true);
     try {
       const result = await requestJson("/api/admin/runs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ confirmed: true, feed_ids: feedIds })
+        body: JSON.stringify({ confirmed: true, feed_ids: feedIds, use_grok: useGrok })
       });
       if (result.run) state.run = result.run;
       renderRun();
@@ -424,7 +432,11 @@
 
   function openConfirmation() {
     if (!state.selected.size || !state.feedLoaded || isActiveRun(state.run)) return;
+    const useGrok = $("#grok-search-enabled").checked;
     $("#confirm-feed-count").textContent = `피드 ${formatNumber(state.selected.size)}개`;
+    $("#confirm-grok-setting").textContent = useGrok
+      ? "Grok 웹 검색이 켜져 있습니다. 추가 API 사용료가 발생할 수 있습니다."
+      : "Grok 웹 검색이 꺼져 있습니다. 선택한 RSS 피드만 수집합니다.";
     $("#confirm-dialog").showModal();
   }
 
@@ -458,6 +470,7 @@
     renderFeeds();
   });
   $("#select-visible").addEventListener("click", selectVisible);
+  $("#grok-search-enabled").addEventListener("change", updateGrokToggleStatus);
   $("#start-run").addEventListener("click", openConfirmation);
   $("#confirm-form").addEventListener("submit", (event) => {
     if (event.submitter && event.submitter.id === "confirm-start") {

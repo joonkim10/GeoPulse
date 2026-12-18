@@ -151,6 +151,7 @@ def _load_run_state():
         "started_at": None,
         "finished_at": None,
         "selected_feed_count": 0,
+        "use_grok": None,
         "return_code": None,
         "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
     }
@@ -557,6 +558,7 @@ def _state_payload():
                 "started_at",
                 "finished_at",
                 "selected_feed_count",
+                "use_grok",
             )
         }
 
@@ -579,7 +581,7 @@ def _state_payload():
     }
 
 
-def _run_pipeline(run_id, feed_ids):
+def _run_pipeline(run_id, feed_ids, use_grok=True):
     global RUN_PROCESS
 
     environment = os.environ.copy()
@@ -590,6 +592,8 @@ def _run_pipeline(run_id, feed_ids):
     ]
     for feed_id in feed_ids:
         command.extend(["--feed-id", feed_id])
+    if not use_grok:
+        command.append("--no-grok")
 
     try:
         process = subprocess.Popen(
@@ -886,6 +890,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         feed_ids = request.get("feed_ids")
+        use_grok = request.get("use_grok", True)
         if (
             not isinstance(feed_ids, list)
             or not feed_ids
@@ -894,6 +899,9 @@ class AdminHandler(BaseHTTPRequestHandler):
             or len(set(feed_ids)) != len(feed_ids)
         ):
             self._send_error_json("Select one or more RSS feeds", 400)
+            return
+        if not isinstance(use_grok, bool):
+            self._send_error_json("Grok search setting must be true or false", 400)
             return
 
         try:
@@ -914,6 +922,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "started_at": _utc_now(),
                 "finished_at": None,
                 "selected_feed_count": len(feed_ids),
+                "use_grok": use_grok,
                 "return_code": None,
                 "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
             })
@@ -921,7 +930,7 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         worker = threading.Thread(
             target=_run_pipeline,
-            args=(run_id, feed_ids),
+            args=(run_id, feed_ids, use_grok),
             name=f"geopulse-run-{run_id}",
             daemon=True,
         )
@@ -931,6 +940,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "id": run_id,
                 "status": "starting",
                 "selected_feed_count": len(feed_ids),
+                "use_grok": use_grok,
             }
         }, 202)
 
