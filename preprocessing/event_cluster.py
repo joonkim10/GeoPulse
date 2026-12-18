@@ -48,7 +48,7 @@ PAIR_BATCH_SIZE = 8
 
 MAX_API_CALLS = max(0, int(os.getenv("GEOPULSE_MAX_API_CALLS", "300")))
 MAX_LLM_PAIRS = max(0, int(os.getenv("GEOPULSE_MAX_LLM_PAIRS", "2000")))
-MAX_RETRIES = 3
+MAX_RETRIES = 2  # additional attempts after the initial request
 
 INPUT_PRICE = 0.10
 OUTPUT_PRICE = 0.50
@@ -89,7 +89,7 @@ SYSTEM_PROMPT = (
     + PRECISION_PROMPT_PATH.read_text(encoding="utf-8").strip()
 )
 PROMPT_VERSION = hashlib.sha256(
-    (SYSTEM_PROMPT + "|relation_schema_v4").encode("utf-8")
+    (SYSTEM_PROMPT + "|relation_schema_v5_article_evidence").encode("utf-8")
 ).hexdigest()[:16]
 
 # ==========================================
@@ -213,15 +213,15 @@ def article_text(article):
 
 
 def article_payload(article):
+    body = str(article.get("body") or "").strip()
+    summary = str(article.get("incipit") or "").strip()
 
     return {
         "title": str(
             article.get("title") or ""
         )[:500],
 
-        "summary": str(
-            article.get("incipit") or ""
-        )[:1500],
+        "evidence_excerpt": (body or summary)[:1500],
 
         "published_at": article.get(
             "published_at"
@@ -378,41 +378,50 @@ def call_llm(pairs, statistics):
 
     from openai import APIConnectionError, APIStatusError
     api = get_client()
+    pending = {pair["id"]: pair for pair in pairs}
+    resolved = {}
+    retried_ids = set()
+    statistics.setdefault("retry_api_calls", 0)
+    statistics.setdefault("retry_pairs", 0)
+    statistics.setdefault("retry_pair_attempts", 0)
+    statistics.setdefault("retry_input_tokens", 0)
+    statistics.setdefault("retry_output_tokens", 0)
 
-    for attempt in range(MAX_RETRIES):
-
+    for attempt in range(MAX_RETRIES + 1):
+        if not pending:
+            break
         if statistics["api_calls"] >= MAX_API_CALLS:
-
             print("[LLM] API call limit reached")
+            break
 
-            return {}
+        request_pairs = list(pending.values())
+        is_retry = attempt > 0
+        if is_retry:
+            retried_ids.update(pending)
+            statistics["retry_api_calls"] += 1
+            statistics["retry_pair_attempts"] += len(pending)
+            print(
+                f"[LLM RETRY] {attempt}/{MAX_RETRIES}: "
+                f"{len(pending)} unresolved pairs"
+            )
 
         statistics["api_calls"] += 1
         print(f"[API CALL] {statistics['api_calls']}")
+        response = None
+        retryable_error = False
 
         try:
-
             response = api.responses.create(
-
                 model=LLM_MODEL,
-
                 service_tier=SERVICE_TIER,
-
-                reasoning={
-                    "effort": "none"
-                },
-
+                reasoning={"effort": "none"},
                 store=False,
-
                 instructions=SYSTEM_PROMPT,
-
                 input=json.dumps(
-                    {"pairs": pairs},
+                    {"pairs": request_pairs},
                     ensure_ascii=False
                 ),
-
                 max_output_tokens=4096,
-
                 text={
                     "format": {
                         "type": "json_schema",
@@ -422,168 +431,113 @@ def call_llm(pairs, statistics):
                     }
                 }
             )
-
         except APIConnectionError as error:
-
             print(f"[CONNECTION ERROR] {error}")
-
-            if attempt + 1 < MAX_RETRIES:
-
-                time.sleep(2 ** attempt)
-
-                continue
-
-            return {}
-
+            retryable_error = True
         except APIStatusError as error:
-
             status = error.status_code
-
-            print(
-                f"[API ERROR] HTTP {status}"
-            )
-
-            print(error.message)
-
+            print(f"[API ERROR] HTTP {status}")
             error_body = error.body
-
             if isinstance(error_body, dict):
-
-                details = error_body.get(
-                    "error", error_body
-                )
-
-                if isinstance(details, dict):
-
-                    if details.get("code") == "insufficient_quota":
-
-                        raise RuntimeError(
-                            "OpenAI API quota exhausted."
-                        ) from error
-
-            retryable = status in (
-                408, 409, 429,
-                500, 502, 503, 504
+                details = error_body.get("error", error_body)
+                if (
+                    isinstance(details, dict)
+                    and details.get("code") == "insufficient_quota"
+                ):
+                    raise RuntimeError(
+                        "OpenAI API quota exhausted."
+                    ) from error
+            retryable_error = status in (
+                408, 409, 429, 500, 502, 503, 504
             )
-
-            if not retryable:
+            if not retryable_error:
                 raise
 
-            if attempt + 1 < MAX_RETRIES:
-
-                time.sleep(2 ** attempt)
-
-                continue
-
-            return {}
-
-        # 토큰 사용량 기록
-        usage = response.usage
-
-        if usage is not None:
-
-            statistics["input_tokens"] += (
-                usage.input_tokens or 0
-            )
-
-            statistics["output_tokens"] += (
-                usage.output_tokens or 0
-            )
-
-            details = getattr(
-                usage,
-                "input_tokens_details",
-                None
-            )
-
-            statistics["cached_input_tokens"] += (
-                getattr(
-                    details,
-                    "cached_tokens",
-                    0
-                ) or 0
-            )
-
-        # 응답 상태 검증
-        if response.status != "completed":
-
-            print(
-                "[LLM ERROR] "
-                f"Status: {response.status}"
-            )
-
-            return {}
-
-        try:
-
-            output = response.output_text
-
-            if not output:
-
-                raise ValueError(
-                    "Empty LLM response"
+        if response is not None:
+            usage = getattr(response, "usage", None)
+            if usage is not None:
+                input_tokens = getattr(usage, "input_tokens", 0) or 0
+                output_tokens = getattr(usage, "output_tokens", 0) or 0
+                statistics["input_tokens"] += input_tokens
+                statistics["output_tokens"] += output_tokens
+                if is_retry:
+                    statistics["retry_input_tokens"] += input_tokens
+                    statistics["retry_output_tokens"] += output_tokens
+                details = getattr(usage, "input_tokens_details", None)
+                statistics["cached_input_tokens"] += (
+                    getattr(details, "cached_tokens", 0) or 0
                 )
 
-            parsed = json.loads(output)
-
-            expected_ids = {
-                pair["id"]
-                for pair in pairs
-            }
-
-            validated = {}
-
-            for result in parsed["results"]:
-
-                result_id = result["id"]
-                relation = result["relation"]
-
-                if result_id not in expected_ids:
-                    continue
-
-                if relation not in VALID_RELATIONS:
-                    continue
-
-                if result_id in validated:
-
-                    raise ValueError(
-                        "Duplicate pair ID"
-                    )
-
-                if not valid_decision(result):
-                    continue
-
-                validated[result_id] = {
-                    name: result[name]
-                    for name in ("relation", "reason", "relationship_type", "direction")
-                }
-
-            missing = (
-                expected_ids - set(validated)
-            )
-
-            if missing:
-
+            if getattr(response, "status", None) != "completed":
                 print(
-                    f"[WARNING] "
-                    f"Missing results: {len(missing)}"
+                    "[LLM ERROR] "
+                    f"Status: {getattr(response, 'status', 'unknown')}"
                 )
+                retryable_error = True
+            else:
+                try:
+                    output = getattr(response, "output_text", None)
+                    if not output:
+                        raise ValueError("Empty LLM response")
+                    parsed = json.loads(output)
+                    rows = (
+                        parsed.get("results")
+                        if isinstance(parsed, dict)
+                        else None
+                    )
+                    if not isinstance(rows, list):
+                        raise ValueError("Missing results array")
 
-            return validated
+                    grouped = {}
+                    for row in rows:
+                        if not isinstance(row, dict):
+                            continue
+                        result_id = row.get("id")
+                        if result_id in pending:
+                            grouped.setdefault(result_id, []).append(row)
 
-        except (
-            ValueError,
-            KeyError,
-            TypeError
-        ) as error:
+                    for result_id, result_rows in grouped.items():
+                        if len(result_rows) != 1:
+                            continue
+                        result = result_rows[0]
+                        if not valid_decision(result):
+                            continue
+                        resolved[result_id] = {
+                            name: result[name]
+                            for name in (
+                                "relation",
+                                "reason",
+                                "relationship_type",
+                                "direction",
+                            )
+                        }
+                        pending.pop(result_id, None)
 
-            print(
-                f"[LLM RESPONSE ERROR] {error}"
-            )
+                    if pending:
+                        print(
+                            f"[WARNING] Missing or invalid results: "
+                            f"{len(pending)}"
+                        )
+                        retryable_error = True
+                except (ValueError, KeyError, TypeError, AttributeError) as error:
+                    print(f"[LLM RESPONSE ERROR] {error}")
+                    retryable_error = True
 
-            return {}
+        if pending and retryable_error and attempt < MAX_RETRIES:
+            if statistics["api_calls"] < MAX_API_CALLS:
+                time.sleep(min(2 ** attempt, 2))
+                continue
+        break
 
-    return {}
+    statistics["retry_pairs"] += len(retried_ids)
+    statistics["retry_estimated_cost_usd"] = round(
+        (
+            statistics["retry_input_tokens"] * INPUT_PRICE
+            + statistics["retry_output_tokens"] * OUTPUT_PRICE
+        ) / 1_000_000,
+        8
+    )
+    return resolved
 
 
 # ==========================================
@@ -1041,11 +995,195 @@ def build_event(
 # AUDIT LOG
 # ==========================================
 
+def _event_pair_direction(direction, article_event_a, article_event_b, event_a_id):
+    if direction not in {"A_TO_B", "B_TO_A"}:
+        return direction
+    if article_event_a == event_a_id:
+        return direction
+    return {"A_TO_B": "B_TO_A", "B_TO_A": "A_TO_B"}[direction]
+
+
+def build_event_relationships(articles, decisions, article_to_event, events):
+    """Aggregate article-pair judgments without implying event-level validation."""
+    event_by_id = {event["event_id"]: event for event in events}
+    grouped = {}
+
+    for (i, j), result in decisions.items():
+        article_event_a = article_to_event.get(i)
+        article_event_b = article_to_event.get(j)
+        if (
+            not article_event_a
+            or not article_event_b
+            or article_event_a == article_event_b
+        ):
+            continue
+
+        event_a_id, event_b_id = sorted((article_event_a, article_event_b))
+        direction = _event_pair_direction(
+            result.get("direction", "NONE"),
+            article_event_a,
+            article_event_b,
+            event_a_id,
+        )
+        relation = result.get("relation", "UNCERTAIN")
+        relationship_type = result.get("relationship_type", "UNKNOWN")
+        article_a_id = str(
+            articles[i].get("uuid")
+            or articles[i].get("original_url")
+            or article_hash(articles[i])
+        )
+        article_b_id = str(
+            articles[j].get("uuid")
+            or articles[j].get("original_url")
+            or article_hash(articles[j])
+        )
+        evidence_key = tuple(sorted((article_a_id, article_b_id)))
+        edge_key = (event_a_id, event_b_id)
+        edge = grouped.setdefault(edge_key, {
+            "evidence": {},
+            "claims": {},
+        })
+
+        evidence = {
+            "article_a_id": article_a_id,
+            "article_b_id": article_b_id,
+            "article_a_title": articles[i].get("title"),
+            "article_b_title": articles[j].get("title"),
+            "article_a_url": articles[i].get("original_url"),
+            "article_b_url": articles[j].get("original_url"),
+            "relation": relation,
+            "relationship_type": relationship_type,
+            "direction": direction,
+            "reason": result.get("reason", ""),
+            "decision_source": result.get("source", "unknown"),
+            "verification_level": "article_pair_only",
+        }
+        edge["evidence"].setdefault(evidence_key, evidence)
+
+        claim_key = (relation, relationship_type, direction)
+        claim = edge["claims"].setdefault(claim_key, {
+            "relation": relation,
+            "relationship_type": relationship_type,
+            "direction": direction,
+            "evidence": {},
+        })
+        claim["evidence"].setdefault(evidence_key, evidence)
+
+    records = []
+    for (event_a_id, event_b_id), edge in grouped.items():
+        evidence = list(edge["evidence"].values())
+        claims = []
+        for claim_key, claim_data in edge["claims"].items():
+            claim_evidence = list(claim_data["evidence"].values())
+            claims.append({
+                "relation": claim_data["relation"],
+                "relationship_type": claim_data["relationship_type"],
+                "direction": claim_data["direction"],
+                "evidence_count": len(claim_evidence),
+                "reasons": sorted({
+                    item["reason"] for item in claim_evidence
+                    if item.get("reason")
+                }),
+                "evidence": claim_evidence,
+            })
+        claims.sort(key=lambda claim: (
+            claim["relation"],
+            claim["relationship_type"],
+            claim["direction"],
+        ))
+
+        relations = sorted({item["relation"] for item in evidence})
+        types = sorted({item["relationship_type"] for item in evidence})
+        directions = sorted({item["direction"] for item in evidence})
+        conflicts = []
+        if len(relations) > 1:
+            conflicts.append({
+                "field": "relation",
+                "values": relations,
+                "note": "Article-pair judgments disagree at the event-pair level.",
+            })
+        directional_by_type = {}
+        for item in evidence:
+            if item["relation"] == "RELATED_EVENT":
+                directional_by_type.setdefault(
+                    item["relationship_type"], set()
+                ).add(item["direction"])
+        for kind, values in sorted(directional_by_type.items()):
+            directed_values = values - {"SYMMETRIC", "NONE"}
+            if len(directed_values) > 1:
+                conflicts.append({
+                    "field": "direction",
+                    "relationship_type": kind,
+                    "values": sorted(directed_values),
+                    "note": "Article-pair judgments point in opposite directions.",
+                })
+
+        supporting_articles = {}
+        for item in evidence:
+            for prefix in ("article_a", "article_b"):
+                article_id = item[f"{prefix}_id"]
+                supporting_articles.setdefault(article_id, {
+                    "article_id": article_id,
+                    "title": item.get(f"{prefix}_title"),
+                    "url": item.get(f"{prefix}_url"),
+                })
+
+        all_reasons = sorted({
+            item["reason"] for item in evidence if item.get("reason")
+        })
+        records.append({
+            "event_a_id": event_a_id,
+            "event_a_title": event_by_id.get(event_a_id, {}).get("title"),
+            "event_b_id": event_b_id,
+            "event_b_title": event_by_id.get(event_b_id, {}).get("title"),
+            "relation": relations[0] if len(relations) == 1 else "MIXED",
+            "relationship_type": types[0] if len(types) == 1 else "MULTIPLE",
+            "relationship_types": types,
+            "direction": directions[0] if len(directions) == 1 else "MIXED",
+            "reason": (
+                all_reasons[0]
+                if len(all_reasons) == 1
+                else "Multiple article-pair judgments; inspect reasons and evidence."
+            ),
+            "reasons": all_reasons,
+            "evidence_count": len(edge["evidence"]),
+            "supporting_articles": list(supporting_articles.values()),
+            "claims": claims,
+            "conflicts": conflicts,
+            "verification_level": "article_pair_only",
+            "event_level_verified": False,
+        })
+
+    records.sort(key=lambda item: (item["event_a_id"], item["event_b_id"]))
+    return records
+
+
+def save_event_relationships(articles, decisions, article_to_event, events):
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    relationships = build_event_relationships(
+        articles, decisions, article_to_event, events
+    )
+    path = RAW_DIR / "event_relationships.json"
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump({
+            "schema_version": 1,
+            "verification_note": (
+                "These records aggregate article-pair judgments. "
+                "They are not independently verified event-level conclusions."
+            ),
+            "relationship_count": len(relationships),
+            "relationships": relationships,
+        }, file, ensure_ascii=False, indent=2)
+    print(f"[SAVE] {path}")
+    return relationships
+
+
 def save_audit(
     articles,
     decisions,
     statistics,
-    candidate_details=None
+    candidate_details=None,
+    article_to_event=None
 ):
 
     RAW_DIR.mkdir(
@@ -1081,6 +1219,8 @@ def save_audit(
             "direction": result["direction"],
             "article_a_id": articles[i].get("uuid"),
             "article_b_id": articles[j].get("uuid"),
+            "event_a_id": (article_to_event or {}).get(i),
+            "event_b_id": (article_to_event or {}).get(j),
             "candidate_signals": (candidate_details or {}).get((i, j), {}).get("signals", {}),
             "retrieval_rrf": (candidate_details or {}).get((i, j), {}).get("rrf"),
         })
@@ -1138,7 +1278,12 @@ def cluster_events(
         "cache_hits": 0,
         "input_tokens": 0,
         "cached_input_tokens": 0,
-        "output_tokens": 0
+        "output_tokens": 0,
+        "retry_api_calls": 0,
+        "retry_pairs": 0,
+        "retry_pair_attempts": 0,
+        "retry_input_tokens": 0,
+        "retry_output_tokens": 0,
     }
 
     decisions = {}
@@ -1422,6 +1567,13 @@ def cluster_events(
             ) / 1_000_000,
             8
         )
+        statistics["retry_estimated_cost_usd"] = round(
+            (
+                statistics["retry_input_tokens"] * INPUT_PRICE
+                + statistics["retry_output_tokens"] * OUTPUT_PRICE
+            ) / 1_000_000,
+            8
+        )
 
         statistics["unverified_candidates"] = sum(
 
@@ -1453,14 +1605,26 @@ def cluster_events(
         )
 
         # ==================================
-        # 12. SAVE AUDIT
+        # 12. SAVE EVENT RELATIONSHIPS AND AUDIT
         # ==================================
+
+        relationship_records = save_event_relationships(
+            articles,
+            decisions,
+            article_to_event,
+            events
+        )
+        statistics["event_relationship_count"] = len(relationship_records)
+        statistics["event_relationship_conflict_count"] = sum(
+            bool(record["conflicts"]) for record in relationship_records
+        )
 
         save_audit(
             articles,
             decisions,
             statistics,
-            candidate_details
+            candidate_details,
+            article_to_event
         )
 
         # ==================================
@@ -1490,6 +1654,21 @@ def cluster_events(
         print(
             f"[API CALLS] "
             f"{statistics['api_calls']}"
+        )
+
+        print(
+            f"[RETRY API CALLS] "
+            f"{statistics['retry_api_calls']}"
+        )
+
+        print(
+            f"[RETRIED PAIRS] "
+            f"{statistics['retry_pairs']}"
+        )
+
+        print(
+            f"[RETRY COST] "
+            f"${statistics['retry_estimated_cost_usd']:.6f}"
         )
 
         print(

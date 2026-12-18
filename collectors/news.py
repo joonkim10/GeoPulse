@@ -32,6 +32,28 @@ REQUEST_TIMEOUT = 20
 GROK_REQUEST_TIMEOUT = 90
 GROK_MODEL = os.getenv("GEOPULSE_GROK_MODEL", "grok-4.7")
 MAX_GROK_ARTICLES = 20
+MAX_RSS_BODY_CHARS = 30000
+MAX_BODY_FETCHES_PER_RUN = 20
+MAX_BODY_RESPONSE_BYTES = 1500000
+MAX_FETCHED_BODY_CHARS = 15000
+BODY_REQUEST_TIMEOUT = (3, 5)
+
+TRUSTED_ARTICLE_DOMAINS = {
+    "bbc.com",
+    "bbc.co.uk",
+    "aljazeera.com",
+    "dw.com",
+    "channelnewsasia.com",
+    "cnbc.com",
+    "techcrunch.com",
+}
+PAYWALL_MARKERS = (
+    "subscribe to continue reading",
+    "subscribe to read the full story",
+    "already a subscriber",
+    "subscription required to read",
+    "register to continue reading",
+)
 
 HEADERS = {
     "User-Agent": "GeoPulse RSS Reader/1.0",
@@ -269,6 +291,23 @@ def build_article(entry, publisher, feed_category):
         return None
 
     summary = clean_text(entry.get("summary") or entry.get("description") or "")
+    body_values = []
+    content = entry.get("content") or []
+    if isinstance(content, dict):
+        content = [content]
+    if isinstance(content, list):
+        body_values.extend(
+            item.get("value", "")
+            for item in content
+            if isinstance(item, dict)
+        )
+    if entry.get("content_encoded"):
+        body_values.append(entry["content_encoded"])
+    rss_body = max(
+        (clean_text(value) for value in body_values),
+        key=len,
+        default="",
+    )[:MAX_RSS_BODY_CHARS]
 
     topics = extract_topics(entry, feed_category)
 
@@ -285,8 +324,133 @@ def build_article(entry, publisher, feed_category):
         "languages": ["en"],
         "original_url": url,
         "incipit": summary[:2000],
-        "body": "",
+        "body": rss_body,
     }
+
+
+def _trusted_public_article_url(url):
+    try:
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").casefold().rstrip(".")
+        if (
+            parsed.scheme.casefold() != "https"
+            or not host
+            or parsed.username
+            or parsed.password
+            or parsed.port not in (None, 443)
+        ):
+            return False
+    except ValueError:
+        return False
+    return any(
+        host == domain or host.endswith("." + domain)
+        for domain in TRUSTED_ARTICLE_DOMAINS
+    )
+
+
+def fetch_public_article_bodies(
+    articles,
+    max_requests=MAX_BODY_FETCHES_PER_RUN,
+    session=None,
+):
+    """Fill blank bodies from a small allowlist of public publisher pages."""
+    stats = {"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}
+    request_limit = max(0, min(int(max_requests), MAX_BODY_FETCHES_PER_RUN))
+    own_session = session is None
+    session = session or requests.Session()
+    session.headers.update({
+        "User-Agent": "GeoPulse public article text fetcher/1.0",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        from trafilatura import extract
+    except ImportError:
+        print("[BODY] trafilatura unavailable; using RSS summaries")
+        return stats
+
+    for article in articles:
+        if stats["attempted"] >= request_limit:
+            break
+        if str(article.get("body") or "").strip():
+            continue
+        url = str(article.get("original_url") or "")
+        if not _trusted_public_article_url(url):
+            stats["skipped"] += 1
+            continue
+
+        stats["attempted"] += 1
+        response = None
+        try:
+            response = session.get(
+                url,
+                timeout=BODY_REQUEST_TIMEOUT,
+                allow_redirects=False,
+                stream=True,
+            )
+            if response.status_code != 200:
+                stats["skipped"] += 1
+                continue
+            content_type = str(
+                response.headers.get("Content-Type", "")
+            ).casefold()
+            if "text/html" not in content_type and "application/xhtml+xml" not in content_type:
+                stats["skipped"] += 1
+                continue
+            try:
+                declared_size = int(response.headers.get("Content-Length", "0"))
+            except (TypeError, ValueError):
+                declared_size = 0
+            if declared_size > MAX_BODY_RESPONSE_BYTES:
+                stats["skipped"] += 1
+                continue
+
+            chunks = []
+            size = 0
+            for chunk in response.iter_content(chunk_size=65536):
+                if not chunk:
+                    continue
+                size += len(chunk)
+                if size > MAX_BODY_RESPONSE_BYTES:
+                    chunks = []
+                    break
+                chunks.append(chunk)
+            if not chunks or size > MAX_BODY_RESPONSE_BYTES:
+                stats["skipped"] += 1
+                continue
+
+            page_text = extract(
+                b"".join(chunks),
+                include_comments=False,
+                include_tables=False,
+                favor_precision=True,
+            )
+            body = clean_text(page_text or "")
+            lower_body = body.casefold()
+            if (
+                len(body) < 250
+                or any(marker in lower_body for marker in PAYWALL_MARKERS)
+            ):
+                stats["skipped"] += 1
+                continue
+            article["body"] = body[:MAX_FETCHED_BODY_CHARS]
+            stats["fetched"] += 1
+        except (requests.RequestException, OSError, ValueError) as error:
+            stats["failed"] += 1
+            print(f"[BODY] Public article fetch failed: {type(error).__name__}")
+        except Exception as error:
+            # Extraction failures are non-fatal; the RSS summary remains usable.
+            stats["failed"] += 1
+            print(f"[BODY] Article extraction failed: {type(error).__name__}")
+        finally:
+            if response is not None:
+                response.close()
+
+    print(
+        "[BODY] "
+        f"attempted={stats['attempted']} fetched={stats['fetched']} "
+        f"skipped={stats['skipped']} failed={stats['failed']}"
+    )
+    return stats
 
 
 # ==========================================

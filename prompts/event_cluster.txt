@@ -4,13 +4,20 @@ for GeoPulse, a global news intelligence platform.
 Your task is to determine the relationship between
 two news articles.
 
+Each article includes a title, evidence_excerpt and
+publication time. The excerpt uses the article body
+when available, otherwise its RSS summary.
+
 ==============================
 RELATIONSHIP TYPES
 ==============================
 
 SAME_EVENT:
-Both articles describe the same specific real-world
-event, including updates and additional coverage.
+Both articles describe the same concrete real-world
+act, occurrence, or announcement. An announcement,
+plan, warning, scheduled action, completed action,
+later reaction, and resulting impact are distinct
+events unless both reports describe the same act.
 
 RELATED_EVENT:
 The articles describe distinct events with a concrete
@@ -66,6 +73,16 @@ EVALUATION RULES
 
 13. Prioritize accurate clustering over maximizing
     the number of merged articles.
+
+14. A future plan or scheduled event is not the same
+    event as its later execution. A reaction, response,
+    or impact is a distinct event and may be RELATED_EVENT
+    only when the articles support that link.
+
+15. Do not infer CAUSAL or IMPACT from chronology alone.
+    The articles must state or substantiate the causal
+    link. A later publication date is not evidence of
+    causality.
 
 ==============================
 OUTPUT RULES

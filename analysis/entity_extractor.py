@@ -49,6 +49,191 @@ ALIASES = {
     },
 }
 
+ORG_CANONICAL = {
+    "nvidia": "Nvidia",
+    "nvidia corporation": "Nvidia",
+    "nvidia corp": "Nvidia",
+    "openai": "OpenAI",
+    "openai inc": "OpenAI",
+    "samsung": "Samsung",
+    "samsung electronics": "Samsung",
+    "anthropic": "Anthropic",
+    "anthropic pbc": "Anthropic",
+    "pfizer": "Pfizer",
+    "pfizer inc": "Pfizer",
+    "spacex": "SpaceX",
+    "space exploration technologies": "SpaceX",
+    "xai": "xAI",
+    "google": "Google",
+    "alphabet": "Alphabet",
+    "microsoft": "Microsoft",
+    "apple": "Apple",
+    "amazon": "Amazon",
+    "meta": "Meta",
+    "tesla": "Tesla",
+    "uber": "Uber",
+    "united nations": "United Nations",
+    "un": "United Nations",
+    "u n": "United Nations",
+    "european union": "European Union",
+    "eu": "European Union",
+    "e u": "European Union",
+}
+
+PERSON_CANONICAL = {
+    "donald trump": "Donald Trump",
+    "donald j trump": "Donald Trump",
+    "president donald trump": "Donald Trump",
+    "president trump": "Donald Trump",
+    "howard lutnick": "Howard Lutnick",
+    "howard w lutnick": "Howard Lutnick",
+}
+
+# A single surname is deliberately not an alias for a full person name.
+PERSON_SINGLE_NAMES = {"trump", "lutnick"}
+GENERIC_CONCEPTS = {
+    "ai",
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "technology",
+}
+
+COUNTRY_CANONICAL = {
+    "afghanistan": "Afghanistan",
+    "albania": "Albania",
+    "algeria": "Algeria",
+    "argentina": "Argentina",
+    "australia": "Australia",
+    "austria": "Austria",
+    "bangladesh": "Bangladesh",
+    "belarus": "Belarus",
+    "belgium": "Belgium",
+    "brazil": "Brazil",
+    "canada": "Canada",
+    "chile": "Chile",
+    "china": "China",
+    "colombia": "Colombia",
+    "cuba": "Cuba",
+    "czech republic": "Czech Republic",
+    "democratic republic of the congo": "Democratic Republic of the Congo",
+    "denmark": "Denmark",
+    "egypt": "Egypt",
+    "ethiopia": "Ethiopia",
+    "finland": "Finland",
+    "france": "France",
+    "georgia": "Georgia",
+    "germany": "Germany",
+    "ghana": "Ghana",
+    "greece": "Greece",
+    "hungary": "Hungary",
+    "india": "India",
+    "indonesia": "Indonesia",
+    "iran": "Iran",
+    "iraq": "Iraq",
+    "ireland": "Ireland",
+    "israel": "Israel",
+    "italy": "Italy",
+    "japan": "Japan",
+    "jordan": "Jordan",
+    "kenya": "Kenya",
+    "lebanon": "Lebanon",
+    "libya": "Libya",
+    "malaysia": "Malaysia",
+    "mexico": "Mexico",
+    "morocco": "Morocco",
+    "myanmar": "Myanmar",
+    "nepal": "Nepal",
+    "netherlands": "Netherlands",
+    "new zealand": "New Zealand",
+    "nigeria": "Nigeria",
+    "north korea": "North Korea",
+    "norway": "Norway",
+    "pakistan": "Pakistan",
+    "palestine": "Palestine",
+    "peru": "Peru",
+    "philippines": "Philippines",
+    "poland": "Poland",
+    "portugal": "Portugal",
+    "qatar": "Qatar",
+    "romania": "Romania",
+    "russia": "Russia",
+    "saudi arabia": "Saudi Arabia",
+    "serbia": "Serbia",
+    "singapore": "Singapore",
+    "somalia": "Somalia",
+    "south africa": "South Africa",
+    "south korea": "South Korea",
+    "spain": "Spain",
+    "sri lanka": "Sri Lanka",
+    "sudan": "Sudan",
+    "sweden": "Sweden",
+    "switzerland": "Switzerland",
+    "syria": "Syria",
+    "taiwan": "Taiwan",
+    "thailand": "Thailand",
+    "tunisia": "Tunisia",
+    "turkey": "Turkey",
+    "uganda": "Uganda",
+    "ukraine": "Ukraine",
+    "united arab emirates": "United Arab Emirates",
+    "united kingdom": "United Kingdom",
+    "united states": "United States",
+    "united states of america": "United States",
+    "uruguay": "Uruguay",
+    "venezuela": "Venezuela",
+    "vietnam": "Vietnam",
+    "yemen": "Yemen",
+    "zambia": "Zambia",
+    "zimbabwe": "Zimbabwe",
+}
+COUNTRY_CANONICAL.update({
+    "burma": "Myanmar",
+    "czechia": "Czech Republic",
+    "ivory coast": "Côte d'Ivoire",
+    "republic of korea": "South Korea",
+    "dprk": "North Korea",
+    "uk": "United Kingdom",
+    "u k": "United Kingdom",
+    "us": "United States",
+    "u s": "United States",
+    "usa": "United States",
+})
+
+
+def _clean_entity_name(text):
+    name = unicodedata.normalize("NFKC", str(text or ""))
+    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"[’']s$", "", name, flags=re.I).strip()
+    return name.strip(" \t\n,;:\"“”‘’")
+
+
+def _entity_key(text):
+    return re.sub(r"[^a-z0-9]+", " ", text.casefold()).strip()
+
+
+def canonical_entity(text, label):
+    """Return a corrected (name, label), or None for a generic concept."""
+    name = _clean_entity_name(text)
+    if not name or label not in LABELS:
+        return None
+    key = _entity_key(name)
+    if key in GENERIC_CONCEPTS:
+        return None
+    if key in ORG_CANONICAL:
+        return ORG_CANONICAL[key], "ORG"
+    if key in PERSON_CANONICAL:
+        return PERSON_CANONICAL[key], "PERSON"
+    if key in COUNTRY_CANONICAL:
+        return COUNTRY_CANONICAL[key], "GPE"
+    if key in PERSON_SINGLE_NAMES:
+        return name, "PERSON"
+
+    normalized = ALIASES.get(label, {}).get(name.casefold(), name)
+    if label == "GPE" and _entity_key(normalized) in COUNTRY_CANONICAL:
+        normalized = COUNTRY_CANONICAL[_entity_key(normalized)]
+    return normalized, label
+
 
 # ==========================================
 # 1. spaCy 모델 로드
@@ -94,23 +279,8 @@ def extract_article_entities(articles, batch_size=32, nlp=None):
     ]
 
 def normalize_entity(text, label):
-    name = unicodedata.normalize("NFKC", text)
-
-    name = re.sub(r"\s+", " ", name).strip()
-
-    name = re.sub(
-        r"[’']s$",
-        "",
-        name,
-        flags=re.I
-    ).strip()
-
-    name = name.strip(" \t\n,;:\"“”‘’")
-
-    return ALIASES.get(label, {}).get(
-        name.casefold(),
-        name
-    )
+    canonical = canonical_entity(text, label)
+    return canonical[0] if canonical else ""
 
 
 # ==========================================
@@ -147,7 +317,8 @@ def event_documents(events):
 
             text = join_text(
                 article.get("title"),
-                article.get("incipit")
+                article.get("incipit"),
+                str(article.get("body") or "")[:4000]
             )
 
             if text:
@@ -158,6 +329,41 @@ def event_documents(events):
                 )
 
                 yield text, (i, article_id)
+
+
+def _new_entity_record(name, label):
+    return {
+        "name": name,
+        "normalized": name.casefold(),
+        "label": label,
+        "aliases": set(),
+        "mentions": 0,
+        "article_ids": set(),
+        "in_event_summary": False,
+    }
+
+
+def _country_mentions(text):
+    matches = []
+    for alias, canonical in COUNTRY_CANONICAL.items():
+        # Short forms such as "US" are too ambiguous for fallback matching.
+        if len(_entity_key(alias).replace(" ", "")) < 4:
+            continue
+        pattern = re.compile(
+            rf"(?<![A-Za-z]){re.escape(alias)}(?![A-Za-z])",
+            flags=re.I,
+        )
+        for match in pattern.finditer(text):
+            matches.append((match.start(), match.group(0), canonical))
+    matches.sort(key=lambda item: (item[0], -len(item[1])))
+    unique = []
+    seen = set()
+    for _, surface, canonical in matches:
+        key = (canonical.casefold(), surface.casefold())
+        if key not in seen:
+            seen.add(key)
+            unique.append((surface, canonical))
+    return unique
 
 
 # ==========================================
@@ -195,9 +401,10 @@ def extract_entities(
         nlp = load_model()
 
     records = [{} for _ in events]
+    documents = list(event_documents(events))
 
     for doc, (i, article_id) in nlp.pipe(
-        event_documents(events),
+        documents,
         as_tuples=True,
         batch_size=batch_size
     ):
@@ -209,13 +416,10 @@ def extract_entities(
             if label not in LABELS:
                 continue
 
-            name = normalize_entity(
-                ent.text,
-                label
-            )
-
-            if not name:
+            canonical = canonical_entity(ent.text, label)
+            if canonical is None:
                 continue
+            name, label = canonical
 
             key = (
                 label,
@@ -224,15 +428,7 @@ def extract_entities(
 
             record = records[i].setdefault(
                 key,
-                {
-                    "name": name,
-                    "normalized": name.casefold(),
-                    "label": label,
-                    "aliases": set(),
-                    "mentions": 0,
-                    "article_ids": set(),
-                    "in_event_summary": False,
-                }
+                _new_entity_record(name, label)
             )
 
             record["aliases"].add(ent.text)
@@ -248,6 +444,25 @@ def extract_entities(
                 record["article_ids"].add(
                     article_id
                 )
+
+    # Supplement spaCy when a clearly named country is missed, without adding
+    # a second mention when spaCy already found it in the same document.
+    for text, (i, article_id) in documents:
+        for surface, country in _country_mentions(text):
+            key = ("GPE", country.casefold())
+            record = records[i].setdefault(
+                key,
+                _new_entity_record(country, "GPE")
+            )
+            record["aliases"].add(surface)
+            if article_id is None:
+                if not record["in_event_summary"]:
+                    record["mentions"] += 1
+                record["in_event_summary"] = True
+            else:
+                if article_id not in record["article_ids"]:
+                    record["mentions"] += 1
+                record["article_ids"].add(article_id)
 
     # ======================================
     # 6. 결과 정리 및 중복 제거
