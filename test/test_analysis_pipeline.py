@@ -1,0 +1,275 @@
+"""Offline regression coverage for the analysis stages and atomic publication."""
+
+import hashlib
+import io
+import json
+import os
+import tempfile
+import unittest
+from collections import Counter
+from contextlib import ExitStack, redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import numpy as np
+
+import main
+from analysis import location_fallback
+from pipeline.integrity import ArtifactIntegrityError, validate_run_artifacts
+from pipeline.run_context import RunContext
+from preprocessing import event_cluster as ec
+
+
+class Embeddings:
+    def encode(self, texts, **kwargs):
+        return np.tile([1.0, 0.0], (len(texts), 1))
+
+
+class Entities:
+    def pipe(self, documents, **kwargs):
+        for text, key in documents:
+            ents = [SimpleNamespace(text="Example Components", label_="ORG")]
+            yield SimpleNamespace(ents=ents), key
+
+
+def event_id(*members):
+    return hashlib.sha256("|".join(sorted(members)).encode()).hexdigest()[:16]
+
+
+class AnalysisPipelineTests(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        self.logs = stack.enter_context(redirect_stdout(io.StringIO()))
+        stack.enter_context(patch.dict(
+            os.environ, GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1",
+            GEOPULSE_RECONCILIATION_MAX_ROUNDS="3", GEOPULSE_STOCK_EXTRACTION="1",
+            GEOPULSE_STOCK_BATCH_SIZE="4", GEOPULSE_STOCK_MAX_CALLS="2",
+            GEOPULSE_STOCK_TTL_HOURS="24", XAI_API_KEY="mock",
+            GEONAMES_USERNAME="", LOCATION_LLM_LIMIT="0",
+        ))
+        raw = self.root / "raw"
+        raw.mkdir()
+        self.legacy = raw / "event_relationships.json"
+        self.legacy.write_text("deliberately invalid legacy file")
+        stack.enter_context(patch.object(ec, "RAW_DIR", raw))
+        stack.enter_context(patch.object(ec, "MAX_API_CALLS", 50))
+        stack.enter_context(patch.object(ec, "MAX_LLM_PAIRS", 50))
+        self.articles = [
+            {
+                "uuid": key, "title": title, "incipit": "Example Components port update",
+                "body": "Example Components port report", "publisher": "Wire " + key,
+                "category": "economy", "original_url": f"https://paper.example/{key}",
+                "published_at": "2026-12-18T10:00:00+00:00",
+                "relevance_prob": 0.92, "semantic_margin": 0.21,
+            }
+            for key, title in zip("abcd", [
+                "Storm shuts port in Tokyo", "Tokyo port closes after storm",
+                "Ships rerouted after port closure", "Workers moved to alternate port",
+            ])
+        ]
+        stack.enter_context(patch("collectors.news.fetch_news", return_value=self.articles))
+        self.filtered = {"passed": self.articles, "review": [], "dropped": []}
+        stack.enter_context(patch("preprocessing.semantic_filter.analyze_news", return_value=self.filtered))
+        stack.enter_context(patch("collectors.news.fetch_public_article_bodies"))
+        stack.enter_context(patch("sentence_transformers.SentenceTransformer", return_value=Embeddings()))
+        stack.enter_context(patch("analysis.entity_extractor.load_model", return_value=Entities()))
+        self.fallback = stack.enter_context(patch.object(
+            location_fallback, "run_fallback", wraps=location_fallback.run_fallback
+        ))
+        stack.enter_context(patch("time.sleep"))
+        self.api = Mock()
+        self.api.responses.create.side_effect = self.respond
+        stack.enter_context(patch.object(ec, "get_client", return_value=self.api))
+        self.grok = stack.enter_context(patch("collectors.news.grok_search", side_effect=self.search))
+        self.checked = Counter()
+        self.merge_requests = []
+        self.incomplete = False
+        self.chain = False
+
+    def respond(self, **kwargs):
+        name = kwargs["text"]["format"]["name"]
+        results = []
+        for pair in json.loads(kwargs["input"])["pairs"]:
+            if name == "event_comparison":
+                results.append({
+                    "id": pair["id"], "relation": "RELATED_EVENT", "relationship_type": "RESPONSE",
+                    "direction": "A_TO_B", "reason": "Reports mention the port closure",
+                })
+                continue
+            evidence = [
+                {"article_id": article["article_id"], "quote": article["title"]}
+                for side in "AB" for article in pair[side]["articles"]
+            ]
+            members = "".join(sorted(item["article_id"] for item in evidence))
+            row = {
+                "event_a_id": pair["A"]["event_id"], "event_b_id": pair["B"]["event_id"],
+                "reason": "Evidence from the reports", "evidence": evidence,
+            }
+            if name == "cluster_reconciliation":
+                self.merge_requests.append(members)
+                row["decision"] = "MERGE"
+                if self.incomplete:
+                    row["evidence"] = evidence[:1]
+            else:
+                self.checked[members] += 1
+                if members == "ab" or (self.chain and members in ("bc", "abc")):
+                    relation, kind, direction = "SAME_EVENT", "SAME_EVENT", "SYMMETRIC"
+                elif members in ("ad", "bd", "abd"):
+                    relation, kind, direction = "DIFFERENT_EVENT", "NONE", "NONE"
+                else:
+                    relation, kind, direction = "RELATED_EVENT", "RESPONSE", "A_TO_B"
+                row.update(
+                    event_level_verified=True, verification_level="event_level",
+                    confidence=0.95, direction=direction, relationship_type=kind, relation=relation,
+                )
+            results.append(row)
+        return SimpleNamespace(status="completed", output_text=json.dumps({"results": results}))
+
+    def search(self, prompt, name, schema):
+        self.stock_inputs = json.loads(prompt.split("\nEvents:\n")[1])
+        source = "https://wire.example/port"
+        listing = "https://www.nasdaq.com/issuer/xamp"
+        stock = {
+            "company_name": "Example Components", "ticker": "XAMP", "exchange": "NASDAQ",
+            "country_code": "US", "relationship_type": "DIRECT", "relevance_score": 0.9,
+            "reason": "The company operates the affected port.",
+            "listing_status": "ACTIVE", "listing_fact": "Example Components NASDAQ XAMP",
+            "listing_url": listing, "event_urls": [source],
+        }
+        rows = [
+            {"event_id": e["event_id"], "candidates": [stock] if i == 0 else []}
+            for i, e in enumerate(self.stock_inputs)
+        ]
+        return {
+            "status": "completed", "citations": [source, listing],
+            "output": [{"type": "message", "content": [
+                {"type": "output_text", "text": json.dumps({"results": rows})}
+            ]}],
+        }
+
+    def execute(self, run_id="offline-run", **options):
+        return main.main(run_id=run_id, data_dir=self.root, **options)
+
+    def test_order_merge_rechecks_final_references_and_cache(self):
+        ctx = self.execute()
+        stages = [
+            "NEWS COLLECTION", "SEMANTIC FILTERING", "REVIEW SELECTION",
+            "PUBLIC ARTICLE BODY ENRICHMENT", "EVENT CLUSTERING", "ENTITY EXTRACTION",
+            "EVENT RELATIONSHIP VERIFICATION", "CLUSTER RECONCILIATION",
+            "EVENT RELATIONSHIP VERIFICATION", "EVENT LOCATION RESOLUTION",
+            "EVENT STOCK EXTRACTION", "INTEGRITY VALIDATION", "ATOMIC PUBLICATION",
+        ]
+        log = self.logs.getvalue()
+        offset = 0
+        for stage in stages:
+            offset = log.index(f"===== {stage} =====", offset) + 1
+        self.fallback.assert_called_once()
+        self.assertEqual(self.merge_requests, ["ab"])
+        self.assertEqual(self.checked, Counter(["ab", "ac", "ad", "bc", "bd", "cd", "abc", "abd"]))
+        merged, c, d = event_id("a", "b"), event_id("c"), event_id("d")
+        events = ctx.read_json("entity_enriched_events.json")
+        ids = {merged, c, d}
+        self.assertEqual({event["event_id"] for event in events}, ids)
+        self.assertEqual(events[0]["representative_url"], self.articles[0]["original_url"])
+        self.assertEqual(events[0]["representative_title"], self.articles[0]["title"])
+        self.assertEqual(events[0]["entities"][0]["article_ids"], ["a", "b"])
+        graph = {merged: [c], c: sorted([merged, d]), d: [c]}
+        for filename in ("clustered_events.json", "entity_enriched_events.json"):
+            self.assertEqual({e["event_id"]: e["related_event_ids"] for e in ctx.read_json(filename)}, graph)
+        self.assertEqual(len(ctx.read_report("event_relationships.json")["relationships"]), 2)
+        reconciliation = ctx.read_report("cluster_reconciliation_audit.json")
+        self.assertEqual(reconciliation["relationship_rechecks"][0]["affected"], 2)
+        self.assertEqual(set(reconciliation["event_id_map"].values()), ids)
+        self.assertEqual(reconciliation["event_id_map"][event_id("a")], merged)
+        for row in ctx.read_report("cluster_pair_audit.json")["comparisons"]:
+            for side in "ab":
+                key = row[f"article_{side}_id"]
+                self.assertEqual(row[f"event_{side}_id"], merged if key in "ab" else event_id(key))
+        self.assertEqual({e["event_id"] for e in self.stock_inputs}, ids)
+        self.assertTrue(all(e["verified_related_events"] for e in self.stock_inputs))
+        self.assertEqual(self.stock_inputs[0]["primary_location"], events[0]["primary_location"])
+        self.assertEqual(ctx.read_json("event_stock_relations.json")[0]["related_stocks"][0]["ticker"], "XAMP")
+        self.assertEqual(self.legacy.read_text(), "deliberately invalid legacy file")
+        self.assertEqual(list(self.legacy.parent.iterdir()), [self.legacy])
+
+        manifest = ctx.read_report("manifest.json")
+        files = {e["filename"]: e for e in manifest["files"]}
+        for name, count in {
+            "event_relationships": 2, "verified_event_relationships": 2, "event_merge_review": 0,
+            "event_relationship_verification_audit": 3, "cluster_reconciliation_audit": 1,
+            "event_stock_relations": 3, "stock_extraction_audit": 3, "location_extraction_audit": 3,
+        }.items():
+            entry = files[name + ".json"]
+            self.assertEqual((entry["record_count"], entry["run_id"]), (count, ctx.run_id))
+            self.assertEqual(entry["sha256"], hashlib.sha256(ctx.artifact_path(entry["filename"]).read_bytes()).hexdigest())
+        self.assertEqual(manifest["summary"]["stock_relations"], 1)
+        validate_run_artifacts(ctx.run_dir, ctx.run_id, check_manifest=True)
+        before = self.api.responses.create.call_count
+        second = self.execute("cached")
+        self.assertEqual(self.api.responses.create.call_count, before)
+        self.grok.assert_called_once()
+        self.assertEqual(second.read_report("stock_extraction_audit.json")["statistics"]["cache_hits"], 3)
+        self.assertEqual(second.read_json("entity_enriched_events.json"), events)
+        self.assertEqual(json.loads(ctx.latest_pointer_path.read_text())["run_id"], "cached")
+
+    def test_incomplete_merge_evidence_is_insufficient(self):
+        self.incomplete = True
+        ctx = self.execute(use_grok=False)
+        self.assertEqual(len(ctx.read_json("clustered_events.json")), 4)
+        self.assertEqual(ctx.read_report("cluster_reconciliation_audit.json")["statistics"]["failed"], 1)
+        self.assertIn("--no-grok", self.logs.getvalue())
+        self.grok.assert_not_called()
+
+    def test_budget_exhaustion_retires_stale_links(self):
+        with patch.object(ec, "MAX_API_CALLS", 4):
+            ctx = self.execute(use_grok=False)
+        self.assertEqual(self.api.responses.create.call_count, 4)
+        audit = ctx.read_report("event_relationship_verification_audit.json")
+        self.assertEqual((audit["statistics"]["unchanged"], audit["statistics"]["failed"]), (1, 2))
+        self.assertEqual(ctx.read_report("event_relationships.json")["relationship_count"], 1)
+        self.assertEqual(ctx.read_json("clustered_events.json")[0]["related_event_ids"], [])
+
+    def test_repeated_merges_use_the_full_new_cluster(self):
+        self.chain = True
+        ctx = self.execute()
+        self.assertIn("abc", self.merge_requests)
+        self.assertEqual(ctx.read_report("cluster_reconciliation_audit.json")["statistics"]["merges"], 2)
+        self.assertEqual({e["event_id"] for e in self.stock_inputs}, {event_id("a","b","c"), event_id("d")})
+        validate_run_artifacts(ctx.run_dir, ctx.run_id, check_manifest=True)
+
+    def test_all_dropped_has_empty_reports_without_api_calls(self):
+        self.filtered.update(passed=[], dropped=[{**a, "reason": "local"} for a in self.articles])
+        ctx = self.execute()
+        self.api.responses.create.assert_not_called()
+        self.grok.assert_not_called()
+        self.assertEqual(ctx.read_json("event_stock_relations.json"), [])
+        self.assertEqual(ctx.read_report("event_relationships.json")["relationships"], [])
+        self.assertEqual(ctx.read_report("cluster_reconciliation_audit.json")["statistics"]["output_events"], 0)
+
+    def test_missing_stage_or_bad_ids_block_publication(self):
+        ctx = self.execute()
+        pointer = ctx.latest_pointer_path.read_bytes()
+        with patch("analysis.stock_extractor.run_stage"), self.assertRaises(ArtifactIntegrityError):
+            self.execute("missing-stock")
+        self.assertEqual(ctx.latest_pointer_path.read_bytes(), pointer)
+        self.assertFalse((ctx.runs_dir / "missing-stock" / "manifest.json").exists())
+        for filename, invalidate in (
+            ("event_relationships.json", lambda r: r["relationships"][0].update(event_level_verified=False)),
+            ("cluster_pair_audit.json", lambda r: r["comparisons"][0].update(event_a_id=event_id("a"))),
+            ("cluster_reconciliation_audit.json", lambda r: r["event_id_map"].update(old="retired")),
+            ("event_stock_relations.json", lambda r: r[0].update(event_id=event_id("b"))),
+            ("stock_extraction_audit.json", lambda r: r.update(run_id="stale")),
+        ):
+            with self.subTest(filename=filename):
+                path = ctx.artifact_path(filename)
+                original = path.read_bytes()
+                payload = json.loads(original)
+                invalidate(payload)
+                ctx.write_json(filename, payload)
+                with self.assertRaises(ArtifactIntegrityError):
+                    validate_run_artifacts(ctx.run_dir, ctx.run_id)
+                path.write_bytes(original)
+        validate_run_artifacts(ctx.run_dir, ctx.run_id, check_manifest=True)
