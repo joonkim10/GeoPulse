@@ -201,6 +201,7 @@ class Locations(unittest.TestCase):
         run([self.event("Blast in Tokyo")], path, self.db)
         with (
             patch.object(admin, "RAW_DIR", path.parent),
+            patch.object(admin, "RUNS_DIR", path.parent / "runs"),
             patch.object(admin, "RUN_STATE", {"status": "completed"}),
         ):
             audit = admin._load_json_preview("location_extraction_audit")["content"]

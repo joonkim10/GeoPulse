@@ -464,6 +464,7 @@ class ReviewTriageAndAdminTests(unittest.TestCase):
             )
             with (
                 patch.object(admin_server, "RAW_DIR", raw_dir),
+                patch.object(admin_server, "RUNS_DIR", Path(tmp) / "runs"),
                 patch.object(admin_server, "DEFAULT_APPROVALS_PATH", approvals_path),
             ):
                 rel_payload = admin_server._relationships_payload()
