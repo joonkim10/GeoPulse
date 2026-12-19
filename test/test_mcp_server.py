@@ -539,6 +539,68 @@ class MCPRequestGuardTests(unittest.TestCase):
         self.assertEqual(_safe_log_path("/mcp"), "/mcp")
         self.assertEqual(_safe_log_path("/mcp/secret-token"), "[other]")
 
+    def test_health_summary_tracks_normal_and_repeated_failures_without_identity_data(self):
+        async def response_app(scope, receive, send):
+            await send({
+                "type": "http.response.start",
+                "status": scope["fixture_status"],
+                "headers": [],
+            })
+            await send({"type": "http.response.body", "body": b""})
+
+        middleware = RequestGuardMiddleware(
+            response_app,
+            rate_limit_per_minute=100,
+            timeout_seconds=1,
+        )
+
+        async def exercise_requests():
+            async def receive():
+                return {"type": "http.request", "body": b"", "more_body": False}
+
+            async def send(message):
+                return None
+
+            for status in [200] + [401] * 5 + [403] * 5 + [503] * 5:
+                await middleware(
+                    {
+                        "type": "http",
+                        "method": "POST",
+                        "path": "/mcp/private-user-path",
+                        "client": ("198.51.100.42", 443),
+                        "headers": [
+                            (b"authorization", b"Bearer fixture-secret-token"),
+                        ],
+                        "fixture_status": status,
+                    },
+                    receive,
+                    send,
+                )
+            return await middleware.health_summary()
+
+        with self.assertLogs("geopulse.mcp.http", level="WARNING") as captured:
+            summary = asyncio.run(exercise_requests())
+
+        self.assertEqual(summary["counts"]["2xx"], 1)
+        self.assertEqual(summary["counts"]["401"], 5)
+        self.assertEqual(summary["counts"]["403"], 5)
+        self.assertEqual(summary["counts"]["5xx"], 5)
+        self.assertEqual(
+            summary["alerts"],
+            {"401": True, "403": True, "5xx": True},
+        )
+        self.assertEqual(len(captured.records), 3)
+        self.assertTrue(all("category=" in record.getMessage() for record in captured.records))
+
+        # The limiter stores only an opaque digest; outcomes and warnings contain
+        # fixed status categories, never request identity or authorization data.
+        self.assertNotIn("198.51.100.42", repr(middleware._requests))
+        self.assertNotIn("fixture-secret-token", repr(middleware._outcomes))
+        self.assertNotIn("198.51.100.42", "\n".join(captured.output))
+        self.assertNotIn("fixture-secret-token", "\n".join(captured.output))
+        self.assertLessEqual(len(middleware._outcomes), middleware._outcomes.maxlen)
+        self.assertEqual(middleware._outcomes.maxlen, 10_000)
+
     def test_rate_limit_and_timeout_are_enforced(self):
         middleware = RequestGuardMiddleware(
             app=lambda scope, receive, send: None,
