@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
+from jwt.exceptions import PyJWKClientError
 from mcp.server.auth.provider import AccessToken
 from mcp.server.mcpserver.exceptions import UnexpectedToolError
 from starlette.testclient import TestClient
@@ -124,6 +125,10 @@ class Auth0TokenVerifierTests(unittest.TestCase):
             public_exponent=65537,
             key_size=2048,
         )
+        cls.retired_private_key = rsa.generate_private_key(
+            public_exponent=65537,
+            key_size=2048,
+        )
 
     def _verifier(self):
         jwks = Mock()
@@ -136,7 +141,7 @@ class Auth0TokenVerifierTests(unittest.TestCase):
             jwks_client=jwks,
         )
 
-    def _token(self, **overrides):
+    def _token(self, *, private_key=None, kid="local-test", **overrides):
         now = int(datetime.now(timezone.utc).timestamp())
         claims = {
             "iss": ISSUER,
@@ -150,9 +155,9 @@ class Auth0TokenVerifierTests(unittest.TestCase):
         claims.update(overrides)
         return jwt.encode(
             claims,
-            self.private_key,
+            private_key or self.private_key,
             algorithm="RS256",
-            headers={"kid": "local-test"},
+            headers={"kid": kid},
         )
 
     def test_accepts_valid_auth0_style_token_without_network(self):
@@ -176,6 +181,52 @@ class Auth0TokenVerifierTests(unittest.TestCase):
         for token in bad_tokens:
             with self.subTest(token=token[:24]):
                 self.assertIsNone(asyncio.run(verifier.verify_token(token)))
+
+    def test_recovers_after_jwks_rotation_and_rejects_retired_key(self):
+        class RotatingMockJWKSClient:
+            def __init__(self, cached_keys, published_keys):
+                self.cached_keys = cached_keys
+                self.published_keys = published_keys
+                self.refresh_count = 0
+
+            def get_signing_key_from_jwt(self, token):
+                kid = jwt.get_unverified_header(token).get("kid")
+                if kid not in self.cached_keys:
+                    self.refresh_count += 1
+                    self.cached_keys = self.published_keys
+                key = self.cached_keys.get(kid)
+                if key is None:
+                    raise PyJWKClientError(f"No signing key for kid {kid}")
+                return SimpleNamespace(key=key)
+
+        retired_kid = "retired-key"
+        rotated_kid = "rotated-key"
+        jwks = RotatingMockJWKSClient(
+            cached_keys={
+                retired_kid: self.retired_private_key.public_key(),
+            },
+            published_keys={
+                rotated_kid: self.private_key.public_key(),
+            },
+        )
+        verifier = Auth0TokenVerifier(
+            ISSUER,
+            AUDIENCE,
+            jwks_client=jwks,
+        )
+        rotated_token = self._token(kid=rotated_kid)
+        retired_token = self._token(
+            private_key=self.retired_private_key,
+            kid=retired_kid,
+        )
+
+        rotated_result = asyncio.run(verifier.verify_token(rotated_token))
+        self.assertIsNotNone(rotated_result)
+        self.assertEqual(rotated_result.subject, "auth0|local-test")
+        self.assertEqual(jwks.refresh_count, 1)
+
+        self.assertIsNone(asyncio.run(verifier.verify_token(retired_token)))
+        self.assertEqual(jwks.refresh_count, 2)
 
 
 class MCPHTTPTests(unittest.TestCase):
