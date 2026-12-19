@@ -9,7 +9,8 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 import admin_server
@@ -147,13 +148,30 @@ def _run_mocked_pipeline(
             }, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        return events
+        return events, None
 
     def fake_extract_entities(events):
         if fail_stage == "entities":
             raise RuntimeError("Simulated entity extraction failure")
         return [{**ev, "entities": [{"name": "United States", "label": "GPE"}]} for ev in events]
 
+    def respond(**kwargs):
+        decisions = []
+        for pair in json.loads(kwargs["input"])["pairs"]:
+            decisions.append({
+                "event_a_id": pair["A"]["event_id"], "event_b_id": pair["B"]["event_id"],
+                "relation": "RELATED_EVENT", "relationship_type": "RESPONSE", "direction": "A_TO_B",
+                "event_level_verified": True, "verification_level": "event_level",
+                "confidence": 0.9, "reason": "Direct response",
+                "evidence": [
+                    {"article_id": a["article_id"], "quote": a["title"]}
+                    for side in "AB" for a in pair[side]["articles"]
+                ],
+            })
+        return SimpleNamespace(output_text=json.dumps({"results": decisions}))
+
+    api = Mock()
+    api.responses.create.side_effect = respond
     approvals_path = Path(data_dir) / "review_approvals.json"
     with (
         patch("collectors.news.fetch_news", side_effect=fake_fetch),
@@ -161,6 +179,9 @@ def _run_mocked_pipeline(
         patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze),
         patch("preprocessing.review_triage.DEFAULT_APPROVALS_PATH", approvals_path),
         patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster),
+        patch("preprocessing.event_cluster.get_client", return_value=api),
+        patch("preprocessing.event_cluster.MAX_API_CALLS", 50),
+        patch.dict("os.environ", GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1"),
         patch("preprocessing.event_cluster.print_events"),
         patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
         patch("analysis.location_resolution.run"),
@@ -441,13 +462,21 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
                 zipped_manifest = json.loads(archive.read("manifest.json"))
                 self.assertEqual(zipped_manifest["run_id"], "run-zip-001")
 
+                # The published manifest covers every backend artifact. ZIP exports
+                # are intentionally limited to the existing admin download allowlist.
+                allowed = {item["filename"] for item in admin_server.JSON_FILE_CATALOG}
+                published = {item["filename"] for item in zipped_manifest["files"]}
+                self.assertEqual(names, (allowed & published) | {"manifest.json"})
+                self.assertEqual(zipped_manifest, ctx.read_json("manifest.json"))
                 for entry in zipped_manifest["files"]:
                     self.assertEqual(entry["run_id"], "run-zip-001")
                     self.assertIn("sha256", entry)
                     self.assertIn("record_count", entry)
                     self.assertIn("schema_version", entry)
                     self.assertIn("created_at", entry)
-                    raw_bytes = archive.read(entry["filename"])
+                    raw_bytes = ctx.artifact_path(entry["filename"]).read_bytes()
+                    if entry["filename"] in allowed:
+                        self.assertEqual(archive.read(entry["filename"]), raw_bytes)
                     self.assertEqual(hashlib.sha256(raw_bytes).hexdigest(), entry["sha256"])
                     self.assertEqual(len(raw_bytes), entry["size_bytes"])
 

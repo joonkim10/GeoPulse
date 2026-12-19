@@ -136,7 +136,7 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
                 }),
                 encoding="utf-8",
             )
-            return [event]
+            return [event], None
 
         def fake_extract_entities(events):
             trace.append("extract_entities")
@@ -152,6 +152,7 @@ class MainPipelineEntityIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             data_dir = Path(tmp)
             with (
+                patch.dict("os.environ", GEOPULSE_STOCK_EXTRACTION="0"),
                 patch("collectors.news.fetch_news", side_effect=fake_fetch_news),
                 patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
                 patch("collectors.news.save_news", side_effect=fake_save_news),
