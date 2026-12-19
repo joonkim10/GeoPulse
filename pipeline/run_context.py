@@ -67,7 +67,7 @@ ARTIFACT_CATALOG = (
         "id": "event_relationships",
         "filename": "event_relationships.json",
         "label": "사건 간 관계 데이터",
-        "description": "사건 쌍별 관계 유형, 방향, 판단 근거, 근거 기사 수와 기사 쌍 검증 수준을 담은 결과입니다.",
+        "description": "사건 단위로 검증한 관계 유형, 방향과 양측 기사의 근거를 담은 결과입니다.",
         "required": True,
         "schema_version": 1,
     },
@@ -95,6 +95,19 @@ ARTIFACT_CATALOG = (
         "required": True,
         "schema_version": 1,
     },
+)
+
+# Required for new pipeline runs. Previously published snapshots lack these reports.
+ANALYSIS_ARTIFACTS = tuple(
+    {"id": name, "filename": f"{name}.json", "label": label, "schema_version": version}
+    for name, label, version in (
+        ("verified_event_relationships", "검증된 사건 관계 판정", 2),
+        ("event_merge_review", "사건 재통합 검토 후보", 2),
+        ("event_relationship_verification_audit", "사건 관계 검증 감사 기록", 1),
+        ("cluster_reconciliation_audit", "사건 재통합 감사 기록", 1),
+        ("event_stock_relations", "사건별 관련주", 1),
+        ("stock_extraction_audit", "관련주 추출 감사 기록", 1),
+    )
 )
 
 OPTIONAL_DOWNSTREAM_ARTIFACTS = (
@@ -138,7 +151,7 @@ OPTIONAL_DOWNSTREAM_ARTIFACTS = (
 
 ARTIFACT_BY_FILENAME = {
     entry["filename"]: entry
-    for entry in (*ARTIFACT_CATALOG, *OPTIONAL_DOWNSTREAM_ARTIFACTS)
+    for entry in (*ARTIFACT_CATALOG, *ANALYSIS_ARTIFACTS, *OPTIONAL_DOWNSTREAM_ARTIFACTS)
 }
 
 
@@ -240,6 +253,16 @@ class RunContext:
     def read_json(self, filename):
         path = self.artifact_path(filename)
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def read_report(self, filename):
+        """Only consume intermediate reports produced by this execution."""
+        path = self.artifact_path(filename)
+        if path.is_symlink():
+            raise ValueError(f"{filename}: expected a local run artifact")
+        report = self.read_json(filename)
+        if not isinstance(report, dict) or report.get("run_id") != self.run_id:
+            raise ValueError(f"{filename}: run_id mismatch for {self.run_id}")
+        return report
 
     def publish(self, manifest):
         """Atomically persist manifest.json and update latest.json under lock."""

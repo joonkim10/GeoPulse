@@ -342,6 +342,7 @@ def event_documents(events):
 
                 article_id = str(
                     article.get("uuid")
+                    or article.get("original_url")
                     or f"article-{j}"
                 )
 

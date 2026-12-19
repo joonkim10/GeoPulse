@@ -10,6 +10,7 @@ import numpy as np
 
 from pathlib import Path
 from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from itertools import combinations
 
@@ -302,16 +303,10 @@ def canonical_order(article_a, article_b):
 # SQLITE CACHE
 # ==========================================
 
-def open_cache():
-
-    CACHE_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    connection = sqlite3.connect(
-        CACHE_PATH
-    )
+def open_cache(path=None):
+    path = Path(path) if path is not None else CACHE_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(path)
 
     connection.execute("""
         CREATE TABLE IF NOT EXISTS pair_cache_v4 (
@@ -1235,8 +1230,8 @@ def save_audit(
             "source": result["source"],
             "relationship_type": result["relationship_type"],
             "direction": result["direction"],
-            "article_a_id": articles[i].get("uuid"),
-            "article_b_id": articles[j].get("uuid"),
+            "article_a_id": articles[i].get("uuid") or articles[i].get("original_url"),
+            "article_b_id": articles[j].get("uuid") or articles[j].get("original_url"),
             "event_a_id": (article_to_event or {}).get(i),
             "event_b_id": (article_to_event or {}).get(j),
             "candidate_signals": (candidate_details or {}).get((i, j), {}).get("signals", {}),
@@ -1264,6 +1259,22 @@ def save_audit(
 # MAIN CLUSTERING FUNCTION
 # ==========================================
 
+@dataclass
+class ClusterState:
+    """Original article indices and features retained only for reconciliation."""
+    articles: list
+    embeddings: np.ndarray
+    similarities: np.ndarray
+    dates: list
+    decisions: dict
+    article_to_event: dict
+    max_hours: float
+
+    def relationships(self, events, mapping):
+        owners = {i: mapping[old] for i, old in self.article_to_event.items()}
+        return build_event_relationships(self.articles, self.decisions, owners, events)
+
+
 def cluster_events(
     articles,
     similarity_threshold=SIMILARITY_THRESHOLD,
@@ -1272,6 +1283,9 @@ def cluster_events(
     model=None,
     output_dir=None,
     run_id=None,
+    *,
+    return_state=False,
+    cache_path=None,
 ):
 
     if not articles:
@@ -1315,7 +1329,7 @@ def cluster_events(
                 output_dir=output_dir,
                 run_id=run_id,
             )
-        return []
+        return ([], None) if return_state else []
 
     print("\n===== HYBRID EVENT CLUSTERING =====")
 
@@ -1448,7 +1462,7 @@ def cluster_events(
         f"{len(candidate_pairs)} pairs"
     )
 
-    connection = open_cache()
+    connection = open_cache(cache_path)
 
     try:
 
@@ -1776,6 +1790,11 @@ def cluster_events(
                 "could not be verified."
             )
 
+        if return_state:
+            return events, ClusterState(
+                articles, combined_embeddings, similarities, dates,
+                decisions, article_to_event, max_time_gap_hours,
+            )
         return events
 
     finally:

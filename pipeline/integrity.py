@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from pipeline.run_context import (
-    ARTIFACT_CATALOG,
+    ANALYSIS_ARTIFACTS,
+    ARTIFACT_BY_FILENAME,
     MANIFEST_SCHEMA_VERSION,
     OPTIONAL_DOWNSTREAM_ARTIFACTS,
     utc_now,
@@ -33,12 +34,9 @@ def count_records(filename, payload):
     if isinstance(payload, list):
         return len(payload)
     if isinstance(payload, dict):
-        if filename == "event_relationships.json" and isinstance(payload.get("relationships"), list):
-            return len(payload["relationships"])
-        if filename == "verified_relationships.json" and isinstance(payload.get("relationships"), list):
-            return len(payload["relationships"])
-        if filename == "cluster_pair_audit.json" and isinstance(payload.get("comparisons"), list):
-            return len(payload["comparisons"])
+        for key in ("relationships", "comparisons"):
+            if isinstance(payload.get(key), list):
+                return len(payload[key])
         if filename == "review_decisions.json":
             if isinstance(payload.get("decisions"), list):
                 return len(payload["decisions"])
@@ -208,6 +206,102 @@ def _validate_optional_downstream(run_dir, expected_run_id, valid_event_ids, err
                                 )
 
 
+def _validate_analysis(reports, clustered, enriched, final, cluster_audit):
+    """Validate the final graph against the decisions and the articles that support it."""
+    from analysis import event_relationship_verifier as verifier
+    from analysis.stock_extractor import validate_results
+
+    by_id = {event["event_id"]: event for event in enriched}
+    contexts = {key: verifier.context(event) for key, event in by_id.items()}
+    owners = {}
+    for base in clustered:
+        eid = base["event_id"]
+        event = by_id[eid]
+        if any(event.get(key) != value for key, value in base.items()):
+            raise ValueError(f"entity_enriched_events.json: inconsistent cluster {eid}")
+        articles = event["articles"]
+        members = {article_id_of(article) for article in articles}
+        owners.update(dict.fromkeys(members, eid))
+        if any(not set(entity.get("article_ids", [])) <= members for entity in event["entities"]):
+            raise ValueError(f"entity_enriched_events.json: stale entity evidence in {eid}")
+        if "representative_url" in base and not any(
+            article.get("original_url") == event["representative_url"]
+            and article.get("title") == event["title"]
+            and article.get("incipit") == event["summary"] for article in articles
+        ):
+            raise ValueError(f"clustered_events.json: invalid representative article in {eid}")
+
+    reconciliation = reports["cluster_reconciliation_audit"]
+    mapping = reconciliation["event_id_map"]
+    stats = reconciliation["statistics"]
+    if (set(mapping.values()) != set(by_id) or any(mapping.get(k) != k for k in by_id)
+            or stats["output_events"] != len(by_id)
+            or stats["input_events"] - stats["merges"] != len(by_id)):
+        raise ValueError("cluster_reconciliation_audit.json: invalid final event mapping or counts")
+    for item in reconciliation["comparisons"]:
+        targets = {mapping[key] for key in item["source_cluster_ids"]}
+        if targets != set(item["final_event_ids"]) or (item["applied"] and len(targets) != 1):
+            raise ValueError("cluster_reconciliation_audit.json: stale merge target")
+    for item in reconciliation["pending"]:
+        a, b = verifier.ids(item)
+        if a == b or a not in by_id or b not in by_id:
+            raise ValueError("cluster_reconciliation_audit.json: invalid pending event pair")
+
+    candidates = set()
+    for comparison in cluster_audit["comparisons"]:
+        a, b = verifier.ids(comparison)
+        if (owners[comparison["article_a_id"]] != a or owners[comparison["article_b_id"]] != b):
+            raise ValueError("cluster_pair_audit.json: stale article ownership")
+        if a != b and comparison["relation"] == "RELATED_EVENT":
+            candidates.add(tuple(sorted((a, b))))
+
+    audit = reports["event_relationship_verification_audit"]
+    accepted, reviews = [], []
+    graph = {eid: set() for eid in by_id}
+    for item in audit["comparisons"]:
+        a, b = verifier.ids(item["before"])
+        if (a, b) not in candidates:
+            raise ValueError("event_relationship_verification_audit.json: unknown or duplicate pair")
+        candidates.remove((a, b))
+        row = item["after"]
+        if row is None and item["status"] in ("disabled", "failed"):
+            continue
+        if item["status"] not in ("verified", "cached") or not verifier.valid(
+            row, {"A": contexts[a], "B": contexts[b]}
+        ):
+            raise ValueError("event_relationship_verification_audit.json: invalid decision or evidence")
+        if row["relation"] == "RELATED_EVENT":
+            graph[a].add(b)
+            graph[b].add(a)
+            accepted.append(row)
+        elif row["relation"] == "SAME_EVENT":
+            reviews.append(row)
+    if candidates or audit["statistics"]["verified"] != len(accepted):
+        raise ValueError("event_relationship_verification_audit.json: missing candidates or invalid count")
+    if cluster_audit["statistics"]["event_relationship_count"] != len(accepted):
+        raise ValueError("cluster_pair_audit.json: incorrect final relationship count")
+    for name, report, expected in (
+        ("event_relationships", final, [verifier.final_relationship(row, by_id) for row in accepted]),
+        ("verified_event_relationships", reports["verified_event_relationships"], accepted),
+        ("event_merge_review", reports["event_merge_review"], reviews),
+    ):
+        if (report.get("verification_level") != "event_level"
+                or report.get("relationship_count") != len(expected)
+                or report.get("relationships") != expected
+                or any(row.get("event_level_verified") is not True for row in report["relationships"])):
+            raise ValueError(f"{name}.json: unverified or inconsistent relationships")
+    if any(event["related_event_ids"] != sorted(graph[eid]) for eid, event in by_id.items()):
+        raise ValueError("related_event_ids mismatch with verified event relationships")
+
+    stock_audit = reports["stock_extraction_audit"]
+    validate_results(reports["event_stock_relations"], stock_audit, enriched)
+    return {
+        "reconciliation_merges": stats["merges"],
+        "verified_relationships": len(accepted),
+        "stock_relations": stock_audit["statistics"]["extracted_stock_relations"],
+    }
+
+
 def verify_manifest_against_disk(run_dir, manifest):
     """Verify manifest.json entries against actual files on disk inside run_dir."""
     errors = []
@@ -276,12 +370,15 @@ def verify_manifest_against_disk(run_dir, manifest):
                 f"(manifest={entry.get('record_count')}, actual={actual_count})"
             )
 
+    for name in ARTIFACT_BY_FILENAME:
+        if (root / name).is_file() and name not in seen_filenames:
+            errors.append(f"manifest.json: missing artifact entry for {name}")
     if errors:
         raise ArtifactIntegrityError(errors)
     return True
 
 
-def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False):
+def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False, require_analysis=False):
     """Validate all JSON artifacts inside a run directory before publication."""
     validate_run_id(expected_run_id)
     root = Path(run_dir).resolve()
@@ -565,6 +662,29 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False):
                     f"cluster_pair_audit.json: comparisons[{idx}] references unknown {key}={val!r}"
                 )
 
+    # Legacy snapshots predate event-level verification. All new runs require the full set.
+    analysis_summary = {}
+    if require_analysis or event_relationships.get("schema_version") == 2 or any(
+        (root / entry["filename"]).exists() for entry in ANALYSIS_ARTIFACTS
+    ):
+        reports = {}
+        for entry in ANALYSIS_ARTIFACTS:
+            name = entry["filename"]
+            payload = _load_json_inside(root, name, errors)
+            expected_type = list if entry["id"] == "event_stock_relations" else dict
+            if not isinstance(payload, expected_type):
+                errors.append(f"{name}: expected {expected_type.__name__}")
+                continue
+            _check_embedded_run_ids(name, payload, expected_run_id, errors, require_top_level=True)
+            reports[entry["id"]] = payload
+        if not errors:
+            try:
+                analysis_summary = _validate_analysis(
+                    reports, clustered_events, enriched_events, event_relationships, audit
+                )
+            except (ValueError, KeyError, TypeError, AttributeError) as error:
+                errors.append(f"Analysis integrity: {error}")
+
     # 8. Optional downstream artifacts (location / stock / relationship verification)
     _validate_optional_downstream(root, expected_run_id, event_ids, errors)
 
@@ -577,6 +697,8 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False):
         if not manifest_path.is_file() or manifest_path.is_symlink():
             raise ArtifactIntegrityError(["manifest.json: missing from published run directory"])
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("run_id") != expected_run_id:
+            raise ArtifactIntegrityError(["manifest.json: run_id mismatch"])
         verify_manifest_against_disk(root, manifest)
 
     return {
@@ -591,6 +713,7 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False):
         "enriched_events": len(enriched_events),
         "relationships": len(relationships),
         "audit_comparisons": len(comparisons),
+        **analysis_summary,
     }
 
 
@@ -601,7 +724,7 @@ def build_run_manifest(run_dir, run_id, summary=None, created_at=None):
     stamp = created_at or utc_now()
     files = []
 
-    for entry in (*ARTIFACT_CATALOG, *OPTIONAL_DOWNSTREAM_ARTIFACTS):
+    for entry in ARTIFACT_BY_FILENAME.values():
         filename = entry["filename"]
         path = root / filename
         if not path.is_file() or path.is_symlink():
@@ -622,7 +745,8 @@ def build_run_manifest(run_dir, run_id, summary=None, created_at=None):
             "sha256": hashlib.sha256(content).hexdigest(),
             "size_bytes": len(content),
             "record_count": count_records(filename, parsed),
-            "schema_version": entry.get("schema_version", 1),
+            "schema_version": (parsed.get("schema_version", 1) if isinstance(parsed, dict)
+                               else entry.get("schema_version", 1)),
             "created_at": stamp,
             "modified_at": modified_at,
         })

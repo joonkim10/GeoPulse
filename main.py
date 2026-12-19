@@ -5,6 +5,7 @@ from pipeline.integrity import (
     ArtifactIntegrityError,
     build_run_manifest,
     validate_run_artifacts,
+    verify_manifest_against_disk,
 )
 from pipeline.run_context import RunContext
 from run_logging import run_with_file_logging
@@ -26,6 +27,11 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
         save_entities,
     )
 
+    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
+    from analysis.cluster_reconciliation import reconcile
+    from analysis.location_resolution import run as resolve_locations
+    from analysis.stock_extractor import run_stage as extract_stocks
+
     configured_run_id = run_id or os.getenv("GEOPULSE_RUN_ID") or None
     ctx = RunContext(run_id=configured_run_id, data_dir=data_dir)
     ctx.prepare()
@@ -46,15 +52,13 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
 
     print(f"[COLLECTED] {len(articles)}개")
 
-    # 2. 원본 뉴스 저장 (실행 전용 디렉터리)
     save_news(articles, "news.json", output_dir=ctx.run_dir)
 
-    # 3. 의미 기반 필터링
+    # 2. 의미 기반 필터링
     print("\n===== SEMANTIC FILTERING =====")
 
     results = analyze_news(articles, show_all=False)
 
-    # 4. 분석 결과 저장 (실행 전용 디렉터리)
     filenames = {
         "passed": "semantic_filtered_news.json",
         "review": "review_news.json",
@@ -64,7 +68,6 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     for status, filename in filenames.items():
         save_news(results[status], filename, output_dir=ctx.run_dir)
 
-    # 5. 분석 결과 출력
     for status in ["passed", "review", "dropped"]:
 
         print(f"\n===== {status.upper()} =====")
@@ -83,10 +86,7 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
                 )
             )
 
-    # ======================================
-    # REVIEW SELECTION & BODY ENRICHMENT
-    # ======================================
-
+    # 3. 검토 기사 선별
     print("\n===== REVIEW SELECTION =====")
 
     approved_review, review_report = select_approved_review_articles(
@@ -103,23 +103,23 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
 
     candidates = results["passed"] + approved_review
 
+    # 4. 기사 본문 수집
     print("\n===== PUBLIC ARTICLE BODY ENRICHMENT =====")
     fetch_public_article_bodies(candidates)
 
-    # ======================================
-    # EVENT CLUSTERING
-    # ======================================
-
+    # 5. 사건 클러스터링
     print("\n===== EVENT CLUSTERING =====")
 
-    events = cluster_events(
+    events, cluster_state = cluster_events(
         candidates,
         similarity_threshold=0.65,
         max_time_gap_hours=72,
         output_dir=ctx.run_dir,
         run_id=ctx.run_id,
+        return_state=True,
+        cache_path=ctx.cache_dir / "event_cluster.sqlite3",
     )
-
+    synchronize(events, [])
     save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
 
     print_events(events)
@@ -141,11 +141,28 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     print("\n===== ENTITY EXTRACTION =====")
 
     enriched_events = extract_entities(events)
-    from analysis.location_resolution import run as resolve_locations
 
+    # 7. 사건 단위 관계 검증
+    cluster_audit = ctx.read_report("cluster_pair_audit.json")
+    budget = CallBudget.after_clustering(cluster_audit["statistics"])
+    verify(enriched_events, ctx, budget=budget)
+
+    # 8. 중복 사건 재통합 및 영향받은 관계 재검증
+    enriched_events = reconcile(
+        enriched_events, cluster_state, ctx, budget=budget, cluster_audit=cluster_audit
+    )
+    events = [
+        {key: value for key, value in event.items() if key not in ("entities", "map_locations")}
+        for event in enriched_events
+    ]
+    save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
+    print(f"[FINAL EVENTS] {len(events)}개")
+
+    # 9. 사건 위치 추출 및 LLM 보완
     resolve_locations(
         enriched_events,
         audit_path=ctx.artifact_path("location_extraction_audit.json"),
+        cache=ctx.cache_dir / "geocoding.sqlite3",
         run_id=ctx.run_id,
     )
     enriched_output_path = ctx.artifact_path("entity_enriched_events.json")
@@ -167,10 +184,15 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     )
     print(f"[NER] Saved: {enriched_output_path}")
 
-    # 7. 교차 산출물 무결성 검사 및 원자적 배포
-    print("\n===== INTEGRITY VALIDATION & ATOMIC PUBLICATION =====")
+    # 10. 최종 사건의 관련주 추출
+    extract_stocks(enriched_events, ctx, use_grok=use_grok)
+
+    # 11. 교차 산출물 무결성 및 SHA-256 검사
+    print("\n===== INTEGRITY VALIDATION =====")
     try:
-        summary = validate_run_artifacts(ctx.run_dir, ctx.run_id)
+        summary = validate_run_artifacts(ctx.run_dir, ctx.run_id, require_analysis=True)
+        manifest = build_run_manifest(ctx.run_dir, ctx.run_id, summary=summary)
+        verify_manifest_against_disk(ctx.run_dir, manifest)
     except ArtifactIntegrityError as error:
         for detail in error.errors:
             print(f"[INTEGRITY ERROR] {detail}")
@@ -180,7 +202,8 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
         )
         raise
 
-    manifest = build_run_manifest(ctx.run_dir, ctx.run_id, summary=summary)
+    # 12. 원자적 배포
+    print("\n===== ATOMIC PUBLICATION =====")
     pointer = ctx.publish(manifest)
     print(f"[INTEGRITY OK] run_id={ctx.run_id} events={summary['events']} articles={summary['articles']}")
     print(f"[PUBLISHED] {ctx.latest_pointer_path} -> {pointer['run_id']}")
@@ -200,7 +223,7 @@ if __name__ == "__main__":
         action="store_false",
         dest="use_grok",
         default=True,
-        help="Disable Grok web search and collect news from RSS feeds only.",
+        help="Disable Grok news search and stock extraction for this run.",
     )
     parser.add_argument(
         "--run-id",
