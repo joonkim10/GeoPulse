@@ -12,25 +12,24 @@ from run_logging import run_with_file_logging
 
 
 def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
+    from analysis.cluster_reconciliation import reconcile
+    from analysis.entity_extractor import (
+        extract_entities,
+        save_entities,
+    )
+    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
+    from analysis.location_resolution import run as resolve_locations
+    from analysis.stock_extractor import run_stage as extract_stocks
     from collectors.news import (
         fetch_news,
         fetch_public_article_bodies,
         save_news,
     )
-    from preprocessing.semantic_filter import analyze_news
+    from preprocessing.event_cluster import cluster_events, print_events
     from preprocessing.review_triage import (
         select_approved_review_articles,
     )
-    from preprocessing.event_cluster import cluster_events, print_events
-    from analysis.entity_extractor import (
-        extract_entities,
-        save_entities,
-    )
-
-    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
-    from analysis.cluster_reconciliation import reconcile
-    from analysis.location_resolution import run as resolve_locations
-    from analysis.stock_extractor import run_stage as extract_stocks
+    from preprocessing.semantic_filter import analyze_news
 
     configured_run_id = run_id or os.getenv("GEOPULSE_RUN_ID") or None
     ctx = RunContext(run_id=configured_run_id, data_dir=data_dir)

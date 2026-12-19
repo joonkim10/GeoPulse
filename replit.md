@@ -8,9 +8,10 @@ extracts named entities from the resulting event clusters.
 Start the **Run GeoPulse** workflow to open the admin page in the Replit preview.
 Select one or more RSS feeds and choose whether to use Grok web search, then
 confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
-OpenAI, and overwrites generated JSON files under `data/raw/`.
-The pipeline writes clustered events to `clustered_events.json` and the
-entity-enriched result to `entity_enriched_events.json`.
+OpenAI. Each run writes to `data/runs/{run_id}/`. After cross-file validation
+and SHA-256 checks, the pipeline publishes `manifest.json` and atomically
+updates `data/runs/latest.json`. The previous pointer survives a failed run.
+The admin download allowlist covers a subset of the files in the run manifest.
 Open **JSON 다운로드** in the admin navigation to download completed files.
 Only the generated JSON outputs are exposed. Files can also be previewed in the
 browser up to 2 MB; preview and download pause while a run is active.
@@ -31,7 +32,7 @@ Select specific feeds from the shell by repeating `--feed-id`:
 python main.py --feed-id BBC:world --feed-id CNA:business
 ```
 
-Use `--no-grok` to collect only from RSS feeds.
+Use `--no-grok` to collect only from RSS feeds and skip Grok stock extraction for this run.
 
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
@@ -40,6 +41,36 @@ The Cloud Run deployment starts the separate OAuth-protected MCP service with
 pipeline. The MCP service binds to `0.0.0.0` and uses Cloud Run's `PORT`
 environment variable. Configure `AUTH0_ISSUER_URL` and `AUTH0_AUDIENCE` in the
 Production environment before starting the deployment.
+
+## Event analysis
+
+After clustering and entity extraction, the pipeline verifies candidate links,
+reviews duplicate events, and rechecks links affected by each merge. Location
+resolution and optional stock extraction use the final event IDs.
+
+- `event_relationships.json` contains confirmed links with evidence from both
+  events. `verified_event_relationships.json` contains the corresponding model
+  decisions. Candidate judgments and failures are in
+  `event_relationship_verification_audit.json`.
+- `event_merge_review.json` lists remaining same-event judgments. In
+  `cluster_reconciliation_audit.json`, historical `source_cluster_ids` resolve
+  through `event_id_map` to current event IDs. `clustered_events.json` and
+  `entity_enriched_events.json` use the final graph.
+- `GEOPULSE_VERIFY_EVENT_RELATIONSHIPS` defaults to 1. Disabling verification
+  leaves the final graph empty. `GEOPULSE_RECONCILIATION_MAX_ROUNDS` defaults
+  to 3, with 0 disabling merges. Clustering, verification, reconciliation
+  and rechecks share `GEOPULSE_MAX_API_CALLS` (default 300). Location fallback
+  keeps its [separate limits](docs_location_resolution.md).
+- Stock extraction defaults to off. Set `GEOPULSE_STOCK_EXTRACTION=1` and
+  `XAI_API_KEY` to enable paid Grok search for final events. It uses
+  `GEOPULSE_GROK_MODEL`. `GEOPULSE_STOCK_MAX_CALLS` defaults to 80 including
+  retries. A limit of 0 permits only cache hits. `GEOPULSE_STOCK_TTL_HOURS`
+  defaults to 24.
+- `event_stock_relations.json` lists company, ticker, exchange, relevance,
+  rationale and sources by event. Supported exchanges are NASDAQ, NYSE,
+  KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.
+  `stock_extraction_audit.json` distinguishes disabled or failed searches
+  from completed searches with no matches.
 
 ## Logs
 

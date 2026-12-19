@@ -10,16 +10,25 @@ from pipeline.run_context import RunContext
 
 
 def answer(b="b", kind="RESPONSE", direction="A_TO_B"):
-    return dict(event_a_id="a", event_b_id=b, relation=v.SPECIAL.get(kind, "RELATED_EVENT"),
-                relationship_type=kind, direction=direction, confidence=.8,
-                reason="Evidence across both events resolves the conflicting claims.",
-                evidence=[dict(article_id=k, quote="port") for k in ("a", b)],
-                verification_level="event_level", event_level_verified=True)
+    return {
+        "event_a_id": "a",
+        "event_b_id": b,
+        "relation": v.SPECIAL.get(kind, "RELATED_EVENT"),
+        "relationship_type": kind,
+        "direction": direction,
+        "confidence": 0.8,
+        "reason": "Evidence across both events resolves the conflicting claims.",
+        "evidence": [{"article_id": k, "quote": "port"} for k in ("a", b)],
+        "verification_level": "event_level",
+        "event_level_verified": True,
+    }
 
 
 def response(*rows):
-    return SimpleNamespace(output_text=json.dumps(dict(results=rows)),
-                           usage=SimpleNamespace(input_tokens=100, output_tokens=30))
+    return SimpleNamespace(
+        output_text=json.dumps({"results": rows}),
+        usage=SimpleNamespace(input_tokens=100, output_tokens=30),
+    )
 
 
 class Verification(unittest.TestCase):
@@ -35,22 +44,44 @@ class Verification(unittest.TestCase):
         limit.start()
         self.addCleanup(limit.stop)
         self.api = Mock()
-        self.events = [dict(event_id=k, title=t, entities=["Port"], related_event_ids=["old"],
-                            articles=[dict(uuid=k, title=t, incipit="port news", body=t)])
-                       for k, t in zip("abc", ["Flood shuts port", "Ships reroute after port closure",
-                                               "New port opens overseas"])]
+        self.events = [
+            {
+                "event_id": k,
+                "title": t,
+                "entities": ["Port"],
+                "related_event_ids": ["old"],
+                "articles": [{"uuid": k, "title": t, "incipit": "port news", "body": t}],
+            }
+            for k, t in zip(
+                "abc",
+                ["Flood shuts port", "Ships reroute after port closure", "New port opens overseas"],
+            )
+        ]
         self.candidates = [
-            dict(event_a_id="a", event_b_id=b, relation="MIXED", conflicts=["relation"],
-                 claims=[{"reason": "shared topic"}]) for b in "bc"]
+            {
+                "event_a_id": "a",
+                "event_b_id": b,
+                "relation": "MIXED",
+                "conflicts": ["relation"],
+                "claims": [{"reason": "shared topic"}],
+            }
+            for b in "bc"
+        ]
 
     def run_mock(self, *responses, **kwargs):
         self.api.responses.create.side_effect = responses
         with patch.object(v.time, "sleep"):
-            links = v.verify(self.events, self.ctx, candidates=self.candidates, api=self.api, workers=1, **kwargs)
+            links = v.verify(
+                self.events, self.ctx, candidates=self.candidates, api=self.api, workers=1, **kwargs
+            )
         final = self.read("event_relationships")
         self.assertEqual(final["relationship_count"], len(links))
-        self.assertTrue(all(item["event_level_verified"] is True and item["relation"] == "RELATED_EVENT"
-                            for item in final["relationships"]))
+        self.assertTrue(
+            all(
+                item["event_level_verified"] is True and item["relation"] == "RELATED_EVENT"
+                for item in final["relationships"]
+            )
+        )
         self.assertEqual(links, self.read("verified_event_relationships")["relationships"])
         self.audit = self.read("event_relationship_verification_audit")
         return links
@@ -71,7 +102,9 @@ class Verification(unittest.TestCase):
         first = answer("b", "CAUSAL", "B_TO_A")
         second = answer("c", "COMMON_CAUSE", "SYMMETRIC")
         self.assertEqual(self.run_mock(response(first), response(second)), [first, second])
-        self.assertEqual(len(json.loads(self.api.responses.create.call_args.kwargs["input"])["pairs"]), 1)
+        self.assertEqual(
+            len(json.loads(self.api.responses.create.call_args.kwargs["input"])["pairs"]), 1
+        )
         self.assertEqual(self.audit["statistics"]["retry_calls"], 1)
         self.assertEqual(self.audit["statistics"]["input_tokens"], 200)
         self.assertEqual(self.run_mock(), [first, second])
@@ -85,7 +118,9 @@ class Verification(unittest.TestCase):
         bad, fake = answer(), answer("c")
         bad["evidence"][0]["article_id"] = "unknown"
         fake["evidence"][1]["quote"] = "invented"
-        self.assertFalse(self.run_mock(SimpleNamespace(output_text="{"), response(bad, fake), TimeoutError()))
+        self.assertFalse(
+            self.run_mock(SimpleNamespace(output_text="{"), response(bad, fake), TimeoutError())
+        )
         for item in self.audit["comparisons"]:
             self.assertIsNone(item["after"])
             self.assertEqual(len(item["errors"]), 3)

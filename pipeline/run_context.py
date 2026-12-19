@@ -69,7 +69,7 @@ ARTIFACT_CATALOG = (
         "label": "사건 간 관계 데이터",
         "description": "사건 단위로 검증한 관계 유형, 방향과 양측 기사의 근거를 담은 결과입니다.",
         "required": True,
-        "schema_version": 1,
+        "schema_version": 2,
     },
     {
         "id": "review_decisions",

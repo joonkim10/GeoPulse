@@ -8,26 +8,25 @@ import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from requests import RequestException
 
 from collectors import news
 from pipeline.run_context import RunContext, atomic_write_json, utc_now
 
 try:
-    PROMPT = (
-        Path(__file__).resolve().parents[1] / "prompts/stock_extraction.txt"
-    ).read_text(encoding="utf8")
+    PROMPT = (Path(__file__).resolve().parents[1] / "prompts/stock_extraction.txt").read_text(
+        encoding="utf8"
+    )
 except OSError:
     PROMPT = ""
 VERSION = "1"
-RELATIONS = Literal[
-    "DIRECT", "SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"
-]
+RELATIONS = Literal["DIRECT", "SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
 US = r"[A-Z]{1,5}(?:[.-][A-Z])?"
 KR = r"[0-9]{6}"
 
@@ -42,9 +41,7 @@ class Market:
 
 
 MARKETS = {
-    "NASDAQ": Market(
-        "US", "USD", "", US, ("nasdaq.com", "nasdaqtrader.com", "sec.gov")
-    ),
+    "NASDAQ": Market("US", "USD", "", US, ("nasdaq.com", "nasdaqtrader.com", "sec.gov")),
     "NYSE": Market("US", "USD", "", US, ("nyse.com", "sec.gov")),
     "KOSPI": Market("KR", "KRW", ".KS", KR, ("krx.co.kr", "dart.fss.or.kr")),
     "KOSDAQ": Market("KR", "KRW", ".KQ", KR, ("krx.co.kr", "dart.fss.or.kr")),
@@ -113,9 +110,7 @@ class Settings:
     @classmethod
     def load(cls):
         def number(key, default, minimum, maximum):
-            return min(
-                maximum, max(minimum, int(os.getenv("GEOPULSE_STOCK_" + key, default)))
-            )
+            return min(maximum, max(minimum, int(os.getenv("GEOPULSE_STOCK_" + key, default))))
 
         return cls(
             os.getenv("GEOPULSE_STOCK_EXTRACTION", "").strip().lower()
@@ -239,7 +234,7 @@ def assess(c, cited):
     if re.search(
         r"\b(?:same (?:industry|sector|country)|sector peer|geographic proximity|no (?:direct|specific) (?:link|connection))\b",
         c.reason,
-        re.I,
+        re.IGNORECASE,
     ):
         return None, "generic association"
     if not c.company_name.strip() or len(c.reason.strip()) < 20:
@@ -260,7 +255,7 @@ def assess(c, cited):
         and listing not in urls
         and official(listing, market)
         and not re.search(
-            r"\b(?:inactive|suspended|delisted|unlisted|formerly|private)\b", fact, re.I
+            r"\b(?:inactive|suspended|delisted|unlisted|formerly|private)\b", fact, re.IGNORECASE
         )
         and c.exchange in fact
         and c.company_name.strip().upper() in fact
@@ -305,9 +300,7 @@ def select(row, citations):
             old = selected[key]
             if priority(old) > priority(stock):
                 old, stock = stock, old
-            excluded.append(
-                {"candidate": old.model_dump(), "reason": "duplicate listing"}
-            )
+            excluded.append({"candidate": old.model_dump(), "reason": "duplicate listing"})
         selected[key] = stock
     return sorted(
         selected.values(),
@@ -340,9 +333,12 @@ def decode(payload, expected):
     sources = {normalized(u) for u in news._response_citation_urls(payload)} - {""}
     rows = defaultdict(list)
     for item in parsed["results"]:
-        if isinstance(item, dict) and isinstance(item.get("event_id"), str):
-            if item["event_id"] in expected:
-                rows[item["event_id"]].append(item)
+        if (
+            isinstance(item, dict)
+            and isinstance(item.get("event_id"), str)
+            and item["event_id"] in expected
+        ):
+            rows[item["event_id"]].append(item)
     return rows, sources
 
 
@@ -360,7 +356,7 @@ def restore(path, key, ttl):
         return None
     try:
         data = json.loads(path.read_text(encoding="utf8"))
-        age = datetime.now(timezone.utc) - datetime.fromisoformat(data["searched_at"])
+        age = datetime.now(UTC) - datetime.fromisoformat(data["searched_at"])
         row = SearchRow.model_validate(data["row"])
         if (
             set(data) == {"row", "sources", "searched_at"}
@@ -395,104 +391,118 @@ def _search(inputs, audit, settings, cache, calls):
         for attempt in range(settings.retries + 1):
             if not pending:
                 break
-            if attempt:
+            if attempt and len(calls) < settings.limit:
                 time.sleep(max(2 ** (attempt - 1), retry_after))
             retry_after = 0
             keys = list(pending)
             batches = [
-                keys[i : i + settings.batch_size]
-                for i in range(0, len(keys), settings.batch_size)
+                keys[i : i + settings.batch_size] for i in range(0, len(keys), settings.batch_size)
             ]
             for group in batches[max(0, settings.limit - len(calls)) :]:
                 for key in group:
                     audit[key].update(status="failed", failure="call_limit")
                     del pending[key]
             batches = batches[: max(0, settings.limit - len(calls))]
-            jobs = [
-                pool.submit(request, [pending[k] for k in group]) for group in batches
-            ]
-            for group, job in zip(batches, jobs):
-                entry = dict(
-                    call_id=len(calls) + 1,
-                    event_ids=group,
-                    attempt=attempt + 1,
-                    input_tokens=0,
-                    output_tokens=0,
-                    estimated_cost_usd=None,
-                )
-                calls.append(entry)
-                print(
-                    f"[API CALL] Grok stocks batch={entry['call_id']} events={len(group)} attempt={attempt + 1}"
-                )
-                retry = True
-                rows = {}
-                sources = set()
-                try:
-                    payload = job.result()
-                    entry.update(news.grok_usage(payload))
-                    rows, sources = decode(payload, group)
-                    entry["sources"] = sorted(sources)
-                    entry["web_search"] = bool(sources) or any(
-                        item.get("type") == "web_search_call"
-                        and item.get("status") == "completed"
-                        for item in payload["output"]
+            stop_reason = None
+            for offset in range(0, len(batches), settings.workers):
+                # Do not queue the entire run before we know if the key is valid.
+                window = batches[offset : offset + settings.workers]
+                jobs = [pool.submit(request, [pending[k] for k in group]) for group in window]
+                for group, job in zip(window, jobs):
+                    entry = {
+                        "call_id": len(calls) + 1,
+                        "event_ids": group,
+                        "attempt": attempt + 1,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "estimated_cost_usd": None,
+                    }
+                    calls.append(entry)
+                    print(
+                        f"[API CALL] Grok stocks batch={entry['call_id']} events={len(group)} attempt={attempt + 1}"
                     )
-                    if not entry["web_search"]:
-                        rows = {}
-                        entry["error"] = "missing_web_search"
-                except Exception as exc:
-                    code = getattr(getattr(exc, "response", None), "status_code", None)
-                    entry.update(error=type(exc).__name__, http_status=code)
-                    retry = not code or code in (408, 409, 429) or code >= 500
-                    if code in (429, 503):
-                        delay = exc.response.headers.get("Retry-After", "")
-                        if delay:
-                            # Do not retry before a long or date-based cooldown.
-                            if delay.isdigit() and len(delay) <= 2 and int(delay) <= 30:
-                                retry_after = max(retry_after, int(delay))
-                            else:
-                                retry = False
-                for key in group:
-                    record = audit[key]
-                    record["call_ids"].append(entry["call_id"])
-                    matches = rows.get(key, [])
-                    error = entry.get("error", "missing_or_duplicate_result")
-                    if len(matches) == 1:
-                        try:
-                            row = SearchRow.model_validate(matches[0])
-                            data = dict(
-                                row=row.model_dump(),
-                                sources=sorted(
-                                    sources
-                                    & {
-                                        normalized(u)
-                                        for c in row.candidates
-                                        for u in [c.listing_url, *c.event_urls]
-                                    }
-                                ),
-                                searched_at=utc_now(),
-                            )
-                            record.update(data, status="analyzed")
-                            record.pop("failure", None)
+                    retry = True
+                    rows = {}
+                    sources = set()
+                    try:
+                        payload = job.result()
+                        entry.update(news.grok_usage(payload))
+                        rows, sources = decode(payload, group)
+                        entry["sources"] = sorted(sources)
+                        entry["web_search"] = bool(sources) or any(
+                            item.get("type") == "web_search_call"
+                            and item.get("status") == "completed"
+                            for item in payload["output"]
+                        )
+                        if not entry["web_search"]:
+                            rows = {}
+                            entry["error"] = "missing_web_search"
+                    except (
+                        RequestException,
+                        ValueError,
+                        OSError,
+                        RuntimeError,
+                        KeyError,
+                        TypeError,
+                        AttributeError,
+                    ) as exc:
+                        code = getattr(getattr(exc, "response", None), "status_code", None)
+                        entry.update(error=type(exc).__name__, http_status=code)
+                        retry = not code or code in (408, 409, 429) or code >= 500
+                        if code in (401, 403):
+                            stop_reason = f"HTTP {code} authorization failed"
+                        if code in (429, 503):
+                            delay = exc.response.headers.get("Retry-After", "")
+                            if delay:
+                                # Do not retry before a long or date-based cooldown.
+                                if delay.isdigit() and len(delay) <= 2 and int(delay) <= 30:
+                                    retry_after = max(retry_after, int(delay))
+                                else:
+                                    retry = False
+                                    stop_reason = f"HTTP {code} Retry-After cooldown"
+                    for key in group:
+                        record = audit[key]
+                        record["call_ids"].append(entry["call_id"])
+                        matches = rows.get(key, [])
+                        error = entry.get("error", "missing_or_duplicate_result")
+                        if len(matches) == 1:
+                            try:
+                                row = SearchRow.model_validate(matches[0])
+                                data = {
+                                    "row": row.model_dump(),
+                                    "sources": sorted(
+                                        sources
+                                        & {
+                                            normalized(u)
+                                            for c in row.candidates
+                                            for u in [c.listing_url, *c.event_urls]
+                                        }
+                                    ),
+                                    "searched_at": utc_now(),
+                                }
+                                record.update(data, status="analyzed")
+                                record.pop("failure", None)
+                                del pending[key]
+                                if settings.ttl_hours:
+                                    try:
+                                        cache.mkdir(parents=True, exist_ok=True)
+                                        atomic_write_json(paths[key], data)
+                                    except OSError:
+                                        print("[WARNING] Stock cache write failed")
+                                continue
+                            except ValidationError:
+                                error = "invalid_schema"
+                        record.update(status="failed", failure=error)
+                        record["failures"].append({"call_id": entry["call_id"], "error": error})
+                        if not retry:
                             del pending[key]
-                            if settings.ttl_hours:
-                                try:
-                                    cache.mkdir(parents=True, exist_ok=True)
-                                    atomic_write_json(paths[key], data)
-                                except OSError:
-                                    print("[WARNING] Stock cache write failed")
-                            continue
-                        except ValidationError:
-                            error = "invalid_schema"
-                    record.update(status="failed", failure=error)
-                    record["failures"].append(
-                        dict(call_id=entry["call_id"], error=error)
-                    )
-                    if not retry:
-                        del pending[key]
-                if any(audit[k]["status"] == "failed" for k in group):
-                    print(f"[WARNING] Stock batch {entry['call_id']} incomplete")
-
+                    if any(audit[k]["status"] == "failed" for k in group):
+                        print(f"[WARNING] Stock batch {entry['call_id']} incomplete")
+                if stop_reason:
+                    print(f"[STOCK SKIP] {stop_reason}")
+                    for key in pending:
+                        audit[key].update(status="failed", failure=stop_reason)
+                    return
 
 
 def run_stage(events, ctx: RunContext, *, use_grok=True):
@@ -504,19 +514,17 @@ def extract(events, links, ctx: RunContext, settings=None, *, use_grok=True):
     print("\n===== EVENT STOCK EXTRACTION =====")
     start = time.monotonic()
     ids = [e["event_id"] for e in events]
-    if len(ids) != len(set(ids)) or not all(
-        isinstance(k, str) and k.strip() for k in ids
-    ):
+    if len(ids) != len(set(ids)) or not all(isinstance(k, str) and k.strip() for k in ids):
         raise ValueError("Duplicate or invalid final event IDs")
     calls = []
     audit = {
-        e["event_id"]: dict(
-            event_id=e["event_id"],
-            status="disabled",
-            call_ids=[],
-            failures=[],
-            sources=[],
-        )
+        e["event_id"]: {
+            "event_id": e["event_id"],
+            "status": "disabled",
+            "call_ids": [],
+            "failures": [],
+            "sources": [],
+        }
         for e in events
     }
     skip_reason = None
@@ -570,30 +578,28 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
     hits = sum(r["status"] == "cached" for r in audit.values())
     analyzed = hits + sum(r["status"] == "analyzed" for r in audit.values())
     found = sum(bool(r["related_stocks"]) for r in results)
-    stats = dict(
-        input_events=len(events),
-        analyzed_events=analyzed,
-        events_with_stocks=found,
-        events_without_stocks=analyzed - found,
-        failed_events=sum(r["status"] == "failed" for r in audit.values()),
-        extracted_stock_relations=sum(len(r["related_stocks"]) for r in results),
-        unique_stocks=len(unique),
-        verified_stocks=len(verified),
-        unverified_stocks=len(unique - verified),
-        cache_hits=hits,
-        api_calls=len(calls),
-        retry_calls=sum(c["attempt"] > 1 for c in calls),
-        input_tokens=sum(c["input_tokens"] for c in calls),
-        output_tokens=sum(c["output_tokens"] for c in calls),
-        estimated_cost_usd=sum(c["estimated_cost_usd"] for c in calls)
+    stats = {
+        "input_events": len(events),
+        "analyzed_events": analyzed,
+        "events_with_stocks": found,
+        "events_without_stocks": analyzed - found,
+        "failed_events": sum(r["status"] == "failed" for r in audit.values()),
+        "extracted_stock_relations": sum(len(r["related_stocks"]) for r in results),
+        "unique_stocks": len(unique),
+        "verified_stocks": len(verified),
+        "unverified_stocks": len(unique - verified),
+        "cache_hits": hits,
+        "api_calls": len(calls),
+        "retry_calls": sum(c["attempt"] > 1 for c in calls),
+        "input_tokens": sum(c["input_tokens"] for c in calls),
+        "output_tokens": sum(c["output_tokens"] for c in calls),
+        "estimated_cost_usd": sum(c["estimated_cost_usd"] for c in calls)
         if all(c["estimated_cost_usd"] is not None for c in calls)
         else None,
-        duration_seconds=round(time.monotonic() - start, 4),
-    )
+        "duration_seconds": round(time.monotonic() - start, 4),
+    }
     if stats["failed_events"]:
-        print(
-            f"[WARNING] Stock analysis incomplete for {stats['failed_events']} events"
-        )
+        print(f"[WARNING] Stock analysis incomplete for {stats['failed_events']} events")
     for k, v in stats.items():
         print(
             f"[{k.upper().replace('_', ' ').removesuffix(' USD').removesuffix(' SECONDS')}] {v if v is not None else 'unknown'}"
@@ -601,21 +607,25 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
     ctx.write_json("event_stock_relations.json", results)
     ctx.write_json(
         "stock_extraction_audit.json",
-        dict(
-            schema_version=1, run_id=ctx.run_id, enabled=enabled, skip_reason=skip_reason,
-            model=news.GROK_MODEL,
-            prompt_version=VERSION,
-            prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),
-            statistics=stats,
-            calls=calls,
-            events=list(audit.values()),
-        ),
+        {
+            "schema_version": 1,
+            "run_id": ctx.run_id,
+            "enabled": enabled,
+            "skip_reason": skip_reason,
+            "model": news.GROK_MODEL,
+            "prompt_version": VERSION,
+            "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
+            "statistics": stats,
+            "calls": calls,
+            "events": list(audit.values()),
+        },
     )
     return stats
 
 
 def validate_results(data, audit, events):
     """Recheck the selected listings against the recorded candidates and sources."""
+
     def require(condition, reason):
         if not condition:
             raise ValueError(reason)
@@ -638,22 +648,15 @@ def validate_results(data, audit, events):
         )
         require(record["extracted"] == result["related_stocks"], "stock audit mismatch")
         require(
-            all(
-                isinstance(u, str) and u and normalized(u) == u
-                for u in record["sources"]
-            ),
+            all(isinstance(u, str) and u and normalized(u) == u for u in record["sources"]),
             "invalid stock source",
         )
         if record["status"] in ("failed", "disabled"):
             require(not row.related_stocks, "stocks without analysis")
         else:
-            candidates = SearchRow(
-                event_id=row.event_id, candidates=record["candidates"]
-            )
+            candidates = SearchRow(event_id=row.event_id, candidates=record["candidates"])
             validated, _ = select(candidates, set(record["sources"]))
-            require(
-                validated == row.related_stocks, "invalid stock mapping or evidence"
-            )
+            require(validated == row.related_stocks, "invalid stock mapping or evidence")
     require(
         audit["statistics"]["input_events"] == len(expected)
         and audit["statistics"]["extracted_stock_relations"]

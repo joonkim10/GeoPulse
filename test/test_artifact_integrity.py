@@ -181,7 +181,7 @@ def _run_mocked_pipeline(
         patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster),
         patch("preprocessing.event_cluster.get_client", return_value=api),
         patch("preprocessing.event_cluster.MAX_API_CALLS", 50),
-        patch.dict("os.environ", GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1"),
+        patch.dict("os.environ", GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1", GEOPULSE_REVIEW_LLM_TRIAGE="0"),
         patch("preprocessing.event_cluster.print_events"),
         patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
         patch("analysis.location_resolution.run"),

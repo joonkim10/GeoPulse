@@ -688,8 +688,14 @@ def grok_search(prompt, name, schema):
             "model": GROK_MODEL,
             "input": [{"role": "user", "content": prompt}],
             "tools": [{"type": "web_search"}],
-            "text": {"format": {"type": "json_schema", "name": name,
-                                "strict": True, "schema": schema}},
+            "text": {
+                "format": {
+                    "type": "json_schema",
+                    "name": name,
+                    "strict": True,
+                    "schema": schema,
+                }
+            },
             "include": ["no_inline_citations"],
             "store": False,
         },
@@ -698,7 +704,7 @@ def grok_search(prompt, name, schema):
     response.raise_for_status()
     payload = response.json()
     if not isinstance(payload, dict):
-        raise ValueError("Invalid search response")
+        raise TypeError("Invalid search response")
     return payload
 
 
@@ -707,11 +713,14 @@ def grok_usage(payload):
     if not isinstance(usage, dict):
         usage = {}
     cost = usage.get("cost_in_usd_ticks")
-    counts = {name: value if type(value) is int and value >= 0 else 0
-              for name in ("input_tokens", "output_tokens")
-              for value in (usage.get(name),)}
-    return {**counts, "estimated_cost_usd": cost / 1e10
-            if type(cost) in (float, int) and 0 <= cost < float("inf") else None}
+    counts = {}
+    for name in ("input_tokens", "output_tokens"):
+        value = usage.get(name)
+        counts[name] = value if type(value) is int and value >= 0 else 0
+    counts["estimated_cost_usd"] = (
+        cost / 1e10 if type(cost) in (float, int) and 0 <= cost < float("inf") else None
+    )
+    return counts
 
 
 def fetch_grok_news(rss_sources, max_articles=MAX_GROK_ARTICLES):

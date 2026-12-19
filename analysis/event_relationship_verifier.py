@@ -1,14 +1,17 @@
 """Independent adjudication of existing event edges after entity extraction."""
+
 import hashlib
 import json
 import os
 import sqlite3
 import time
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import dataclass
-from typing import Callable
+
+from openai import OpenAIError
 
 from pipeline.run_context import RunContext
 from preprocessing import event_cluster as ec
@@ -20,13 +23,18 @@ SYMMETRIC = {"SAME_EVENT", "COMMON_CAUSE", "COMPETITION", "SPECIFIC_CONTEXT"}
 
 
 def record(**fields):
-    return {"type": "object", "properties": fields, "required": list(fields),
-            "additionalProperties": False}
+    return {
+        "type": "object",
+        "properties": fields,
+        "required": list(fields),
+        "additionalProperties": False,
+    }
 
 
 STRING = {"type": "string"}
 RESULT = record(
-    event_a_id=STRING, event_b_id=STRING,
+    event_a_id=STRING,
+    event_b_id=STRING,
     relation={**STRING, "enum": sorted(ec.VALID_RELATIONS)},
     relationship_type={**STRING, "enum": sorted(TYPES | set(SPECIAL))},
     direction={**STRING, "enum": sorted(ec.DIRECTIONS | {"UNKNOWN"})},
@@ -53,12 +61,27 @@ class PairTask:
 
 
 def context(event):
-    data = {k: event.get(k) for k in ("event_id", "title", "summary", "occurred_at",
-                                      "first_published_at", "last_published_at", "entities")}
+    data = {
+        k: event.get(k)
+        for k in (
+            "event_id",
+            "title",
+            "summary",
+            "occurred_at",
+            "first_published_at",
+            "last_published_at",
+            "entities",
+        )
+    }
     data["articles"] = [
-        dict(article_id=str(a.get("uuid") or a.get("original_url") or ec.article_hash(a)),
-             title=a.get("title"), incipit=a.get("incipit"), body=a.get("body"),
-             published_at=a.get("published_at"), publisher=a.get("publisher"))
+        {
+            "article_id": str(a.get("uuid") or a.get("original_url") or ec.article_hash(a)),
+            "title": a.get("title"),
+            "incipit": a.get("incipit"),
+            "body": a.get("body"),
+            "published_at": a.get("published_at"),
+            "publisher": a.get("publisher"),
+        }
         for a in event["articles"]
     ]
     return data
@@ -79,13 +102,19 @@ def valid(row, pair):
     score = row["confidence"]
     if type(score) not in (float, int) or not 0 <= score <= 1:
         return False
-    if row["event_level_verified"] is not True or ids(row) != tuple(pair[s]["event_id"] for s in "AB"):
+    if row["event_level_verified"] is not True or ids(row) != tuple(
+        pair[s]["event_id"] for s in "AB"
+    ):
         return False
     kind = row["relationship_type"]
     if row["relation"] != SPECIAL.get(kind, "RELATED_EVENT"):
         return False
     directions = {"NONE": {"NONE"}, "UNCERTAIN": {"UNKNOWN"}}
-    allowed = {"SYMMETRIC"} if kind in SYMMETRIC else directions.get(kind, {"A_TO_B", "B_TO_A", "UNKNOWN"})
+    allowed = (
+        {"SYMMETRIC"}
+        if kind in SYMMETRIC
+        else directions.get(kind, {"A_TO_B", "B_TO_A", "UNKNOWN"})
+    )
     return row["direction"] in allowed and valid_evidence(
         row["evidence"], pair, require_both=kind not in directions
     )
@@ -99,11 +128,19 @@ def valid_evidence(evidence, pair, *, require_both=False, require_all=False):
         if not isinstance(item, dict) or set(item) != {"article_id", "quote"}:
             return False
         quote = item["quote"]
-        if not isinstance(item["article_id"], str) or not isinstance(quote, str) or not quote.strip():
+        if (
+            not isinstance(item["article_id"], str)
+            or not isinstance(quote, str)
+            or not quote.strip()
+        ):
             return False
-        matches = [(side, i) for side in "AB" for i, a in enumerate(pair[side]["articles"])
-                   if a["article_id"] == item["article_id"]
-                   and any(quote in (a[k] or "") for k in ("title", "incipit", "body"))]
+        matches = [
+            (side, i)
+            for side in "AB"
+            for i, a in enumerate(pair[side]["articles"])
+            if a["article_id"] == item["article_id"]
+            and any(quote in (a[k] or "") for k in ("title", "incipit", "body"))
+        ]
         if len(matches) != 1:
             return False
         cited.update(matches)
@@ -122,29 +159,48 @@ def request(api, batch, task=RELATIONSHIP):
     stats = Counter(api_calls=1)
     try:
         response = api.responses.create(
-            model=ec.LLM_MODEL, service_tier=ec.SERVICE_TIER, store=False,
-            reasoning={"effort": "none"}, instructions=task.prompt,
+            model=ec.LLM_MODEL,
+            service_tier=ec.SERVICE_TIER,
+            store=False,
+            reasoning={"effort": "none"},
+            instructions=task.prompt,
             input=json.dumps({"pairs": list(batch)}, ensure_ascii=False),
-            text={"format": {"type": "json_schema", "name": task.name,
-                             "strict": True, "schema": task.schema}})
-    except Exception as exc:
+            text={
+                "format": {
+                    "type": "json_schema",
+                    "name": task.name,
+                    "strict": True,
+                    "schema": task.schema,
+                }
+            },
+        )
+    except (OpenAIError, OSError, ValueError, RuntimeError) as exc:
         status = getattr(exc, "status_code", None)
-        permanent = status in (400, 401, 403, 404, 422) or getattr(exc, "code", None) == "insufficient_quota"
+        permanent = (
+            status in (400, 401, 403, 404, 422)
+            or getattr(exc, "code", None) == "insufficient_quota"
+        )
         return {}, stats, type(exc).__name__, permanent
     usage = getattr(response, "usage", None)
     for key in ("input_tokens", "output_tokens"):
         stats[key] = getattr(usage, key, 0) or 0
     try:
-        if getattr(response,"status","completed")!="completed":
+        if getattr(response, "status", "completed") != "completed":
             raise ValueError
         data = json.loads(response.output_text)
-        if not isinstance(data, dict) or set(data) != {"results"} or not isinstance(data["results"], list):
+        if (
+            not isinstance(data, dict)
+            or set(data) != {"results"}
+            or not isinstance(data["results"], list)
+        ):
             raise ValueError
     except (ValueError, TypeError, AttributeError):
         return {}, stats, "invalid_json_or_schema", False
     rows = {}
     for row in data["results"]:
-        if isinstance(row, dict) and all(isinstance(row.get(k), str) for k in ("event_a_id", "event_b_id")):
+        if isinstance(row, dict) and all(
+            isinstance(row.get(k), str) for k in ("event_a_id", "event_b_id")
+        ):
             key = ids(row)
             rows[key] = None if key in rows else row
     return rows, stats, None, False
@@ -153,6 +209,7 @@ def request(api, batch, task=RELATIONSHIP):
 @dataclass
 class CallBudget:
     """Shared across clustering, event decisions and every recheck in this run."""
+
     remaining: int
     blocked_reason: str = ""
 
@@ -167,7 +224,7 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
     if not budget.blocked_reason and budget.remaining:
         try:
             api = api or ec.get_client()
-        except Exception as exc:
+        except (OpenAIError, OSError, ValueError, RuntimeError) as exc:
             budget.blocked_reason = (
                 "OPENAI_API_KEY missing" if not os.getenv("OPENAI_API_KEY") else type(exc).__name__
             )
@@ -179,17 +236,18 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
                 print(f"[WARNING] {task.name} retry={attempt} unresolved={len(pending)}")
                 time.sleep(2 ** (attempt - 1))
             keys = list(pending)
-            batches = [keys[i:i+size] for i in range(0, len(keys), size)]
+            batches = [keys[i : i + size] for i in range(0, len(keys), size)]
             # Keep outstanding requests bounded even when credentials are rejected.
             for offset in range(0, len(batches), workers):
                 if not budget.remaining or budget.blocked_reason:
                     break
-                window = batches[offset:offset + min(workers, budget.remaining)]
+                window = batches[offset : offset + min(workers, budget.remaining)]
                 budget.remaining -= len(window)
                 if attempt:
                     stats["retry_calls"] += len(window)
-                jobs = [pool.submit(request, api, [pending[k] for k in batch], task)
-                        for batch in window]
+                jobs = [
+                    pool.submit(request, api, [pending[k] for k in batch], task) for batch in window
+                ]
                 for batch, job in zip(window, jobs):
                     rows, counts, error, permanent = job.result()
                     stats.update(counts)
@@ -200,11 +258,15 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
                         row = rows.get(key)
                         if task.validate(row, pending[key]):
                             entry.update(after=row, status="verified")
-                            db.execute("INSERT OR REPLACE INTO decisions VALUES (?,?)",
-                                       (entry["cache_key"], json.dumps(row)))
+                            db.execute(
+                                "INSERT OR REPLACE INTO decisions VALUES (?,?)",
+                                (entry["cache_key"], json.dumps(row)),
+                            )
                             pending.pop(key)
                         else:
-                            entry["errors"].append(error or ("invalid_result_or_quote" if key in rows else "missing"))
+                            entry["errors"].append(
+                                error or ("invalid_result_or_quote" if key in rows else "missing")
+                            )
                     db.commit()
     if budget.blocked_reason or not budget.remaining:
         for key in pending:
@@ -213,11 +275,14 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
 
 def stable_prior(value):
     # Retrieval mode is provenance, not evidence. Keep it in the audit only.
-    if isinstance(value,list):
+    if isinstance(value, list):
         return [stable_prior(v) for v in value]
-    if isinstance(value,dict):
-        return {k:stable_prior(v) for k,v in value.items()
-                if not (k in ("source","decision_source") and v in ("llm","cache"))}
+    if isinstance(value, dict):
+        return {
+            k: stable_prior(v)
+            for k, v in value.items()
+            if not (k in ("source", "decision_source") and v in ("llm", "cache"))
+        }
     return value
 
 
@@ -232,7 +297,7 @@ def evaluate(task, pairs, audit, stats, cache, *, api, workers, size, retries, b
         db.execute("CREATE TABLE IF NOT EXISTS decisions (key TEXT PRIMARY KEY, result TEXT)")
         for key, pair in pairs.items():
             entry = audit[key]
-            pair={**pair,"prior":stable_prior(pair["prior"])}
+            pair = {**pair, "prior": stable_prior(pair["prior"])}
             content = json.dumps([version, ec.LLM_MODEL, ec.SERVICE_TIER, pair], sort_keys=True)
             digest = entry["cache_key"] = hashlib.sha256(content.encode()).hexdigest()
             hit = db.execute("SELECT result FROM decisions WHERE key=?", (digest,)).fetchone()
@@ -246,7 +311,7 @@ def evaluate(task, pairs, audit, stats, cache, *, api, workers, size, retries, b
             else:
                 pending[key] = pair
         adjudicate(pending, audit, db, stats, api, workers, size, retries, task, budget)
-        errors=Counter(error for item in audit.values() for error in item.get("errors",[]))
+        errors = Counter(error for item in audit.values() for error in item.get("errors", []))
         if errors:
             print(f"[WARNING] {task.name} API issues {dict(errors)}")
 
@@ -267,8 +332,6 @@ def synchronize(events, links):
         graph[b].add(a)
     for event in events:
         event["related_event_ids"] = sorted(graph[event["event_id"]])
-    if any(a not in graph[b] for a in graph for b in graph[a]):
-        raise ValueError("Asymmetric adjacency")
 
 
 def final_relationship(row, events_by_id):
@@ -276,12 +339,15 @@ def final_relationship(row, events_by_id):
     a, b = ids(row)
     articles = {
         str(article.get("uuid") or article.get("original_url") or ec.article_hash(article)): article
-        for eid in (a, b) for article in events_by_id[eid]["articles"]
+        for eid in (a, b)
+        for article in events_by_id[eid]["articles"]
     }
     supporting = []
     for aid in dict.fromkeys(item["article_id"] for item in row["evidence"]):
         article = articles[aid]
-        supporting.append(dict(article_id=aid, title=article.get("title"), url=article.get("original_url")))
+        supporting.append(
+            {"article_id": aid, "title": article.get("title"), "url": article.get("original_url")}
+        )
     return {
         **row,
         "event_a_title": events_by_id[a].get("title"),
@@ -293,13 +359,29 @@ def final_relationship(row, events_by_id):
     }
 
 
-def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
-           size=4, retries=ec.MAX_RETRIES, candidates=None, unchanged=None, budget=None):
+def verify(
+    events,
+    ctx: RunContext,
+    *,
+    api=None,
+    enabled=None,
+    workers=3,
+    size=4,
+    retries=ec.MAX_RETRIES,
+    candidates=None,
+    unchanged=None,
+    budget=None,
+):
     """Replace article-pair leads with only positively adjudicated event links."""
     print("\n===== EVENT RELATIONSHIP VERIFICATION =====")
     start = time.monotonic()
     if enabled is None:
-        enabled = os.getenv("GEOPULSE_VERIFY_EVENT_RELATIONSHIPS", "1").strip().lower() not in ("0", "false", "off", "no")
+        enabled = os.getenv("GEOPULSE_VERIFY_EVENT_RELATIONSHIPS", "1").strip().lower() not in (
+            "0",
+            "false",
+            "off",
+            "no",
+        )
     if not enabled:
         print("[VERIFICATION SKIP] GEOPULSE_VERIFY_EVENT_RELATIONSHIPS disabled")
     if candidates is None:
@@ -307,9 +389,20 @@ def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
     synchronize(events, [])
     by_id = {e["event_id"]: e for e in events}
     contexts = {key: context(event) for key, event in by_id.items()}
-    stats = Counter(candidates=len(candidates), api_calls=0, cache_hits=0, retry_calls=0,
-                    unchanged=0, failed=0, disabled=0, rejected=0, uncertain=0,
-                    input_tokens=0, output_tokens=0, reclassified=0)
+    stats = Counter(
+        candidates=len(candidates),
+        api_calls=0,
+        cache_hits=0,
+        retry_calls=0,
+        unchanged=0,
+        failed=0,
+        disabled=0,
+        rejected=0,
+        uncertain=0,
+        input_tokens=0,
+        output_tokens=0,
+        reclassified=0,
+    )
     audit, pairs = {}, {}
     for before in candidates:
         a, b = key = ids(before)
@@ -317,7 +410,7 @@ def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
             raise ValueError("Duplicate event pair")
         if a == b or a not in contexts or b not in contexts:
             raise ValueError("Invalid event candidate reference")
-        entry = audit[key] = dict(before=before, after=None, status="failed", errors=[])
+        entry = audit[key] = {"before": before, "after": None, "status": "failed", "errors": []}
         if not enabled:
             entry["status"] = "disabled"
             continue
@@ -325,11 +418,33 @@ def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
             audit[key] = unchanged[key]
             stats["unchanged"] += 1
             continue
-        pairs[key] = {"A": contexts[a], "B": contexts[b], "prior": {
-            k: before.get(k) for k in ("claims", "conflicts", "relation", "relationship_type", "direction", "reasons")}}
-    evaluate(RELATIONSHIP, pairs, audit, stats, ctx.cache_dir / "event_verification.sqlite3",
-             api=api, workers=workers, size=size, retries=retries,
-             budget=budget or CallBudget(ec.MAX_API_CALLS))
+        pairs[key] = {
+            "A": contexts[a],
+            "B": contexts[b],
+            "prior": {
+                k: before.get(k)
+                for k in (
+                    "claims",
+                    "conflicts",
+                    "relation",
+                    "relationship_type",
+                    "direction",
+                    "reasons",
+                )
+            },
+        }
+    evaluate(
+        RELATIONSHIP,
+        pairs,
+        audit,
+        stats,
+        ctx.cache_dir / "event_verification.sqlite3",
+        api=api,
+        workers=workers,
+        size=size,
+        retries=retries,
+        budget=budget or CallBudget(ec.MAX_API_CALLS),
+    )
 
     links, reviews = [], []
     for entry in audit.values():
@@ -337,8 +452,11 @@ def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
         if row is None:
             stats[entry["status"]] += 1
             continue
-        entry["changed_fields"] = [k for k in ("relation", "relationship_type", "direction")
-                                   if row[k] != entry["before"].get(k)]
+        entry["changed_fields"] = [
+            k
+            for k in ("relation", "relationship_type", "direction")
+            if row[k] != entry["before"].get(k)
+        ]
         stats["reclassified"] += bool(entry["changed_fields"])
         kind = row["relationship_type"]
         if kind == "SAME_EVENT":
@@ -358,16 +476,32 @@ def verify(events, ctx: RunContext, *, api=None, enabled=None, workers=3,
         ("event_merge_review", reviews),
         ("event_relationships", [final_relationship(row, by_id) for row in links]),
     ):
-        ctx.write_json(name + ".json", dict(
-            schema_version=2, run_id=ctx.run_id, verification_level="event_level",
-            relationship_count=len(rows), relationships=rows,
-        ))
-    ctx.write_json("event_relationship_verification_audit.json", dict(
-        schema_version=1, run_id=ctx.run_id, statistics=stats, model=ec.LLM_MODEL,
-        tier=ec.SERVICE_TIER, prompt_version=VERSION, comparisons=list(audit.values()),
-    ))
-    print(f"[VERIFICATION] candidates={len(candidates)} verified={len(links)} "
-          f"merge_review={len(reviews)} rejected={stats['rejected']} uncertain={stats['uncertain']} "
-          f"failed={stats['failed']} unchanged={stats['unchanged']} cached={stats['cache_hits']} "
-          f"calls={stats['api_calls']} cost=${stats['estimated_cost_usd']:.6f}")
+        ctx.write_json(
+            name + ".json",
+            {
+                "schema_version": 2,
+                "run_id": ctx.run_id,
+                "verification_level": "event_level",
+                "relationship_count": len(rows),
+                "relationships": rows,
+            },
+        )
+    ctx.write_json(
+        "event_relationship_verification_audit.json",
+        {
+            "schema_version": 1,
+            "run_id": ctx.run_id,
+            "statistics": stats,
+            "model": ec.LLM_MODEL,
+            "tier": ec.SERVICE_TIER,
+            "prompt_version": VERSION,
+            "comparisons": list(audit.values()),
+        },
+    )
+    print(
+        f"[VERIFICATION] candidates={len(candidates)} verified={len(links)} "
+        f"merge_review={len(reviews)} rejected={stats['rejected']} uncertain={stats['uncertain']} "
+        f"failed={stats['failed']} unchanged={stats['unchanged']} cached={stats['cache_hits']} "
+        f"calls={stats['api_calls']} cost=${stats['estimated_cost_usd']:.6f}"
+    )
     return links

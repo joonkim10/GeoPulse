@@ -11,7 +11,12 @@ TYPES = {"city", "region", "country", "global", "unknown"}
 
 
 def payload(event, audit, token):
-    article = (event.get("articles") or [{}])[0]
+    articles = event.get("articles") or [{}]
+    representative = event.get("representative_url")
+    article = next(
+        (a for a in articles if representative and a.get("original_url") == representative),
+        articles[0],
+    )
     return {"event_id": token, "title": event.get("title"), "summary": event.get("summary"),
             "article": {k: str(article.get(k) or "")[:4000] for k in ("title", "incipit", "body")},
             "entities": event.get("entities", []), "location_candidates": audit["initial_candidates"]}

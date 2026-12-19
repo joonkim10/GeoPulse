@@ -1,11 +1,15 @@
 """Synthetic securities and mocked xAI Responses. No market data calls."""
 
+import io
 import json
 import os
 import tempfile
 import unittest
-from unittest.mock import patch, Mock
+from contextlib import redirect_stdout
+from unittest.mock import Mock, patch
+
 import requests
+
 from analysis import stock_extractor as sx
 from pipeline.run_context import RunContext
 
@@ -16,22 +20,19 @@ K = "https://kind.krx.co.kr/example/issuer"
 
 
 def candidate(**overrides):
-    return (
-        dict(
-            company_name="Example Components",
-            ticker="XAMP",
-            exchange="NASDAQ",
-            country_code="US",
-            relationship_type="DIRECT",
-            relevance_score=0.91,
-            reason="The issuer owns the plant damaged by this event.",
-            listing_status="ACTIVE",
-            listing_fact="Example Components NASDAQ XAMP",
-            listing_url=L,
-            event_urls=[A],
-        )
-        | overrides
-    )
+    return {
+        "company_name": "Example Components",
+        "ticker": "XAMP",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "The issuer owns the plant damaged by this event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Example Components NASDAQ XAMP",
+        "listing_url": L,
+        "event_urls": [A],
+    } | overrides
 
 
 def row(key, *companies):
@@ -39,18 +40,18 @@ def row(key, *companies):
 
 
 def response(*rows):
-    return dict(
-        status="completed",
-        citations=[A, B, L, K],
-        usage=dict(input_tokens=120, output_tokens=30, cost_in_usd_ticks=15000000),
-        output=[
-            dict(type="web_search_call", status="completed"),
-            dict(
-                type="message",
-                content=[dict(type="output_text", text=json.dumps({"results": rows}))],
-            ),
+    return {
+        "status": "completed",
+        "citations": [A, B, L, K],
+        "usage": {"input_tokens": 120, "output_tokens": 30, "cost_in_usd_ticks": 15000000},
+        "output": [
+            {"type": "web_search_call", "status": "completed"},
+            {
+                "type": "message",
+                "content": [{"type": "output_text", "text": json.dumps({"results": rows})}],
+            },
         ],
-    )
+    }
 
 
 class StockTests(unittest.TestCase):
@@ -60,21 +61,19 @@ class StockTests(unittest.TestCase):
         self.ctx = RunContext("stock-test", tmp.name)
         self.ctx.prepare()
         self.events = [
-            dict(
-                event_id="a",
-                category="disaster",
-                title="Plant damage",
-                summary="Storm",
-                first_published_at="2026-01-02",
-                entities=[dict(name="Example", label="ORG", salience="core")],
-                articles=[dict(title="Plant report", body="Original body")],
-            )
+            {
+                "event_id": "a",
+                "category": "disaster",
+                "title": "Plant damage",
+                "summary": "Storm",
+                "first_published_at": "2026-01-02",
+                "entities": [{"name": "Example", "label": "ORG", "salience": "core"}],
+                "articles": [{"title": "Plant report", "body": "Original body"}],
+            }
         ]
         self.links = []
         for p in (
-            patch.dict(
-                os.environ, XAI_API_KEY="unit-key", GEOPULSE_STOCK_EXTRACTION="1"
-            ),
+            patch.dict(os.environ, XAI_API_KEY="unit-key", GEOPULSE_STOCK_EXTRACTION="1"),
             patch("analysis.stock_extractor.time.sleep"),
         ):
             p.start()
@@ -85,12 +84,9 @@ class StockTests(unittest.TestCase):
 
     def execute(self, *responses, **kw):
         self.api.side_effect = [
-            r if isinstance(r, Exception) else Mock(json=Mock(return_value=r))
-            for r in responses
+            r if isinstance(r, Exception) else Mock(json=Mock(return_value=r)) for r in responses
         ]
-        stats = sx.extract(
-            self.events, self.links, self.ctx, sx.Settings(enabled=True, **kw)
-        )
+        stats = sx.extract(self.events, self.links, self.ctx, sx.Settings(enabled=True, **kw))
         self.data = self.ctx.read_json("event_stock_relations.json")
         self.audit = self.ctx.read_report("stock_extraction_audit.json")
         sx.validate_results(self.data, self.audit, self.events)
@@ -99,18 +95,18 @@ class StockTests(unittest.TestCase):
         return stats
 
     def test_direct_and_context(self):
-        self.events.append(dict(event_id="b", title="Port shutdown", articles=[]))
+        self.events.append({"event_id": "b", "title": "Port shutdown", "articles": []})
         self.links = [
-            dict(
-                event_a_id="a",
-                event_b_id="b",
-                event_level_verified=True,
-                verification_level="event_level",
-                relation="RELATED_EVENT",
-                direction="A_TO_B",
-                relationship_type="IMPACT",
-            ),
-            dict(event_level_verified=False, reason="do not send"),
+            {
+                "event_a_id": "a",
+                "event_b_id": "b",
+                "event_level_verified": True,
+                "verification_level": "event_level",
+                "relation": "RELATED_EVENT",
+                "direction": "A_TO_B",
+                "relationship_type": "IMPACT",
+            },
+            {"event_level_verified": False, "reason": "do not send"},
         ]
         stats = self.execute(response(row("a", candidate()), row("b")))
         self.assertEqual(self.stocks[0]["verification_status"], "VERIFIED")
@@ -142,9 +138,7 @@ class StockTests(unittest.TestCase):
                 event_urls=[A, B],
                 listing_fact=f"Example Components NASDAQ X{chr(65 + i)}",
             )
-            for i, r in enumerate(
-                ["SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
-            )
+            for i, r in enumerate(["SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"])
         ]
         self.execute(
             response(
@@ -164,9 +158,7 @@ class StockTests(unittest.TestCase):
         self.assertEqual(len(self.entry["excluded"]), 2)
 
     def test_invalid_and_private(self):
-        choices = [
-            candidate(listing_status=k) for k in ["DELISTED", "PRIVATE", "SUSPENDED"]
-        ]
+        choices = [candidate(listing_status=k) for k in ["DELISTED", "PRIVATE", "SUSPENDED"]]
         self.execute(
             response(
                 row(
@@ -190,14 +182,12 @@ class StockTests(unittest.TestCase):
             listing_url=K,
             listing_fact="Example Components KOSDAQ 000123",
         )
-        kp = kr | dict(
-            exchange="KOSPI",
-            ticker="001234",
-            listing_fact="Example Components KOSPI 001234",
-        )
-        us = candidate(
-            exchange="NYSE", ticker="X.B", listing_url="", listing_status="UNKNOWN"
-        )
+        kp = kr | {
+            "exchange": "KOSPI",
+            "ticker": "001234",
+            "listing_fact": "Example Components KOSPI 001234",
+        }
+        us = candidate(exchange="NYSE", ticker="X.B", listing_url="", listing_status="UNKNOWN")
         stats = self.execute(
             response(row("a", kr, kp, us, candidate(), candidate(relevance_score=0.21)))
         )
@@ -211,9 +201,7 @@ class StockTests(unittest.TestCase):
         self.assertTrue(all(type(p["ticker"]) is str for p in self.stocks))
 
     def test_uncited_listing(self):
-        self.execute(
-            response(row("a", candidate(listing_url="https://www.nasdaq.com/no-proof")))
-        )
+        self.execute(response(row("a", candidate(listing_url="https://www.nasdaq.com/no-proof"))))
         self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
 
     def test_failed_retry(self):
@@ -233,7 +221,7 @@ class StockTests(unittest.TestCase):
         self.assertEqual(stats["input_tokens"], 240)
 
     def test_partial_retry_cache_and_invalidation(self):
-        self.events.append(dict(event_id="b", title="Second", articles=[]))
+        self.events.append({"event_id": "b", "title": "Second", "articles": []})
         stats = self.execute(response(row("a"), row("wrong")), response(row("b")))
         self.assertEqual(stats["retry_calls"], 1)
         self.assertEqual(self.audit["calls"][1]["event_ids"], ["b"])
@@ -242,9 +230,7 @@ class StockTests(unittest.TestCase):
         stats = self.execute(response(row("a")))
         self.assertEqual(stats["cache_hits"], 1)
         with patch.object(sx, "PROMPT", "new prompt"):
-            self.assertEqual(
-                self.execute(response(row("a"), row("b")))["cache_hits"], 0
-            )
+            self.assertEqual(self.execute(response(row("a"), row("b")))["cache_hits"], 0)
 
     def test_id_integrity(self):
         self.execute(response(row("unknown")), retries=0)
@@ -299,3 +285,30 @@ class StockTests(unittest.TestCase):
             sx.validate_results(self.data, self.audit, self.events)
         with self.assertRaises(ValueError):
             sx.extract(self.events * 2, [], self.ctx)
+
+    def test_inactive_api_is_explained_in_audit_and_log(self):
+        for settings, reason in (
+            (sx.Settings(), "GEOPULSE_STOCK_EXTRACTION"),
+            (sx.Settings(enabled=True, limit=0), "GEOPULSE_STOCK_MAX_CALLS=0"),
+            (sx.Settings(enabled=True), "XAI_API_KEY"),
+        ):
+            with (
+                self.subTest(reason=reason),
+                patch.dict(os.environ, XAI_API_KEY=""),
+                redirect_stdout(io.StringIO()) as logs,
+            ):
+                sx.extract(self.events, [], self.ctx, settings)
+                self.assertIn(reason, logs.getvalue())
+                self.assertIn(
+                    reason, self.ctx.read_report("stock_extraction_audit.json")["skip_reason"]
+                )
+        self.api.assert_not_called()
+
+    def test_auth_error_stops_future_batches(self):
+        self.events.extend({"event_id": key, "articles": []} for key in "bcd")
+        http = requests.Response()
+        http.status_code = 401
+        stats = self.execute(requests.HTTPError(response=http), workers=1, batch_size=1)
+        self.assertEqual(stats["failed_events"], 4)
+        self.assertEqual(stats["api_calls"], 1)
+        self.api.assert_called_once()
