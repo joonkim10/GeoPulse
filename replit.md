@@ -35,6 +35,11 @@ Use `--no-grok` to collect only from RSS feeds.
 
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
+The Cloud Run deployment starts the separate OAuth-protected MCP service with
+`python mcp_server.py`; it does not expose the admin server or run the news
+pipeline. The MCP service binds to `0.0.0.0` and uses Cloud Run's `PORT`
+environment variable. Configure `AUTH0_ISSUER_URL` and `AUTH0_AUDIENCE` in the
+Production environment before starting the deployment.
 
 ## Logs
 

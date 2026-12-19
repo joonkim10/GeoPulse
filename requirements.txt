@@ -13,3 +13,4 @@ geonamescache==3.0.2
 countryinfo==1.1.0
 mcp==2.4.0
 PyJWT[crypto]==2.15.1
+uvicorn
