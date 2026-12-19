@@ -251,7 +251,8 @@ class StockTests(unittest.TestCase):
         self.assertEqual(self.entry["status"], "failed")
         self.data[0]["event_id"] = "old"
         with self.assertRaises(ValueError):
-    
+            sx.validate_results(self.data, self.audit, self.events)
+
     def test_disabled_and_budget(self):
         self.assertEqual(self.execute(limit=0)["api_calls"], 0)
         sx.extract(self.events, [], self.ctx, sx.Settings())
@@ -295,5 +296,6 @@ class StockTests(unittest.TestCase):
         self.execute(response(row("a", candidate())))
         self.data[0]["related_stocks"][0]["ticker"] = 123
         with self.assertRaises(ValueError):
-            with self.assertRaises(ValueError):
+            sx.validate_results(self.data, self.audit, self.events)
+        with self.assertRaises(ValueError):
             sx.extract(self.events * 2, [], self.ctx)
