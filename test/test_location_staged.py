@@ -97,6 +97,8 @@ class StagedTests(unittest.TestCase):
                     "LOCATION_SEARCH_BATCH_SIZE": "3",
                     "LOCATION_GPT_MODEL": "gpt-6-luna",
                     "LOCATION_GPT_EFFORT": "none",
+                    "LOCATION_SEARCH_MODEL": "gpt-6.1-terra",
+                    "LOCATION_SEARCH_EFFORT": "medium",
                     "LOCATION_GPT_LIMIT": "40",
                     "LOCATION_SEARCH_LIMIT": "40",
                     "LOCATION_VERIFY_LIMIT": "40",
@@ -142,9 +144,9 @@ class StagedTests(unittest.TestCase):
                 side_effect=lambda stage: SimpleNamespace(
                     responses=SimpleNamespace(create=self.send),
                     close=Mock(),
-                    base_url="https://api.x.ai/v1"
-                    if stage.web
-                    else "https://api.openai.com/v1",
+                    base_url="https://api.openai.com/v1"
+                    if stage.provider == "openai"
+                    else "https://api.x.ai/v1",
                 ),
             )
         )
@@ -191,14 +193,36 @@ class StagedTests(unittest.TestCase):
     def test_search_when_gpt_cannot_locate(self):
         self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
         calls = self.process()
-        self.assertEqual([c["provider"] for c in calls], ["openai", "xai"])
+        self.assertEqual([c["provider"] for c in calls], ["openai", "openai"])
+        self.assertEqual(calls[-1]["model"], "gpt-6.1-terra")
         self.assertEqual(self.send.call_args.kwargs["reasoning"], {"effort": "medium"})
         self.assertEqual(self.send.call_args.kwargs["tools"], [{"type": "web_search"}])
+        self.assertNotIn("include", self.send.call_args.kwargs)
         self.assertEqual(self.events[0]["primary_location"]["evidence_urls"], [ONE])
         self.assertEqual(self.events[0]["primary_location"]["evidence_article_ids"], [])
         self.assertEqual(self.process(), [])
         self.assertEqual(self.http.call_count, 1)
         self.assertEqual(self.audit[0]["resolved_stage"], 3)
+
+    def test_stage3_uses_openai_and_stage4_remains_xai(self):
+        stage2, stage3, stage4 = tuple(f._stages(40))
+        self.assertEqual(
+            (stage3.provider, stage3.model, stage3.effort, stage3.batch),
+            ("openai", "gpt-6.1-terra", "medium", 3),
+        )
+        self.assertEqual((stage4.provider, stage4.model), ("xai", "grok-4.7"))
+        with patch.dict(
+            os.environ,
+            {"OPENAI_API_KEY": "test-openai-key", "XAI_API_KEY": "test-xai-key"},
+        ):
+            openai_client = f._client(stage3)
+            xai_client = f._client(stage4)
+        self.assertEqual(
+            str(openai_client.base_url).rstrip("/"), "https://api.openai.com/v1"
+        )
+        self.assertEqual(str(xai_client.base_url).rstrip("/"), "https://api.x.ai/v1")
+        openai_client.close()
+        xai_client.close()
 
     def test_two_source_verification(self):
         self.send.side_effect = [

@@ -1,0 +1,107 @@
+{
+  "events": [
+    {
+      "event_id": "44",
+      "title": "Netanyahu tells protesters to fight new Israeli govt 'everywhere'",
+      "summary": "Netanyahu has called for nationwide demonstrations to topple Eisenkot’s coalition, arguing it lacks a “Jewish majority” because it relied on Arab lawmakers’ votes.",
+      "article": {
+        "title": "Netanyahu tells protesters to fight new Israeli govt 'everywhere'",
+        "incipit": "Netanyahu has called for nationwide demonstrations to topple Eisenkot’s coalition, arguing it lacks a “Jewish majority” because it relied on Arab lawmakers’ votes.",
+        "publisher": "CNA",
+        "published_at": "2026-12-19T20:16:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/netanyahu-israel-protest-eisenkot-fight-everywhere-6727456"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Netanyahu",
+          "label": "PERSON"
+        },
+        {
+          "name": "Arab",
+          "label": "NORP"
+        },
+        {
+          "name": "Eisenkot",
+          "label": "PERSON"
+        },
+        {
+          "name": "Israeli",
+          "label": "NORP"
+        },
+        {
+          "name": "Jewish",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-19T20:16:00+00:00",
+      "category": "society",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "104",
+      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+      "summary": "Meta claims the regulator's ability to fine companies based on global revenue is \"disproportionate\".",
+      "article": {
+        "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+        "incipit": "Meta claims the regulator's ability to fine companies based on global revenue is \"disproportionate\".",
+        "publisher": "BBC",
+        "published_at": "2026-12-18T15:20:54+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Meta",
+          "label": "ORG"
+        },
+        {
+          "name": "Ofcom",
+          "label": "ORG"
+        },
+        {
+          "name": "Online Safety Act",
+          "label": "PRODUCT"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T15:20:54+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "151",
+      "title": "Cambridge University chancellor denies misconduct allegations",
+      "summary": "The complaints included allegations of \"serious misconduct involving inappropriate staff-student relationships\" and \"breaches\" of the college's conduct, said the university and Pembroke College.",
+      "article": {
+        "title": "Cambridge University chancellor denies misconduct allegations",
+        "incipit": "The complaints included allegations of \"serious misconduct involving inappropriate staff-student relationships\" and \"breaches\" of the college's conduct, said the university and Pembroke College.",
+        "publisher": "CNA",
+        "published_at": "2026-12-19T16:23:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/cambridge-university-chancellor-denies-misconduct-allegation-6727291"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Cambridge University",
+          "label": "ORG"
+        },
+        {
+          "name": "Pembroke College",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-19T16:23:00+00:00",
+      "category": "conflict",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

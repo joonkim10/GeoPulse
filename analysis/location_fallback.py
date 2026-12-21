@@ -3,7 +3,9 @@
 LOCATION_PIPELINE=staged (default) or legacy (original Grok transport, no search).
 2: OPENAI_API_KEY, LOCATION_GPT_MODEL (project default gpt-6-luna),
    LOCATION_GPT_EFFORT=none (use omit for models without reasoning controls).
-3/4: XAI_API_KEY, grok-4.7 medium with web search. Stage 4 is always a singleton.
+3: OPENAI_API_KEY, LOCATION_SEARCH_MODEL (default gpt-6.1-terra),
+   LOCATION_SEARCH_EFFORT=medium with web search.
+4: XAI_API_KEY, grok-4.7 medium with web search. Stage 4 is always a singleton.
 LOCATION_LLM_LIMIT=40 covers all requests including retries. 0 and use_grok=False
 mean cache-only for this module, including no GPT or publisher HTTP requests.
 LOCATION_GPT_BATCH_SIZE=8, LOCATION_SEARCH_BATCH_SIZE=3, LOCATION_LLM_RETRIES=1.
@@ -16,7 +18,8 @@ the legacy top-level provider field written by location_resolution.run().
 """
 # [해석] 이 모듈은 로컬 위치 해석기(1단계) 이후에 실행되는 LLM 기반 위치 폴백(fallback) 모듈이다.
 # - LOCATION_PIPELINE 환경변수로 "staged"(기본, 다단계) 또는 "legacy"(기존 Grok 단일 전송) 모드를 선택한다.
-# - 2단계: OpenAI GPT (기본 gpt-6-luna). 3/4단계: xAI grok-4.7 + 웹 검색. 4단계는 항상 이벤트 1건 단위(singleton).
+# - 2단계: OpenAI GPT (기본 gpt-6-luna). 3단계: OpenAI GPT-6.1 Terra + 웹 검색.
+# - 4단계: xAI Grok 4.7 + 웹 검색, 이벤트 1건 단위(singleton).
 # - LOCATION_LLM_LIMIT 은 재시도를 포함한 전체 요청 상한. 0 또는 use_grok=False면 캐시 전용(외부 HTTP 요청 없음).
 # - 각 단계별 배치 크기/워커/타임아웃, 웹 페이지 직접 확인 상한 등으로 세부 조정 가능.
 # - LOCATION_LOG_RAW_OUTPUT 으로 응답 원문 프리뷰 기록 정책(on_issue/always/off)을 제어한다.
@@ -717,9 +720,9 @@ def _response_json_value(value):
     raise TypeError(f"Unsupported response value: {type(value).__name__}")
 
 
-def _save_grok_request(debug_dir, stage, batch, attempt, request):
+def _save_stage3_request(debug_dir, stage, batch, attempt, request):
     """Snapshot the Stage 3 prompt, schema, payload and non-secret request settings."""
-    if debug_dir is None or stage.number != 3 or stage.provider != "xai":
+    if debug_dir is None or stage.number != 3:
         return None
 
     root = Path(debug_dir) / "stage3"
@@ -762,7 +765,11 @@ def _save_grok_request(debug_dir, stage, batch, attempt, request):
         "batch_size": len(batch),
         "attempt": attempt,
         "event_ids": [str(item.data.get("event_id", "")) for item in batch],
-        "endpoint": "https://api.x.ai/v1/responses",
+        "endpoint": (
+            "https://api.openai.com/v1/responses"
+            if stage.provider == "openai"
+            else "https://api.x.ai/v1/responses"
+        ),
         "prompt_file": "prompt.txt",
         "schema_file": "schema.json",
         "input_file": f"inputs/{input_name}",
@@ -790,7 +797,9 @@ def _save_grok_request(debug_dir, stage, batch, attempt, request):
     }
 
 
-def _save_grok_response(debug_dir, capture, response, stage, batch, attempt, request_id):
+def _save_stage3_response(
+    debug_dir, capture, response, stage, batch, attempt, request_id
+):
     """Save the entire response object immediately after the API call returns."""
     if capture is None:
         return None, None
@@ -903,17 +912,23 @@ def _stages(limit):
         (4, "VERIFY", 1, 2, 180),
     ):
         prefix = "LOCATION_" + name + "_"  # 환경변수 접두사
-        model = (
-            (os.getenv("LOCATION_GPT_MODEL", "").strip() or "gpt-6-luna")
-            if n == 2
-            else "grok-4.7"
-        )  # 2단계는 GPT 모델, 3/4단계는 grok
-        effort = (
-            os.getenv("LOCATION_GPT_EFFORT", "none").strip() if n == 2 else "medium"
-        )  # 추론 노력 설정
+        if n == 2:
+            provider = "openai"
+            model = os.getenv("LOCATION_GPT_MODEL", "").strip() or "gpt-6-luna"
+            effort = os.getenv("LOCATION_GPT_EFFORT", "none").strip()
+        elif n == 3:
+            provider = "openai"
+            model = (
+                os.getenv("LOCATION_SEARCH_MODEL", "").strip() or "gpt-6.1-terra"
+            )
+            effort = os.getenv("LOCATION_SEARCH_EFFORT", "medium").strip()
+        else:
+            provider = "xai"
+            model = "grok-4.7"
+            effort = "medium"
         yield Stage(
             n,
-            "openai" if n == 2 else "xai",  # 제공자
+            provider,
             model,
             effort,
             _integer(
@@ -1854,11 +1869,15 @@ def _client(stage):
     """단계에 맞는 LLM 클라이언트(OpenAI 또는 xAI)를 생성한다."""
     from openai import OpenAI  # 지연 임포트
 
-    name = "XAI_API_KEY" if stage.web else "OPENAI_API_KEY"  # 사용할 API 키 환경변수
+    name = "OPENAI_API_KEY" if stage.provider == "openai" else "XAI_API_KEY"
     secret = os.getenv(name, "").strip()
     if not secret:
         raise RuntimeError(name + " is missing")
-    base = api.BASE_URL if stage.web else "https://api.openai.com/v1"  # 베이스 URL
+    base = (
+        "https://api.openai.com/v1"
+        if stage.provider == "openai"
+        else api.BASE_URL
+    )
     return OpenAI(api_key=secret, base_url=base, timeout=stage.timeout, max_retries=0)
 
 
@@ -1866,8 +1885,8 @@ def _record_price(stage, log, usage):
     """요청 비용을 로그에 기록한다 (로컬 추정치는 청구서가 아님)."""
     # Preserve the original reporting contract. Local estimates are not invoices.
     # [해석] 기존 보고 계약을 유지한다. 로컬 추정치는 실제 청구서가 아니다.
-    if stage.web:
-        # 웹 단계: provider 비용 메타데이터가 있으면 사용, 없으면 토큰 기반 계산
+    if stage.provider == "xai":
+        # xAI 응답에 제공자 비용이 없으면 xAI 요금표로 토큰 비용을 추정한다.
         value = api.cost(usage, log)
         mode = (
             "provider"
@@ -1878,7 +1897,11 @@ def _record_price(stage, log, usage):
         # Mirror the project's gpt-6-luna rates. Allow overrides for deployments.
         # [해석] 프로젝트의 gpt-6-luna 요금을 반영하고, 배포별 환경변수 오버라이드를 허용.
         try:
-            default = ("0.10", "0.50") if stage.model == "gpt-6-luna" else ("", "")
+            defaults = {
+                "gpt-6-luna": ("0.10", "0.50"),
+                "gpt-6.1-terra": ("1.00", "5.00"),
+            }
+            default = defaults.get(stage.model, ("", ""))
             inp = float(os.getenv("LOCATION_GPT_INPUT_USD_PER_M", default[0]))
             out = float(os.getenv("LOCATION_GPT_OUTPUT_USD_PER_M", default[1]))
             if not (0 <= inp < 1e6 and 0 <= out < 1e6):
@@ -1983,18 +2006,18 @@ def _request(client, stage, batch, attempt, debug_dir=None):
             "effort": stage.effort
         }  # 추론 노력 설정 ("omit"이면 생략)
     if stage.web:
-        request.update(
-            tools=[{"type": "web_search"}], include=["no_inline_citations"]
-        )  # 웹 검색 도구 활성화
+        request["tools"] = [{"type": "web_search"}]
+        if stage.provider == "xai":
+            request["include"] = ["no_inline_citations"]
 
     capture = None
     try:
-        capture = _save_grok_request(debug_dir, stage, batch, attempt, request)
+        capture = _save_stage3_request(debug_dir, stage, batch, attempt, request)
         if capture:
             log["debug_settings_path"] = capture["relative_settings_path"]
         response = client.responses.create(**request)  # API 호출
         if capture:
-            response_path, response_id = _save_grok_response(
+            response_path, response_id = _save_stage3_response(
                 debug_dir,
                 capture,
                 response,

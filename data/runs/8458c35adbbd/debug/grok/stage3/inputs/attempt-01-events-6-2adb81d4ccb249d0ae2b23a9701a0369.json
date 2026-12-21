@@ -1,0 +1,70 @@
+{
+  "events": [
+    {
+      "event_id": "6",
+      "title": "Melania Trump demands apology from lawmaker over Epstein comments",
+      "summary": "",
+      "article": {
+        "title": "Melania Trump demands apology from lawmaker over Epstein comments",
+        "publisher": "CNA",
+        "published_at": "2026-12-19T21:35:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/melania-trump-demand-apology-lawmaker-epstein-6727511"
+      },
+      "other_articles": [
+        {
+          "title": "Melania Trump accuses lawmaker of 'lies' about Epstein files",
+          "incipit": "The US First Lady's rebuke comes days after Congress voted to override President Donald Trump's veto of legislation concerning the release of additional files related to the late sex offender Jeffrey Epstein.",
+          "publisher": "DW",
+          "published_at": "2026-12-20T00:26:00+00:00",
+          "url": "https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Epstein",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Melania Trump",
+          "label": "PERSON"
+        },
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "Donald Trump",
+          "label": "PERSON"
+        },
+        {
+          "name": "Jeffrey Epstein",
+          "label": "PERSON"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "United States"
+      ],
+      "published_at": "2026-12-19T21:35:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

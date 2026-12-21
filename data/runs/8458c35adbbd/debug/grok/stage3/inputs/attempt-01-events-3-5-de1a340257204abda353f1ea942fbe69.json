@@ -1,0 +1,416 @@
+{
+  "events": [
+    {
+      "event_id": "3",
+      "title": "Romania says Russia is targeting ships in Black Sea drone attacks",
+      "summary": "Romania accuses Russia of targeting three merchant ships in Black Sea drone attacks, setting one vessel ablaze. An F-16 fighter jet also shot down a drone in Romanian airspace amid rising tensions.",
+      "article": {
+        "title": "Romania says Russia is targeting ships in Black Sea drone attacks",
+        "incipit": "Romania accuses Russia of targeting three merchant ships in Black Sea drone attacks, setting one vessel ablaze. An F-16 fighter jet also shot down a drone in Romanian airspace amid rising tensions.",
+        "publisher": "DW",
+        "published_at": "2026-12-19T16:48:00+00:00",
+        "url": "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664"
+      },
+      "other_articles": [
+        {
+          "title": "Romania accuses Russia over Black Sea drone attacks on ships",
+          "incipit": "Romania’s president accused Russia of drone attacks on Dec 18 that struck three merchant ships in the Black Sea, saying drone debris provided scientific evidence.",
+          "publisher": "CNA",
+          "published_at": "2026-12-19T17:05:00+00:00",
+          "url": "https://www.channelnewsasia.com/world/romania-accuses-russia-black-sea-attack-6727316"
+        },
+        {
+          "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+          "incipit": "Concern has been growing across Europe over Russian moves against countries backing Ukraine.",
+          "publisher": "BBC",
+          "published_at": "2026-12-19T17:22:40+00:00",
+          "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Romania",
+          "label": "GPE"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "Black Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "F-16",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Romanian",
+          "label": "NORP"
+        },
+        {
+          "name": "Concern",
+          "label": "ORG"
+        },
+        {
+          "name": "Europe",
+          "label": "LOC"
+        },
+        {
+          "name": "Nato",
+          "label": "ORG"
+        },
+        {
+          "name": "Russian",
+          "label": "NORP"
+        },
+        {
+          "name": "the Black Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "Ukraine",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Romania",
+        "Russia",
+        "Black Sea",
+        "Europe",
+        "Ukraine"
+      ],
+      "published_at": "2026-12-19T16:48:00+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Romania",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Black Sea",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Europe",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Ukraine",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Romania": {
+          "type": "country",
+          "country": "Romania",
+          "country_code": "RO"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        },
+        "Ukraine": {
+          "type": "country",
+          "country": "Ukraine",
+          "country_code": "UA"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "5",
+      "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "summary": "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
+      "article": {
+        "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+        "incipit": "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
+        "body": "- Published The US commerce secretary has rejected blame over the smuggling of advanced AI chips into China during a fiery hearing in which he faced calls to resign. Howard Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed, a Singaporean company suspected in the US of funnelling Nvidia chips to China, during a three-hour Senate Banking Committee hearing. He acknowledged that chip \"smuggling happens\", but insisted he had worked to close loopholes and deflected blame onto other officials. Lutnick said he expected Alice Huang, the former head of Megaspeed who had an affair with Nvidia chief Jensen Huang, to be indicted - that is, formally charged - in the US \"very soon\". However, Attorney General Todd Blanche gave no indication of pending charges when asked about the matter. \"That's not knowledge I have and it depends on the status of any investigation,\" the top US prosecutor told reporters. The current whereabouts of Alice Huang, an alleged Chinese spy, are unclear. Nvidia's advanced chips have become crucial to the global race to develop artificial intelligence. The company's most sophisticated chips have been barred from sale to China since late 2022 as Beijing and Washington began to vie for global dominance in AI technology. There were fears the chips could have military uses. Nvidia has faced mounting scrutiny since reports emerged in October of Jensen Huang's affair with Alice Huang. Jensen Huang acknowledged during his own congressional testimony that Nvidia chips reached China, but insisted they were not diverted by the company nor its direct customers. Central to Thursday's hearing was how those chips were able to get to China and whether Lutnick's commerce department had done enough to prevent this. Senators from both parties challenged Lutnick over why his agency had waited until last month to add Megaspeed to the so-called US entity list, which restricts exports and transfers without a licence. Lutnick insisted it had only \"determined recently\" that Megaspeed had been smuggling advanced AI chips to China. But he also sought to shift responsibility for the delay to Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer, who led trade negotiations with Beijing. \"The trade team of Secretary Bessent and ambassador Greer interfaces with China... it's them who makes the decision,\" Lutnick said. He described Bessent's assertion that the commerce department was responsible for the delay as \"completely wrong\". 'You're hurting your country' But his explanation appeared to satisfy neither Republicans nor Democrats. Republican Senator John Kennedy accused Lutnick of undermining national security through his department's failure to enforce export restrictions against Megaspeed. \"I think, Mr Secretary, that you're really hurting the president of the United States and I think you're hurting your country,\" Kennedy said. He added that Lutnick had put US President Donald Trump \"in a really bad spot\". Lutnick called the criticism \"just not fair\". Senator Dave McCormick, a Pennsylvania Republican, pointedly asked Lutnick whether his actions had benefited his former firm, Cantor Fitzgerald, now run by his sons. \"Absolutely not,\" Lutnick said. The exchanges seemed aimed at signalling that Republicans would back any decision that Trump might make to fire the commerce secretary. 'Whine and complain' Democratic Senator Andy Kim of New Jersey went further, calling for Lutnick to resign. Senator Lisa Blunt Rochester of Delaware said she hoped Trump \"watches this and realises that you are not fit for this job\". Lutnick also appeared to break with Trump's previous defence of Jensen Huang when senators asked why the Department of Justice should not investigate the Nvidia chief executive. \"We should investigate him,\" Lutnick replied. Democratic Senator Elizabeth Warren accused Lutnick of pointing \"fingers at everyone else in the administration\". \"Your response has been to whine and complain,\" she s",
+        "publisher": "BBC",
+        "published_at": "2026-12-17T23:22:33+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o"
+      },
+      "other_articles": [
+        {
+          "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+          "incipit": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
+          "publisher": "CNBC",
+          "published_at": "2026-12-18T22:43:03+00:00",
+          "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html"
+        },
+        {
+          "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+          "incipit": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal.",
+          "publisher": "CNBC",
+          "published_at": "2026-12-17T21:15:30+00:00",
+          "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Howard Lutnick",
+          "label": "PERSON"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        },
+        {
+          "name": "Donald Trump",
+          "label": "PERSON"
+        },
+        {
+          "name": "Senate",
+          "label": "ORG"
+        },
+        {
+          "name": "Commerce",
+          "label": "ORG"
+        },
+        {
+          "name": "China",
+          "label": "GPE"
+        },
+        {
+          "name": "Megaspeed",
+          "label": "PERSON"
+        },
+        {
+          "name": "Jensen Huang",
+          "label": "PERSON"
+        },
+        {
+          "name": "Republican",
+          "label": "NORP"
+        },
+        {
+          "name": "Alice Huang",
+          "label": "PERSON"
+        },
+        {
+          "name": "Beijing",
+          "label": "GPE"
+        },
+        {
+          "name": "Democratic",
+          "label": "NORP"
+        },
+        {
+          "name": "John Kennedy",
+          "label": "PERSON"
+        },
+        {
+          "name": "Republicans",
+          "label": "NORP"
+        },
+        {
+          "name": "Andy Kim",
+          "label": "PERSON"
+        },
+        {
+          "name": "Bessent",
+          "label": "ORG"
+        },
+        {
+          "name": "Cantor Fitzgerald",
+          "label": "PERSON"
+        },
+        {
+          "name": "Chinese",
+          "label": "NORP"
+        },
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "Dave McCormick",
+          "label": "PERSON"
+        },
+        {
+          "name": "Delaware",
+          "label": "GPE"
+        },
+        {
+          "name": "Democrats",
+          "label": "NORP"
+        },
+        {
+          "name": "Elizabeth Warren",
+          "label": "PERSON"
+        },
+        {
+          "name": "Greer",
+          "label": "NORP"
+        },
+        {
+          "name": "Jamieson Greer",
+          "label": "PERSON"
+        },
+        {
+          "name": "Lisa Blunt",
+          "label": "PERSON"
+        },
+        {
+          "name": "Lutnick leaving Commerce",
+          "label": "ORG"
+        },
+        {
+          "name": "New Jersey",
+          "label": "GPE"
+        },
+        {
+          "name": "Pennsylvania",
+          "label": "GPE"
+        },
+        {
+          "name": "Scott Bessent",
+          "label": "PERSON"
+        },
+        {
+          "name": "Senate Banking Committee",
+          "label": "ORG"
+        },
+        {
+          "name": "Singaporean",
+          "label": "NORP"
+        },
+        {
+          "name": "the commerce department",
+          "label": "ORG"
+        },
+        {
+          "name": "the Department of Justice",
+          "label": "ORG"
+        },
+        {
+          "name": "the United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Todd Blanche",
+          "label": "PERSON"
+        },
+        {
+          "name": "Treasury",
+          "label": "ORG"
+        },
+        {
+          "name": "Washington",
+          "label": "GPE"
+        },
+        {
+          "name": "Whine",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "United States",
+        "China",
+        "Beijing",
+        "Delaware",
+        "New Jersey",
+        "Pennsylvania",
+        "Washington",
+        "New York",
+        "Howard"
+      ],
+      "published_at": "2026-12-17T21:15:30+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "China",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Beijing",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Delaware",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "insufficient evidence"
+        },
+        {
+          "original_name": "New Jersey",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Pennsylvania",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Washington",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        },
+        {
+          "original_name": "New York",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        },
+        {
+          "original_name": "Howard",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "China": {
+          "type": "country",
+          "country": "China",
+          "country_code": "CN"
+        },
+        "Beijing": {
+          "type": "city",
+          "country": "China",
+          "country_code": "CN"
+        },
+        "New Jersey": {
+          "type": "region",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Pennsylvania": {
+          "type": "region",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Howard": {
+          "type": "city",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

@@ -803,9 +803,9 @@ def run(
         int(os.getenv("LOCATION_GEOCODING_LIMIT", "10")),
     )
     debug_dir = (
-        Path(audit_path).parent / "debug" / "grok"
+        Path(audit_path).parent / "debug" / "openai"
         if audit_path is not None
-        else DEFAULT_DATA_DIR / "runs" / run_id / "debug" / "grok"
+        else DEFAULT_DATA_DIR / "runs" / run_id / "debug" / "openai"
         if run_id is not None
         else None
     )

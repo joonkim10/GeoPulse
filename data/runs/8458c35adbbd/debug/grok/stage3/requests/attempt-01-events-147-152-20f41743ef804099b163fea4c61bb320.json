@@ -1,0 +1,43 @@
+{
+  "run_id": "8458c35adbbd",
+  "stage": {
+    "stage": 3,
+    "provider": "xai",
+    "model": "grok-4.7",
+    "reasoning_effort": "medium",
+    "web_search": true
+  },
+  "timeout_seconds": 180,
+  "batch_size": 2,
+  "attempt": 1,
+  "event_ids": [
+    "147",
+    "152"
+  ],
+  "endpoint": "https://api.x.ai/v1/responses",
+  "prompt_file": "prompt.txt",
+  "schema_file": "schema.json",
+  "input_file": "inputs/attempt-01-events-147-152-20f41743ef804099b163fea4c61bb320.json",
+  "request_input_sha256": "e4b04049a1018c2a698bb236e68b4bb19a8d63c273314be0f19aa61237f59dbe",
+  "request": {
+    "model": "grok-4.7",
+    "store": false,
+    "max_output_tokens": 10240,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "tools": [
+      {
+        "type": "web_search"
+      }
+    ],
+    "include": [
+      "no_inline_citations"
+    ]
+  },
+  "text_format": {
+    "type": "json_schema",
+    "name": "location_stage_3",
+    "strict": true
+  }
+}

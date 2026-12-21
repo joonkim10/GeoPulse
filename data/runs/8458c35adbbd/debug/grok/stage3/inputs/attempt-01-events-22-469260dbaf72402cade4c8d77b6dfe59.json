@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "event_id": "22",
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "article": {
+        "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+        "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T13:07:07+00:00",
+        "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "The Department of Transportation",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T13:07:07+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

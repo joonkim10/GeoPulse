@@ -21,14 +21,19 @@
 
 `analysis.location_api.get_client()`는 `XAI_API_KEY`로 xAI 전용 클라이언트를 생성한다. 배치 판정, 개별 복구, 단일 사건 역할 검토가 모두 `https://api.x.ai/v1/responses`로 전송된다. OpenAI 호환 SDK를 사용하며 키가 없을 때는 `client_configuration_error`를 남긴다. 클러스터링과 사건 관계 검증은 기존 OpenAI 설정을 유지한다. 뉴스·관련주 검색에 사용하는 `GEOPULSE_GROK_MODEL`은 위치 모델에 영향을 주지 않는다.
 
-기본 모델은 `grok-4.7`이며 추론 강도는 `medium`이다. 비용을 줄이는 옵션인 `grok-4.3`은 추론을 끈다. [모델별 추론 설정](https://docs.grok.com/developers/model-capabilities/text/reasoning)에 맞춰 `reasoning.effort`를 지정한다. 웹 검색 도구 없이 `store=false`, `text.format.type=json_schema`, `strict=true`로 요청한다. 출력 한도 설정은 `max(1024, 384 × 배치 크기)`다. 로컬에서 단일 후보로 확인된 지명의 유형과 국가명·코드를 참고 자료로 제공하며 좌표는 모델에 맡기지 않는다. 개별 복구에서는 모델이 원문 문장 번호를 선택하고 서버가 인용문을 복원한다.
+2단계 기본 모델은 `gpt-6-luna`, 3단계 기본 모델은 `gpt-6.1-terra`이며 두 단계 모두 OpenAI Responses API를 사용한다. 3단계는 추론 강도 `medium`과 웹 검색을 사용한다. 4단계는 xAI `grok-4.7`/`medium`으로 웹 검색 결과를 교차 검증한다. `gpt-6.1-terra`와 Responses API 웹 검색은 [OpenAI 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.1-terra)와 [웹 검색 문서](https://developers.openai.com/api/docs/guides/tools-web-search)를 따른다. 요청은 `store=false`, `text.format.type=json_schema`, `strict=true`를 사용한다. 출력 한도 설정은 `max(1024, 384 × 배치 크기)`다. 로컬에서 단일 후보로 확인된 지명의 유형과 국가명·코드를 참고 자료로 제공하며 좌표는 모델에 맡기지 않는다. 개별 복구에서는 모델이 원문 문장 번호를 선택하고 서버가 인용문을 복원한다.
 
 비용은 응답의 `usage.cost_in_usd_ticks`를 달러로 환산해 합산한다. 해당 값이 없을 때만 [공식 요금표](https://docs.grok.com/developers/pricing)를 기준으로 입력, 캐시된 입력, 출력 토큰 비용을 추정한다. `--no-grok` 또는 관리자 화면의 Grok 끄기를 선택하면 이 실행에서 Grok을 호출하지 않는다. 위치 모듈은 로컬 판정과 기존 캐시를 계속 사용한다.
 
 | 환경변수 | 기본값 | 역할 |
 | --- | --- | --- |
+| `OPENAI_API_KEY` | 미설정 | 위치 2·3단계 OpenAI 요청에 필요하다. |
 | `XAI_API_KEY` | 미설정 | xAI 인증 키. 새 요청에 필요하다. |
-| `LOCATION_GROK_MODEL` | `grok-4.7` | 위치 전용 모델. `grok-4.7` 또는 `grok-4.3`을 지원한다. |
+| `LOCATION_SEARCH_MODEL` | `gpt-6.1-terra` | 위치 3단계 OpenAI 모델 |
+| `LOCATION_SEARCH_EFFORT` | `medium` | 위치 3단계 추론 강도 |
+| `LOCATION_GPT_MODEL` | `gpt-6-luna` | 위치 2단계 OpenAI 모델 |
+| `LOCATION_GPT_EFFORT` | `none` | 위치 2단계 추론 강도 |
+| `LOCATION_GROK_MODEL` | `grok-4.7` | 기존 위치 API/레거시 모드에서 쓰는 xAI 모델. 기본 staged 파이프라인의 3단계에는 적용되지 않는다. |
 | `LOCATION_LLM_LIMIT` | 40 | 실행당 추가 호출 한도. 재시도와 개별 복구를 포함한다. 0이면 새 요청을 보내지 않는다. |
 | `LOCATION_LLM_BATCH_SIZE` | 5 | 한 요청의 사건 수. 1~20 |
 | `LOCATION_LLM_WORKERS` | 2 | 첫 배치를 확인한 뒤 사용하는 최대 동시 호출 수. 1~4 |

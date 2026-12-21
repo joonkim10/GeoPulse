@@ -1,4 +1,4 @@
-"""Offline tests for durable Grok response capture before location parsing."""
+"""Offline tests for durable Stage 3 response capture before location parsing."""
 
 import json
 import os
@@ -37,7 +37,7 @@ def output_text(event_id, location):
     )
 
 
-class GrokResponseCaptureTests(unittest.TestCase):
+class Stage3ResponseCaptureTests(unittest.TestCase):
     def test_location_run_scopes_capture_to_run_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
             audit_path = Path(temporary) / "runs" / "run-scoped" / "location_extraction_audit.json"
@@ -50,7 +50,7 @@ class GrokResponseCaptureTests(unittest.TestCase):
 
             self.assertEqual(
                 run.call_args.kwargs["debug_dir"],
-                audit_path.parent / "debug" / "grok",
+                audit_path.parent / "debug" / "openai",
             )
             self.assertEqual(
                 run.call_args.kwargs["debug_dir"].parents[1].name,
@@ -88,14 +88,14 @@ class GrokResponseCaptureTests(unittest.TestCase):
         client = SimpleNamespace(
             responses=SimpleNamespace(create=Mock(return_value=response))
         )
-        stage = fallback.Stage(
-            3, "xai", "grok-4.7", "medium", 3, 1, 180, 40
-        )
+        stage = fallback.Stage(3, "openai", "gpt-6.1-terra", "medium", 3, 1, 180, 40)
         batch = [SimpleNamespace(data={"event_id": "97"})]
 
         with tempfile.TemporaryDirectory() as temporary:
-            debug_dir = Path(temporary) / "data" / "runs" / "run-1" / "debug" / "grok"
-            with patch.dict(os.environ, {"XAI_API_KEY": "do-not-persist-this"}):
+            debug_dir = (
+                Path(temporary) / "data" / "runs" / "run-1" / "debug" / "openai"
+            )
+            with patch.dict(os.environ, {"OPENAI_API_KEY": "do-not-persist-this"}):
                 parsed, log, _ = fallback._request(
                     client, stage, batch, 0, debug_dir
                 )
@@ -125,9 +125,13 @@ class GrokResponseCaptureTests(unittest.TestCase):
             self.assertTrue((debug_dir / "stage3" / "prompt.txt").is_file())
             self.assertTrue((debug_dir / "stage3" / "schema.json").is_file())
             settings = json.loads(settings_path.read_text(encoding="utf-8"))
-            self.assertEqual(settings["stage"]["model"], "grok-4.7")
+            self.assertEqual(settings["stage"]["provider"], "openai")
+            self.assertEqual(settings["stage"]["model"], "gpt-6.1-terra")
             self.assertEqual(settings["stage"]["reasoning_effort"], "medium")
             self.assertEqual(settings["request"]["tools"], [{"type": "web_search"}])
+            self.assertEqual(
+                settings["endpoint"], "https://api.openai.com/v1/responses"
+            )
 
             for path in debug_dir.rglob("*"):
                 if path.is_file():
