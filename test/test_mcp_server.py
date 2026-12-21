@@ -274,8 +274,9 @@ class MCPHTTPTests(unittest.TestCase):
         mcp_get = self.client.get("/mcp")
         self.assertEqual(mcp_get.status_code, 405)
         self.assertEqual(mcp_get.headers["allow"], "POST")
-        self.assertEqual(self.client.get("/").status_code, 404)
-        self.assertEqual(self.client.get("/api/state").status_code, 404)
+        # Non-MCP paths are handled by the loopback admin server started by main().
+        self.assertEqual(self.client.get("/").status_code, 502)
+        self.assertEqual(self.client.get("/api/state").status_code, 502)
 
     def test_invalid_token_fails_and_valid_token_lists_tools_and_calls_one(self):
         invalid = self._rpc("tools/list", token="bad-token")

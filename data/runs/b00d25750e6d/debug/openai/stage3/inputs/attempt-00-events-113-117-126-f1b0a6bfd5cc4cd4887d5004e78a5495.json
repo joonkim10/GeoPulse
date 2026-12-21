@@ -1,0 +1,86 @@
+{
+  "events": [
+    {
+      "event_id": "113",
+      "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’",
+      "summary": "The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.",
+      "article": {
+        "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’",
+        "incipit": "The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.",
+        "publisher": "TechCrunch",
+        "published_at": "2026-12-18T17:04:15+00:00",
+        "url": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-18T17:04:15+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "117",
+      "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+      "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+      "article": {
+        "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+        "incipit": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T22:13:40+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "IPO",
+          "label": "ORG"
+        },
+        {
+          "name": "Nasdaq",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T22:13:40+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "126",
+      "title": "Google launches Gemini Helium AI model that can cut coding costs",
+      "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+      "article": {
+        "title": "Google launches Gemini Helium AI model that can cut coding costs",
+        "incipit": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T19:20:57+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Gemini Helium",
+          "label": "ORG"
+        },
+        {
+          "name": "Gemini Helium AI",
+          "label": "PERSON"
+        },
+        {
+          "name": "Google",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T19:20:57+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

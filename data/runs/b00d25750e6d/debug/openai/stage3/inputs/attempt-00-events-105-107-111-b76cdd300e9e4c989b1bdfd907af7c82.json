@@ -1,0 +1,82 @@
+{
+  "events": [
+    {
+      "event_id": "105",
+      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+      "summary": "Meta claims the regulator's ability to fine companies based on global revenue is \"disproportionate\".",
+      "article": {
+        "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+        "incipit": "Meta claims the regulator's ability to fine companies based on global revenue is \"disproportionate\".",
+        "publisher": "BBC",
+        "published_at": "2026-12-18T15:20:54+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Meta",
+          "label": "ORG"
+        },
+        {
+          "name": "Ofcom",
+          "label": "ORG"
+        },
+        {
+          "name": "Online Safety Act",
+          "label": "PRODUCT"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T15:20:54+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "107",
+      "title": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
+      "summary": "Federal student loan borrowers have until Dec. 31 to sign up for autopay and benefit from a temporary 1 percentage point discount on their interest rate.",
+      "article": {
+        "title": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
+        "incipit": "Federal student loan borrowers have until Dec. 31 to sign up for autopay and benefit from a temporary 1 percentage point discount on their interest rate.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T14:30:01+00:00",
+        "url": "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-20T14:30:01+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "111",
+      "title": "Chat GPT-6.3 Astra: Has AI killed privacy forever?",
+      "summary": "Viral tests of OpenAI’s GPT-6.3 Astra raise surveillance, cybersecurity and privacy concerns.",
+      "article": {
+        "title": "Chat GPT-6.3 Astra: Has AI killed privacy forever?",
+        "incipit": "Viral tests of OpenAI’s GPT-6.3 Astra raise surveillance, cybersecurity and privacy concerns.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T06:05:33+00:00",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/chat-gpt-6-3-astra-has-ai-killed-privacy-forever"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "OpenAI’s GPT-6.3 Astra",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T06:05:33+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

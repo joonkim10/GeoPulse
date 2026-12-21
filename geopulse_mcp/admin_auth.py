@@ -115,7 +115,14 @@ def verify_admin_token(token, *, env=None, jwks_client=None):
         # Fail closed without logging tokens or provider response bodies.
         raise AdminAuthError("Sign in to access the administrator.") from None
 
-    if claims.get("azp") != config.client_id and claims.get("client_id") != config.client_id:
+    client_claims = [
+        claims[key]
+        for key in ("azp", "client_id")
+        if isinstance(claims.get(key), str) and claims[key]
+    ]
+    if config.client_id not in client_claims or any(
+        client_id != config.client_id for client_id in client_claims
+    ):
         raise AdminAuthError("This account is not authorized to use the administrator.", 403)
 
     raw_scopes = claims.get("scope", "")

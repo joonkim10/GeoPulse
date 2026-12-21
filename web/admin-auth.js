@@ -73,7 +73,6 @@
         domain: config.domain,
         clientId: config.client_id,
         cacheLocation: "memory",
-        useRefreshTokens: true,
         authorizationParams: {
           audience: config.audience,
           scope: config.scope,
@@ -81,20 +80,27 @@
         },
       });
 
-      if (
-        window.location.pathname === callbackPath
-        && new URLSearchParams(window.location.search).has("code")
-      ) {
-        const result = await authClient.handleRedirectCallback();
-        const returnTo = result.appState && result.appState.returnTo;
-        const safePath = typeof returnTo === "string"
-          && returnTo.startsWith("/")
-          && !returnTo.startsWith("//")
-          && !returnTo.includes("\\")
-          ? returnTo
-          : "/admin";
-        window.location.replace(safePath);
-        return;
+      if (window.location.pathname === callbackPath) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("error")) {
+          showAuthError(
+            params.get("error_description")
+            || "Auth0에서 로그인을 완료하지 못했습니다.",
+          );
+          return;
+        }
+        if (params.has("code")) {
+          const result = await authClient.handleRedirectCallback();
+          const returnTo = result.appState && result.appState.returnTo;
+          const safePath = typeof returnTo === "string"
+            && returnTo.startsWith("/")
+            && !returnTo.startsWith("//")
+            && !returnTo.includes("\\")
+            ? returnTo
+            : "/admin";
+          window.location.replace(safePath);
+          return;
+        }
       }
 
       if (!(await authClient.isAuthenticated())) {

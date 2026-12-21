@@ -5,7 +5,10 @@ extracts named entities from the resulting event clusters.
 
 ## Run
 
-Start the **Run GeoPulse** workflow to open the admin page in the Replit preview.
+Start the **Run GeoPulse** workflow to open the public GeoPulse demo in the Replit preview.
+The map uses local illustrative events and OpenStreetMap tiles; it does not read
+pipeline data or call admin APIs. Use `/admin` to open the existing operations
+dashboard in the development preview.
 Select one or more RSS feeds and choose whether to use Grok, then
 confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
 OpenAI. Each run writes to `data/runs/{run_id}/`. After cross-file validation
@@ -50,13 +53,16 @@ checkpoint creates a new run directory; the source run stays unchanged, and the
 latest pointer changes only after the new run passes validation. The admin page
 offers the same two checkpoints and displays the source run ID before execution.
 
-The admin server is intended for the Replit development preview. It has no login;
-do not expose it through a public deployment without adding authentication.
-The Cloud Run deployment starts the separate OAuth-protected MCP service with
-`python mcp_server.py`; it does not expose the admin server or run the news
-pipeline. The MCP service binds to `0.0.0.0` and uses Cloud Run's `PORT`
-environment variable. Configure `AUTH0_ISSUER_URL` and `AUTH0_AUDIENCE` in the
-Production environment before starting the deployment.
+The admin server development workflow is intended for the Replit preview.
+Cloud Run uses the existing `python mcp_server.py` command. That process serves
+the public demo, proxies the existing admin service on loopback, and preserves
+the OAuth-protected MCP endpoint at `/mcp`. The public admin API requires Auth0
+authentication, the `geopulse:admin` permission, an authorized SPA client, and
+an explicit subject allowlist. Set `AUTH0_ISSUER_URL`,
+`GEOPULSE_ADMIN_AUDIENCE`, `GEOPULSE_ADMIN_CLIENT_ID`, and
+`GEOPULSE_ADMIN_SUBJECTS` in the Production environment. Keep the separate
+`AUTH0_AUDIENCE` value for the MCP resource. See `docs_admin_auth.md` for the
+Auth0 setup steps and public callback/origin configuration.
 
 ## Event analysis
 

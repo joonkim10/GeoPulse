@@ -121,16 +121,18 @@ def main():
         config.port,
         MCP_PATH,
     )
-    uvicorn.run(
-        app,
-        host=config.host,
-        port=config.port,
-        access_log=False,
-        log_level=os.environ.get("MCP_LOG_LEVEL", "info").lower(),
-        server_header=False,
-    )
-    admin_server.shutdown()
-    admin_server.server_close()
+    try:
+        uvicorn.run(
+            app,
+            host=config.host,
+            port=config.port,
+            access_log=False,
+            log_level=os.environ.get("MCP_LOG_LEVEL", "info").lower(),
+            server_header=False,
+        )
+    finally:
+        admin_server.shutdown()
+        admin_server.server_close()
 
 
 if __name__ == "__main__":
