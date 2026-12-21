@@ -102,6 +102,31 @@ class AdminCodeViewerTests(unittest.TestCase):
             self.assertIn("[REDACTED]", source)
             self.assertNotIn("x" * 40, source)
 
+    def test_source_zip_includes_core_analysis_modules(self):
+        expected_paths = {
+            "analysis/location_resolution.py",
+            "analysis/location_fallback.py",
+            "analysis/location_api.py",
+            "analysis/geocoder.py",
+            "analysis/cluster_reconciliation.py",
+            "analysis/event_relationship_verifier.py",
+            "analysis/stock_extractor.py",
+        }
+        catalog_paths = {entry["path"] for entry in admin_server.CODE_FILE_CATALOG}
+        self.assertTrue(expected_paths <= catalog_paths)
+
+        for entry in admin_server.CODE_FILE_CATALOG:
+            path = self.root_dir / entry["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("# source fixture\n", encoding="utf-8")
+
+        with ZipFile(BytesIO(admin_server._build_source_archive())) as archive:
+            archive_paths = set(archive.namelist())
+
+        self.assertTrue(expected_paths <= archive_paths)
+        self.assertNotIn(".env", archive_paths)
+        self.assertFalse(any(path.startswith("data/") for path in archive_paths))
+
     def test_source_zip_enforces_total_size_limit(self):
         (self.root_dir / "main.py").write_text("print('source')\n", encoding="utf-8")
         catalog = ({
