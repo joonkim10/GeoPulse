@@ -30,6 +30,8 @@ def row():
             'confidence': .9, 'evidence': 'Flood in France', 'reason': 'Reported venue'}
 
 
+# 이 테스트의 모의 클라이언트는 웹 검색이 없는 기존 Grok 경로 전용이다.
+@patch.dict('os.environ', LOCATION_PIPELINE='legacy')
 class FallbackTests(unittest.TestCase):
     def test_retry_and_cache_and_country_precision(self):
         geo = Geo()

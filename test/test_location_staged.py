@@ -337,6 +337,114 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.audit[0]["failure_reason"], "unverified_source_quote")
         self.assertIsNone(self.events[0]["primary_location"])
 
+    def test_search_validation_setting_in_log_and_audit(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        path = Path(directory) / "location_extraction_audit.json"
+        for enabled, status in ((False, "skipped_by_config"), (True, "verified")):
+            with (
+                self.subTest(enabled=enabled),
+                patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", enabled),
+                patch.dict(os.environ, GEONAMES_USERNAME=""),
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                self.http.reset_mock()
+                self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+                location_resolution.run([event()], path, cache=":memory:")
+                audit = json.loads(path.read_text(encoding="utf-8"))
+                self.assertIn(f"LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={enabled}", log.getvalue())
+                self.assertIs(audit["search_source_validation_enabled"], enabled)
+                stages = audit["events"][0]["location_stages"]
+                self.assertNotIn("source_validation", stages["2"])
+                self.assertEqual(stages["3"]["source_validation"], status)
+                self.assertTrue(stages["3"]["accepted"])
+                self.assertEqual(self.http.call_count, int(enabled))
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    def test_uncited_search_result_is_recorded_and_cache_is_isolated(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, located=True), citations=[]),
+        ]
+        calls = self.process()
+        self.assertEqual([c["stage"] for c in calls], [2, 3])
+        self.assertEqual(self.events[0]["primary_location"]["evidence_urls"], [ONE])
+        stage = self.audit[0]["location_stages"]["3"]
+        self.assertEqual(stage["source_validation"], "skipped_by_config")
+        self.assertEqual(stage["sources"], [{"url": ONE, "quote": QUOTE}])
+        decision = self.audit[0]["decisions"][0]
+        self.assertEqual(decision["web_evidence"], stage["sources"])
+        self.assertNotIn("verified", decision["role_reason"])
+
+        self.process(use_grok=False)
+        self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.assertEqual(
+            self.audit[0]["location_stages"]["3"]["source_validation"], "skipped_by_config"
+        )
+        with patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True):
+            self.process(use_grok=False)
+            self.assertIsNone(self.events[0]["primary_location"])
+        self.http.assert_not_called()
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    def test_grok_preserves_unverified_passages_without_page_checks(self):
+        self.http.side_effect = AssertionError("출처 확인을 위해 페이지를 요청하면 안 됨")
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(result(4, located=True, second_url=ONE, second_evidence="Other text")),
+        ]
+        self.process()
+        self.assertEqual(self.audit[0]["resolved_stage"], 4)
+        stage = self.audit[0]["location_stages"]["4"]
+        self.assertEqual(stage["source_validation"], "skipped_by_config")
+        self.assertEqual(stage["sources"], [
+            {"url": ONE, "quote": QUOTE}, {"url": ONE, "quote": "Other text"}
+        ])
+        self.process(use_grok=False)
+        self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.http.assert_not_called()
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    @patch.dict(os.environ, LOCATION_VERIFY_LIMIT="0")
+    def test_skipping_sources_keeps_location_and_confidence_checks(self):
+        for changes, reason in (
+            ({"country_code": "ZZ"}, "invalid_country"),
+            ({"country": "Germany"}, "invalid_country"),
+            ({"location_name": "Germany"}, "inconsistent_place"),
+            ({"location_type": "city", "city": "Nowhere", "location_name": "Nowhere",
+              "evidence": "The fair opened in Nowhere."}, "unverified_geography"),
+            ({"confidence": 0.69}, "low_confidence"),
+            ({"evidence": "The fair opened in France last year."}, "conflicting_role_or_geography"),
+            ({"evidence": ""}, "insufficient_evidence"),
+        ):
+            with self.subTest(changes=changes):
+                self.send.side_effect = [
+                    answer(result(2)), answer(result(3, located=True, **changes), citations=[])
+                ]
+                self.process()
+                self.assertIsNone(self.events[0]["primary_location"])
+                stage = self.audit[0]["location_stages"]["3"]
+                self.assertEqual(stage["reason"], reason)
+                self.assertEqual(stage["source_validation"], "skipped_by_config")
+                self.assertEqual(stage["sources"][0]["url"], ONE)
+        self.http.assert_not_called()
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    def test_skipping_sources_keeps_web_json_schema_and_id_checks(self):
+        broken = answer(result(3, located=True))
+        broken.output[-1]["content"][0]["text"] = '{"results": ['
+        for response, code in (
+            (broken, "truncated_json"),
+            (answer(result(3, located=True, source_url=None)), "schema_validation_error"),
+            (answer(result(3, "wrong", located=True)), "invalid_event_ids"),
+        ):
+            with self.subTest(code=code):
+                self.send.side_effect = [answer(result(2)), response]
+                calls = self.process()
+                self.assertEqual(calls[-1]["error_code"], code)
+                self.assertIsNone(self.events[0]["primary_location"])
+        self.http.assert_not_called()
+
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_quote_must_match_event(self):
         self.http.side_effect = None
@@ -483,11 +591,21 @@ class StagedTests(unittest.TestCase):
                 }
             ],
         }
-        self.send.side_effect = [
+        responses = [
             answer(result(2)),
             answer(result(3, located=True)),
             answer(result(4, located=True)),
         ]
+        # 원문 확인을 생략한 두 문구로는 행위자를 사건 발생지로 바꿀 수 없다.
+        with patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False):
+            self.send.side_effect = responses
+            f.run_fallback([e], [a], self.geo)
+            self.assertIsNone(e["primary_location"])
+            self.assertEqual(
+                a["location_stages"]["4"]["reason"], "conflicting_role_or_geography"
+            )
+            self.http.assert_not_called()
+        self.send.side_effect = responses
         f.run_fallback([e], [a], self.geo)
         self.assertEqual(
             a["location_stages"]["3"]["reason"], "conflicting_role_or_geography"

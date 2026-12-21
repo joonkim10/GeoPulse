@@ -72,6 +72,8 @@ class RecoveryTests(unittest.TestCase):
         self.enterContext(
             patch.dict(
                 os.environ,
+                # 아래에서 모의 처리하는 location_api.get_client는 기존 Grok 경로에서 사용한다.
+                LOCATION_PIPELINE="legacy",
                 LOCATION_LLM_BATCH_SIZE="3",
                 LOCATION_LLM_LIMIT="10",
                 LOCATION_LLM_RETRIES="1",

@@ -432,15 +432,14 @@ def apply_row(item, geo, *, sources=(), source_validation_skipped=False):
             reason = "unverified_geography" if attempts else "insufficient_evidence"
         audit["unresolved_reason"] = reason
         return False
-    # 검증을 생략한 인용문은 감사용으로만 보관한다. 서로 다른 두 출처를
-    # 확인한 경우에만 행위자·영향 지역을 발생 장소로 재판정할 수 있다.
+    # 모델이 제시한 문구는 위의 지오코딩과 아래의 역할 판정에 계속 쓰인다.
+    # 검증하지 않은 두 문구만으로 행위자·영향 지역을 발생 장소로 바꾸지는 않는다.
     verified_sources = () if source_validation_skipped else sources
     if verified_sources and not _matches_place(place, row, verified_sources, geo):
         audit["unresolved_reason"] = "unsupported_search_location"
         return False
-    # 역할 검증 실패 시, 두 출처로 보강된 장소가 아니면 거부
-    if not supported_role(item, place) and not _corroborated_venue(
-        item, place, verified_sources
+    if not supported_role(item, place) and (
+        not verified_sources or not _corroborated_venue(item, place, verified_sources)
     ):
         audit["unresolved_reason"] = "conflicting_role_or_geography"
         return False
@@ -2455,17 +2454,24 @@ def _apply(item, row, sources, geo, stage, origin):
         confidence=row["confidence"],
         candidate=row["location_name"],
     )
-    if sources:
-        state["sources"] = sources
-        state["source_validation"] = (
-            "skipped_by_config" if stage.skip_source_validation else "verified"
-        )
     ok = apply_row(
-        item, geo, sources=sources, source_validation_skipped=stage.skip_source_validation
+        item,
+        geo,
+        sources=sources,
+        source_validation_skipped=stage.skip_source_validation,
     )
     state["accepted"] = ok  # 수용 여부 기록
     if not ok:
         state["reason"] = item.audit.get("unresolved_reason")  # 실패 사유
+    if sources:
+        # 응답 처리 성공 여부(status), 후보 채택 여부(accepted)와 출처 검증을 구분한다.
+        state["sources"] = sources
+        if stage.skip_source_validation:
+            state["source_validation"] = "skipped_by_config"
+        elif state.get("reason") == "unsupported_search_location":
+            state["source_validation"] = "failed"
+        else:
+            state["source_validation"] = "verified"
     if ok:
         item.audit["resolved_stage"] = stage.number  # 해결된 단계 번호
         item.audit.pop("failure_reason", None)
@@ -2538,7 +2544,9 @@ def _reuse(item, geo, stages, previous):
                     or norm(sources[0]["quote"]) == norm(sources[1]["quote"])
                 ):
                     raise ValueError("not_independent")
-                checked = validate(row, token, sources[0]["quote"] if sources else item.data)
+                checked = validate(
+                    row, token, sources[0]["quote"] if sources else item.data
+                )
         except (KeyError, IndexError, TypeError, ValueError):
             item.audit["invalid_cache"] = True  # 잘못된 캐시 표시
             continue
@@ -2591,6 +2599,16 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
             state.update(status="failed", reason=reason)  # 실패 기록
             if response is not None:
                 item.audit["validation_error"] = reason
+                # 국가명·지명 검증에서 먼저 탈락해 _apply에 도달하지 못해도
+                # 해당 사건에 유일하게 대응하는 응답의 출처는 분석용으로 남긴다.
+                raw = by_token.get(token)
+                if stage.skip_source_validation and raw and raw["location_type"] in (
+                    "city", "region", "country"
+                ):
+                    state.update(
+                        sources=_reported_sources(stage, raw),
+                        source_validation="skipped_by_config",
+                    )
             invalid.append(item)
             continue
         state.pop("reason", None)
