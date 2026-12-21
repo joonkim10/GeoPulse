@@ -40,6 +40,7 @@ from dataclasses import dataclass  # Stage 설정을 불변 데이터클래스�
 from pathlib import Path  # 실행별 디버그 산출물 경로
 from urllib.parse import urlsplit  # URL 파싱/검증
 
+import config
 from analysis import (
     location_api as api,
 )  # 기존 location_api 모듈 (프롬프트, 스키마, 비용/에러 유틸 등)
@@ -184,10 +185,12 @@ def validate(row, token, source):
         # 그 외 타입이면 해당 레벨 필드와 location_name 이 일치해야 함
         raise ValueError("inconsistent_place")
     quote = row["evidence"].strip()  # 근거 문구
-    # 근거 문구가 원문 텍스트 어딘가에 실제로 존재해야 함
-    sources = [source] if isinstance(source, str) else texts(source)
-    if not quote or not any(quote in text for text in sources):
-        raise ValueError("missing_source_quote")
+    # 웹 출처 검증을 생략할 때만 source=None을 전달한다. 원문 대조를 생략해도
+    # 지오코딩과 발생 장소 판정에는 모델이 제시한 문구를 그대로 사용한다.
+    if source is not None:
+        sources = [source] if isinstance(source, str) else texts(source)
+        if not quote or not any(quote in text for text in sources):
+            raise ValueError("missing_source_quote")
     row["evidence"] = quote
     return row
 
@@ -385,7 +388,7 @@ def supported_role(item, place):
     return True
 
 
-def apply_row(item, geo, *, sources=()):
+def apply_row(item, geo, *, sources=(), source_validation_skipped=False):
     """검증된 LLM 결과 행을 이벤트/감사 로그에 반영한다.
     전역(global) 처리, 미해결 사유 기록, 지오코딩, 장소 목록 갱신, 통계 갱신 등을 수행."""
     from analysis.location_resolution import EVENT, GLOBAL, finalize  # 상수/마무리 함수
@@ -429,13 +432,15 @@ def apply_row(item, geo, *, sources=()):
             reason = "unverified_geography" if attempts else "insufficient_evidence"
         audit["unresolved_reason"] = reason
         return False
-    # 웹 검색 출처가 있으면, 그 문구가 실제로 해당 장소를 가리키는지 확인
-    if sources and not _matches_place(place, row, sources, geo):
+    # 검증을 생략한 인용문은 감사용으로만 보관한다. 서로 다른 두 출처를
+    # 확인한 경우에만 행위자·영향 지역을 발생 장소로 재판정할 수 있다.
+    verified_sources = () if source_validation_skipped else sources
+    if verified_sources and not _matches_place(place, row, verified_sources, geo):
         audit["unresolved_reason"] = "unsupported_search_location"
         return False
     # 역할 검증 실패 시, 두 출처로 보강된 장소가 아니면 거부
     if not supported_role(item, place) and not _corroborated_venue(
-        item, place, sources
+        item, place, verified_sources
     ):
         audit["unresolved_reason"] = "conflicting_role_or_geography"
         return False
@@ -488,8 +493,10 @@ def apply_row(item, geo, *, sources=()):
         )
         existing = len(locs) - 1
     if sources:
-        # 웹 검색 출처 정보를 위치/결정 로그에 기록
-        locs[existing]["evidence_urls"] = [s["url"] for s in sources]
+        # 감사 기록에는 모델의 응답을 보존하되 지도에는 허용된 기사 URL만 노출한다.
+        locs[existing]["evidence_urls"] = [
+            url for s in sources if (url := _url(s["url"]))
+        ]
         decisions[existing]["web_evidence"] = list(sources)
     # 지오코드 결과 및 역할/신뢰도/근거 기사 정보로 위치 항목 갱신
     locs[existing].update(
@@ -502,7 +509,11 @@ def apply_row(item, geo, *, sources=()):
     # 결정 로그 갱신 (이전 역할, 역할 사유, 발췌문, 필드, 기사 ID, 판별 사유)
     decisions[existing].update(
         prior_role=decisions[existing].get("location_role"),
-        role_reason="verified model evidence",
+        role_reason=(
+            "model evidence (source validation skipped)"
+            if source_validation_skipped
+            else "verified model evidence"
+        ),
         excerpt=row["evidence"],
         field=next(
             (
@@ -892,6 +903,11 @@ class Stage:
     def web(self):
         """웹 검색을 사용하는 단계(3/4)인지 반환."""
         return self.number in (3, 4)
+
+    @property
+    def skip_source_validation(self):
+        """2단계의 입력 기사 대조는 웹 출처 검증 설정과 무관하게 유지한다."""
+        return self.web and not config.LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED
 
     def identity(self):
         """이 단계의 식별 메타데이터 사전을 반환 (로그/캐시 키용)."""
@@ -1817,9 +1833,16 @@ def _corroborated_venue(item, place, sources):
     return True
 
 
+def _reported_sources(stage, raw):
+    """원문을 요청하지 않고 모델이 반환한 URL과 인용문을 짝지어 보관한다."""
+    sources = [{"url": raw["source_url"], "quote": raw["evidence"]}]
+    if stage.number == 4:
+        sources.append({"url": raw["second_url"], "quote": raw["second_evidence"]})
+    return sources
+
+
 def _check(stage, item, raw, citations, pages):
-    """Return normalized original-format row, searchability and verified passages."""
-    # [해석] 단계별 원시 응답을 검증해 (정규화된 행, 검색 가능 여부, 검증된 출처 문구 목록)을 반환한다.
+    """단계별 응답을 검증해 정규화된 행, 검색 가능 여부, 출처 목록을 반환한다."""
     if not isinstance(raw, dict) or set(raw) != set(_CONTRACTS[stage.number]):
         raise ValueError("invalid_fields_or_id")
     # searchable 은 bool, 나머지(confidence 제외)는 문자열이어야 함
@@ -1842,6 +1865,10 @@ def _check(stage, item, raw, citations, pages):
         ):
             raise ValueError("unexpected_source")
         row = validate(core, token, item.data)
+    elif stage.skip_source_validation:
+        # 출처 검증만 생략한다. 국가명·코드, 지명과 유형, 신뢰도는 공통 검증을 거친다.
+        sources = _reported_sources(stage, raw)
+        row = validate(core, token, None)
     else:
         # 웹 단계: 첫 번째 출처 문구를 실제 페이지/이벤트와 검증
         src = _verify_article(
@@ -2394,8 +2421,6 @@ def _request(client, stage, batch, attempt, debug_dir=None):
 
 def _digest(stage, data):
     """특정 단계의 캐시 키(다이제스트)를 계산한다."""
-    # A cache entry is a verified, positive result of one specific stage only.
-    # [해석] 캐시 항목은 특정 단계 하나의 검증된 긍정 결과일 뿐이다.
     parts = [
         "geopulse-location-v3",
         VERSION,  # 프롬프트/스키마 버전
@@ -2404,6 +2429,10 @@ def _digest(stage, data):
         _SCHEMAS[stage.number],  # 단계 스키마
         dict(data, event_id=""),  # 이벤트 데이터 (event_id 제외)
     ]
+    # 기존 검증 완료 캐시와 2단계 키는 유지한다. 검증 생략 결과는 별도 키에
+    # 저장해 설정을 다시 켰을 때 검증된 출처로 재사용되지 않도록 한다.
+    if stage.skip_source_validation:
+        parts.append("source_validation_skipped")
     return hashlib.sha256(
         json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()
@@ -2427,8 +2456,13 @@ def _apply(item, row, sources, geo, stage, origin):
         candidate=row["location_name"],
     )
     if sources:
-        state["sources"] = sources  # 검증된 출처 기록
-    ok = apply_row(item, geo, sources=sources)  # 실제 이벤트 반영
+        state["sources"] = sources
+        state["source_validation"] = (
+            "skipped_by_config" if stage.skip_source_validation else "verified"
+        )
+    ok = apply_row(
+        item, geo, sources=sources, source_validation_skipped=stage.skip_source_validation
+    )
     state["accepted"] = ok  # 수용 여부 기록
     if not ok:
         state["reason"] = item.audit.get("unresolved_reason")  # 실패 사유
@@ -2482,25 +2516,29 @@ def _reuse(item, geo, stages, previous):
             )
             if not isinstance(sources, list) or len(sources) != expected_sources:
                 raise ValueError("wrong_source_count")
-            # 각 출처의 URL/문구 형식 검증
+            # 캐시에서도 필드 타입은 항상 검사한다. 검증 생략 모드에서는
+            # URL이 비었거나 두 인용문이 같아도 지오코딩과 역할 판정으로 넘긴다.
             if any(
                 not isinstance(s, dict)
-                or not _url(s["url"])
-                or _url(s["url"]) != s["url"]
+                or not isinstance(s["url"], str)
                 or not isinstance(s["quote"], str)
-                or not s["quote"]
                 for s in sources
             ):
                 raise ValueError("invalid_cached_evidence")
-            # 두 출처는 서로 다른 발행사/문구여야 함 (독립성)
-            if len(sources) == 2 and (
-                _publisher(sources[0]["url"]) == _publisher(sources[1]["url"])
-                or norm(sources[0]["quote"]) == norm(sources[1]["quote"])
-            ):
-                raise ValueError("not_independent")
-            checked = validate(
-                row, token, sources[0]["quote"] if sources else item.data
-            )  # 캐시 결과 재검증
+            if stage.skip_source_validation:
+                checked = validate(row, token, None)
+            else:
+                if any(
+                    not _url(s["url"]) or _url(s["url"]) != s["url"] or not s["quote"]
+                    for s in sources
+                ):
+                    raise ValueError("invalid_cached_evidence")
+                if len(sources) == 2 and (
+                    _publisher(sources[0]["url"]) == _publisher(sources[1]["url"])
+                    or norm(sources[0]["quote"]) == norm(sources[1]["quote"])
+                ):
+                    raise ValueError("not_independent")
+                checked = validate(row, token, sources[0]["quote"] if sources else item.data)
         except (KeyError, IndexError, TypeError, ValueError):
             item.audit["invalid_cache"] = True  # 잘못된 캐시 표시
             continue

@@ -1,0 +1,81 @@
+{
+  "events": [
+    {
+      "event_id": "47",
+      "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+      "summary": "",
+      "article": {
+        "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T05:36:48+00:00",
+        "url": "https://www.channelnewsasia.com/business/microsofts-nadella-warns-ai-making-cyberattacks-easier-urges-cheaper-defences-6729046"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Microsoft",
+          "label": "ORG"
+        },
+        {
+          "name": "Nadella",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T05:36:48+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "48",
+      "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports",
+      "summary": "",
+      "article": {
+        "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T05:52:28+00:00",
+        "url": "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Nscale",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T05:52:28+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "66",
+      "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
+      "summary": "Former councillor Philip Young and five other men will be sentenced over two days, starting later.",
+      "article": {
+        "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
+        "incipit": "Former councillor Philip Young and five other men will be sentenced over two days, starting later.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T06:16:59+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Philip Young",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T06:16:59+00:00",
+      "category": "society",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

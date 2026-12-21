@@ -1,0 +1,417 @@
+{
+  "events": [
+    {
+      "event_id": "12",
+      "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+      "summary": "The rescue operation began after two Bangladeshi men swam to a village in Krabi province and alerted authorities that they had been held captive for weeks.",
+      "article": {
+        "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+        "incipit": "The rescue operation began after two Bangladeshi men swam to a village in Krabi province and alerted authorities that they had been held captive for weeks.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T07:17:00+00:00",
+        "url": "https://www.channelnewsasia.com/asia/thailand-rescue-bangladesh-rohingya-migrants-human-trafficking-ring-6729131"
+      },
+      "other_articles": [
+        {
+          "title": "Thai police launch trafficking probe as 240 foreigners found on islands",
+          "incipit": "The foreigners paid smugglers to go to Malaysia but were taken to a Thai camp instead, police say.",
+          "publisher": "BBC",
+          "published_at": "2026-12-21T04:56:57+00:00",
+          "url": "https://www.bbc.co.uk/news/articles/ck9qqgn3gy10o"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Bangladeshi",
+          "label": "ORG"
+        },
+        {
+          "name": "Krabi province",
+          "label": "GPE"
+        },
+        {
+          "name": "Thai",
+          "label": "NORP"
+        },
+        {
+          "name": "Thailand",
+          "label": "GPE"
+        },
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Krabi province",
+        "Thailand",
+        "Malaysia"
+      ],
+      "published_at": "2026-12-21T04:56:57+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Krabi province",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Thailand",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Malaysia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Thailand": {
+          "type": "country",
+          "country": "Thailand",
+          "country_code": "TH"
+        },
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "19",
+      "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "summary": "German Foreign Minister Johann Wadephul held an eight-nation summit to discuss disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and the Bab el-Mandeb Strait.",
+      "article": {
+        "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+        "incipit": "German Foreign Minister Johann Wadephul held an eight-nation summit to discuss disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and the Bab el-Mandeb Strait.",
+        "publisher": "DW",
+        "published_at": "2026-12-18T17:33:00+00:00",
+        "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "German",
+          "label": "NORP"
+        },
+        {
+          "name": "Germany",
+          "label": "GPE"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Johann Wadephul",
+          "label": "PERSON"
+        },
+        {
+          "name": "the Bab el-Mandeb Strait",
+          "label": "GPE"
+        },
+        {
+          "name": "the Black Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "the Strait of Hormuz",
+          "label": "LOC"
+        },
+        {
+          "name": "Ukraine",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Germany",
+        "Iran",
+        "the Bab el-Mandeb Strait",
+        "the Black Sea",
+        "the Strait of Hormuz",
+        "Ukraine"
+      ],
+      "published_at": "2026-12-18T17:33:00+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Germany",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Bab el-Mandeb Strait",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "the Black Sea",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "the Strait of Hormuz",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Ukraine",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Germany": {
+          "type": "country",
+          "country": "Germany",
+          "country_code": "DE"
+        },
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        },
+        "Ukraine": {
+          "type": "country",
+          "country": "Ukraine",
+          "country_code": "UA"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "20",
+      "title": "Cyberattack targets Libya’s government websites, disrupts services",
+      "summary": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
+      "article": {
+        "title": "Cyberattack targets Libya’s government websites, disrupts services",
+        "incipit": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
+        "body": "A cyberattack targeting servers operated by the state-owned Libya Telecommunications and Technology Company has partially disrupted access to several government websites, according to Libyan authorities. In a joint statement published on Sunday, Libya’s General Authority for Communications and Informatics, the ‌National Information Security and Safety Authority (NISSA) and the telecommunications company said Saturday’s attack triggered an emergency response plan to contain the impact. The statement said that after the attack was detected, the Libyan authorities “began joint coordination to contain the attack and analyse its source and nature”. The perpetrators of the attack and the full extent of the disruption remain unknown. Technical teams are still working to fully restore affected services, according to NISSA. Growing attacks The attack is the latest in a growing number of cyber-related incidents in countries across the world. Also on Sunday, Australia’s Department of Home Affairs said it was investigating a “cyber incident affecting a limited number of non-core online services”. Australia has seen a heightened frequency of artificial intelligence-led attacks on the country’s major companies, including top supermarkets. Europe has also been hit by cyberattacks that have disrupted refrigeration systems and spoiled millions of dollars’ worth of food in at least six countries, including France, Italy, Ireland, Sweden and the Netherlands. On Monday, the European Union sanctioned three Iranian individuals and one entity, alleging they were responsible for “significant cyberattacks carried out on EU territory”. Those sanctioned are subject to “an asset freeze, and EU citizens and companies are forbidden from making funds, financial assets or economic resources available to them”, the EU said. “Natural persons also face a travel ban that prohibits them from entering or transiting through EU territories.” European officials have also accused Russia of being behind the attacks that have plagued the continent. The United Kingdom imposed sanctions against Russia’s Federal Security Service last week, saying the intelligence agency “almost certainly carried out an offensive cyberattack against a target in Britain’s energy sector” in June.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T00:37:47+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/21/cyberattack-targets-libyas-government-websites-disrupts-services"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Libya",
+          "label": "GPE"
+        },
+        {
+          "name": "European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "Australia",
+          "label": "GPE"
+        },
+        {
+          "name": "Cyberattack",
+          "label": "PERSON"
+        },
+        {
+          "name": "Libyan",
+          "label": "NORP"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "Britain",
+          "label": "GPE"
+        },
+        {
+          "name": "Department of Home Affairs",
+          "label": "ORG"
+        },
+        {
+          "name": "Europe",
+          "label": "LOC"
+        },
+        {
+          "name": "European",
+          "label": "NORP"
+        },
+        {
+          "name": "Federal Security Service",
+          "label": "ORG"
+        },
+        {
+          "name": "France",
+          "label": "GPE"
+        },
+        {
+          "name": "General Authority for Communications and Informatics",
+          "label": "ORG"
+        },
+        {
+          "name": "Iranian",
+          "label": "NORP"
+        },
+        {
+          "name": "Ireland",
+          "label": "GPE"
+        },
+        {
+          "name": "Italy",
+          "label": "GPE"
+        },
+        {
+          "name": "Libya Telecommunications and Technology Company",
+          "label": "ORG"
+        },
+        {
+          "name": "Netherlands",
+          "label": "GPE"
+        },
+        {
+          "name": "NISSA",
+          "label": "ORG"
+        },
+        {
+          "name": "Sweden",
+          "label": "GPE"
+        },
+        {
+          "name": "the European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "The United Kingdom",
+          "label": "GPE"
+        },
+        {
+          "name": "the ‌National Information Security and Safety Authority",
+          "label": "ORG"
+        },
+        {
+          "name": "United Kingdom",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Libya",
+        "Australia",
+        "Russia",
+        "Britain",
+        "Europe",
+        "France",
+        "Ireland",
+        "Italy",
+        "Netherlands",
+        "Sweden"
+      ],
+      "published_at": "2026-12-21T00:37:47+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Libya",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Australia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "AFFECTED_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Britain",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Europe",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "France",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Ireland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Italy",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Netherlands",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Sweden",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Libya": {
+          "type": "country",
+          "country": "Libya",
+          "country_code": "LY"
+        },
+        "Australia": {
+          "type": "country",
+          "country": "Australia",
+          "country_code": "AU"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        },
+        "Britain": {
+          "type": "country",
+          "country": "United Kingdom",
+          "country_code": "GB"
+        },
+        "France": {
+          "type": "country",
+          "country": "France",
+          "country_code": "FR"
+        },
+        "Ireland": {
+          "type": "country",
+          "country": "Ireland",
+          "country_code": "IE"
+        },
+        "Italy": {
+          "type": "country",
+          "country": "Italy",
+          "country_code": "IT"
+        },
+        "Netherlands": {
+          "type": "country",
+          "country": "The Netherlands",
+          "country_code": "NL"
+        },
+        "Sweden": {
+          "type": "country",
+          "country": "Sweden",
+          "country_code": "SE"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

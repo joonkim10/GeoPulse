@@ -1,0 +1,137 @@
+{
+  "events": [
+    {
+      "event_id": "79",
+      "title": "European investigators to help Serbia establish cause of deadly explosion",
+      "summary": "A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.",
+      "article": {
+        "title": "European investigators to help Serbia establish cause of deadly explosion",
+        "incipit": "A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T05:14:59+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cvrllr2w18n0o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Eurojust",
+          "label": "ORG"
+        },
+        {
+          "name": "Europe",
+          "label": "LOC"
+        },
+        {
+          "name": "European",
+          "label": "NORP"
+        },
+        {
+          "name": "Serbia",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Europe",
+        "Serbia"
+      ],
+      "published_at": "2026-12-21T05:14:59+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Europe",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Serbia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Serbia": {
+          "type": "country",
+          "country": "Serbia",
+          "country_code": "RS"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "84",
+      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+      "summary": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+      "article": {
+        "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+        "incipit": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T09:23:15+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "the Tarras Valley",
+          "label": "LOC"
+        }
+      ],
+      "location_candidates": [
+        "the Tarras Valley"
+      ],
+      "published_at": "2026-12-20T09:23:15+00:00",
+      "category": "environment",
+      "venue_clues": [
+        {
+          "original_name": "the Tarras Valley",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "94",
+      "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
+      "summary": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
+      "article": {
+        "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
+        "incipit": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-19T14:30:01+00:00",
+        "url": "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "United States"
+      ],
+      "published_at": "2026-12-19T14:30:01+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

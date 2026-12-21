@@ -1,0 +1,91 @@
+{
+  "events": [
+    {
+      "event_id": "31",
+      "title": "Ancient woodland purchase expands nature reserve",
+      "summary": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+      "article": {
+        "title": "Ancient woodland purchase expands nature reserve",
+        "incipit": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T07:05:49+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/ckvg22q6wl24o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Ancient",
+          "label": "ORG"
+        },
+        {
+          "name": "Kent Wildlife Trust",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T07:05:49+00:00",
+      "category": "environment",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "33",
+      "title": "Huge demand for Grand Theft Auto VI drives up shop sales",
+      "summary": "Black Friday discounts also helped to boost demand, and sales volumes rose 0.3% in November from the previous month.",
+      "article": {
+        "title": "Huge demand for Grand Theft Auto VI drives up shop sales",
+        "incipit": "Black Friday discounts also helped to boost demand, and sales volumes rose 0.3% in November from the previous month.",
+        "publisher": "BBC",
+        "published_at": "2026-12-18T10:28:56+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Black Friday",
+          "label": "EVENT"
+        },
+        {
+          "name": "Grand Theft Auto VI",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T10:28:56+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "36",
+      "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+      "summary": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+      "article": {
+        "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+        "incipit": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T15:30:19+00:00",
+        "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Schwab",
+          "label": "PERSON"
+        },
+        {
+          "name": "Thinkorswim",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T15:30:19+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

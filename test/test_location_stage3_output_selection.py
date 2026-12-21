@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from analysis import location_fallback as fallback
 
@@ -228,6 +228,7 @@ class Stage3OutputSelectionTests(unittest.TestCase):
         self.assertEqual(log["final_message_count"], 1)
         self.assertEqual(log["adopted_output_index"], 1)
 
+    @patch("config.LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_final_location_still_fails_without_verified_citation(self):
         row = result_row(
             "126",

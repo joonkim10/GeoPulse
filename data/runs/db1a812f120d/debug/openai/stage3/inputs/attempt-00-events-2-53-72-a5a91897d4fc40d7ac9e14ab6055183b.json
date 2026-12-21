@@ -1,0 +1,260 @@
+{
+  "events": [
+    {
+      "event_id": "2",
+      "title": "India news: Army divers join rescue efforts at coal mine",
+      "summary": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week.",
+      "article": {
+        "title": "India news: Army divers join rescue efforts at coal mine",
+        "incipit": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week.",
+        "publisher": "DW",
+        "published_at": "2026-12-20T06:45:00+00:00",
+        "url": "https://www.dw.com/en/india-news-army-divers-join-rescue-efforts-at-coal-mine/live-80265506"
+      },
+      "other_articles": [
+        {
+          "title": "Indian mine blast death toll rises to 50 as rescue enters final phase",
+          "incipit": "Authorities urged families of missing miners to prepare for the worst, a week after coal mine explosion in West Bengal.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-20T22:28:58+00:00",
+          "url": "https://www.aljazeera.com/news/2026/12/20/indian-mine-blast-death-toll-rises-to-50-as-rescue-enters-final-phase"
+        },
+        {
+          "title": "Flooding stalls recovery of missing miners after India coal mine blast",
+          "incipit": "Rescuers are using underwater cameras to search flooded sections of the coal mine, with authorities warning families that the missing workers may not have survived.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T05:42:43+00:00",
+          "url": "https://www.channelnewsasia.com/asia/india-coal-mine-ninth-day-death-toll-50-rescue-flooding-6728961"
+        },
+        {
+          "title": "Army divers join India coal mine rescue operations, 42 dead",
+          "incipit": "Severe waterlogging and toxic gases have hampered operations, with authorities saying chances of finding survivors are minimal.",
+          "publisher": "CNA",
+          "published_at": "2026-12-20T05:32:00+00:00",
+          "url": "https://www.channelnewsasia.com/asia/army-divers-india-coal-mine-rescue-operations-6727756"
+        }
+      ],
+      "entities": [
+        {
+          "name": "India",
+          "label": "GPE"
+        },
+        {
+          "name": "Army",
+          "label": "ORG"
+        },
+        {
+          "name": "West Bengal",
+          "label": "GPE"
+        },
+        {
+          "name": "Chinakuri",
+          "label": "GPE"
+        },
+        {
+          "name": "Indian",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [
+        "India",
+        "West Bengal",
+        "Chinakuri"
+      ],
+      "published_at": "2026-12-20T05:32:00+00:00",
+      "category": "disaster",
+      "venue_clues": [
+        {
+          "original_name": "India",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "West Bengal",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Chinakuri",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "India": {
+          "type": "country",
+          "country": "India",
+          "country_code": "IN"
+        }
+      },
+      "verified_venues": [
+        "India"
+      ]
+    },
+    {
+      "event_id": "53",
+      "title": "Israeli drone strikes kill three in Gaza: Civil defence, hospital",
+      "summary": "Israel has continued strikes despite a US-brokered October 2025 ceasefire, with at least 1,766 Palestinians killed since then.",
+      "article": {
+        "title": "Israeli drone strikes kill three in Gaza: Civil defence, hospital",
+        "incipit": "Israel has continued strikes despite a US-brokered October 2025 ceasefire, with at least 1,766 Palestinians killed since then.",
+        "body": "GAZA CITY: Israeli drone strikes killed three people in the Gaza Strip on Sunday (Dec 20), according to the territory's emergency services and a hospital. Asked by AFP, the Israeli military said it was checking the reports. Israel has continued its strikes in Gaza, despite a US-brokered ceasefire with Hamas in October 2025 and a new government coming to office this month. On Sunday, two people were killed and several wounded \"in an Israeli drone strike targeting a group of civilians south of Deir al-Balah\" in central Gaza, the Al-Aqsa Hospital where the bodies were taken told AFP. Another person was killed and seven were wounded in \"an Israeli drone strike\" near a mosque southwest of Khan Yunis in the territory's south, according to Gaza's civil defence agency, which operates under Hamas authority. New Israeli Prime Minister Gadi Eisenkot, who has promised to maintain a hard line on Hamas despite softer language from his cabinet, came to power less than two weeks ago. In that time, the military has launched repeated strikes on Gaza, killing dozens of Palestinians, including children. On Saturday, Israeli forces killed at least 11 people in Gaza, according to Palestinian authorities. Israeli forces have killed at least 1,766 Palestinians since the 2025 ceasefire came into force, according to an AFP tally based on data from the Gaza health ministry, which operates under Hamas authority and whose figures are considered reliable by the UN. Over the same period, the Israeli military says seven of its soldiers have been killed, as well as one civilian contractor.",
+        "publisher": "CNA",
+        "published_at": "2026-12-20T17:40:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/israel-drone-strike-kill-three-gaza-6728231"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Israeli",
+          "label": "NORP"
+        },
+        {
+          "name": "Gaza",
+          "label": "GPE"
+        },
+        {
+          "name": "Hamas",
+          "label": "ORG"
+        },
+        {
+          "name": "Palestinians",
+          "label": "NORP"
+        },
+        {
+          "name": "AFP",
+          "label": "ORG"
+        },
+        {
+          "name": "Israel",
+          "label": "GPE"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Deir al-Balah",
+          "label": "GPE"
+        },
+        {
+          "name": "Gadi Eisenkot",
+          "label": "PERSON"
+        },
+        {
+          "name": "Khan Yunis",
+          "label": "PERSON"
+        },
+        {
+          "name": "Palestinian",
+          "label": "NORP"
+        },
+        {
+          "name": "the Al-Aqsa Hospital",
+          "label": "ORG"
+        },
+        {
+          "name": "the Gaza health ministry",
+          "label": "ORG"
+        },
+        {
+          "name": "the Gaza Strip",
+          "label": "GPE"
+        },
+        {
+          "name": "United Nations",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Gaza",
+        "Israel",
+        "United States",
+        "Deir al-Balah",
+        "the Gaza Strip"
+      ],
+      "published_at": "2026-12-20T17:40:00+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Gaza",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Israel",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Deir al-Balah",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "the Gaza Strip",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "Gaza": {
+          "type": "city",
+          "country": "Palestinian Territory",
+          "country_code": "PS"
+        },
+        "Israel": {
+          "type": "country",
+          "country": "Israel",
+          "country_code": "IL"
+        },
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": [
+        "Gaza"
+      ]
+    },
+    {
+      "event_id": "72",
+      "title": "Hong Kong banking regulator forms group to tackle quantum computing risks",
+      "summary": "Hong Kong is preparing its banks for a future in which quantum computers could crack the security systems protecting customers' money and personal data.",
+      "article": {
+        "title": "Hong Kong banking regulator forms group to tackle quantum computing risks",
+        "incipit": "Hong Kong is preparing its banks for a future in which quantum computers could crack the security systems protecting customers' money and personal data.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T08:14:00+00:00",
+        "url": "https://www.channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Hong Kong",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Hong Kong"
+      ],
+      "published_at": "2026-12-21T08:14:00+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Hong Kong",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "conservative territory precision"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

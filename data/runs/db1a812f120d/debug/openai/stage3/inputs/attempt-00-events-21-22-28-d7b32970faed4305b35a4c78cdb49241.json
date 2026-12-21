@@ -1,0 +1,95 @@
+{
+  "events": [
+    {
+      "event_id": "21",
+      "title": "Briefings against King over Lords plan must stop, says No 10",
+      "summary": "The Conservatives had called for an investigation after an unnamed government source criticised the monarch.",
+      "article": {
+        "title": "Briefings against King over Lords plan must stop, says No 10",
+        "incipit": "The Conservatives had called for an investigation after an unnamed government source criticised the monarch.",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T19:08:49+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Conservatives",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T19:08:49+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "22",
+      "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+      "summary": "The Saudi-led coalition released footage it says shows the interception of a missile and a drone launched by Houthis.",
+      "article": {
+        "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+        "incipit": "The Saudi-led coalition released footage it says shows the interception of a missile and a drone launched by Houthis.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T02:25:07+00:00",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Saudi",
+          "label": "NORP"
+        },
+        {
+          "name": "Houthi",
+          "label": "ORG"
+        },
+        {
+          "name": "Houthis",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T02:25:07+00:00",
+      "category": "conflict",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "28",
+      "title": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+      "summary": "\"Gen Z have a greater mistrust of the streaming services,\" Flashback Records owner Mark Burgess told CNBC regarding the rise of physical music sales.",
+      "article": {
+        "title": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+        "incipit": "\"Gen Z have a greater mistrust of the streaming services,\" Flashback Records owner Mark Burgess told CNBC regarding the rise of physical music sales.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T11:51:24+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "CNBC",
+          "label": "ORG"
+        },
+        {
+          "name": "Gen Z",
+          "label": "PERSON"
+        },
+        {
+          "name": "Mark Burgess",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T11:51:24+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

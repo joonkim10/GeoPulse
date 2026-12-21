@@ -4,13 +4,16 @@ import io
 import json
 import os
 import sqlite3
+import tempfile
 import unittest
 from collections import Counter
 from contextlib import redirect_stdout
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from analysis import location_fallback as f
+import config
+from analysis import location_fallback as f, location_resolution
 
 ONE = "https://www.bbc.com/news/articles/show"
 TWO = "https://apnews.com/article/show"
@@ -190,6 +193,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.audit[0]["llm_status"], "cached")
         self.assertEqual(self.send.call_count, 1)
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_search_when_gpt_cannot_locate(self):
         self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
         calls = self.process()
@@ -224,6 +228,7 @@ class StagedTests(unittest.TestCase):
         openai_client.close()
         xai_client.close()
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_two_source_verification(self):
         self.send.side_effect = [
             answer(result(2)),
@@ -239,6 +244,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.geo.stats["llm_success_events"], 1)
         self.assertEqual(self.geo.stats["llm_api_calls"], 3)
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_one_publisher_twice(self):
         self.http.side_effect = None
         self.http.return_value = QUOTE + " " + OTHER
@@ -296,6 +302,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.audit[0]["failure_reason"], "missing_source_quote")
         self.http.assert_not_called()
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_citation_required(self):
         self.send.side_effect = [
             answer(result(2)),
@@ -317,6 +324,7 @@ class StagedTests(unittest.TestCase):
         self.assertIsNone(self.events[0]["primary_location"])
         self.assertEqual(self.audit[0]["failure_reason"], "web_search_not_executed")
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_reject_wrong_web_quote(self):
         self.http.side_effect = None
         self.http.return_value = "Another article"
@@ -329,6 +337,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.audit[0]["failure_reason"], "unverified_source_quote")
         self.assertIsNone(self.events[0]["primary_location"])
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_quote_must_match_event(self):
         self.http.side_effect = None
         self.http.return_value = "A hockey game in France was cancelled."
@@ -434,6 +443,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.audit[0]["resolved_stage"], 3)
         self.assertNotIn("unresolved_reason", self.audit[0])
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_stage_four_requires_same_location(self):
         different = "The winter trade fair opened in Germany on Sunday."
         self.http.side_effect = lambda url: QUOTE if url == ONE else different
@@ -448,6 +458,7 @@ class StagedTests(unittest.TestCase):
             self.audit[0]["unresolved_reason"], "unsupported_search_location"
         )
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_actor_needs_corroboration(self):
         e = event()
         e["map_locations"] = [
@@ -484,6 +495,7 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(a["resolved_stage"], 4)
         self.assertEqual(e["primary_location"]["country_code"], "FR")
 
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_no_web_pages_without_budget(self):
         self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
         with patch.dict(os.environ, LOCATION_WEB_PAGE_LIMIT="0"):

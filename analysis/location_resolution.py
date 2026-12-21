@@ -7,6 +7,7 @@ import re
 import time
 from pathlib import Path
 
+import config
 from analysis import location_api
 from analysis.geocoder import (
     CACHE,
@@ -796,6 +797,8 @@ def run(
     from analysis.location_fallback import run_fallback
 
     start = time.monotonic()
+    source_validation_enabled = config.LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED
+    print(f"[LOCATION] LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={source_validation_enabled}")
     user = os.getenv("GEONAMES_USERNAME")
     geo = Geocoder(
         cache or CACHE,
@@ -897,6 +900,7 @@ def run(
     stats = {k: geo.stats[k] for k in keys}
     audit_payload = {
         "schema_version": 1,
+        "search_source_validation_enabled": source_validation_enabled,
         "statistics": stats,
         "events": rows,
         "requests": calls,
