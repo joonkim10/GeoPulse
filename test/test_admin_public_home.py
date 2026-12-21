@@ -25,24 +25,38 @@ class PublicHomeRouteTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=2)
 
-    def test_root_serves_static_demo_without_pipeline_api_hooks(self):
+    def test_landing_and_explorer_are_static_and_do_not_call_admin_api(self):
         with patch.dict("os.environ", {"GEOPULSE_ADMIN_AUTH_REQUIRED": "0"}):
             with self.server() as base:
                 with urlopen(base, timeout=3) as response:
-                    page = response.read().decode("utf-8")
+                    landing = response.read().decode("utf-8")
                     self.assertEqual(response.status, 200)
-                    self.assertIn('id="map"', page)
-                    self.assertIn("leaflet.css", page)
-                    self.assertIn('href="/home.css"', page)
-                    self.assertIn('src="/home.js"', page)
-                    self.assertNotIn("/api/admin/", page)
+                    self.assertIn("GeoPulse", landing)
+                    self.assertIn('href="/explore"', landing)
+                    self.assertIn("/landing.css", landing)
+                    self.assertIn("/landing.js", landing)
+                    self.assertNotIn("/api/admin/", landing)
 
-                with urlopen(f"{base}/home.js", timeout=3) as response:
-                    script = response.read().decode("utf-8")
+                with urlopen(f"{base}/landing.js", timeout=3) as response:
+                    landing_script = response.read().decode("utf-8")
                     self.assertEqual(response.status, 200)
-                    self.assertIn("tile.openstreetmap.org", script)
-                    self.assertNotIn("fetch(", script)
-                    self.assertNotIn("XMLHttpRequest", script)
+                    self.assertIn("THREE", landing_script)
+                    self.assertNotIn("fetch(", landing_script)
+                    self.assertNotIn("XMLHttpRequest", landing_script)
+
+                with urlopen(f"{base}/explore", timeout=3) as response:
+                    explorer = response.read().decode("utf-8")
+                    self.assertEqual(response.status, 200)
+                    self.assertIn('id="map"', explorer)
+                    self.assertIn("leaflet.css", explorer)
+                    self.assertIn('href="/explore.css"', explorer)
+                    self.assertIn('src="/explore.js"', explorer)
+
+                with urlopen(f"{base}/explore.js", timeout=3) as response:
+                    explorer_script = response.read().decode("utf-8")
+                    self.assertIn("tile.openstreetmap.org", explorer_script)
+                    self.assertNotIn("fetch(", explorer_script)
+                    self.assertNotIn("XMLHttpRequest", explorer_script)
 
                 with urlopen(f"{base}/admin", timeout=3) as response:
                     self.assertEqual(response.status, 200)

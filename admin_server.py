@@ -141,9 +141,12 @@ CODE_FILE_CATALOG = (
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
     {"id": "admin_auth", "path": "geopulse_mcp/admin_auth.py", "label": "관리자 Auth0 권한 검증", "language": "python", "category": "보안"},
     {"id": "admin_proxy", "path": "geopulse_mcp/admin_proxy.py", "label": "MCP·관리 웹 통합 라우팅", "language": "python", "category": "웹 서버"},
-    {"id": "public_home_html", "path": "web/public-home/index.html", "label": "공개 데모 HTML", "language": "html", "category": "웹 화면"},
-    {"id": "public_home_css", "path": "web/public-home/styles.css", "label": "공개 데모 스타일", "language": "css", "category": "웹 화면"},
-    {"id": "public_home_js", "path": "web/public-home/app.js", "label": "공개 데모 지도 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "public_home_html", "path": "web/public-home/index.html", "label": "공개 랜딩 페이지 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "public_home_css", "path": "web/public-home/landing.css", "label": "공개 랜딩 페이지 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "public_home_js", "path": "web/public-home/landing.js", "label": "공개 랜딩 페이지 3D 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "public_explorer_html", "path": "web/public-home/explore.html", "label": "사건 지도 탐색 화면", "language": "html", "category": "웹 화면"},
+    {"id": "public_explorer_css", "path": "web/public-home/styles.css", "label": "사건 지도 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "public_explorer_js", "path": "web/public-home/app.js", "label": "사건 지도 상호작용", "language": "javascript", "category": "웹 화면"},
     {"id": "admin_auth_js", "path": "web/admin-auth.js", "label": "관리자 로그인 동작", "language": "javascript", "category": "보안"},
     {"id": "admin_auth_callback", "path": "web/admin-auth-callback.html", "label": "관리자 로그인 콜백", "language": "html", "category": "보안"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
@@ -1269,9 +1272,12 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         path = urlsplit(self.path).path
-        if path in {"/", "/home.css", "/home.js"}:
+        if path in {
+            "/", "/landing.css", "/landing.js", "/explore", "/explore/",
+            "/explore.css", "/explore.js",
+        }:
             csp = (
-                "default-src 'self'; script-src 'self' https://unpkg.com; "
+                "default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; "
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; "
                 "font-src 'self' https://fonts.gstatic.com data:; "
                 "connect-src 'self' https://*.tile.openstreetmap.org; "
@@ -1395,6 +1401,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("public-home/index.html", "text/html; charset=utf-8")
             return
 
+        if path in {"/explore", "/explore/"}:
+            self._serve_file("public-home/explore.html", "text/html; charset=utf-8")
+            return
+
         if path in {"/admin", "/admin/"}:
             self._serve_file("admin.html", "text/html; charset=utf-8")
             return
@@ -1407,11 +1417,19 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("admin-auth.js", "text/javascript; charset=utf-8")
             return
 
-        if path == "/home.css":
+        if path == "/landing.css":
+            self._serve_file("public-home/landing.css", "text/css; charset=utf-8")
+            return
+
+        if path == "/landing.js":
+            self._serve_file("public-home/landing.js", "text/javascript; charset=utf-8")
+            return
+
+        if path == "/explore.css":
             self._serve_file("public-home/styles.css", "text/css; charset=utf-8")
             return
 
-        if path == "/home.js":
+        if path == "/explore.js":
             self._serve_file("public-home/app.js", "text/javascript; charset=utf-8")
             return
 
