@@ -34,6 +34,7 @@ from preprocessing.review_triage import (
     load_review_approvals,
     set_review_approval,
 )
+from geopulse_mcp import admin_auth
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -1260,14 +1261,27 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; "
-            "style-src 'self' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com data:; "
-            "connect-src 'self'; img-src 'self' data:; object-src 'none'; "
-            "base-uri 'none'; frame-ancestors 'self'",
-        )
+        path = urlsplit(self.path).path
+        if path in {"/", "/home.css", "/home.js"}:
+            csp = (
+                "default-src 'self'; script-src 'self' https://unpkg.com; "
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; "
+                "font-src 'self' https://fonts.gstatic.com data:; "
+                "connect-src 'self' https://*.tile.openstreetmap.org; "
+                "img-src 'self' data: https://*.tile.openstreetmap.org; "
+                "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+            )
+        else:
+            csp = (
+                "default-src 'self'; script-src 'self' https://cdn.auth0.com; "
+                "style-src 'self' https://fonts.googleapis.com; "
+                "font-src 'self' https://fonts.gstatic.com data:; "
+                "connect-src 'self' https://*.auth0.com; "
+                "frame-src https://*.auth0.com; "
+                "img-src 'self' data:; object-src 'none'; "
+                "base-uri 'none'; frame-ancestors 'self'"
+            )
+        self.send_header("Content-Security-Policy", csp)
         self.end_headers()
         self.wfile.write(body)
 
@@ -1281,6 +1295,30 @@ class AdminHandler(BaseHTTPRequestHandler):
 
     def _send_error_json(self, message, status):
         self._send_json({"error": message}, status)
+
+    def _admin_auth_failure(self, header):
+        if not admin_auth.auth_required():
+            return None
+        try:
+            token = admin_auth.bearer_token(header)
+            if token is None:
+                raise admin_auth.AdminAuthError(
+                    "Sign in to access the administrator.", 401
+                )
+            admin_auth.verify_admin_token(token)
+        except admin_auth.AdminAuthError as error:
+            self.send_response(error.status)
+            if error.status == 401:
+                self.send_header("WWW-Authenticate", 'Bearer realm="GeoPulse admin"')
+            body = json.dumps({"error": str(error)}, ensure_ascii=False).encode("utf-8")
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(body)
+            return error.status
+        return None
 
     def _send_attachment(self, entry, content):
         self.send_response(200)
@@ -1325,8 +1363,49 @@ class AdminHandler(BaseHTTPRequestHandler):
         parsed = urlsplit(self.path)
         path = parsed.path
 
-        if path in {"/", "/admin", "/admin/"}:
+        if path == "/api/admin/auth/config":
+            if not admin_auth.auth_required():
+                self._send_json({"required": False})
+                return
+            try:
+                config = admin_auth.AdminAuthConfig.from_env()
+            except admin_auth.AdminAuthError as error:
+                self._send_error_json(str(error), error.status)
+                return
+            self._send_json({"required": True, **config.public_client_config()})
+            return
+
+        if path.startswith("/api/admin/") and self._admin_auth_failure(
+            self.headers.get("Authorization")
+        ):
+            return
+
+        if path == "/api/admin/auth/session":
+            self._send_json({"authenticated": True})
+            return
+
+        if path == "/":
+            self._serve_file("public-home/index.html", "text/html; charset=utf-8")
+            return
+
+        if path in {"/admin", "/admin/"}:
             self._serve_file("admin.html", "text/html; charset=utf-8")
+            return
+
+        if path == "/admin-auth/callback":
+            self._serve_file("admin-auth-callback.html", "text/html; charset=utf-8")
+            return
+
+        if path == "/admin-auth.js":
+            self._serve_file("admin-auth.js", "text/javascript; charset=utf-8")
+            return
+
+        if path == "/home.css":
+            self._serve_file("public-home/styles.css", "text/css; charset=utf-8")
+            return
+
+        if path == "/home.js":
+            self._serve_file("public-home/app.js", "text/javascript; charset=utf-8")
             return
 
         if path in {"/files", "/files/"}:
@@ -1586,6 +1665,9 @@ class AdminHandler(BaseHTTPRequestHandler):
             "/api/admin/review",
         }:
             self._send_error_json("Not found", 404)
+            return
+
+        if self._admin_auth_failure(self.headers.get("Authorization")):
             return
 
         origin = self.headers.get("Origin")

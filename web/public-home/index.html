@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8fc">
+  <meta name="description" content="GeoPulse is a public demo for exploring how events connect across place and time.">
+  <title>GeoPulse — 세계의 흐름</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/home.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">지도 본문으로 건너뛰기</a>
+  <header class="topbar">
+      <a class="brand" href="/" aria-label="GeoPulse 메인">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Geo<span class="brand-light">Pulse</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#explore" class="nav-current">세계 지도</a>
+      <a href="#about">데모 소개</a>
+    </nav>
+    <div class="demo-status"><span class="status-mark"></span><span>예시 데이터</span><a class="admin-entry" href="/admin">관리자 로그인</a></div>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="about">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> 세계를 맥락 속에서</p>
+        <h1>사건이 일어나는<br><em>장소와 시간.</em></h1>
+        <p class="intro-deck">GeoPulse는 장소와 시간을 한 화면에 담아 변화하는 세계의 흐름을 더 쉽게 살펴볼 수 있도록 합니다.</p>
+      </div>
+      <div class="intro-note">
+        <span class="note-index">데모 안내</span>
+        <p>화면에 표시되는 사건은 모두 데모용 가상 예시입니다. 실제 뉴스나 실시간 사건 정보가 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="explorer" id="explore" aria-labelledby="explorer-title">
+      <div class="explorer-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> 공간 사건 탐색</p>
+          <h2 id="explorer-title">더 넓은 시야.</h2>
+        </div>
+        <div class="view-caption"><span class="caption-dot"></span><span id="visible-count">06</span>개 예시 사건 <span class="caption-divider">/</span> 6일 범위</div>
+      </div>
+
+        <div class="filterbar" role="group" aria-label="주제별 예시 사건 필터">
+        <span class="filter-label">보기</span>
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">전체 주제 <span>06</span></button>
+        <button class="filter-chip" type="button" data-filter="climate" aria-pressed="false"><i class="chip-dot climate"></i>기후 <span>02</span></button>
+        <button class="filter-chip" type="button" data-filter="community" aria-pressed="false"><i class="chip-dot community"></i>지역사회 <span>02</span></button>
+        <button class="filter-chip" type="button" data-filter="infrastructure" aria-pressed="false"><i class="chip-dot infrastructure"></i>기반시설 <span>02</span></button>
+      </div>
+
+      <div class="workspace">
+        <div class="map-shell">
+          <div id="map" role="application" aria-label="가상 예시 사건의 대화형 지도. 방향키로 이동하고 플러스·마이너스 키로 확대·축소합니다." tabindex="0"></div>
+          <div class="map-topline">
+            <span class="map-label"><span class="map-crosshair"></span> 세계 지도</span>
+            <button id="reset-map" class="map-reset" type="button" title="지도 초기화">지도 초기화 <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-dot climate"></i>기후</span>
+            <span><i class="legend-dot community"></i>지역사회</span>
+            <span><i class="legend-dot infrastructure"></i>기반시설</span>
+          </div>
+          <div class="map-caption">위치는 데모용 예시입니다. 실시간 사건 정보가 아닙니다.</div>
+        </div>
+
+        <aside class="event-rail" aria-labelledby="event-list-title">
+          <div class="rail-heading">
+            <div>
+              <p class="eyebrow">사건 기록 <span class="rail-count" id="rail-count">06</span></p>
+              <h3 id="event-list-title">지도 위의 사건</h3>
+            </div>
+            <span class="sort-label">최근 순</span>
+          </div>
+          <div class="event-list" id="event-list" aria-live="polite"></div>
+          <div class="rail-footnote"><span class="footnote-mark">i</span><span>장소와 요약은 이 데모를 위해 만든 예시입니다.</span></div>
+        </aside>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-label">
+            <span class="timeline-title">시간 흐름 보기</span>
+            <span class="timeline-date" id="timeline-date">전체 예시 기간</span>
+        </div>
+        <div class="timeline-controls">
+          <button class="time-button" id="previous-day" type="button" aria-label="이전 날짜">←</button>
+          <div class="timeline-track-wrap">
+            <input id="time-range" type="range" min="0" max="5" value="5" step="1" aria-label="선택한 날짜까지 사건 표시">
+            <div class="timeline-ticks" aria-hidden="true">
+              <span>6월 12일</span><span>6월 13일</span><span>6월 14일</span><span>6월 15일</span><span>6월 16일</span><span>6월 17일</span>
+            </div>
+          </div>
+          <button class="time-button" id="next-day" type="button" aria-label="다음 날짜">→</button>
+          <button class="play-button" id="play-timeline" type="button" aria-pressed="false"><span class="play-glyph" aria-hidden="true">▶</span><span class="play-label">시간 재생</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="principle" aria-label="GeoPulse perspective">
+      <span class="principle-index">01 / 새로운 관점</span>
+      <p>한 장소는 점입니다.<br><span>여러 장소는 흐름이 됩니다.</span></p>
+      <div class="principle-aside"><span class="mini-orbit" aria-hidden="true"></span><span>GeoPulse는 헤드라인 너머의 맥락을 살펴봅니다. 사건이 어디에서 일어나고, 어떻게 전개되며, 다른 사건과 어떤 관계를 맺는지 확인할 수 있습니다.</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+      <a class="brand footer-brand" href="/" aria-label="GeoPulse 메인">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Geo<span class="brand-light">Pulse</span></span>
+    </a>
+    <span>장소 × 시간 × 관점</span>
+    <span>공개 데모 · 예시 데이터만 표시</span>
+  </footer>
+</body>
+</html>

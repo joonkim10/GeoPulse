@@ -1,0 +1,167 @@
+{
+  "events": [
+    {
+      "event_id": "115",
+      "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+      "article": {
+        "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+        "incipit": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T05:04:04+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Fox News",
+          "label": "ORG"
+        },
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Rubio",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "United States",
+        "Iran"
+      ],
+      "published_at": "2026-12-21T05:04:04+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "116",
+      "title": "Shares climb in Asia, traders wary on Nvidia, inflation",
+      "summary": "",
+      "article": {
+        "title": "Shares climb in Asia, traders wary on Nvidia, inflation",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T00:51:07+00:00",
+        "url": "https://www.channelnewsasia.com/business/shares-climb-in-asia-traders-wary-nvidia-inflation-6728621"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Asia",
+          "label": "LOC"
+        },
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Asia"
+      ],
+      "published_at": "2026-12-21T00:51:07+00:00",
+      "category": "economy",
+      "venue_clues": [
+        {
+          "original_name": "Asia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Asia": {
+          "type": "city",
+          "country": "Philippines",
+          "country_code": "PH"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "123",
+      "title": "JD Vance booed by young conservatives at Turning Point event",
+      "summary": "The US vice president was heckled while speaking to young conservatives at a Turning Point USA event on Saturday. Vance is a frontrunner for the 2028 Republican presidential nomination but is disliked by many in the GOP.",
+      "article": {
+        "title": "JD Vance booed by young conservatives at Turning Point event",
+        "incipit": "The US vice president was heckled while speaking to young conservatives at a Turning Point USA event on Saturday. Vance is a frontrunner for the 2028 Republican presidential nomination but is disliked by many in the GOP.",
+        "publisher": "DW",
+        "published_at": "2026-12-20T12:02:00+00:00",
+        "url": "https://www.dw.com/en/jd-vance-booed-by-young-conservatives-at-turning-point-event/a-80267729"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "JD Vance",
+          "label": "PERSON"
+        },
+        {
+          "name": "GOP",
+          "label": "ORG"
+        },
+        {
+          "name": "Republican",
+          "label": "NORP"
+        },
+        {
+          "name": "Turning Point USA",
+          "label": "ORG"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "United States"
+      ],
+      "published_at": "2026-12-20T12:02:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

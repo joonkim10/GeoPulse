@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "location_type": {
+            "type": "string",
+            "enum": [
+              "city",
+              "region",
+              "country",
+              "global",
+              "unknown"
+            ]
+          },
+          "location_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "searchable": {
+            "type": "boolean"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "location_type",
+          "location_name",
+          "city",
+          "region",
+          "country",
+          "country_code",
+          "confidence",
+          "evidence",
+          "reason",
+          "searchable",
+          "source_url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "additionalProperties": false
+}

@@ -4,10 +4,13 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
+from threading import Thread
+from http.server import ThreadingHTTPServer
 
 from mcp.server.transport_security import TransportSecuritySettings
 import uvicorn
 
+from geopulse_mcp.admin_proxy import AdminProxyMiddleware
 from geopulse_mcp.config import MCPConfig, MCPConfigurationError, MCP_PATH
 from geopulse_mcp.controls import RequestGuardMiddleware
 from geopulse_mcp.tools import build_server
@@ -68,7 +71,36 @@ def create_app(config=None, token_verifier=None):
         rate_limit_per_minute=config.rate_limit_per_minute,
         timeout_seconds=config.request_timeout_seconds,
     )
+    app.add_middleware(
+        AdminProxyMiddleware,
+        host="127.0.0.1",
+        port=int(os.environ.get("GEOPULSE_ADMIN_INTERNAL_PORT", "5001")),
+    )
     return app, server
+
+
+def _start_admin_http_server():
+    import admin_server
+
+    try:
+        internal_port = int(os.environ.get("GEOPULSE_ADMIN_INTERNAL_PORT", "5001"))
+    except ValueError:
+        raise SystemExit("GEOPULSE_ADMIN_INTERNAL_PORT must be an integer") from None
+    if not 1 <= internal_port <= 65_535:
+        raise SystemExit("GEOPULSE_ADMIN_INTERNAL_PORT must be between 1 and 65535")
+
+    admin_server._setup_server_logger()
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", internal_port),
+        admin_server.AdminHandler,
+    )
+    server.daemon_threads = True
+    Thread(
+        target=server.serve_forever,
+        name="geopulse-admin-internal",
+        daemon=True,
+    ).start()
+    return server
 
 
 def main():
@@ -79,9 +111,12 @@ def main():
         LOGGER.error("MCP server configuration is incomplete: %s", error)
         raise SystemExit(2) from None
 
+    # The deployed process serves MCP, the static demo, and the protected admin UI.
+    os.environ["GEOPULSE_ADMIN_AUTH_REQUIRED"] = "1"
+    admin_server = _start_admin_http_server()
     app, _server = create_app(config)
     LOGGER.info(
-        "Starting read-only MCP Streamable HTTP service host=%s port=%s path=%s",
+        "Starting GeoPulse web and MCP service host=%s port=%s path=%s",
         config.host,
         config.port,
         MCP_PATH,
@@ -94,6 +129,8 @@ def main():
         log_level=os.environ.get("MCP_LOG_LEVEL", "info").lower(),
         server_header=False,
     )
+    admin_server.shutdown()
+    admin_server.server_close()
 
 
 if __name__ == "__main__":

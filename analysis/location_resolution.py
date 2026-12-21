@@ -798,7 +798,9 @@ def run(
 
     start = time.monotonic()
     source_validation_enabled = config.LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED
-    print(f"[LOCATION] LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={source_validation_enabled}")
+    print(
+        f"[LOCATION] LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={source_validation_enabled}"
+    )
     user = os.getenv("GEONAMES_USERNAME")
     geo = Geocoder(
         cache or CACHE,

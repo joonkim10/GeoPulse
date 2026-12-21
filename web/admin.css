@@ -350,3 +350,42 @@ h2 { font: 700 15px/1.2 var(--display); letter-spacing: -.3px; }
 .review-actions { display: flex; gap: 6px; margin-top: 2px; }
 .review-btn { border: 1px solid var(--line); background: #fff; color: #2a3b31; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
 .review-btn.active { background: #1f4d36; color: #fff; border-color: #1f4d36; }
+
+html.auth-pending body { visibility: hidden; }
+html.auth-pending::after {
+  content: "관리자 인증 확인 중";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: visible;
+  background: #f5f7f4;
+  color: #526158;
+  font-size: 14px;
+  z-index: 9999;
+}
+.admin-auth-logout {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 34px;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.admin-auth-logout:hover { border-color: var(--forest); color: var(--forest); }
+.admin-auth-message {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 32px;
+  background: #f5f7f4;
+  color: var(--ink);
+  text-align: center;
+}
+.admin-auth-message h1 { margin: 0; font-size: 24px; }
+.admin-auth-message p { max-width: 480px; margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.admin-auth-message a { color: var(--forest); }

@@ -13,7 +13,8 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import config
-from analysis import location_fallback as f, location_resolution
+from analysis import location_fallback as f
+from analysis import location_resolution
 
 ONE = "https://www.bbc.com/news/articles/show"
 TWO = "https://apnews.com/article/show"
@@ -343,15 +344,23 @@ class StagedTests(unittest.TestCase):
         for enabled, status in ((False, "skipped_by_config"), (True, "verified")):
             with (
                 self.subTest(enabled=enabled),
-                patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", enabled),
+                patch.object(
+                    config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", enabled
+                ),
                 patch.dict(os.environ, GEONAMES_USERNAME=""),
                 redirect_stdout(io.StringIO()) as log,
             ):
                 self.http.reset_mock()
-                self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+                self.send.side_effect = [
+                    answer(result(2)),
+                    answer(result(3, located=True)),
+                ]
                 location_resolution.run([event()], path, cache=":memory:")
                 audit = json.loads(path.read_text(encoding="utf-8"))
-                self.assertIn(f"LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={enabled}", log.getvalue())
+                self.assertIn(
+                    f"LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED={enabled}",
+                    log.getvalue(),
+                )
                 self.assertIs(audit["search_source_validation_enabled"], enabled)
                 stages = audit["events"][0]["location_stages"]
                 self.assertNotIn("source_validation", stages["2"])
@@ -378,7 +387,8 @@ class StagedTests(unittest.TestCase):
         self.process(use_grok=False)
         self.assertEqual(self.audit[0]["llm_status"], "cached")
         self.assertEqual(
-            self.audit[0]["location_stages"]["3"]["source_validation"], "skipped_by_config"
+            self.audit[0]["location_stages"]["3"]["source_validation"],
+            "skipped_by_config",
         )
         with patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True):
             self.process(use_grok=False)
@@ -387,21 +397,85 @@ class StagedTests(unittest.TestCase):
 
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
     def test_grok_preserves_unverified_passages_without_page_checks(self):
-        self.http.side_effect = AssertionError("출처 확인을 위해 페이지를 요청하면 안 됨")
+        self.http.side_effect = AssertionError(
+            "출처 확인을 위해 페이지를 요청하면 안 됨"
+        )
         self.send.side_effect = [
             answer(result(2)),
             answer(result(3)),
-            answer(result(4, located=True, second_url=ONE, second_evidence="Other text")),
+            answer(
+                result(4, located=True, second_url=ONE, second_evidence="Other text")
+            ),
         ]
         self.process()
         self.assertEqual(self.audit[0]["resolved_stage"], 4)
         stage = self.audit[0]["location_stages"]["4"]
         self.assertEqual(stage["source_validation"], "skipped_by_config")
-        self.assertEqual(stage["sources"], [
-            {"url": ONE, "quote": QUOTE}, {"url": ONE, "quote": "Other text"}
-        ])
+        self.assertEqual(
+            stage["sources"],
+            [{"url": ONE, "quote": QUOTE}, {"url": ONE, "quote": "Other text"}],
+        )
         self.process(use_grok=False)
         self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.http.assert_not_called()
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    def test_partial_source_metadata_does_not_block_grok_or_cache(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, source_url=ONE), citations=[]),
+            answer(
+                result(
+                    4, located=True, source_url="", second_url="", second_evidence=""
+                ),
+                citations=[],
+            ),
+        ]
+        self.process()
+        stages = self.audit[0]["location_stages"]
+        self.assertEqual(stages["3"]["sources"], [{"url": ONE, "quote": ""}])
+        self.assertEqual(stages["4"]["sources"], [{"url": "", "quote": QUOTE}])
+        self.assertTrue(stages["4"]["accepted"])
+        self.assertEqual(self.events[0]["primary_location"]["evidence_urls"], [])
+        self.process(use_grok=False)
+        self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.http.assert_not_called()
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
+    def test_grok_city_must_match_geocoded_region(self):
+        city = result(
+            4,
+            located=True,
+            location_type="city",
+            location_name="Paris",
+            city="Paris",
+            region="Texas",
+            evidence="The fair opened in Paris, Texas.",
+        )
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(city, citations=[]),
+        ]
+        # 국가 코드는 FR이지만 문구에 나온 Texas와 조회된 프랑스 도시의 행정구역이 다르다.
+        self.geo.lookup = Mock(
+            return_value=(
+                [
+                    {
+                        "name": "Paris",
+                        "precision": "city",
+                        "country_code": "FR",
+                        "admin_region": "Île-de-France",
+                        "latitude": 48.86,
+                        "longitude": 2.35,
+                    }
+                ],
+                {},
+            )
+        )
+        self.process()
+        self.assertIsNone(self.events[0]["primary_location"])
+        self.assertEqual(self.audit[0]["unresolved_reason"], "unverified_geography")
         self.http.assert_not_called()
 
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", False)
@@ -411,15 +485,26 @@ class StagedTests(unittest.TestCase):
             ({"country_code": "ZZ"}, "invalid_country"),
             ({"country": "Germany"}, "invalid_country"),
             ({"location_name": "Germany"}, "inconsistent_place"),
-            ({"location_type": "city", "city": "Nowhere", "location_name": "Nowhere",
-              "evidence": "The fair opened in Nowhere."}, "unverified_geography"),
+            (
+                {
+                    "location_type": "city",
+                    "city": "Nowhere",
+                    "location_name": "Nowhere",
+                    "evidence": "The fair opened in Nowhere.",
+                },
+                "unverified_geography",
+            ),
             ({"confidence": 0.69}, "low_confidence"),
-            ({"evidence": "The fair opened in France last year."}, "conflicting_role_or_geography"),
+            (
+                {"evidence": "The fair opened in France last year."},
+                "conflicting_role_or_geography",
+            ),
             ({"evidence": ""}, "insufficient_evidence"),
         ):
             with self.subTest(changes=changes):
                 self.send.side_effect = [
-                    answer(result(2)), answer(result(3, located=True, **changes), citations=[])
+                    answer(result(2)),
+                    answer(result(3, located=True, **changes), citations=[]),
                 ]
                 self.process()
                 self.assertIsNone(self.events[0]["primary_location"])
@@ -435,7 +520,10 @@ class StagedTests(unittest.TestCase):
         broken.output[-1]["content"][0]["text"] = '{"results": ['
         for response, code in (
             (broken, "truncated_json"),
-            (answer(result(3, located=True, source_url=None)), "schema_validation_error"),
+            (
+                answer(result(3, located=True, source_url=None)),
+                "schema_validation_error",
+            ),
             (answer(result(3, "wrong", located=True)), "invalid_event_ids"),
         ):
             with self.subTest(code=code):

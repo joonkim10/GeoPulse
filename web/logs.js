@@ -109,7 +109,12 @@
   $("#retry-logs").addEventListener("click", loadLogs);
   $("#download-all-logs").addEventListener("click", () => {
     if ($("#download-all-logs").disabled) return;
-    window.location.assign("/api/admin/log-files/download.zip");
+    window.GeoPulseAdminAuth.download("/api/admin/log-files/download.zip").catch((error) => {
+      $("#logs-error-message").textContent = error instanceof Error
+        ? error.message
+        : "로그 ZIP 다운로드에 실패했습니다.";
+      $("#logs-error").hidden = false;
+    });
   });
   $("#local-clock").textContent = new Intl.DateTimeFormat("ko-KR", {
     hour: "2-digit",

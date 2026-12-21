@@ -1837,7 +1837,7 @@ def _reported_sources(stage, raw):
     sources = [{"url": raw["source_url"], "quote": raw["evidence"]}]
     if stage.number == 4:
         sources.append({"url": raw["second_url"], "quote": raw["second_evidence"]})
-    return sources
+    return [s for s in sources if s["url"] or s["quote"]]
 
 
 def _check(stage, item, raw, citations, pages):
@@ -1856,18 +1856,19 @@ def _check(stage, item, raw, citations, pages):
     if core["event_id"] != token:
         raise ValueError("invalid_fields_or_id")
     sources = []
-    if not stage.web or core["location_type"] in ("unknown", "global"):
-        # 웹 단계가 아니거나 unknown/global 이면 출처 필드가 비어 있어야 함
+    if stage.skip_source_validation:
+        # 출처 검증만 생략한다. 국가명·코드, 지명과 유형, 신뢰도는 공통 검증을 거친다.
+        # unknown에 URL이 남아 있어도 searchable에 따라 다음 단계로 진행한다.
+        sources = _reported_sources(stage, raw)
+        row = validate(core, token, None)
+    elif not stage.web or core["location_type"] in ("unknown", "global"):
+        # 검증을 켠 웹 단계에서 unknown/global이면 출처 필드가 비어 있어야 한다.
         if stage.web and any(
             raw.get(k)
             for k in ("source_url", "second_url", "second_evidence", "evidence")
         ):
             raise ValueError("unexpected_source")
         row = validate(core, token, item.data)
-    elif stage.skip_source_validation:
-        # 출처 검증만 생략한다. 국가명·코드, 지명과 유형, 신뢰도는 공통 검증을 거친다.
-        sources = _reported_sources(stage, raw)
-        row = validate(core, token, None)
     else:
         # 웹 단계: 첫 번째 출처 문구를 실제 페이지/이벤트와 검증
         src = _verify_article(
@@ -2463,15 +2464,16 @@ def _apply(item, row, sources, geo, stage, origin):
     state["accepted"] = ok  # 수용 여부 기록
     if not ok:
         state["reason"] = item.audit.get("unresolved_reason")  # 실패 사유
-    if sources:
+    if stage.skip_source_validation:
         # 응답 처리 성공 여부(status), 후보 채택 여부(accepted)와 출처 검증을 구분한다.
+        state.update(sources=sources, source_validation="skipped_by_config")
+    elif sources:
         state["sources"] = sources
-        if stage.skip_source_validation:
-            state["source_validation"] = "skipped_by_config"
-        elif state.get("reason") == "unsupported_search_location":
-            state["source_validation"] = "failed"
-        else:
-            state["source_validation"] = "verified"
+        state["source_validation"] = (
+            "failed"
+            if state.get("reason") == "unsupported_search_location"
+            else "verified"
+        )
     if ok:
         item.audit["resolved_stage"] = stage.number  # 해결된 단계 번호
         item.audit.pop("failure_reason", None)
@@ -2516,11 +2518,9 @@ def _reuse(item, geo, stages, previous):
                 continue
             if row.get("location_type") == "unknown":
                 continue  # unknown 결과는 재사용하지 않음
-            # 기대 출처 개수 검증 (global 은 0, 그 외 웹 단계는 단계 번호-2)
-            expected_sources = (
-                0 if row.get("location_type") == "global" else stage.number - 2
-            )
-            if not isinstance(sources, list) or len(sources) != expected_sources:
+            # 검증 생략 시 URL과 문구가 모두 빈 항목은 저장하지 않으므로 개수의
+            # 상한만 확인한다. 검증 모드에서는 기존과 동일한 출처 수를 요구한다.
+            if not isinstance(sources, list) or len(sources) > stage.number - 2:
                 raise ValueError("wrong_source_count")
             # 캐시에서도 필드 타입은 항상 검사한다. 검증 생략 모드에서는
             # URL이 비었거나 두 인용문이 같아도 지오코딩과 역할 판정으로 넘긴다.
@@ -2534,6 +2534,11 @@ def _reuse(item, geo, stages, previous):
             if stage.skip_source_validation:
                 checked = validate(row, token, None)
             else:
+                expected_sources = (
+                    0 if row.get("location_type") == "global" else stage.number - 2
+                )
+                if len(sources) != expected_sources:
+                    raise ValueError("wrong_source_count")
                 if any(
                     not _url(s["url"]) or _url(s["url"]) != s["url"] or not s["quote"]
                     for s in sources
@@ -2602,8 +2607,10 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
                 # 국가명·지명 검증에서 먼저 탈락해 _apply에 도달하지 못해도
                 # 해당 사건에 유일하게 대응하는 응답의 출처는 분석용으로 남긴다.
                 raw = by_token.get(token)
-                if stage.skip_source_validation and raw and raw["location_type"] in (
-                    "city", "region", "country"
+                if (
+                    stage.skip_source_validation
+                    and raw
+                    and set(raw) == set(_CONTRACTS[stage.number])
                 ):
                     state.update(
                         sources=_reported_sources(stage, raw),

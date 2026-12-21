@@ -1,0 +1,94 @@
+{
+  "events": [
+    {
+      "event_id": "73",
+      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+      "summary": "Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.",
+      "article": {
+        "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+        "incipit": "Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.",
+        "publisher": "BBC",
+        "published_at": "2026-12-19T23:05:29+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Koreans",
+          "label": "NORP"
+        },
+        {
+          "name": "Lee Jin-woo",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-19T23:05:29+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "74",
+      "title": "Democrats disagree on how urgently to pursue key issues like Medicare for All, CNBC survey finds",
+      "summary": "A recent CNBC survey shows policy gaps between voters who identify with the Democratic Socialists of America and other Democrats.",
+      "article": {
+        "title": "Democrats disagree on how urgently to pursue key issues like Medicare for All, CNBC survey finds",
+        "incipit": "A recent CNBC survey shows policy gaps between voters who identify with the Democratic Socialists of America and other Democrats.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-19T13:00:01+00:00",
+        "url": "https://www.cnbc.com/2026/12/19/democrats-medicare-for-all-priorities-cnbc-survey.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "CNBC",
+          "label": "ORG"
+        },
+        {
+          "name": "Democrats",
+          "label": "NORP"
+        },
+        {
+          "name": "Medicare",
+          "label": "ORG"
+        },
+        {
+          "name": "the Democratic Socialists of America",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-19T13:00:01+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "78",
+      "title": "Eurostar reports data security incident involving supplier app",
+      "summary": "",
+      "article": {
+        "title": "Eurostar reports data security incident involving supplier app",
+        "publisher": "CNA",
+        "published_at": "2026-12-20T20:40:00+00:00",
+        "url": "https://www.channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Eurostar",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T20:40:00+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

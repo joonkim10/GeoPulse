@@ -295,7 +295,12 @@
   $("#refresh-button").addEventListener("click", loadFiles);
   $("#download-all").addEventListener("click", () => {
     if ($("#download-all").disabled) return;
-    window.location.assign("/api/admin/files/download.zip");
+    window.GeoPulseAdminAuth.download("/api/admin/files/download.zip").catch((error) => {
+      $("#files-error-message").textContent = error instanceof Error
+        ? error.message
+        : "ZIP 다운로드에 실패했습니다.";
+      $("#files-error").hidden = false;
+    });
   });
   $("#retry-files").addEventListener("click", loadFiles);
   $("#preview-close").addEventListener("click", closePreview);
