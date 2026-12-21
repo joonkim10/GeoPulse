@@ -90,6 +90,56 @@ class AdminRunOptionTests(unittest.TestCase):
         self.assertEqual(handler.response[0], 400)
         worker_class.assert_not_called()
 
+    def test_run_api_accepts_checkpoint_without_rss_and_pins_source_run(self):
+        handler = FakeAdminHandler({
+            "confirmed": True,
+            "feed_ids": [],
+            "use_grok": False,
+            "checkpoint": "location",
+            "source_run_id": "published-source",
+        })
+        with (
+            patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch(
+                "admin_server.resolve_published_run",
+                return_value=("published-source", Path("/published-source"), {}),
+            ),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 202)
+        self.assertEqual(handler.response[1]["run"]["checkpoint"], "location")
+        self.assertEqual(
+            handler.response[1]["run"]["source_run_id"], "published-source"
+        )
+        self.assertEqual(worker_class.call_args.kwargs["args"][1], [])
+        self.assertEqual(worker_class.call_args.kwargs["args"][3:], ("location", "published-source"))
+
+    def test_run_api_rejects_checkpoint_if_published_source_changed(self):
+        handler = FakeAdminHandler({
+            "confirmed": True,
+            "feed_ids": [],
+            "use_grok": True,
+            "checkpoint": "clustering",
+            "source_run_id": "stale-source",
+        })
+        with (
+            patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch(
+                "admin_server.resolve_published_run",
+                return_value=("current-source", Path("/current-source"), {}),
+            ),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 409)
+        worker_class.assert_not_called()
+
     def test_disabled_setting_adds_no_grok_cli_flag(self):
         process = Mock()
         process.communicate.return_value = ("", None)
@@ -115,6 +165,36 @@ class AdminRunOptionTests(unittest.TestCase):
         command = popen.call_args.args[0]
         self.assertIn("--no-grok", command)
         self.assertEqual(run_state["status"], "completed")
+
+    def test_checkpoint_worker_passes_source_and_does_not_pass_feed_ids(self):
+        process = Mock()
+        process.communicate.return_value = ("", None)
+        process.returncode = 1
+        run_state = {"status": "starting"}
+
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "pipeline.log"
+            with (
+                patch.object(admin_server, "RUN_STATE", run_state),
+                patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+                patch.object(admin_server, "RUN_PROCESS", None),
+                patch.object(admin_server, "PIPELINE_LOG", log_path),
+                patch.object(admin_server, "_save_run_state"),
+                patch("admin_server.subprocess.Popen", return_value=process) as popen,
+            ):
+                admin_server._run_pipeline(
+                    "checkpoint-run",
+                    [],
+                    checkpoint="clustering",
+                    source_run_id="published-source",
+                )
+
+        command = popen.call_args.args[0]
+        self.assertIn("--start-from", command)
+        self.assertIn("clustering", command)
+        self.assertIn("--source-run-id", command)
+        self.assertIn("published-source", command)
+        self.assertNotIn("--feed-id", command)
 
     def test_force_stop_requires_exact_confirmation_and_matching_active_run(self):
         run_state = {"id": "run-active-1", "status": "running", "stop_requested": False}

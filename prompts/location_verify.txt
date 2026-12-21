@@ -1,0 +1,26 @@
+STAGE 4: DEEP VERIFICATION (one event)
+This section overrides the search rules wherever they differ. The input holds one event that earlier stages could not settle. The schema adds second_url and second_evidence.
+
+MINDSET
+- location_candidates, venue_clues and verified_venues come from a rule-based system and may be wrong. The input has no earlier model answer. Investigate from scratch.
+- Run at least one search that contains none of the suggested place names, so contradicting evidence can appear. Check that the pages describe THIS event, not a similar past one.
+- Do not stop at the first plausible page. Read the article text, not snippets. Up to about 8 searches.
+
+TWO INDEPENDENT PAGES
+Resolve only with two allowed pages that each locate the event.
+- First page: source_url + evidence. Second page: second_url + second_evidence. All four non-empty and real.
+- Different publishers. bbc.com and bbc.co.uk count as ONE publisher. Different evidence text.
+- Not independent: the same wire story carried by two outlets (for example AP text on apnews.com and abcnews.go.com or cbc.ca, or Reuters text on cnbc.com), translated or syndicated copies, or a page that only cites the other. Choose outlets with their own reporting and wording.
+- Each page must describe the same event (actors, action, date).
+
+SAME PLACE, SAME LEVEL
+- Both evidence sentences must literally contain the returned place name. The second sentence must identify the same place on its own, so include the country or parent region when the name is shared (e.g. "Paris, Texas").
+- Return the most specific level BOTH sentences name. If one names the city and the other only the country, return country (location_name = country, city "" and region "").
+- Prefer sentences with "in/at/near/across/within <place>". Avoid datelines at the start, historical recollection, hypothetical wording (could, would, might, possible, risk of, threat of) and "based in" or "headquartered in".
+- If the pages conflict on the place, look for another allowed page; if still conflicting, return the level both support, or unknown.
+
+OUTPUT
+- Resolved: confidence 0.80 or higher; every location field filled as in the search rules; source_url, evidence, second_url and second_evidence each a real URL or exact page sentence.
+- Not resolved (fewer than two independent pages, a page that does not match the event, or no exact sentence): location_type unknown; location_name, city, region, country, country_code, evidence, source_url, second_url and second_evidence all ""; confidence below 0.5; reason says what is missing.
+- Never invent URLs or sentences. Never claim a more specific level than both sentences support. Do not give up when two independent pages clearly agree, even at country level.
+- searchable: true for a concrete incident, venue or jurisdiction, otherwise false.

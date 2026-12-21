@@ -1,0 +1,502 @@
+"""Offline tests for the single-file GeoPulse staged fallback. No credentials needed."""
+
+import io
+import json
+import os
+import sqlite3
+import unittest
+from collections import Counter
+from contextlib import redirect_stdout
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+from analysis import location_fallback as f
+
+ONE = "https://www.bbc.com/news/articles/show"
+TWO = "https://apnews.com/article/show"
+TITLE = "Winter trade fair attracts visitors"
+QUOTE = "The winter trade fair opened in France on Sunday."
+OTHER = "Visitors came to the winter trade fair in France this week."
+
+
+def event(i=0):
+    return {
+        "event_id": f"evt-{i}",
+        "title": TITLE,
+        "summary": "",
+        "map_locations": [],
+        "location_status": "UNRESOLVED",
+        "primary_location": None,
+        "articles": [
+            {
+                "uuid": f"article-{i}",
+                "title": TITLE,
+                "original_url": ONE,
+                "publisher": "BBC",
+                "published_at": "2026-12-18T09:00:00Z",
+                "body": "",
+            }
+        ],
+    }
+
+
+def result(n, token="0", located=False, **changes):
+    r = {
+        "event_id": token,
+        "location_name": "France" if located else "",
+        "city": "",
+        "region": "",
+        "country": "France" if located else "",
+        "country_code": "FR" if located else "",
+        "location_type": "country" if located else "unknown",
+        "confidence": 0.9,
+        "evidence": QUOTE if located else "",
+        "reason": "test",
+        "searchable": True,
+    }
+    if n >= 3:
+        r["source_url"] = ONE if located else ""
+    if n >= 4:
+        r.update(
+            second_url=TWO if located else "", second_evidence=OTHER if located else ""
+        )
+    return r | changes
+
+
+def answer(*rows, search=True, citations=(ONE, TWO)):
+    return SimpleNamespace(
+        output_text=json.dumps({"results": rows}),
+        status="completed",
+        output=[{"type": "web_search_call", "status": "completed"}] if search else [],
+        citations=citations,
+        usage=SimpleNamespace(input_tokens=200, output_tokens=100),
+    )
+
+
+class StagedTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(
+            patch.dict(
+                os.environ,
+                {
+                    "LOCATION_PIPELINE": "staged",
+                    "LOCATION_LLM_LIMIT": "40",
+                    "LOCATION_LLM_RETRIES": "0",
+                    "LOCATION_WEB_PAGE_LIMIT": "8",
+                    "LOCATION_GPT_BATCH_SIZE": "8",
+                    "LOCATION_SEARCH_BATCH_SIZE": "3",
+                    "LOCATION_GPT_MODEL": "gpt-6-luna",
+                    "LOCATION_GPT_EFFORT": "none",
+                    "LOCATION_GPT_LIMIT": "40",
+                    "LOCATION_SEARCH_LIMIT": "40",
+                    "LOCATION_VERIFY_LIMIT": "40",
+                    "LOCATION_GPT_WORKERS": "1",
+                    "LOCATION_SEARCH_WORKERS": "1",
+                    "LOCATION_VERIFY_WORKERS": "1",
+                },
+            )
+        )
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.enterContext(
+            patch(
+                "socket.socket.connect",
+                side_effect=AssertionError("No network in tests"),
+            )
+        )
+        self.enterContext(patch.object(f.time, "sleep"))
+        self.enterContext(patch.object(f, "index", return_value={}))
+        self.enterContext(
+            patch.object(f, "countries", return_value={"FR": {"name": "France"}})
+        )
+        self.enterContext(
+            patch.object(f, "country_names", return_value={"France", "French"})
+        )
+        self.enterContext(patch.object(f, "country_labels", return_value={"France"}))
+        self.enterContext(
+            patch.object(
+                f, "valid", side_effect=lambda p: p.get("latitude") is not None
+            )
+        )
+        self.http = self.enterContext(
+            patch.object(
+                f,
+                "_download",
+                side_effect=lambda u: {ONE: QUOTE, TWO: OTHER}.get(u, ""),
+            )
+        )
+        self.send = Mock()
+        self.client = self.enterContext(
+            patch.object(
+                f,
+                "_client",
+                side_effect=lambda stage: SimpleNamespace(
+                    responses=SimpleNamespace(create=self.send),
+                    close=Mock(),
+                    base_url="https://api.x.ai/v1"
+                    if stage.web
+                    else "https://api.openai.com/v1",
+                ),
+            )
+        )
+        self.geo = SimpleNamespace(
+            db=sqlite3.connect(":memory:"),
+            stats=Counter(),
+            lookup=lambda n, cc: (
+                [
+                    {
+                        "name": "France",
+                        "latitude": 46.0,
+                        "longitude": 2.0,
+                        "country_code": "FR",
+                        "country": "France",
+                        "precision": "country",
+                        "geocoding_source": "fixture",
+                        "admin_region": None,
+                    }
+                ],
+                {},
+            ),
+        )
+        self.addCleanup(self.geo.db.close)
+
+    def process(self, *events, **kw):
+        self.events = list(events) or [event()]
+        self.audit = [{"initial_candidates": []} for _ in self.events]
+        return f.run_fallback(self.events, self.audit, self.geo, **kw)
+
+    def test_gpt_only_and_cache(self):
+        e = event()
+        e["articles"][0]["body"] = QUOTE
+        self.send.return_value = answer(result(2, located=True), search=False)
+        calls = self.process(e)
+        self.assertEqual([c["stage"] for c in calls], [2])
+        self.assertNotIn("tools", self.send.call_args.kwargs)
+        self.assertEqual(self.events[0]["primary_location"]["country_code"], "FR")
+        e2 = event()
+        e2["articles"][0]["body"] = QUOTE
+        self.assertEqual(self.process(e2, use_grok=False), [])
+        self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.assertEqual(self.send.call_count, 1)
+
+    def test_search_when_gpt_cannot_locate(self):
+        self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+        calls = self.process()
+        self.assertEqual([c["provider"] for c in calls], ["openai", "xai"])
+        self.assertEqual(self.send.call_args.kwargs["reasoning"], {"effort": "medium"})
+        self.assertEqual(self.send.call_args.kwargs["tools"], [{"type": "web_search"}])
+        self.assertEqual(self.events[0]["primary_location"]["evidence_urls"], [ONE])
+        self.assertEqual(self.events[0]["primary_location"]["evidence_article_ids"], [])
+        self.assertEqual(self.process(), [])
+        self.assertEqual(self.http.call_count, 1)
+        self.assertEqual(self.audit[0]["resolved_stage"], 3)
+
+    def test_two_source_verification(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(result(4, located=True)),
+        ]
+        calls = self.process()
+        self.assertEqual([c["stage"] for c in calls], [2, 3, 4])
+        self.assertEqual(calls[-1]["batch_size"], 1)
+        self.assertEqual(
+            self.events[0]["primary_location"]["evidence_urls"], [ONE, TWO]
+        )
+        self.assertEqual(self.geo.stats["llm_success_events"], 1)
+        self.assertEqual(self.geo.stats["llm_api_calls"], 3)
+
+    def test_one_publisher_twice(self):
+        self.http.side_effect = None
+        self.http.return_value = QUOTE + " " + OTHER
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(result(4, located=True, second_url=ONE)),
+        ]
+        self.process()
+        self.assertEqual(self.audit[0]["failure_reason"], "not_independent")
+        self.assertIsNone(self.events[0]["primary_location"])
+
+    def test_unknown_not_cached(self):
+        self.send.return_value = answer(result(2, searchable=False))
+        self.process()
+        self.process()
+        self.assertEqual(self.send.call_count, 2)
+        self.assertEqual(
+            self.geo.db.execute("select count(*) from location_inference").fetchone()[
+                0
+            ],
+            0,
+        )
+
+    def test_only_unresolved_continue(self):
+        e = event()
+        e["articles"][0]["body"] = QUOTE
+        self.send.side_effect = [
+            answer(result(2, located=True), result(2, "1")),
+            answer(result(3, "1", True)),
+        ]
+        calls = self.process(e, event(1))
+        self.assertEqual([c["batch_size"] for c in calls], [2, 1])
+        self.assertEqual([a["resolved_stage"] for a in self.audit], [2, 3])
+
+    def test_search_disabled(self):
+        self.assertEqual(self.process(use_grok=False), [])
+        self.assertEqual(self.audit[0]["llm_status"], "disabled")
+        with patch.dict(os.environ, LOCATION_LLM_LIMIT="0"):
+            self.assertEqual(self.process(), [])
+        self.client.assert_not_called()
+        self.http.assert_not_called()
+
+    def test_positive_cache_ignores_changed_input(self):
+        e = event()
+        e["articles"][0]["body"] = QUOTE
+        self.send.return_value = answer(result(2, located=True))
+        self.process(e)
+        self.process(event(), use_grok=False)
+        self.assertEqual(self.audit[0]["llm_status"], "disabled")
+
+    def test_unsupported_quotes_rejected(self):
+        self.send.return_value = answer(result(2, located=True))
+        self.process()
+        self.assertEqual(self.audit[0]["failure_reason"], "missing_source_quote")
+        self.http.assert_not_called()
+
+    def test_citation_required(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, located=True), citations=[]),
+            answer(result(4, located=True), citations=[]),
+        ]
+        self.process()
+        self.http.assert_not_called()
+        self.assertEqual(self.audit[0]["failure_reason"], "uncited_source")
+
+    def test_search_not_executed(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, located=True), search=False),
+            answer(result(4, located=True), search=False),
+        ]
+        self.process()
+        self.http.assert_not_called()
+        self.assertIsNone(self.events[0]["primary_location"])
+        self.assertEqual(self.audit[0]["failure_reason"], "web_search_not_executed")
+
+    def test_reject_wrong_web_quote(self):
+        self.http.side_effect = None
+        self.http.return_value = "Another article"
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, located=True)),
+            answer(result(4, located=True)),
+        ]
+        self.process()
+        self.assertEqual(self.audit[0]["failure_reason"], "unverified_source_quote")
+        self.assertIsNone(self.events[0]["primary_location"])
+
+    def test_quote_must_match_event(self):
+        self.http.side_effect = None
+        self.http.return_value = "A hockey game in France was cancelled."
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(
+                result(3, located=True, source_url=TWO, evidence=self.http.return_value)
+            ),
+        ]
+        with patch.dict(os.environ, LOCATION_VERIFY_LIMIT="0"):
+            self.process()
+        self.assertEqual(self.audit[0]["failure_reason"], "unrelated_search_result")
+
+    def test_url_restrictions(self):
+        for u in (
+            "https://user@bbc.com/news",
+            "file:///tmp/x",
+            "https://bbc.com.example/x",
+            "https://127.0.0.1/x",
+            "http://bbc.com/x",
+            "https://bbc.com:22/a",
+        ):
+            self.assertEqual(f._url(u), "")
+        self.assertEqual(f._url(ONE + "?id=3#abc"), ONE)
+
+    def test_budget_applies_across_providers(self):
+        self.send.side_effect = [answer(result(2)), answer(result(3))]
+        with patch.dict(os.environ, LOCATION_LLM_LIMIT="2"):
+            self.assertEqual(len(self.process()), 2)
+        self.assertEqual(self.audit[0]["llm_status"], "skipped")
+        self.assertEqual(self.audit[0]["failure_reason"], "api_call_limit")
+
+    def test_timeout_splits_batch(self):
+        self.send.side_effect = [
+            TimeoutError(),
+            answer(result(2, searchable=False)),
+            answer(result(2, "1", searchable=False)),
+        ]
+        with patch.dict(os.environ, LOCATION_LLM_RETRIES="1"):
+            calls = self.process(event(), event(1))
+        self.assertEqual([c["batch_size"] for c in calls], [2, 1, 1])
+        self.assertEqual([c["retry"] for c in calls], [0, 1, 1])
+
+    def test_retries_missing_rows_only(self):
+        self.send.side_effect = [
+            answer(result(2, searchable=False)),
+            answer(result(2, "1", searchable=False)),
+        ]
+        with patch.dict(os.environ, LOCATION_LLM_RETRIES="1"):
+            calls = self.process(event(), event(1))
+        self.assertEqual([c["batch_size"] for c in calls], [2, 1])
+        self.assertEqual(self.geo.stats["llm_success_events"], 2)
+
+    def test_high_confidence_and_global_skipped(self):
+        e = event()
+        e.update(
+            location_status="RESOLVED",
+            map_locations=[{"is_map_venue": True, "latitude": 44, "confidence": 0.9}],
+        )
+        other = event(1)
+        other["location_status"] = "GLOBAL"
+        self.assertEqual(self.process(e, other), [])
+        self.client.assert_not_called()
+
+    def test_bad_key_blocks_calls(self):
+        self.client.side_effect = RuntimeError("key missing")
+        self.assertEqual(self.process(), [])
+        self.assertEqual(self.audit[0]["failure_reason"], "client_configuration_error")
+        self.send.assert_not_called()
+
+    def test_reject_duplicate(self):
+        self.send.return_value = answer(result(2), result(2))
+        self.process()
+        self.assertEqual(self.audit[0]["failure_reason"], "duplicate_result")
+
+    def test_annotated_search(self):
+        count, urls = f._search_info(
+            {
+                "output": [
+                    {"type": "web_search_call", "status": "completed"},
+                    {
+                        "type": "message",
+                        "content": [
+                            {"annotations": [{"type": "url_citation", "url": ONE}]}
+                        ],
+                    },
+                ]
+            }
+        )
+        self.assertEqual((count, urls), (1, {ONE}))
+
+    def test_weak_gpt_answer_escalates(self):
+        e = event()
+        e["articles"][0]["body"] = QUOTE
+        self.send.side_effect = [
+            answer(result(2, located=True, confidence=0.4)),
+            answer(result(3, located=True)),
+        ]
+        self.process(e)
+        self.assertEqual(
+            self.audit[0]["location_stages"]["2"]["reason"], "low_confidence"
+        )
+        self.assertEqual(self.audit[0]["resolved_stage"], 3)
+        self.assertNotIn("unresolved_reason", self.audit[0])
+
+    def test_stage_four_requires_same_location(self):
+        different = "The winter trade fair opened in Germany on Sunday."
+        self.http.side_effect = lambda url: QUOTE if url == ONE else different
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(result(4, located=True, second_evidence=different)),
+        ]
+        self.process()
+        self.assertIsNone(self.events[0]["primary_location"])
+        self.assertEqual(
+            self.audit[0]["unresolved_reason"], "unsupported_search_location"
+        )
+
+    def test_actor_needs_corroboration(self):
+        e = event()
+        e["map_locations"] = [
+            {
+                "name": "France",
+                "location_role": "ACTOR_LOCATION",
+                "confidence": 0.6,
+                "geocoding_source": "fixture",
+                "country_code": "FR",
+                "precision": "country",
+                "is_map_venue": False,
+            }
+        ]
+        a = {
+            "initial_candidates": ["France"],
+            "decisions": [
+                {
+                    "original_name": "France",
+                    "location_role": "ACTOR_LOCATION",
+                    "role_reason": "actor affiliation",
+                    "disambiguation": "unconfirmed",
+                }
+            ],
+        }
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3, located=True)),
+            answer(result(4, located=True)),
+        ]
+        f.run_fallback([e], [a], self.geo)
+        self.assertEqual(
+            a["location_stages"]["3"]["reason"], "conflicting_role_or_geography"
+        )
+        self.assertEqual(a["resolved_stage"], 4)
+        self.assertEqual(e["primary_location"]["country_code"], "FR")
+
+    def test_no_web_pages_without_budget(self):
+        self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+        with patch.dict(os.environ, LOCATION_WEB_PAGE_LIMIT="0"):
+            self.process()
+        self.http.assert_not_called()
+        self.assertIsNone(self.events[0]["primary_location"])
+        self.assertEqual(self.audit[0]["failure_reason"], "source_page_limit")
+
+    def test_expired_web_cache_needs_new_evidence(self):
+        self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+        with patch.object(f.time, "time", return_value=100000):
+            self.process()
+        with patch.object(f.time, "time", return_value=200000):
+            self.process(use_grok=False)
+        self.assertIsNone(self.events[0]["primary_location"])
+        self.assertEqual(self.audit[0]["llm_status"], "disabled")
+
+    def test_only_positive_gpt_matches_can_be_replayed(self):
+        e = event()
+        e["articles"][0]["body"] = QUOTE
+        self.send.return_value = answer(result(2, located=True))
+        self.process(e)
+        prior = {e["event_id"]: self.audit[0]}
+        self.geo.db.execute("DELETE FROM location_inference")
+        e2 = event()
+        e2["articles"][0]["body"] = QUOTE
+        self.process(e2, previous=prior, use_grok=False)
+        self.assertEqual(self.audit[0]["llm_status"], "replayed")
+        self.assertEqual(self.send.call_count, 1)
+        self.process(event(), previous=prior, use_grok=False)
+        self.assertIsNone(self.events[0]["primary_location"])
+
+    def test_large_inference_budget_reserves_verification(self):
+        def reply(**kwargs):
+            n = int(kwargs["text"]["format"]["name"][-1])
+            inputs = json.loads(kwargs["input"])["events"]
+            return answer(*(result(n, x["event_id"]) for x in inputs))
+
+        self.send.side_effect = reply
+        with patch.dict(
+            os.environ, LOCATION_LLM_LIMIT="8", LOCATION_SEARCH_BATCH_SIZE="1"
+        ):
+            calls = self.process(*[event(i) for i in range(10)])
+        self.assertEqual([c["stage"] for c in calls], [2, 2, 3, 3, 3, 3, 3, 4])
+        self.assertEqual(self.geo.stats["llm_api_calls"], 8)
+        self.assertEqual(self.geo.stats["final_unresolved_events"], 10)
+
+
+if __name__ == "__main__":
+    unittest.main()

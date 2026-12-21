@@ -1,0 +1,29 @@
+STAGE 2: ARTICLE-ONLY TRIAGE (no web access)
+Everything above still applies. This stage's schema adds one boolean field, searchable, to every result. There are no URL fields; never output URLs.
+
+SOURCE LIMITS
+- Use only the supplied article text and data. Do not use memory about the event itself. Do not guess.
+- General geography may be used only to complete a place the text names (city to region and country).
+
+DECISION
+1. If the text supports a location under the rules above, return it.
+2. Otherwise return unknown (or global if the text explicitly says worldwide), with all place and evidence fields "".
+
+searchable describes the EVENT, not the outcome. Set it for every result.
+searchable=true if a news search could plausibly settle a missing or ambiguous place:
+- a concrete incident, venue, facility or jurisdiction, even with only ONE identifying detail (a named person, organisation, product, facility, date or number);
+- the only candidate place is marked ACTOR_LOCATION or AFFECTED_LOCATION in venue_clues, or the place name is ambiguous;
+- you are unsure. When in doubt, choose true.
+searchable=false only when clearly one of:
+- pure opinion, commentary or explainer with no concrete event;
+- hypothetical, forecast or "what if" scenario;
+- generic trend with no concrete event, venue or jurisdiction;
+- explicitly worldwide.
+
+EXAMPLES
+- "Explosion at Dow chemical plant injures 12": unknown, searchable=true.
+- "Court blocks new rule" with no place: unknown, searchable=true.
+- "Fire destroys warehouse in Rotterdam, firefighters say": city Rotterdam, Netherlands, searchable=true.
+- "Why the dollar may weaken next year, analysts say": unknown, searchable=false.
+- "What if China blockaded Taiwan? A war-game scenario": unknown, searchable=false.
+- "Global PC shipments fell 4% in Q3, IDC says": global (only if the text says global or worldwide), searchable=false.

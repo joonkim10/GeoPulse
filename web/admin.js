@@ -7,6 +7,7 @@
     selected: new Set(),
     run: null,
     metrics: null,
+    latestPublishedRunId: null,
     logs: [],
     feedLoaded: false,
     stateOnline: false,
@@ -161,23 +162,36 @@
     const grokStatus = run.use_grok === true
       ? " · Grok 켬"
       : run.use_grok === false ? " · Grok 끔" : "";
+    const checkpointLabels = {
+      clustering: "이벤트 클러스터링부터",
+      location: "위치 추출부터"
+    };
+    const checkpointStatus = checkpointLabels[run.checkpoint]
+      ? ` · ${checkpointLabels[run.checkpoint]} (${safeText(run.source_run_id)})`
+      : "";
+    const runSettings = `${grokStatus}${checkpointStatus}`;
+    $("#run-feed-label").textContent = checkpointLabels[run.checkpoint]
+      ? "시작 단계"
+      : "선택 피드";
     if (active) {
       $("#run-description").textContent = normalized === "stopping"
         ? `현재 파이프라인 종료를 요청했습니다${started ? ` · 시작 ${started}` : ""}. 대시보드는 계속 사용할 수 있습니다.`
-        : `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${grokStatus}. 상태와 로그를 자동으로 확인합니다.`;
+        : `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${runSettings}. 상태와 로그를 자동으로 확인합니다.`;
     } else if (normalized === "stopped") {
       $("#run-description").textContent = `관리자 요청으로 파이프라인을 강제 종료했습니다${finished ? ` · ${finished}` : ""}. 이 실행은 정상 완료 결과로 배포되지 않았습니다.`;
     } else if (warning) {
-      $("#run-description").textContent = `데이터 검증과 게시를 완료했습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 일부 사건의 위치 추출에 실패했습니다. 위치 추출 감사 기록을 확인하세요.`;
+      $("#run-description").textContent = `데이터 검증과 게시를 완료했습니다${finished ? ` · ${finished}` : ""}${runSettings}. 일부 사건의 위치 추출에 실패했습니다. 위치 추출 감사 기록을 확인하세요.`;
     } else if (failed) {
-      $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 자세한 내용은 실행 로그를 확인하세요.`;
+      $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}${runSettings}. 자세한 내용은 실행 로그를 확인하세요.`;
     } else if (normalized === "idle" && !run.id) {
       $("#run-description").textContent = "관리 페이지에서 실행한 기록이 없습니다. RSS 피드를 선택해 첫 실행을 시작할 수 있습니다.";
     } else {
-      $("#run-description").textContent = `최근 실행${finished ? ` 완료 ${finished}` : started ? ` 시작 ${started}` : " 상태 확인 가능"}${grokStatus}.`;
+      $("#run-description").textContent = `최근 실행${finished ? ` 완료 ${finished}` : started ? ` 시작 ${started}` : " 상태 확인 가능"}${runSettings}.`;
     }
     $("#run-id").textContent = safeText(run.id);
-    $("#run-feed-count").textContent = run.selected_feed_count == null ? "—" : formatNumber(run.selected_feed_count);
+    $("#run-feed-count").textContent = checkpointLabels[run.checkpoint]
+      ? checkpointLabels[run.checkpoint]
+      : run.selected_feed_count == null ? "—" : formatNumber(run.selected_feed_count);
   }
 
   function renderMetrics() {
@@ -286,9 +300,23 @@
 
   function updateSelection() {
     const count = state.selected.size;
+    const checkpoint = $("#pipeline-checkpoint").value;
+    const fullRun = checkpoint === "collection";
+    const hasSource = Boolean(state.latestPublishedRunId);
+    $("#rss-picker").hidden = !fullRun;
+    $("#selection-count").hidden = !fullRun;
     $("#selection-count").textContent = `${formatNumber(count)}개 선택`;
-    $("#start-run").disabled = !state.feedLoaded || count === 0 || state.runPending || isActiveRun(state.run);
-    $("#start-run").title = isActiveRun(state.run) ? "이미 파이프라인 실행 중입니다" : count ? "" : "피드를 하나 이상 선택하세요";
+    $("#feed-count").textContent = fullRun
+      ? (state.feedLoaded ? `피드 ${formatNumber(state.feeds.length)}개` : "—개 피드")
+      : "저장된 실행 사용";
+    $("#start-run").disabled = state.runPending
+      || isActiveRun(state.run)
+      || (fullRun ? (!state.feedLoaded || count === 0) : !hasSource);
+    $("#start-run").title = isActiveRun(state.run)
+      ? "이미 파이프라인 실행 중입니다"
+      : fullRun
+        ? (count ? "" : "피드를 하나 이상 선택하세요")
+        : (hasSource ? "" : "체크포인트 실행에는 완료된 실행이 필요합니다");
   }
 
   function setFeedsError() {
@@ -379,11 +407,13 @@
       const response = await request;
       if (state.stateRequest !== request) return;
       state.stateOnline = true;
+      state.latestPublishedRunId = response.latest_published_run_id || null;
       state.stopSupported = Boolean(
         response.capabilities && response.capabilities.force_stop === true
       );
       state.run = response.run || null;
       state.metrics = response.metrics || null;
+      updateCheckpointOptions();
       renderMetricsScope(response.metrics_scope);
       $("#updated-at").textContent = formatDate(response.updated_at) || "방금 갱신";
       renderRun();
@@ -394,12 +424,33 @@
     } catch (error) {
       if (state.stateRequest !== request) return;
       state.stateOnline = false;
+      state.latestPublishedRunId = null;
       $("#updated-at").textContent = "상태 서버 오프라인";
+      updateCheckpointOptions();
       renderMetricsScope(null);
       renderRun();
       updateConnectivity();
       setAlert(`파이프라인 상태를 불러오지 못했습니다. 상세 정보: ${error.message}`);
     }
+  }
+
+  function updateCheckpointOptions() {
+    const select = $("#pipeline-checkpoint");
+    const available = Boolean(state.latestPublishedRunId);
+    for (const option of select.options) {
+      if (option.value !== "collection") option.disabled = !available;
+    }
+    const help = $("#checkpoint-help");
+    if (select.value === "collection") {
+      help.textContent = available
+        ? `체크포인트 원본: 최신 완료 실행 ${state.latestPublishedRunId}`
+        : "체크포인트 실행은 완료된 실행이 있어야 사용할 수 있습니다.";
+    } else {
+      help.textContent = available
+        ? `원본 실행 ${state.latestPublishedRunId}의 검증된 산출물을 새 실행에 복사합니다.`
+        : "완료된 원본 실행이 없어 체크포인트를 사용할 수 없습니다.";
+    }
+    updateSelection();
   }
 
   async function refreshAll() {
@@ -434,14 +485,23 @@
 
   async function submitRun() {
     const feedIds = [...state.selected];
-    if (!feedIds.length || state.runPending || isActiveRun(state.run)) return;
+    const checkpoint = $("#pipeline-checkpoint").value;
+    const fullRun = checkpoint === "collection";
+    if ((fullRun && !feedIds.length) || state.runPending || isActiveRun(state.run)) return;
+    if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     setRunPending(true);
     try {
       const result = await requestJson("/api/admin/runs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ confirmed: true, feed_ids: feedIds, use_grok: useGrok })
+        body: JSON.stringify({
+          confirmed: true,
+          feed_ids: fullRun ? feedIds : [],
+          use_grok: useGrok,
+          checkpoint,
+          source_run_id: fullRun ? null : state.latestPublishedRunId
+        })
       });
       if (result.run) state.run = result.run;
       renderRun();
@@ -458,12 +518,22 @@
   }
 
   function openConfirmation() {
-    if (!state.selected.size || !state.feedLoaded || isActiveRun(state.run)) return;
+    const checkpoint = $("#pipeline-checkpoint").value;
+    const fullRun = checkpoint === "collection";
+    if ((fullRun && (!state.selected.size || !state.feedLoaded)) || isActiveRun(state.run)) return;
+    if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
-    $("#confirm-feed-count").textContent = `피드 ${formatNumber(state.selected.size)}개`;
+    $("#confirm-run-description").textContent = fullRun
+      ? `선택한 RSS 피드 ${formatNumber(state.selected.size)}개부터 전체 분석을 실행합니다.`
+      : `${checkpoint === "clustering" ? "이벤트 클러스터링" : "위치 추출"} 단계부터 다시 실행합니다. 원본 실행: ${state.latestPublishedRunId}`;
     $("#confirm-grok-setting").textContent = useGrok
-      ? "뉴스 웹 검색과 위치 보완에 Grok을 사용하며 API 요금이 발생할 수 있습니다."
-      : "Grok 호출을 끕니다. 선택한 RSS 피드만 수집하고 위치는 로컬 규칙과 캐시로 판정합니다.";
+      ? (fullRun
+        ? "뉴스 검색·위치 보완·활성화된 관련주 추출에 Grok을 사용하며 API 요금이 발생할 수 있습니다."
+        : "RSS 수집에는 Grok을 사용하지 않습니다. 실행하는 위치 보완·관련주 단계에는 Grok을 사용할 수 있습니다.")
+      : "이번 재실행에서 새 Grok 요청을 보내지 않습니다. 기존 캐시와 로컬 처리는 계속 사용합니다.";
+    $("#confirm-run-note").textContent = fullRun
+      ? "새 실행 결과를 별도 폴더에 만들고, 검증에 성공한 경우에만 최신 결과로 게시합니다."
+      : "원본 실행은 보존됩니다. 원본 산출물을 검증·복사해 새 실행 ID로 다시 분석하고, 성공한 경우에만 최신 결과를 갱신합니다.";
     $("#confirm-dialog").showModal();
   }
 
@@ -679,6 +749,7 @@
   });
   $("#select-visible").addEventListener("click", selectVisible);
   $("#grok-search-enabled").addEventListener("change", updateGrokToggleStatus);
+  $("#pipeline-checkpoint").addEventListener("change", updateCheckpointOptions);
   $("#start-run").addEventListener("click", openConfirmation);
   $("#force-stop").addEventListener("click", openStopConfirmation);
   $("#stop-word").addEventListener("input", (event) => {

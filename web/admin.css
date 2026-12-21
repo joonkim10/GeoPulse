@@ -152,6 +152,10 @@ h2 { font: 700 15px/1.2 var(--display); letter-spacing: -.3px; }
 .activity-panel { padding: 18px 18px 0; display: flex; flex-direction: column; min-height: 420px; }
 .panel-count { color: #91a098; font: 9px var(--mono); letter-spacing: .5px; }
 .panel-intro { color: var(--ink-soft); font-size: 11px; line-height: 1.55; margin: 11px 0 14px; max-width: 510px; }
+.checkpoint-field { display: grid; gap: 6px; margin: 0 0 12px; color: var(--forest-deep); font-size: 10px; font-weight: 700; }
+.checkpoint-field select { width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid #d7e2da; border-radius: 5px; background: #fff; color: var(--ink); font: inherit; }
+.checkpoint-field select:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.checkpoint-field small { color: var(--ink-faint); font-size: 9px; font-weight: 400; line-height: 1.45; }
 .grok-option { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 61px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #dce8df; border-radius: 5px; background: #f3f8f3; cursor: pointer; }
 .grok-option-copy { display: grid; gap: 3px; min-width: 0; }
 .grok-option-copy strong { color: var(--forest-deep); font-size: 11px; }

@@ -1,0 +1,1668 @@
+{
+  "schema_version": 2,
+  "run_id": "f4865513b23d",
+  "verification_level": "event_level",
+  "relationship_count": 39,
+  "relationships": [
+    {
+      "event_a_id": "00c1affaf215bda6",
+      "event_b_id": "3c6ff7efa48e2d95",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A proposes rebuilding the national airspace system, while B reports debate over using AI for air-traffic-control duties and the FAA's existing airspace-management tools. These are concrete parts of the same US air-traffic modernization context, but the articles do not establish that one proposal caused or directly affected the other. The prior SPECIFIC_CONTEXT assessment is supported, though it does not establish a direct link.",
+      "evidence": [
+        {
+          "article_id": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+          "quote": "rebuild the national airspace system"
+        },
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "quote": "The FAA has already begun using AI-powered systems"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "event_b_title": "US mulls AI role in air traffic control: New York Times",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A proposes rebuilding the national airspace system, while B reports debate over using AI for air-traffic-control duties and the FAA's existing airspace-management tools. These are concrete parts of the same US air-traffic modernization context, but the articles do not establish that one proposal caused or directly affected the other. The prior SPECIFIC_CONTEXT assessment is supported, though it does not establish a direct link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+          "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+          "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+        },
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "title": "US mulls AI role in air traffic control: New York Times",
+          "url": "https://www.channelnewsasia.com/world/us-faa-denies-ai-air-traffic-control-6727306"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "3484920a55a37298",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A concerns a summit explicitly addressing navigation disruptions in the Strait of Hormuz; B reports tankers striking mines and catching fire in that same strait. This is a concrete instance of the navigation-disruption context addressed by the summit, not evidence the summit caused or responded to the tanker incident.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and the Bab el-Mandeb Strait."
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A concerns a summit explicitly addressing navigation disruptions in the Strait of Hormuz; B reports tankers striking mines and catching fire in that same strait. This is a concrete instance of the navigation-disruption context addressed by the summit, not evidence the summit caused or responded to the tanker incident."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "c47af76f2ca8ad51",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "A summit specifically addressed Black Sea freedom-of-navigation disruptions. B reports drone attacks on commercial vessels in the Black Sea and Romanian authorities declaring nearby waters unsafe for navigation. That is a concrete instance of the same shipping-security process under discussion, but there is no evidence of direct causation or response between the incidents.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea"
+        },
+        {
+          "article_id": "f3c314f2-853e-5bb7-b686-a21fd8dc62bb",
+          "quote": "prompting Romania’s maritime authorities to declare the surrounding waters unsafe for navigation"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Romania says Russia is targeting ships in Black Sea drone attacks",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A summit specifically addressed Black Sea freedom-of-navigation disruptions. B reports drone attacks on commercial vessels in the Black Sea and Romanian authorities declaring nearby waters unsafe for navigation. That is a concrete instance of the same shipping-security process under discussion, but there is no evidence of direct causation or response between the incidents."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "f3c314f2-853e-5bb7-b686-a21fd8dc62bb",
+          "title": "Russia-Ukraine war spillover: Why ship attacks are surging in the Black Sea",
+          "url": "https://www.aljazeera.com/news/2026/12/20/russia-ukraine-war-spillover-why-ship-attacks-are-surging-in-the-black-sea?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.68,
+      "reason": "Both occurrences concretely concern maritime security and navigation in the Strait of Hormuz: the summit addressed navigation disruptions, while the report describes Iranian tanker attacks and a new phase of Strait management. They remain distinct events, and no direct summit response is documented.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "declared a \"new phase\" of management of the strategically vital Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both occurrences concretely concern maritime security and navigation in the Strait of Hormuz: the summit addressed navigation disruptions, while the report describes Iranian tanker attacks and a new phase of Strait management. They remain distinct events, and no direct summit response is documented."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0719af60d69eaeaa",
+      "event_b_id": "123071a0d9d50d82",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.84,
+      "reason": "A concerns coalition footage of interceptions; B reports that escalating attacks by the Houthis on Saudi Arabia raised concerns about supply disruption and oil prices. The oil-market report explicitly identifies attacks as an influence on prices, but does not establish that the particular weapons in A were among those attacks. The evidence supports a broad impact link, not the prior claim that the two form one specific episode.",
+      "evidence": [
+        {
+          "article_id": "7142a0c5-4e03-588c-aa4a-bb93e76c0ad3",
+          "quote": "interception of a missile and a drone launched by Houthis"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Saudi-led coalition releases video of Houthi missile interceptions",
+      "event_b_title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "A concerns coalition footage of interceptions; B reports that escalating attacks by the Houthis on Saudi Arabia raised concerns about supply disruption and oil prices. The oil-market report explicitly identifies attacks as an influence on prices, but does not establish that the particular weapons in A were among those attacks. The evidence supports a broad impact link, not the prior claim that the two form one specific episode."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "7142a0c5-4e03-588c-aa4a-bb93e76c0ad3",
+          "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0d7a47188ad4a04e",
+      "event_b_id": "38b3cda83b43f37b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "Both reports concern the Megaspeed chips-diversion case: A describes Singapore's response and its role as a booking centre, while B reports the Commerce Department blacklisting Megaspeed Indonesia amid scrutiny over chip diversion to China. They are distinct occurrences but part of the same concrete case. The evidence supports the specific-context link asserted earlier.",
+      "evidence": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "quote": "amid the Megaspeed case"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+      "event_b_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concern the Megaspeed chips-diversion case: A describes Singapore's response and its role as a booking centre, while B reports the Commerce Department blacklisting Megaspeed Indonesia amid scrutiny over chip diversion to China. They are distinct occurrences but part of the same concrete case. The evidence supports the specific-context link asserted earlier."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-booking-centre-megaspeed-chips-shanmugam-6725821"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0d7a47188ad4a04e",
+      "event_b_id": "3fb100541b08721d",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "These are distinct developments in the same concrete Megaspeed episode: Shanmugam addressed Singapore’s booking-centre role and reputation amid the case, while MOF announced an investigation into Megaspeed and other companies. The overlap is more specific than merely sharing the company as a topic, but neither article establishes a direct causal or response link.",
+      "evidence": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "quote": "Singapore ‘perfectly legal’ booking centre in Megaspeed saga"
+        },
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "quote": "appointed an inspector on Sunday to investigate Megaspeed"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+      "event_b_title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct developments in the same concrete Megaspeed episode: Shanmugam addressed Singapore’s booking-centre role and reputation amid the case, while MOF announced an investigation into Megaspeed and other companies. The overlap is more specific than merely sharing the company as a topic, but neither article establishes a direct causal or response link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-booking-centre-megaspeed-chips-shanmugam-6725821"
+        },
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+          "url": "https://www.channelnewsasia.com/singapore/megaspeed-revenue-increase-mof-inspector-6728741"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0d7a47188ad4a04e",
+      "event_b_id": "52b68b16ff14a9cb",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Both describe distinct actions within the Megaspeed episode in Singapore: Shanmugam’s remarks about the booking centre and Singapore’s reputation, and the prospect of further action against Megaspeed. The articles do not show that one action caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "quote": "Singapore ‘perfectly legal’ booking centre in Megaspeed saga"
+        },
+        {
+          "article_id": "0a2f7624-83d1-51ba-967d-2b5fbd398d66",
+          "quote": "Singapore authorities to take further action against Megaspeed"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+      "event_b_title": "Nvidia customer Megaspeed could face further action in Singapore",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both describe distinct actions within the Megaspeed episode in Singapore: Shanmugam’s remarks about the booking centre and Singapore’s reputation, and the prospect of further action against Megaspeed. The articles do not show that one action caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-booking-centre-megaspeed-chips-shanmugam-6725821"
+        },
+        {
+          "article_id": "0a2f7624-83d1-51ba-967d-2b5fbd398d66",
+          "title": "Singapore authorities to take further action against Megaspeed, company inspector to be appointed: Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/megaspeed-agc-shanmugam-inspector-chips-6725761"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0d7a47188ad4a04e",
+      "event_b_id": "eb838bec65fb967f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both concern Singapore’s reputation and safeguards in the advanced-chip episode, but they are distinct ministerial remarks: Shanmugam addresses the Megaspeed booking-centre case, while Teo discusses US licensing rules, chip access, and Singapore’s broader response. The reporting supports a shared concrete context, not a direct causal link between the remarks.",
+      "evidence": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "quote": "Singapore's role in the global chips business"
+        },
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "quote": "At stake in this episode is Singapore's reputation as a trusted international business and technology hub"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+      "event_b_title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both concern Singapore’s reputation and safeguards in the advanced-chip episode, but they are distinct ministerial remarks: Shanmugam addresses the Megaspeed booking-centre case, while Teo discusses US licensing rules, chip access, and Singapore’s broader response. The reporting supports a shared concrete context, not a direct causal link between the remarks."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-booking-centre-megaspeed-chips-shanmugam-6725821"
+        },
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+          "url": "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0d7a47188ad4a04e",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.78,
+      "reason": "The Senate’s chip export-control legislation is described as occurring amid the Nvidia/Megaspeed scandal, while Shanmugam’s statement is explicitly a response to reputational damage from the Megaspeed case. That makes the statement a response to the scandal context, not evidence that it responds specifically to the Senate vote. The prior claims conflict on direction and on whether the link is merely shared context; the article wording supports a response to the scandal, with the Senate action itself not established as its trigger.",
+      "evidence": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "quote": "following damage to its reputation as a trusted business hub amid the Megaspeed case"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The rush to toughen chip export controls comes amid revelations that Nvidia CEO Jensen Huang had an affair with a suspected Chinese spy"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "The Senate’s chip export-control legislation is described as occurring amid the Nvidia/Megaspeed scandal, while Shanmugam’s statement is explicitly a response to reputational damage from the Megaspeed case. That makes the statement a response to the scandal context, not evidence that it responds specifically to the Senate vote. The prior claims conflict on direction and on whether the link is merely shared context; the article wording supports a response to the scandal, with the Senate action itself not established as its trigger."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4aff7f51-a905-56d6-84b0-f4a7a67ad122",
+          "title": "‘Important to set the record straight’: Singapore ‘perfectly legal’ booking centre in Megaspeed saga, says Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-booking-centre-megaspeed-chips-shanmugam-6725821"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "3484920a55a37298",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.7,
+      "reason": "Both reports describe tanker incidents in the Strait of Hormuz amid the Iran conflict. The supplied liveblog excerpt mentions two tankers hitting mines and catching fire, while the oil report discusses volatile Hormuz departures and attacks on tankers; the evidence does not establish that these are the same tanker incidents or that one report's occurrence caused the price movement.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "The Hormuz departures continue to be volatile"
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "event_b_title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports describe tanker incidents in the Strait of Hormuz amid the Iran conflict. The supplied liveblog excerpt mentions two tankers hitting mines and catching fire, while the oil report discusses volatile Hormuz departures and attacks on tankers; the evidence does not establish that these are the same tanker incidents or that one report's occurrence caused the price movement."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "e5d6e7f5cdb1230c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.85,
+      "reason": "The oil report says Houthi attacks on Saudi Arabia raised concerns about potential supply disruptions and contributed to rising oil prices. The Jeddah gas-company strike is a specific Houthi attack on Saudi energy infrastructure, supporting an impact link from the strike to the supply concerns/prices. The evidence supports a broad reported effect, not that this individual strike alone determined the price rise.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "by the Houthis on Saudi Arabia raised concerns about potential supply disruptions."
+        },
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "quote": "the drone struck liquefied petroleum gas company Khazeen"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "event_b_title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "The oil report says Houthi attacks on Saudi Arabia raised concerns about potential supply disruptions and contributed to rising oil prices. The Jeddah gas-company strike is a specific Houthi attack on Saudi energy infrastructure, supporting an impact link from the strike to the supply concerns/prices. The evidence supports a broad reported effect, not that this individual strike alone determined the price rise."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        },
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+          "url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.82,
+      "reason": "B reports oil gains for the week through Dec. 18 amid Iranian tanker attacks; A, published Dec. 21, reports continued oil-price rises and supply concerns from attacks. The dates and overlapping developments support a later continuation of the same market-and-shipping episode, not the same price movement. The prior claim of symmetric specific context is less precise: the reports describe a chronological continuation, rather than simply a shared backdrop.",
+      "evidence": [
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "Oil prices rose in early trade on Monday on persistent concerns about attacks on oil and gas facilities and tankers by Iran and Yemen’s Iran-aligned Houthis."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B reports oil gains for the week through Dec. 18 amid Iranian tanker attacks; A, published Dec. 21, reports continued oil-price rises and supply concerns from attacks. The dates and overlapping developments support a later continuation of the same market-and-shipping episode, not the same price movement. The prior claim of symmetric specific context is less precise: the reports describe a chronological continuation, rather than simply a shared backdrop."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        }
+      ]
+    },
+    {
+      "event_a_id": "28804ee98bf370b2",
+      "event_b_id": "46f70d2e180a5510",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.63,
+      "reason": "A describes a broad recent surge in cyberattacks; B reports Malaysia's own cyberthreat posture and a count of attempts against military systems. B is a concrete national-security context within the broader cyberattack topic, but neither article identifies the attempts as part of the same incident or establishes a causal link. The prior claim is plausible only as a broad context link, not evidence that the specific attempts are an instance of the surge.",
+      "evidence": [
+        {
+          "article_id": "0e043154-4efb-5989-9ec0-2c86d43f78b2",
+          "quote": "There has been an explosion in hacking in the last two months"
+        },
+        {
+          "article_id": "9b453c0f-96cc-56fd-8d73-1b24ecb72096",
+          "quote": "detected nearly 200,000 attempted cyberattacks targeting its systems this year."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "We have never seen this many cyber-attacks. This is why they're happening",
+      "event_b_title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A describes a broad recent surge in cyberattacks; B reports Malaysia's own cyberthreat posture and a count of attempts against military systems. B is a concrete national-security context within the broader cyberattack topic, but neither article identifies the attempts as part of the same incident or establishes a causal link. The prior claim is plausible only as a broad context link, not evidence that the specific attempts are an instance of the surge."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "0e043154-4efb-5989-9ec0-2c86d43f78b2",
+          "title": "We have never seen this many cyber-attacks. This is why they're happening",
+          "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "9b453c0f-96cc-56fd-8d73-1b24ecb72096",
+          "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-cybersecurity-military-armed-forces-ai-threats-6728806"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2883d4c9a6d26672",
+      "event_b_id": "3e963e5a72118668",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "A is primarily about protests against the government and mentions overnight Israeli strikes in Gaza; B reports Israeli drone strikes in Gaza on the same date. The available text does not establish that the strikes mentioned by A are the specific strikes detailed in B, so they are linked by the concrete same-day Gaza-strike context, not treated as the same occurrence. The prior claim's caution about distinct primary events is sound, but overlooking A's explicit mention of Gaza strikes would miss this specific contextual link.",
+      "evidence": [
+        {
+          "article_id": "2d05fc76-5601-550d-a2fb-0fd49995277a",
+          "quote": "Meanwhile overnight Israeli strikes across Gaza killed at least 12 people."
+        },
+        {
+          "article_id": "ebde5113-12f7-596c-9449-505e30c76931",
+          "quote": "Israeli drone strikes killed three people in the Gaza Strip on Sunday (Dec 20)"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Jerusalem Daily: Israeli protests against Eisenkot government intensify",
+      "event_b_title": "Israeli drone strikes kill three in Gaza: Civil defence, hospital",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is primarily about protests against the government and mentions overnight Israeli strikes in Gaza; B reports Israeli drone strikes in Gaza on the same date. The available text does not establish that the strikes mentioned by A are the specific strikes detailed in B, so they are linked by the concrete same-day Gaza-strike context, not treated as the same occurrence. The prior claim's caution about distinct primary events is sound, but overlooking A's explicit mention of Gaza strikes would miss this specific contextual link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "2d05fc76-5601-550d-a2fb-0fd49995277a",
+          "title": "Jerusalem Daily: Israeli protests against Eisenkot government intensify",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalem-daily-israeli-protests-against-eisenkot-government-intensify?traffic_source=rss"
+        },
+        {
+          "article_id": "ebde5113-12f7-596c-9449-505e30c76931",
+          "title": "Israeli drone strikes kill three in Gaza: Civil defence, hospital",
+          "url": "https://www.channelnewsasia.com/world/israel-drone-strike-kill-three-gaza-6728231"
+        }
+      ]
+    },
+    {
+      "event_a_id": "3484920a55a37298",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "Both articles describe tanker attacks and security developments in the Strait of Hormuz amid the Iran war, establishing a concrete shared episode. The excerpts do not establish that the attacks on tankers are the same incidents or that one report caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles describe tanker attacks and security developments in the Strait of Hormuz amid the Iran war, establishing a concrete shared episode. The excerpts do not establish that the attacks on tankers are the same incidents or that one report caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions?traffic_source=rss"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "52b68b16ff14a9cb",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.94,
+      "reason": "B explicitly reports possible Singapore action against Megaspeed days after the U.S. blacklisting of its Indonesian unit, making it a documented follow-up to A. The earlier claim that this was a follow-up is supported by the article wording.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "days after the U.S. blacklisted its Indonesian unit"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "event_b_title": "Nvidia customer Megaspeed could face further action in Singapore",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B explicitly reports possible Singapore action against Megaspeed days after the U.S. blacklisting of its Indonesian unit, making it a documented follow-up to A. The earlier claim that this was a follow-up is supported by the article wording."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "title": "Nvidia customer Megaspeed could face further action in Singapore",
+          "url": "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "Both reports concretely concern Lutnick's congressional scrutiny related to Nvidia, though their central occurrences differ: A is the Commerce blacklist, while B concerns Nvidia's prospects and share performance after the hearing. The earlier claim is plausible as shared context, but the excerpts do not show that the hearing directly caused the blacklist or market movement.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "event_b_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concretely concern Lutnick's congressional scrutiny related to Nvidia, though their central occurrences differ: A is the Commerce blacklist, while B concerns Nvidia's prospects and share performance after the hearing. The earlier claim is plausible as shared context, but the excerpts do not show that the hearing directly caused the blacklist or market movement."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "804393d5baacefc7",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "A is a specific blacklist involving Megaspeed and chip diversion, while B describes Nvidia's export-control reporting requirements for cloud providers. Their shared, concrete context is enforcement and compliance around Nvidia chip export controls, but the articles do not establish a direct link between the particular blacklist and the policy described in B. The prior claim's stronger assertion that both address diversion to China is not established by these excerpts.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "diversion of advanced Nvidia chips to China"
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "report known or suspected violations of export controls"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "event_b_title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is a specific blacklist involving Megaspeed and chip diversion, while B describes Nvidia's export-control reporting requirements for cloud providers. Their shared, concrete context is enforcement and compliance around Nvidia chip export controls, but the articles do not establish a direct link between the particular blacklist and the policy described in B. The prior claim's stronger assertion that both address diversion to China is not established by these excerpts."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "These are distinct actions: Commerce blacklisted Megaspeed, while the Senate passed export-control bills. The reports explicitly place both within the same concrete episode of suspected chip diversion and the Nvidia export scandal. This supports shared context, not evidence that the blacklist caused the bills or vice versa.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Commerce Department recently blacklisted Megaspeed for suspected chip diversion to China."
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "The United States Senate has approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct actions: Commerce blacklisted Megaspeed, while the Senate passed export-control bills. The reports explicitly place both within the same concrete episode of suspected chip diversion and the Nvidia export scandal. This supports shared context, not evidence that the blacklist caused the bills or vice versa."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "title": "US Senate passes chip export controls amid Nvidia scandal",
+          "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "397a84cd94364df4",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.97,
+      "reason": "The Senate's defence-bill failure and its later passage of chip controls were separate legislative actions, but the export controls were a documented continuation after the defence bill faltered: lawmakers had intended to include them in that bill, then acted separately. This supports FOLLOW_UP from A to B, not SAME_EVENT. The prior claims calling the actions unrelated overlook this explicit link; the claim reversing the direction is also inconsistent with the stated chronology and wording.",
+      "evidence": [
+        {
+          "article_id": "9bea9b0b-46ee-59eb-a593-21b3dd697e91",
+          "quote": "Lawmakers rejected the $1.15 trillion defence bill"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "When that legislation faltered, they acted quickly to pass them on their own."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "US Senate fails to pass defence policy budget maybe breaking 65-year streak",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "The Senate's defence-bill failure and its later passage of chip controls were separate legislative actions, but the export controls were a documented continuation after the defence bill faltered: lawmakers had intended to include them in that bill, then acted separately. This supports FOLLOW_UP from A to B, not SAME_EVENT. The prior claims calling the actions unrelated overlook this explicit link; the claim reversing the direction is also inconsistent with the stated chronology and wording."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "9bea9b0b-46ee-59eb-a593-21b3dd697e91",
+          "title": "US Senate fails to pass defence policy budget maybe breaking 65-year streak",
+          "url": "https://www.aljazeera.com/news/2026/12/20/us-senate-fails-to-pass-defence-policy-budget-maybe-breaking-65-year-streak?traffic_source=rss"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "title": "US Senate passes chip export controls amid Nvidia scandal",
+          "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "3c6ff7efa48e2d95",
+      "event_b_id": "fd980336d63fb836",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "A covers reported FAA efforts to bring AI into air-traffic duties, including the SMART program; B covers workplace concerns about the SMART rollout. They are distinct developments within the same concrete FAA AI integration process. The prior FOLLOW_UP claim overstates the evidence: the supplied articles establish related subject matter, but not that B documents a continuation or direct response to A.",
+      "evidence": [
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "quote": "The FAA has already begun using AI-powered systems including the Strategic Management of Airspace, Routes and Trajectories (SMART)"
+        },
+        {
+          "article_id": "9af1610a-5048-509d-9854-2ded33da5393",
+          "quote": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "US mulls AI role in air traffic control: New York Times",
+      "event_b_title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A covers reported FAA efforts to bring AI into air-traffic duties, including the SMART program; B covers workplace concerns about the SMART rollout. They are distinct developments within the same concrete FAA AI integration process. The prior FOLLOW_UP claim overstates the evidence: the supplied articles establish related subject matter, but not that B documents a continuation or direct response to A."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "title": "US mulls AI role in air traffic control: New York Times",
+          "url": "https://www.channelnewsasia.com/world/us-faa-denies-ai-air-traffic-control-6727306"
+        },
+        {
+          "article_id": "9af1610a-5048-509d-9854-2ded33da5393",
+          "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated"
+        }
+      ]
+    },
+    {
+      "event_a_id": "3fb100541b08721d",
+      "event_b_id": "52b68b16ff14a9cb",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "The inspector appointment reported by MOF is a concrete Singapore action involving Megaspeed, and the other report describes Singapore's further action concerning the same company. The evidence supports a shared episode, but does not establish that all the reported measures are one identical occurrence. Thus the prior SAME_EVENT claim overstates what the excerpts verify; treating them as wholly separate measures remains plausible, but shared context is demonstrated.",
+      "evidence": [
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "quote": "appointed an inspector on Sunday to investigate Megaspeed"
+        },
+        {
+          "article_id": "0a2f7624-83d1-51ba-967d-2b5fbd398d66",
+          "quote": "Singapore authorities to take further action against Megaspeed, company inspector to be appointed"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+      "event_b_title": "Nvidia customer Megaspeed could face further action in Singapore",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The inspector appointment reported by MOF is a concrete Singapore action involving Megaspeed, and the other report describes Singapore's further action concerning the same company. The evidence supports a shared episode, but does not establish that all the reported measures are one identical occurrence. Thus the prior SAME_EVENT claim overstates what the excerpts verify; treating them as wholly separate measures remains plausible, but shared context is demonstrated."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+          "url": "https://www.channelnewsasia.com/singapore/megaspeed-revenue-increase-mof-inspector-6728741"
+        },
+        {
+          "article_id": "0a2f7624-83d1-51ba-967d-2b5fbd398d66",
+          "title": "Singapore authorities to take further action against Megaspeed, company inspector to be appointed: Shanmugam",
+          "url": "https://www.channelnewsasia.com/singapore/megaspeed-agc-shanmugam-inspector-chips-6725761"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "title": "Nvidia customer Megaspeed could face further action in Singapore",
+          "url": "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "3fb100541b08721d",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "The Senate bills and Singapore's inspector appointment are distinct governmental actions in different countries. However, the Senate report explicitly connects the bills to Megaspeed's suspected chip diversion, while the Singapore action investigates Megaspeed. That establishes a concrete shared chip-diversion episode, not causation or a response relationship. The prior DIFFERENT_EVENT assessment misses that explicit connection; the competing claim's general association is supported by the article text.",
+      "evidence": [
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "quote": "appointed an inspector on Sunday to investigate Megaspeed"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Commerce Department recently blacklisted Megaspeed for suspected chip diversion to China."
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Senate unanimously passed chip export controls overnight aimed at choking off China's ability to acquire the most advanced American artificial intelligence compute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The Senate bills and Singapore's inspector appointment are distinct governmental actions in different countries. However, the Senate report explicitly connects the bills to Megaspeed's suspected chip diversion, while the Singapore action investigates Megaspeed. That establishes a concrete shared chip-diversion episode, not causation or a response relationship. The prior DIFFERENT_EVENT assessment misses that explicit connection; the competing claim's general association is supported by the article text."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "24e203a5-451c-5100-9603-1be0cd405716",
+          "title": "Substantial increase in Megaspeed's revenue, assets raises questions about its activities: MOF",
+          "url": "https://www.channelnewsasia.com/singapore/megaspeed-revenue-increase-mof-inspector-6728741"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "44a64491564a2810",
+      "event_b_id": "dd1a8d2d7872c3fa",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "The temporary transaction limit and the minister's denial of reported cyber theft are distinct developments, but both articles explicitly situate them in the context of Malaysian bank cyberthreats and cyberattacks. The supplied text does not establish that the limit was a response to the specific theft claims or that those claims prompted the measure.",
+      "evidence": [
+        {
+          "article_id": "d43426f6-7858-5007-be53-2f85144936e0",
+          "quote": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats"
+        },
+        {
+          "article_id": "e8badf78-c9d5-52fc-9553-093680f43d90",
+          "quote": "Communications Minister Fahmi Fadzil dismissed claims circulating on social media that money had been stolen from bank accounts through cyber intrusions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
+      "event_b_title": "Malaysia says banking system secure, no reported theft of savings through cyberattacks",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The temporary transaction limit and the minister's denial of reported cyber theft are distinct developments, but both articles explicitly situate them in the context of Malaysian bank cyberthreats and cyberattacks. The supplied text does not establish that the limit was a response to the specific theft claims or that those claims prompted the measure."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d43426f6-7858-5007-be53-2f85144936e0",
+          "title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951"
+        },
+        {
+          "article_id": "e8badf78-c9d5-52fc-9553-093680f43d90",
+          "title": "Malaysia says banking system secure, no reported theft of savings through cyberattacks",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-says-banking-system-secure-no-reported-theft-savings-through-cyberattacks-6727811"
+        }
+      ]
+    },
+    {
+      "event_a_id": "52b68b16ff14a9cb",
+      "event_b_id": "eb838bec65fb967f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "These are distinct events, but both are concretely situated in the same Singapore episode of advanced-chip export controls and safeguards: Teo discusses US licensing requirements affecting Singapore and protecting its reputation, while the Megaspeed report concerns Singapore enforcement amid chip-diversion concerns. The CNA article also explicitly says Singapore's possible laws are not a response to recent American rules, so this is shared context, not a response or causal link. This qualifies the prior contextual-link claims rather than treating the events as one occurrence or a US-rule-driven reaction.",
+      "evidence": [
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore"
+        },
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "quote": "Singapore is among five economies subject to additional US licensing requirements for the export, re-export and in-country transfer of advanced semiconductors"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia customer Megaspeed could face further action in Singapore",
+      "event_b_title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct events, but both are concretely situated in the same Singapore episode of advanced-chip export controls and safeguards: Teo discusses US licensing requirements affecting Singapore and protecting its reputation, while the Megaspeed report concerns Singapore enforcement amid chip-diversion concerns. The CNA article also explicitly says Singapore's possible laws are not a response to recent American rules, so this is shared context, not a response or causal link. This qualifies the prior contextual-link claims rather than treating the events as one occurrence or a US-rule-driven reaction."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "title": "Nvidia customer Megaspeed could face further action in Singapore",
+          "url": "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        },
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+          "url": "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        }
+      ]
+    },
+    {
+      "event_a_id": "52b68b16ff14a9cb",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "The Singapore action against Megaspeed and the Senate's passage of chip export-control legislation are distinct occurrences, but the articles concretely connect them through the same Megaspeed chip-diversion matter: the Senate report says the Commerce Department blacklisted Megaspeed for suspected diversion, while A reports further Singapore action against the company. The prior claims' broad overlap is insufficient by itself; this direct reference to Megaspeed in B establishes the specific context, without proving that the Senate bills caused or prompted Singapore's action.",
+      "evidence": [
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Commerce Department recently blacklisted Megaspeed for suspected chip diversion to China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia customer Megaspeed could face further action in Singapore",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The Singapore action against Megaspeed and the Senate's passage of chip export-control legislation are distinct occurrences, but the articles concretely connect them through the same Megaspeed chip-diversion matter: the Senate report says the Commerce Department blacklisted Megaspeed for suspected diversion, while A reports further Singapore action against the company. The prior claims' broad overlap is insufficient by itself; this direct reference to Megaspeed in B establishes the specific context, without proving that the Senate bills caused or prompted Singapore's action."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "title": "Nvidia customer Megaspeed could face further action in Singapore",
+          "url": "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5edd1aab75184944",
+      "event_b_id": "a2eb474bc3a39d2e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.97,
+      "reason": "The articles describe two distinguishable occurrences—the mass rally and the fatal shooting after it—but explicitly place the shooting in the context of that rally. This is a concrete shared episode, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "96ac4f86-dee5-5c72-bd03-853212098128",
+          "quote": "one person was killed and several were wounded in gunfire following the rally"
+        },
+        {
+          "article_id": "1efe039c-7b4b-5d9a-b058-5653308dbaf5",
+          "quote": "Gunfire erupted in Beirut after a mass rally by Hezbollah supporters"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lebanon: Hezbollah stages large anti-government protest in Beirut",
+      "event_b_title": "Beirut shooting leaves one person dead after Hezbollah rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The articles describe two distinguishable occurrences—the mass rally and the fatal shooting after it—but explicitly place the shooting in the context of that rally. This is a concrete shared episode, not the same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "96ac4f86-dee5-5c72-bd03-853212098128",
+          "title": "Lebanon: Hezbollah stages large anti-government protest in Beirut",
+          "url": "https://www.dw.com/en/lebanon-hezbollah-stages-large-anti-government-protest-in-beirut/a-80268112?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "1efe039c-7b4b-5d9a-b058-5653308dbaf5",
+          "title": "Beirut shooting leaves one person dead after Hezbollah rally",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/beirut-shooting-leaves-one-person-dead-after-hezbollah-rally?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5edd1aab75184944",
+      "event_b_id": "d8d71b19d5ca4a38",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.94,
+      "reason": "B reports the prime minister’s reaction after the shooting death associated with A’s rally. The response is to the shooting at the rally, rather than to the rally in the abstract; the direction is from A’s reported rally-and-shooting episode to B’s reaction.",
+      "evidence": [
+        {
+          "article_id": "96ac4f86-dee5-5c72-bd03-853212098128",
+          "quote": "one person was killed and several were wounded in gunfire following the rally"
+        },
+        {
+          "article_id": "f87b902c-fbb2-574a-96cf-adfa148d5e9e",
+          "quote": "Lebanese Prime Minister Nawaf Salam called for national unity after shots were fired at Hezbollah supporters in Beirut"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lebanon: Hezbollah stages large anti-government protest in Beirut",
+      "event_b_title": "Lebanon’s PM reacts after shooting death at Hezbollah protest",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "B reports the prime minister’s reaction after the shooting death associated with A’s rally. The response is to the shooting at the rally, rather than to the rally in the abstract; the direction is from A’s reported rally-and-shooting episode to B’s reaction."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "96ac4f86-dee5-5c72-bd03-853212098128",
+          "title": "Lebanon: Hezbollah stages large anti-government protest in Beirut",
+          "url": "https://www.dw.com/en/lebanon-hezbollah-stages-large-anti-government-protest-in-beirut/a-80268112?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "f87b902c-fbb2-574a-96cf-adfa148d5e9e",
+          "title": "Lebanon’s PM reacts after shooting death at Hezbollah protest",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/lebanons-pm-reacts-after-shooting-death-at-hezbollah-protest?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "61e3eea1f340e0bb",
+      "event_b_id": "a2c8cfb508ecbf21",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The articles cover distinct occurrences, but both describe the business expansion of AI infrastructure: one discusses firms’ AI workload decisions and costs, while the other reports Micron’s large-scale AI chip manufacturing buildout. This is a concrete shared industry process, not evidence that either event caused the other.",
+      "evidence": [
+        {
+          "article_id": "bd7a5920-5b7a-500c-9ab4-2b206a15fe1f",
+          "quote": "business leaders across Asia Pacific are rethinking where to run their AI workloads"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "quote": "Micron has broken ground on a planned $100 billion megafab to manufacture the kinds of advanced memory chips needed for AI systems"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "From pilot to P&L: Making every AI token count",
+      "event_b_title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The articles cover distinct occurrences, but both describe the business expansion of AI infrastructure: one discusses firms’ AI workload decisions and costs, while the other reports Micron’s large-scale AI chip manufacturing buildout. This is a concrete shared industry process, not evidence that either event caused the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "bd7a5920-5b7a-500c-9ab4-2b206a15fe1f",
+          "title": "From pilot to P&L: Making every AI token count",
+          "url": "https://www.channelnewsasia.com/advertorial/pilot-pl-making-every-ai-token-count-6715146"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+          "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are separate company-specific stock developments, but A explicitly describes Nvidia’s gain as part of a Thursday tech-market rally, and B describes Micron’s drop as putting that same Thursday rally at risk. This supports a concrete shared market episode, not a demonstrated impact of Nvidia’s rise on Micron’s rally risk. The prior DIFFERENT_EVENT judgment overlooks the shared rally; the prior IMPACT judgment overstates what the text establishes.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        },
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "event_b_title": "Micron earnings test tech-fueled stock market rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The events are separate company-specific stock developments, but A explicitly describes Nvidia’s gain as part of a Thursday tech-market rally, and B describes Micron’s drop as putting that same Thursday rally at risk. This supports a concrete shared market episode, not a demonstrated impact of Nvidia’s rise on Micron’s rally risk. The prior DIFFERENT_EVENT judgment overlooks the shared rally; the prior IMPACT judgment overstates what the text establishes."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        },
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "title": "Micron earnings test tech-fueled stock market rally",
+          "url": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "The events are distinct: A concerns Nvidia’s share rise following Lutnick’s congressional grilling, while B is the Senate’s passage of export-control bills. The articles explicitly place the Senate action amid the Nvidia scandal and congressional scrutiny of Lutnick, establishing a concrete shared episode. The prior judgments disagree, but the primary reporting supports this specific context; it does not establish that the stock rise caused or responded to the vote.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries amid mounting pressure to curb China’s access to sensitive US technology amid the Nvidia scandal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The events are distinct: A concerns Nvidia’s share rise following Lutnick’s congressional grilling, while B is the Senate’s passage of export-control bills. The articles explicitly place the Senate action amid the Nvidia scandal and congressional scrutiny of Lutnick, establishing a concrete shared episode. The prior judgments disagree, but the primary reporting supports this specific context; it does not establish that the stock rise caused or responded to the vote."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "title": "US Senate passes chip export controls amid Nvidia scandal",
+          "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Nvidia’s cloud-provider reporting request and the Senate’s chip export-control legislation are separate measures within the concrete episode of scrutiny over chip export enforcement and the Nvidia scandal. The articles do not establish that either measure caused or directly responded to the other, so the prior symmetric specific-context judgment is supported, not a directional causal link.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The rush to toughen chip export controls comes amid revelations that Nvidia CEO Jensen Huang had an affair with a suspected Chinese spy"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Nvidia’s cloud-provider reporting request and the Senate’s chip export-control legislation are separate measures within the concrete episode of scrutiny over chip export enforcement and the Nvidia scandal. The articles do not establish that either measure caused or directly responded to the other, so the prior symmetric specific-context judgment is supported, not a directional causal link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "8247f77cc9e4eaf1",
+      "event_b_id": "e4e613d7d9558e9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.76,
+      "reason": "B is commentary that Anwar’s unity government had avoided collapse and that he had bought time; A reports a later political development in which BN withdraws support and its ministers and deputy ministers will resign. This is a documented continuation of the government’s political situation, but the articles do not show that A caused B. The prior direction B_TO_A is therefore appropriate; the connection is a follow-up, not evidence of direct causation.",
+      "evidence": [
+        {
+          "article_id": "7b21adc9-5540-58c9-878c-aa8bd03485ce",
+          "quote": "Anwar Ibrahim has avoided the collapse of his unity government"
+        },
+        {
+          "article_id": "c09b8cb1-91b2-5b37-9cbd-abf82f7d01a3",
+          "quote": "all of the coalition’s ministers and deputy ministers will resign from their respective posts"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Malaysia’s BN pulls support for PM Anwar, citing loss of confidence in his leadership",
+      "event_b_title": "Commentary: PM Anwar could see out a full term. Winning a second will be harder",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B is commentary that Anwar’s unity government had avoided collapse and that he had bought time; A reports a later political development in which BN withdraws support and its ministers and deputy ministers will resign. This is a documented continuation of the government’s political situation, but the articles do not show that A caused B. The prior direction B_TO_A is therefore appropriate; the connection is a follow-up, not evidence of direct causation."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "7b21adc9-5540-58c9-878c-aa8bd03485ce",
+          "title": "Commentary: PM Anwar could see out a full term. Winning a second will be harder",
+          "url": "https://www.channelnewsasia.com/commentary/commentary-pm-anwar-could-see-out-full-term-winning-second-will-be-harder-6727326"
+        },
+        {
+          "article_id": "c09b8cb1-91b2-5b37-9cbd-abf82f7d01a3",
+          "title": "Malaysia’s BN pulls support for PM Anwar, citing loss of confidence in his leadership",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-barisan-nasional-umno-quits-pm-anwar-unity-government-6728701"
+        }
+      ]
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "The articles concern distinct coverage of Micron’s same earnings announcement: A focuses on its forward revenue outlook, while B focuses on the earnings, share drop, and market-rally implications. Their shared earnings episode supports a specific-context link, but the supplied text does not demonstrate that A’s outlook affected B’s market outcome. This revises the prior IMPACT claim, which asserts more causality than the articles establish.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        },
+        {
+          "article_id": "b0dc8574-74ff-5155-a0ad-197545bde59b",
+          "quote": "Micron beats on earnings as revenue more than quadruples. Stock still drops"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "event_b_title": "Micron earnings test tech-fueled stock market rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The articles concern distinct coverage of Micron’s same earnings announcement: A focuses on its forward revenue outlook, while B focuses on the earnings, share drop, and market-rally implications. Their shared earnings episode supports a specific-context link, but the supplied text does not demonstrate that A’s outlook affected B’s market outcome. This revises the prior IMPACT claim, which asserts more causality than the articles establish."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+          "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+        },
+        {
+          "article_id": "b0dc8574-74ff-5155-a0ad-197545bde59b",
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "a2eb474bc3a39d2e",
+      "event_b_id": "d8d71b19d5ca4a38",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "Both articles describe the same Beirut shooting after a Hezbollah rally/protest. Event B reports the Prime Minister’s response to the shooting, so it is a reaction to event A, not a second occurrence of the shooting.",
+      "evidence": [
+        {
+          "article_id": "1efe039c-7b4b-5d9a-b058-5653308dbaf5",
+          "quote": "Gunfire erupted in Beirut after a mass rally by Hezbollah supporters"
+        },
+        {
+          "article_id": "f87b902c-fbb2-574a-96cf-adfa148d5e9e",
+          "quote": "called for national unity after shots were fired at Hezbollah supporters in Beirut"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Beirut shooting leaves one person dead after Hezbollah rally",
+      "event_b_title": "Lebanon’s PM reacts after shooting death at Hezbollah protest",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "Both articles describe the same Beirut shooting after a Hezbollah rally/protest. Event B reports the Prime Minister’s response to the shooting, so it is a reaction to event A, not a second occurrence of the shooting."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1efe039c-7b4b-5d9a-b058-5653308dbaf5",
+          "title": "Beirut shooting leaves one person dead after Hezbollah rally",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/beirut-shooting-leaves-one-person-dead-after-hezbollah-rally?traffic_source=rss"
+        },
+        {
+          "article_id": "f87b902c-fbb2-574a-96cf-adfa148d5e9e",
+          "title": "Lebanon’s PM reacts after shooting death at Hezbollah protest",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/lebanons-pm-reacts-after-shooting-death-at-hezbollah-protest?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c3f391fbbdfc5b9c",
+      "event_b_id": "dc0f8641c7d2f4b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.8,
+      "reason": "Both articles concern Anthropic’s approach to controlling AI development: A describes its broader position on pacing development, while B concerns restricting use of Claude for pretraining new models. This is a concrete shared company policy context, but the supplied article text does not establish direct causation or that the events are identical.",
+      "evidence": [
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "push for restrictions on the pace of development of increasingly powerful AI models"
+        },
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "quote": "Anthropic to block Claude from being used to pretrain new AI models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "event_b_title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concern Anthropic’s approach to controlling AI development: A describes its broader position on pacing development, while B concerns restricting use of Claude for pretraining new models. This is a concrete shared company policy context, but the supplied article text does not establish direct causation or that the events are identical."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        },
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c49ece1e1e4c92aa",
+      "event_b_id": "e4e613d7d9558e9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "A reports BN’s withdrawal from the unity government and the resulting slim majority; B discusses Anwar’s government having avoided collapse and the political time available before the next election. These concern the same concrete government-survival episode and its immediate political context. The evidence supports that connection, though not a specific causal claim beyond the withdrawal’s effect on the majority.",
+      "evidence": [
+        {
+          "article_id": "b477671d-1984-5325-9956-92372167f4d0",
+          "quote": "Anwar left with slim majority after BN's withdrawal from Malaysia's unity government"
+        },
+        {
+          "article_id": "7b21adc9-5540-58c9-878c-aa8bd03485ce",
+          "quote": "Anwar Ibrahim has avoided the collapse of his unity government"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "CNA Now: Anwar left with slim majority after BN's withdrawal from Malaysia's unity government, and other news as it happens",
+      "event_b_title": "Commentary: PM Anwar could see out a full term. Winning a second will be harder",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports BN’s withdrawal from the unity government and the resulting slim majority; B discusses Anwar’s government having avoided collapse and the political time available before the next election. These concern the same concrete government-survival episode and its immediate political context. The evidence supports that connection, though not a specific causal claim beyond the withdrawal’s effect on the majority."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b477671d-1984-5325-9956-92372167f4d0",
+          "title": "CNA Now: Anwar left with slim majority after BN's withdrawal from Malaysia's unity government, and other news as it happens",
+          "url": "https://www.channelnewsasia.com/singapore/cna-now-dec-21-live-blog-6725346"
+        },
+        {
+          "article_id": "7b21adc9-5540-58c9-878c-aa8bd03485ce",
+          "title": "Commentary: PM Anwar could see out a full term. Winning a second will be harder",
+          "url": "https://www.channelnewsasia.com/commentary/commentary-pm-anwar-could-see-out-full-term-winning-second-will-be-harder-6727326"
+        }
+      ]
+    },
+    {
+      "event_a_id": "eb838bec65fb967f",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "Event A is Singapore's response to US advanced-semiconductor licensing requirements, and its article says those requirements apply to Singapore and describes Singapore's efforts to understand and comply with the process. Event B is the Senate's passage of export-control bills. The articles establish a concrete shared context of US chip export controls and licensing, but do not establish that the Senate's newly passed bills are the same as the licensing requirements already discussed by Singapore; therefore the specific connection is contextual rather than a direct response to this Senate vote. This distinction explains why the prior article-pair judgments based on the broader shared controls context are more persuasive than the uncertainty based on the brief TechCrunch excerpt, while limiting the claim to the evidence actually provided.",
+      "evidence": [
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "quote": "Singapore is among five economies subject to additional US licensing requirements for the export, re-export and in-country transfer of advanced semiconductors."
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "The United States Senate has approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+      "event_b_title": "US Senate passes chip export controls amid Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Event A is Singapore's response to US advanced-semiconductor licensing requirements, and its article says those requirements apply to Singapore and describes Singapore's efforts to understand and comply with the process. Event B is the Senate's passage of export-control bills. The articles establish a concrete shared context of US chip export controls and licensing, but do not establish that the Senate's newly passed bills are the same as the licensing requirements already discussed by Singapore; therefore the specific connection is contextual rather than a direct response to this Senate vote. This distinction explains why the prior article-pair judgments based on the broader shared controls context are more persuasive than the uncertainty based on the brief TechCrunch excerpt, while limiting the claim to the evidence actually provided."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+          "url": "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "title": "US Senate passes chip export controls amid Nvidia scandal",
+          "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+        }
+      ]
+    }
+  ]
+}

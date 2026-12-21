@@ -35,6 +35,21 @@ python main.py --feed-id BBC:world --feed-id CNA:business
 Use `--no-grok` to collect only from RSS feeds, use local rules and cached results
 for locations, and skip stock extraction. Other analysis stages still use OpenAI.
 
+You can restart analysis from a checkpoint using the latest published run as input:
+
+```bash
+python main.py --start-from clustering --source-run-id <latest_run_id>
+python main.py --start-from location --source-run-id <latest_run_id>
+```
+
+`clustering` reuses that run's collected and filtered articles, then reruns
+clustering and every downstream stage. `location` reuses its final enriched
+events and reruns location and stock extraction. Checkpoint inputs must be the
+latest published run and pass manifest and artifact-integrity checks. Each
+checkpoint creates a new run directory; the source run stays unchanged, and the
+latest pointer changes only after the new run passes validation. The admin page
+offers the same two checkpoints and displays the source run ID before execution.
+
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
 The Cloud Run deployment starts the separate OAuth-protected MCP service with

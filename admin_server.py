@@ -262,6 +262,8 @@ def _load_run_state():
         "finished_at": None,
         "selected_feed_count": 0,
         "use_grok": None,
+        "checkpoint": "collection",
+        "source_run_id": None,
         "return_code": None,
         "stop_requested": False,
         "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
@@ -1088,9 +1090,12 @@ def _state_payload():
                 "return_code",
                 "selected_feed_count",
                 "use_grok",
+                "checkpoint",
+                "source_run_id",
             )
         }
 
+    published = resolve_published_run(RUNS_DIR)
     metrics, updated_at = _read_metrics()
     metrics_scope = "latest_saved_results"
 
@@ -1107,13 +1112,16 @@ def _state_payload():
         "metrics": metrics,
         "metrics_scope": metrics_scope,
         "updated_at": updated_at,
+        "latest_published_run_id": published[0] if published else None,
         "capabilities": {
             "force_stop": True,
         },
     }
 
 
-def _run_pipeline(run_id, feed_ids, use_grok=True):
+def _run_pipeline(
+    run_id, feed_ids, use_grok=True, checkpoint="collection", source_run_id=None
+):
     global RUN_PROCESS
 
     environment = os.environ.copy()
@@ -1124,9 +1132,14 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
         str(ROOT_DIR / "main.py"),
         "--run-id",
         str(run_id),
+        "--start-from",
+        checkpoint,
     ]
-    for feed_id in feed_ids:
-        command.extend(["--feed-id", feed_id])
+    if checkpoint != "collection":
+        command.extend(["--source-run-id", str(source_run_id)])
+    else:
+        for feed_id in feed_ids:
+            command.extend(["--feed-id", feed_id])
     if not use_grok:
         command.append("--no-grok")
 
@@ -1688,7 +1701,29 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         feed_ids = request.get("feed_ids")
         use_grok = request.get("use_grok", True)
-        if (
+        checkpoint = request.get("checkpoint", "collection")
+        if checkpoint not in {"collection", "clustering", "location"}:
+            self._send_error_json("Choose a supported pipeline checkpoint", 400)
+            return
+        source_run_id = None
+        if checkpoint != "collection":
+            published = resolve_published_run(RUNS_DIR)
+            if published is None:
+                self._send_error_json(
+                    "A valid completed run is required for checkpoint execution",
+                    409,
+                )
+                return
+            source_run_id = published[0]
+            requested_source = request.get("source_run_id")
+            if requested_source != source_run_id:
+                self._send_error_json(
+                    "The published source run changed; refresh the dashboard",
+                    409,
+                )
+                return
+            feed_ids = []
+        if checkpoint == "collection" and (
             not isinstance(feed_ids, list)
             or not feed_ids
             or len(feed_ids) > len(_feed_list())
@@ -1701,11 +1736,12 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_error_json("Grok search setting must be true or false", 400)
             return
 
-        try:
-            select_rss_sources(feed_ids)
-        except ValueError:
-            self._send_error_json("One or more RSS feed IDs are invalid", 400)
-            return
+        if checkpoint == "collection":
+            try:
+                select_rss_sources(feed_ids)
+            except ValueError:
+                self._send_error_json("One or more RSS feed IDs are invalid", 400)
+                return
 
         with RUN_LOCK:
             if RUN_STATE.get("status") in ACTIVE_RUN_STATUSES:
@@ -1720,6 +1756,8 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "finished_at": None,
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
+                "checkpoint": checkpoint,
+                "source_run_id": source_run_id,
                 "return_code": None,
                 "stop_requested": False,
                 "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
@@ -1728,7 +1766,7 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         worker = threading.Thread(
             target=_run_pipeline,
-            args=(run_id, feed_ids, use_grok),
+            args=(run_id, feed_ids, use_grok, checkpoint, source_run_id),
             name=f"geopulse-run-{run_id}",
             daemon=True,
         )
@@ -1739,6 +1777,8 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "status": "starting",
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
+                "checkpoint": checkpoint,
+                "source_run_id": source_run_id,
             }
         }, 202)
 

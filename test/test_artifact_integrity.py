@@ -48,6 +48,8 @@ def _run_mocked_pipeline(
     run_id,
     articles,
     *,
+    start_from="collection",
+    source_run_id=None,
     passed_slice=None,
     review_slice=None,
     dropped_slice=None,
@@ -59,14 +61,20 @@ def _run_mocked_pipeline(
     dropped = list(dropped_slice if dropped_slice is not None else articles[3:])
 
     def fake_fetch(selected_feed_ids=None, use_grok=True):
+        if start_from != "collection":
+            raise AssertionError("checkpoint execution must not fetch RSS news")
         return list(articles)
 
     def fake_analyze(items, show_all=False):
+        if start_from != "collection":
+            raise AssertionError("checkpoint execution must not repeat filtering")
         if fail_stage == "filter":
             raise RuntimeError("Simulated filter failure")
         return {"passed": list(passed), "review": list(review), "dropped": list(dropped)}
 
     def fake_cluster(candidates, **kwargs):
+        if start_from == "location":
+            raise AssertionError("location checkpoint must not recluster events")
         if cluster_delay:
             time.sleep(cluster_delay)
         if fail_stage == "cluster":
@@ -192,6 +200,8 @@ def _run_mocked_pipeline(
             use_grok=False,
             run_id=run_id,
             data_dir=data_dir,
+            start_from=start_from,
+            source_run_id=source_run_id,
         )
 
 
@@ -223,7 +233,6 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         self.assertEqual(run_dir, ctx.run_dir)
         self.assertTrue(manifest["integrity_verified"])
         self.assertEqual(manifest["run_id"], "run-normal-001")
-
         summary = validate_run_artifacts(run_dir, run_id, check_manifest=True)
         self.assertEqual(summary["articles"], 4)
         self.assertEqual(summary["passed"], 2)
@@ -233,6 +242,117 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         self.assertEqual(summary["relationships"], 1)
         # Shared data/raw was never touched by the execution-scoped pipeline
         self.assertFalse((self.raw_dir / "news.json").exists())
+
+    def test_clustering_checkpoint_uses_latest_validated_run_and_publishes_new_run(self):
+        articles = [
+            _article("checkpoint-a", "A new policy was announced"),
+            _article("checkpoint-b", "Markets react to the policy"),
+            _article("checkpoint-c", "A review article"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "checkpoint-source", articles)
+        resumed = _run_mocked_pipeline(
+            self.data_dir,
+            "checkpoint-clustering",
+            articles,
+            start_from="clustering",
+            source_run_id=source.run_id,
+        )
+
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], resumed.run_id)
+        self.assertEqual(resumed.read_json("news.json"), source.read_json("news.json"))
+        self.assertEqual(
+            resumed.read_json("review_decisions.json")["run_id"], resumed.run_id
+        )
+        self.assertEqual(
+            resumed.read_json("cluster_pair_audit.json")["run_id"], resumed.run_id
+        )
+        manifest = resumed.read_json("manifest.json")
+        self.assertEqual(manifest["summary"]["start_from"], "clustering")
+        self.assertEqual(manifest["summary"]["source_run_id"], source.run_id)
+        validate_run_artifacts(
+            resumed.run_dir,
+            resumed.run_id,
+            check_manifest=True,
+            require_analysis=True,
+        )
+
+    def test_location_checkpoint_reuses_analysis_without_reclustering(self):
+        articles = [
+            _article("location-a", "The ministry changed its national policy"),
+            _article("location-b", "The policy affected local markets"),
+            _article("location-c", "A review article"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "location-source", articles)
+        resumed = _run_mocked_pipeline(
+            self.data_dir,
+            "location-resumed",
+            articles,
+            start_from="location",
+            source_run_id=source.run_id,
+        )
+
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], resumed.run_id)
+        self.assertEqual(
+            resumed.read_json("clustered_events.json"),
+            source.read_json("clustered_events.json"),
+        )
+        self.assertEqual(
+            resumed.read_json("event_relationships.json")["run_id"], resumed.run_id
+        )
+        self.assertEqual(
+            resumed.read_json("stock_extraction_audit.json")["run_id"], resumed.run_id
+        )
+        manifest = resumed.read_json("manifest.json")
+        self.assertEqual(manifest["summary"]["start_from"], "location")
+        self.assertEqual(manifest["summary"]["source_run_id"], source.run_id)
+        validate_run_artifacts(
+            resumed.run_dir,
+            resumed.run_id,
+            check_manifest=True,
+            require_analysis=True,
+        )
+
+    def test_checkpoint_rejects_non_latest_source_before_creating_output(self):
+        articles = [
+            _article("stale-a", "A new policy was announced"),
+            _article("stale-b", "Markets react to the policy"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "stale-source", articles)
+        _run_mocked_pipeline(self.data_dir, "newer-source", articles)
+
+        with self.assertRaisesRegex(ValueError, "latest published run"):
+            pipeline_main.main(
+                run_id="rejected-checkpoint",
+                data_dir=self.data_dir,
+                start_from="location",
+                source_run_id=source.run_id,
+            )
+        self.assertFalse(
+            (self.runs_dir / "rejected-checkpoint").exists()
+        )
+
+    def test_failed_checkpoint_keeps_previous_published_run(self):
+        articles = [
+            _article("checkpoint-fail-a", "A new policy was announced"),
+            _article("checkpoint-fail-b", "Markets react to the policy"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "checkpoint-good", articles)
+
+        with self.assertRaisesRegex(RuntimeError, "Simulated clustering failure"):
+            _run_mocked_pipeline(
+                self.data_dir,
+                "checkpoint-failed",
+                articles,
+                start_from="clustering",
+                source_run_id=source.run_id,
+                fail_stage="cluster",
+            )
+
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], source.run_id)
+        self.assertTrue((source.run_dir / "manifest.json").is_file())
+        self.assertFalse(
+            (self.runs_dir / "checkpoint-failed" / "manifest.json").exists()
+        )
 
     def test_mid_run_failure_preserves_previous_published_run(self):
         articles_v1 = [
