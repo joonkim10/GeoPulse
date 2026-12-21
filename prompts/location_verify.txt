@@ -24,3 +24,14 @@ OUTPUT
 - Not resolved (fewer than two independent pages, a page that does not match the event, or no exact sentence): location_type unknown; location_name, city, region, country, country_code, evidence, source_url, second_url and second_evidence all ""; confidence below 0.5; reason says what is missing.
 - Never invent URLs or sentences. Never claim a more specific level than both sentences support. Do not give up when two independent pages clearly agree, even at country level.
 - searchable: true for a concrete incident, venue or jurisdiction, otherwise false.
+
+STRICT JSON OUTPUT REQUIREMENTS
+
+- Return exactly ONE valid JSON object matching the supplied schema.
+- The first character must be { and the last character must be }.
+- Never output Markdown, code fences, explanations or commentary outside JSON.
+- Never append citations, references, footnotes or source lists after JSON.
+- Include all source URLs exclusively in the designated JSON fields.
+- Never output multiple JSON objects.
+- Do not add, remove or rename any schema fields.
+- Ensure the response is directly parseable by Python json.loads().
