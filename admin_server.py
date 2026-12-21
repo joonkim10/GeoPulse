@@ -142,8 +142,8 @@ CODE_FILE_CATALOG = (
     {"id": "admin_auth", "path": "geopulse_mcp/admin_auth.py", "label": "관리자 Auth0 권한 검증", "language": "python", "category": "보안"},
     {"id": "admin_proxy", "path": "geopulse_mcp/admin_proxy.py", "label": "MCP·관리 웹 통합 라우팅", "language": "python", "category": "웹 서버"},
     {"id": "public_home_html", "path": "web/public-home/index.html", "label": "공개 랜딩 페이지 HTML", "language": "html", "category": "웹 화면"},
-    {"id": "public_home_css", "path": "web/public-home/landing.css", "label": "공개 랜딩 페이지 스타일", "language": "css", "category": "웹 화면"},
-    {"id": "public_home_js", "path": "web/public-home/landing.js", "label": "공개 랜딩 페이지 3D 동작", "language": "javascript", "category": "웹 화면"},
+    {"id": "public_home_css", "path": "web/public-home/home.css", "label": "공개 랜딩 페이지 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "public_home_js", "path": "web/public-home/home.js", "label": "공개 랜딩 페이지 지구본 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "public_explorer_html", "path": "web/public-home/explore.html", "label": "사건 지도 탐색 화면", "language": "html", "category": "웹 화면"},
     {"id": "public_explorer_css", "path": "web/public-home/styles.css", "label": "사건 지도 스타일", "language": "css", "category": "웹 화면"},
     {"id": "public_explorer_js", "path": "web/public-home/app.js", "label": "사건 지도 상호작용", "language": "javascript", "category": "웹 화면"},
@@ -1273,8 +1273,8 @@ class AdminHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         path = urlsplit(self.path).path
         if path in {
-            "/", "/landing.css", "/landing.js", "/explore", "/explore/",
-            "/explore.css", "/explore.js",
+            "/", "/home.css", "/home.js", "/explore", "/explore/",
+            "/styles.css", "/app.js",
         }:
             csp = (
                 "default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; "
@@ -1417,19 +1417,19 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("admin-auth.js", "text/javascript; charset=utf-8")
             return
 
-        if path == "/landing.css":
-            self._serve_file("public-home/landing.css", "text/css; charset=utf-8")
+        if path == "/home.css":
+            self._serve_file("public-home/home.css", "text/css; charset=utf-8")
             return
 
-        if path == "/landing.js":
-            self._serve_file("public-home/landing.js", "text/javascript; charset=utf-8")
+        if path == "/home.js":
+            self._serve_file("public-home/home.js", "text/javascript; charset=utf-8")
             return
 
-        if path == "/explore.css":
+        if path == "/styles.css":
             self._serve_file("public-home/styles.css", "text/css; charset=utf-8")
             return
 
-        if path == "/explore.js":
+        if path == "/app.js":
             self._serve_file("public-home/app.js", "text/javascript; charset=utf-8")
             return
 

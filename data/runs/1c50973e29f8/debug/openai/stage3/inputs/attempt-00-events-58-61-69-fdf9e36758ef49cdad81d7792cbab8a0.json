@@ -1,0 +1,149 @@
+{
+  "events": [
+    {
+      "event_id": "58",
+      "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+      "summary": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
+      "article": {
+        "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+        "incipit": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T02:44:52+00:00",
+        "url": "https://www.channelnewsasia.com/asia/malaysia-cybersecurity-military-armed-forces-ai-threats-6728806"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Malaysia"
+      ],
+      "published_at": "2026-12-21T02:44:52+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Malaysia",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "61",
+      "title": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+      "summary": "",
+      "article": {
+        "title": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T07:11:21+00:00",
+        "url": "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Altria",
+          "label": "GPE"
+        },
+        {
+          "name": "Imperial Brands",
+          "label": "ORG"
+        },
+        {
+          "name": "Japan",
+          "label": "GPE"
+        },
+        {
+          "name": "Japan Tobacco",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Altria",
+        "Japan"
+      ],
+      "published_at": "2026-12-21T07:11:21+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Altria",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Japan",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Japan": {
+          "type": "country",
+          "country": "Japan",
+          "country_code": "JP"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "69",
+      "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+      "summary": "",
+      "article": {
+        "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+        "publisher": "CNA",
+        "published_at": "2026-12-20T14:15:20+00:00",
+        "url": "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Alphabet",
+          "label": "ORG"
+        },
+        {
+          "name": "European",
+          "label": "NORP"
+        },
+        {
+          "name": "European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "Ireland",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Ireland"
+      ],
+      "published_at": "2026-12-20T14:15:20+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Ireland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Ireland": {
+          "type": "country",
+          "country": "Ireland",
+          "country_code": "IE"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

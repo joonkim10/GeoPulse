@@ -33,14 +33,18 @@ class PublicHomeRouteTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     self.assertIn("GeoPulse", landing)
                     self.assertIn('href="/explore"', landing)
-                    self.assertIn("/landing.css", landing)
-                    self.assertIn("/landing.js", landing)
+                    self.assertIn('href="/home.css"', landing)
+                    self.assertIn('src="/home.js"', landing)
                     self.assertNotIn("/api/admin/", landing)
 
-                with urlopen(f"{base}/landing.js", timeout=3) as response:
+                with urlopen(f"{base}/home.css", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn("hero", response.read().decode("utf-8"))
+
+                with urlopen(f"{base}/home.js", timeout=3) as response:
                     landing_script = response.read().decode("utf-8")
                     self.assertEqual(response.status, 200)
-                    self.assertIn("THREE", landing_script)
+                    self.assertIn("getContext", landing_script)
                     self.assertNotIn("fetch(", landing_script)
                     self.assertNotIn("XMLHttpRequest", landing_script)
 
@@ -49,10 +53,10 @@ class PublicHomeRouteTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     self.assertIn('id="map"', explorer)
                     self.assertIn("leaflet.css", explorer)
-                    self.assertIn('href="/explore.css"', explorer)
-                    self.assertIn('src="/explore.js"', explorer)
+                    self.assertIn('href="/styles.css"', explorer)
+                    self.assertIn('src="/app.js"', explorer)
 
-                with urlopen(f"{base}/explore.js", timeout=3) as response:
+                with urlopen(f"{base}/app.js", timeout=3) as response:
                     explorer_script = response.read().decode("utf-8")
                     self.assertIn("tile.openstreetmap.org", explorer_script)
                     self.assertNotIn("fetch(", explorer_script)

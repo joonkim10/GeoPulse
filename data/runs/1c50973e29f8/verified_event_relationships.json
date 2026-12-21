@@ -1,0 +1,1020 @@
+{
+  "schema_version": 2,
+  "run_id": "1c50973e29f8",
+  "verification_level": "event_level",
+  "relationship_count": 48,
+  "relationships": [
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "3484920a55a37298",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A concerns a summit explicitly addressing navigation disruptions in the Strait of Hormuz; B reports tankers striking mines and catching fire in that same strait. This is a concrete instance of the navigation-disruption context addressed by the summit, not evidence the summit caused or responded to the tanker incident.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and the Bab el-Mandeb Strait."
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.73,
+      "reason": "Both events specifically address the Iran war’s consequences for the Strait of Hormuz: Germany’s summit discussed navigation disruptions there, while Rubio’s remarks concern the unresolved war and continued attacks in Hormuz. The articles do not establish that the summit and interview were directly linked.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.68,
+      "reason": "Both occurrences concretely concern maritime security and navigation in the Strait of Hormuz: the summit addressed navigation disruptions, while the report describes Iranian tanker attacks and a new phase of Strait management. They remain distinct events, and no direct summit response is documented.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "declared a \"new phase\" of management of the strategically vital Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "0630de7957ce4e32",
+      "event_b_id": "22f75fb7743605ad",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A reports the controversy over criticism of the King and calls to stop briefings; B's newspaper roundup covers anonymous criticism of the King by government figures. B appears to cover the same briefing controversy as A, rather than merely sharing a general topic, though the short incipits do not establish identical occurrences.",
+      "evidence": [
+        {
+          "article_id": "065d5e43-d6f3-532f-83b5-b2aa374deee6",
+          "quote": "an unnamed government source criticised the monarch"
+        },
+        {
+          "article_id": "5e6515f3-d0f4-5872-83d5-5b957f37e93b",
+          "quote": "Anonymous criticism of the King by anonymous government figures"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "0719af60d69eaeaa",
+      "event_b_id": "123071a0d9d50d82",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.84,
+      "reason": "A concerns coalition footage of interceptions; B reports that escalating attacks by the Houthis on Saudi Arabia raised concerns about supply disruption and oil prices. The oil-market report explicitly identifies attacks as an influence on prices, but does not establish that the particular weapons in A were among those attacks. The evidence supports a broad impact link, not the prior claim that the two form one specific episode.",
+      "evidence": [
+        {
+          "article_id": "7142a0c5-4e03-588c-aa4a-bb93e76c0ad3",
+          "quote": "interception of a missile and a drone launched by Houthis"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "0d2eef0ab5943a6b",
+      "event_b_id": "2d16cc54f45e79da",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.84,
+      "reason": "The rationing event concerns Iran under a U.S. blockade. The borrowing analysis explicitly says the U.S.-Iran conflict drove inflation and rate hikes that raised debt-servicing costs and added to deficits, making the conflict a stated influence on the borrowing pressures discussed. This is a demonstrated impact link, not merely shared mention of Iran.",
+      "evidence": [
+        {
+          "article_id": "8f8108a5-5d2e-5a39-a039-ce30d42071ca",
+          "quote": "Taking charge of rationing under the US blockade"
+        },
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "driven by the US-Iran conflict, have pushed up debt servicing costs and added to deficits"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "2d16cc54f45e79da",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.86,
+      "reason": "A reports attacks on oil infrastructure and tankers driving supply-disruption concerns and rising oil prices. B explicitly says the Iran war was a main driver of higher borrowing costs, linking the conflict-related conditions reported in A to the borrowing-cost outlook in B. This supports an impact link, not the prior claim’s reversed causal direction.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "Brent jumped 6 per cent last week, its first weekly gain in three weeks, while WTI rose more than 5 per cent, as an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions."
+        },
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "The estimates underline how pressure to absorb hefty bond sales will persist after a year in which governments faced surging borrowing costs, driven mainly by the Iran war and by investors demanding higher returns to fund huge public and corporate borrowing."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "3484920a55a37298",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.7,
+      "reason": "Both reports describe tanker incidents in the Strait of Hormuz amid the Iran conflict. The supplied liveblog excerpt mentions two tankers hitting mines and catching fire, while the oil report discusses volatile Hormuz departures and attacks on tankers; the evidence does not establish that these are the same tanker incidents or that one report's occurrence caused the price movement.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "The Hormuz departures continue to be volatile"
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "898eb5cccda93439",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.83,
+      "reason": "The oil-market report describes attacks driving supply concerns and higher fuel/shipping costs; the BOJ forecast explicitly cites surging costs due to the Middle East war as an inflation pressure affecting its rate outlook. The link is a demonstrated economic impact, not merely shared regional context. The prior claim’s SPECIFIC_CONTEXT label misses that stated influence.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions"
+        },
+        {
+          "article_id": "1d8088df-f05b-5642-b071-5ef41e650c91",
+          "quote": "inflation to exceed its 2 per cent target well into next year"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "Both reports concern the same concrete Iran/Middle East conflict and attacks affecting Hormuz: the oil story reports attacks and associated supply worries, while Rubio’s remarks concern the unresolved Iran war as Hormuz attacks continue. They are distinct occurrences within that conflict, not the same event. The prior SPECIFIC_CONTEXT assessment is supported by the articles.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "attacks on oil and gas facilities and tankers by Iran and Yemen’s Iran-aligned Houthis"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "e5d6e7f5cdb1230c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.85,
+      "reason": "The oil report says Houthi attacks on Saudi Arabia raised concerns about potential supply disruptions and contributed to rising oil prices. The Jeddah gas-company strike is a specific Houthi attack on Saudi energy infrastructure, supporting an impact link from the strike to the supply concerns/prices. The evidence supports a broad reported effect, not that this individual strike alone determined the price rise.",
+      "evidence": [
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "by the Houthis on Saudi Arabia raised concerns about potential supply disruptions."
+        },
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "quote": "the drone struck liquefied petroleum gas company Khazeen"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "123071a0d9d50d82",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.82,
+      "reason": "B reports oil gains for the week through Dec. 18 amid Iranian tanker attacks; A, published Dec. 21, reports continued oil-price rises and supply concerns from attacks. The dates and overlapping developments support a later continuation of the same market-and-shipping episode, not the same price movement. The prior claim of symmetric specific context is less precise: the reports describe a chronological continuation, rather than simply a shared backdrop.",
+      "evidence": [
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz"
+        },
+        {
+          "article_id": "a029695a-da3d-59bb-8710-07f22631f203",
+          "quote": "Oil prices rose in early trade on Monday on persistent concerns about attacks on oil and gas facilities and tankers by Iran and Yemen’s Iran-aligned Houthis."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "156834671a0136d6",
+      "event_b_id": "38b3cda83b43f37b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Both articles describe the same concrete Commerce Department action adding entities to the US Entity List over advanced-chip diversion concerns, with A focused on Singapore-based firms and B on Megaspeed Indonesia and other entities. The available text does not establish that both report the exact same set of entities, so this is a shared episode rather than the very same narrowly defined occurrence.",
+      "evidence": [
+        {
+          "article_id": "f17fca34-a926-5223-821c-49d28245b452",
+          "quote": "Thirteen Singapore-based companies have been added to a US export blacklist"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "156834671a0136d6",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "These are distinct occurrences: A reports 13 Singapore-based companies being added to the US export blacklist; B reports possible further action against Megaspeed in Singapore after its Indonesian unit was blacklisted. A specifically links some of the listed companies to Megaspeed, including via the suspected chip-diversion context, so the occurrences share a concrete episode rather than merely a topic. The prior claim’s reference to fresh restrictions is relevant context, but does not make the blacklist actions the same event.",
+      "evidence": [
+        {
+          "article_id": "f17fca34-a926-5223-821c-49d28245b452",
+          "quote": "Thirteen Singapore-based companies have been added to a US export blacklist"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore, days after the U.S. blacklisted its Indonesian unit"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "156834671a0136d6",
+      "event_b_id": "eb838bec65fb967f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A concerns the US addition of Singapore-based firms to an export blacklist, while B covers Singapore’s engagement with the US over broader advanced-chip licensing requirements and its policy response. They are distinct occurrences but connected within the concrete episode of US chip controls affecting Singapore. The prior claim is consistent with that link; it does not show that the restrictions and the government interview are the same event.",
+      "evidence": [
+        {
+          "article_id": "f17fca34-a926-5223-821c-49d28245b452",
+          "quote": "Thirteen Singapore-based companies have been added to a US export blacklist"
+        },
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "quote": "Singapore authorities are engaging their American counterparts to understand how their concerns can be adequately addressed"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "156834671a0136d6",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A is the US export-blacklisting of 13 Singapore-based companies; B is the Senate’s passage of separate export-control legislation. The articles connect both occurrences to US measures addressing advanced-chip diversion risks, but do not establish direct causation or that the legislation is the same measure as the blacklist. The prior claim correctly distinguishes the measures while identifying their concrete shared context.",
+      "evidence": [
+        {
+          "article_id": "f17fca34-a926-5223-821c-49d28245b452",
+          "quote": "The firms are among 47 entities across 12 jurisdictions added to the US Department of Commerce's Entity List"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "The United States Senate has approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "28804ee98bf370b2",
+      "event_b_id": "46f70d2e180a5510",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.63,
+      "reason": "A describes a broad recent surge in cyberattacks; B reports Malaysia's own cyberthreat posture and a count of attempts against military systems. B is a concrete national-security context within the broader cyberattack topic, but neither article identifies the attempts as part of the same incident or establishes a causal link. The prior claim is plausible only as a broad context link, not evidence that the specific attempts are an instance of the surge.",
+      "evidence": [
+        {
+          "article_id": "0e043154-4efb-5989-9ec0-2c86d43f78b2",
+          "quote": "There has been an explosion in hacking in the last two months"
+        },
+        {
+          "article_id": "9b453c0f-96cc-56fd-8d73-1b24ecb72096",
+          "quote": "detected nearly 200,000 attempted cyberattacks targeting its systems this year."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d16cc54f45e79da",
+      "event_b_id": "3484920a55a37298",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.91,
+      "reason": "Event A is the outlook for heavy global borrowing and its market consequences; event B reports the ongoing Iran war. A explicitly identifies the Iran war as a major driver of the prior year's surging borrowing costs. This supports an impact link from the war to borrowing costs, not a shared episode as the prior claim suggested.",
+      "evidence": [
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "governments faced surging borrowing costs, driven mainly by the Iran war"
+        },
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d16cc54f45e79da",
+      "event_b_id": "7e274194c84439c6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.84,
+      "reason": "Event B is a retrospective of geopolitical events including the Iran war, while event A analyzes borrowing markets and explicitly says the Iran war drove higher borrowing costs. This supports the war's impact on borrowing costs; the retrospective's inclusion of the war is not itself a separate causal mechanism or shared process.",
+      "evidence": [
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "governments faced surging borrowing costs, driven mainly by the Iran war"
+        },
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran to electoral results around the world"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d16cc54f45e79da",
+      "event_b_id": "898eb5cccda93439",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.86,
+      "reason": "Event A concerns global borrowing issuance and costs; event B concerns the BOJ's rate outlook. Both articles explicitly connect the Middle East/Iran conflict to economic pressure: A says the Iran war drove borrowing costs, and B says the Middle East war raised shipping, fuel, and raw-material costs that feed inflation and rate expectations. This is an impact connection, rather than merely a shared context.",
+      "evidence": [
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "surging borrowing costs, driven mainly by the Iran war"
+        },
+        {
+          "article_id": "1d8088df-f05b-5642-b071-5ef41e650c91",
+          "quote": "surging cost of shipping, fuel and raw materials due to the Middle East war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d16cc54f45e79da",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.9,
+      "reason": "Event A's borrowing-cost analysis explicitly attributes elevated costs to the Iran war. Event B reports that the war remains unresolved and attacks continue, so it concerns the same ongoing conflict identified as affecting those costs. The link is the war's impact on borrowing costs, not evidence that Rubio's comments directly changed the borrowing analysis.",
+      "evidence": [
+        {
+          "article_id": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+          "quote": "governments faced surging borrowing costs, driven mainly by the Iran war"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "3484920a55a37298",
+      "event_b_id": "7e274194c84439c6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "A reports developments and statements during the Iran war; B is a retrospective that expressly includes the Iran war among the defining geopolitical events of 2026. The events are distinct, but linked by this specific shared conflict context.",
+      "evidence": [
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions"
+        },
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran to electoral results around the world"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "3484920a55a37298",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.8,
+      "reason": "A covers Araghchi's comments and tanker incidents during the Iran war; B reports Rubio's remarks about the unresolved Iran war and continuing attacks in Hormuz. These are separate developments in the same specific conflict, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "Top diplomat's comments come as Iranian forces said two more tankers had hit mines and caught fire in Hormuz Strait."
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "3484920a55a37298",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "Both articles describe tanker attacks and security developments in the Strait of Hormuz amid the Iran war, establishing a concrete shared episode. The excerpts do not establish that the attacks on tankers are the same incidents or that one report caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "6d1899a0-01bc-5eb5-a677-62d87fac9f4f",
+          "quote": "two more tankers had hit mines and caught fire in Hormuz Strait"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "364efe2a0195bef8",
+      "event_b_id": "5c20253e9c50986e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both events concern the heightened cybersecurity threat associated with AI: Nadella warns AI is making attacks easier, while the TechCrunch article describes a rise in AI-driven attacks alarming security leaders. They are distinct warnings about a shared concrete threat, not the same occurrence. The prior claim is broadly supported, though the articles do not establish a specific joint episode.",
+      "evidence": [
+        {
+          "article_id": "7d394bfb-4216-5a4b-9dc3-52f7bee164fb",
+          "quote": "Microsoft's Nadella warns AI is making cyberattacks easier"
+        },
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "quote": "A massive uptick in AI-driven cyberattacks has CISOs on notice"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "364efe2a0195bef8",
+      "event_b_id": "777bbaddab7fd1bc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.54,
+      "reason": "Both address cybersecurity risks in the context of advancing AI, but the events are distinct: one is Nadella's warning about easier cyberattacks and cheaper defences; the other is Microsoft's accelerated post-quantum cryptography timeline following an NSA warning. The article for B also mentions AI-related security concerns, but does not establish that Nadella's warning prompted the timeline change; the prior claim overstates a specific connection.",
+      "evidence": [
+        {
+          "article_id": "7d394bfb-4216-5a4b-9dc3-52f7bee164fb",
+          "quote": "Microsoft's Nadella warns AI is making cyberattacks easier"
+        },
+        {
+          "article_id": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+          "quote": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "Both reports concretely concern Lutnick's congressional scrutiny related to Nvidia, though their central occurrences differ: A is the Commerce blacklist, while B concerns Nvidia's prospects and share performance after the hearing. The earlier claim is plausible as shared context, but the excerpts do not show that the hearing directly caused the blacklist or market movement.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "804393d5baacefc7",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "A is a specific blacklist involving Megaspeed and chip diversion, while B describes Nvidia's export-control reporting requirements for cloud providers. Their shared, concrete context is enforcement and compliance around Nvidia chip export controls, but the articles do not establish a direct link between the particular blacklist and the policy described in B. The prior claim's stronger assertion that both address diversion to China is not established by these excerpts.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "diversion of advanced Nvidia chips to China"
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "report known or suspected violations of export controls"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The events are distinct: A is the U.S. blacklisting of Megaspeed Indonesia, while B is the prospect of further action against Megaspeed in Singapore. B explicitly describes itself as occurring days after the blacklist, making it a documented follow-up.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore, days after the U.S. blacklisted its Indonesian unit over chip diversion risks."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "38b3cda83b43f37b",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "These are distinct actions: Commerce blacklisted Megaspeed, while the Senate passed export-control bills. The reports explicitly place both within the same concrete episode of suspected chip diversion and the Nvidia export scandal. This supports shared context, not evidence that the blacklist caused the bills or vice versa.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Commerce Department recently blacklisted Megaspeed for suspected chip diversion to China."
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "The United States Senate has approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "44a64491564a2810",
+      "event_b_id": "dd1a8d2d7872c3fa",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "The temporary transaction limit and the minister's denial of reported cyber theft are distinct developments, but both articles explicitly situate them in the context of Malaysian bank cyberthreats and cyberattacks. The supplied text does not establish that the limit was a response to the specific theft claims or that those claims prompted the measure.",
+      "evidence": [
+        {
+          "article_id": "d43426f6-7858-5007-be53-2f85144936e0",
+          "quote": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats"
+        },
+        {
+          "article_id": "e8badf78-c9d5-52fc-9553-093680f43d90",
+          "quote": "Communications Minister Fahmi Fadzil dismissed claims circulating on social media that money had been stolen from bank accounts through cyber intrusions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5b4bf837a913acd8",
+      "event_b_id": "777bbaddab7fd1bc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "These are separate actions addressing the concrete shared process of preparing against quantum computing threats to encryption: Hong Kong’s regulator formed a banking group, while Microsoft accelerated its post-quantum security timeline. The sources do not show that one action caused the other, so the relationship is symmetric specific context.",
+      "evidence": [
+        {
+          "article_id": "7930c520-ff9a-5e3f-9126-48faf0040ed9",
+          "quote": "Hong Kong banking regulator forms group to tackle quantum computing risks"
+        },
+        {
+          "article_id": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+          "quote": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5c20253e9c50986e",
+      "event_b_id": "777bbaddab7fd1bc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "Both reports address cybersecurity risks in a concrete context of AI-enabled threats: A describes cybersecurity leaders’ alarm over increased AI-driven attacks, while B discusses AI being used to exploit vulnerabilities and the security risk to cryptographic systems. The sources do not demonstrate that either event caused or directly influenced the other. The prior claim is directionally plausible, but the evidence supports shared context rather than a linked episode.",
+      "evidence": [
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "quote": "A massive uptick in AI-driven cyberattacks has CISOs on notice"
+        },
+        {
+          "article_id": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+          "quote": "cyberattacks have become more frequent as attackers embrace AI"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5edd1aab75184944",
+      "event_b_id": "8e62baa58f082a19",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.94,
+      "reason": "These are distinct occurrences: the Beirut protest and Qassem’s casualty statement. The full protest report explicitly says Qassem spoke to the crowd at the rally, establishing a concrete shared episode. This supports the prior related-event assessment; contrary prior claims overlooked the body’s description of the rally speech. The supplied text does not establish that the specific 10,000-death figure was made at the rally, so the link is limited to Qassem’s statement event being situated in the rally context.",
+      "evidence": [
+        {
+          "article_id": "b54f2405-2c24-556d-8ad7-fd2ca1d05721",
+          "quote": "On a stage fitted with a large screen, Hezbollah leader, Naim Qassem, called for the expulsion of US Ambassador Michel Issa"
+        },
+        {
+          "article_id": "7590fefc-e916-57fe-b536-dcd16d1cda2d",
+          "quote": "Hezbollah leader Naim Qassem says 10,000 people have been killed and at least 30,000 wounded in less than two years."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5edd1aab75184944",
+      "event_b_id": "d8d71b19d5ca4a38",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.99,
+      "reason": "The PM’s unity appeal is explicitly framed as a reaction to shots fired at Hezbollah supporters in Beirut, while the rally report describes the same protest and the fatal shooting after the rally. Thus B is a response to the shooting in the occurrence described by A, rather than the same event.",
+      "evidence": [
+        {
+          "article_id": "b54f2405-2c24-556d-8ad7-fd2ca1d05721",
+          "quote": "At least one person was killed after shots were fired as the crowds left the rally."
+        },
+        {
+          "article_id": "f87b902c-fbb2-574a-96cf-adfa148d5e9e",
+          "quote": "Lebanese Prime Minister Nawaf Salam called for national unity after shots were fired at Hezbollah supporters in Beirut."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "64da28b3f864e48c",
+      "event_b_id": "8b8f4e9863c02286",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.91,
+      "reason": "Both reports concern international involvement in investigating the same deadly Serbian factory explosion. The security council’s decision to internationalize the inquiry precedes the reported Eurojust assistance to local prosecutors, making A a documented continuation of B’s investigation process.",
+      "evidence": [
+        {
+          "article_id": "292e224b-b736-52da-9365-23f752498e03",
+          "quote": "A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe."
+        },
+        {
+          "article_id": "550c78b8-d103-5c19-896f-1278f84a9875",
+          "quote": "Serbia's national security council agreed to \"internationalize\" the investigation into a deadly blast at an explosives factory"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are separate company-specific stock developments, but A explicitly describes Nvidia’s gain as part of a Thursday tech-market rally, and B describes Micron’s drop as putting that same Thursday rally at risk. This supports a concrete shared market episode, not a demonstrated impact of Nvidia’s rise on Micron’s rally risk. The prior DIFFERENT_EVENT judgment overlooks the shared rally; the prior IMPACT judgment overstates what the text establishes.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        },
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "The events are distinct, but both are concretely situated in the same chip-diversion/export-control episode: A concerns Lutnick's congressional grilling and Nvidia, while B concerns potential Singapore action against Megaspeed after its Indonesian unit was blacklisted. The shared Nvidia connection alone would not suffice; the specific export-control and diversion context supports the link.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "days after the U.S. blacklisted its Indonesian unit over chip diversion risks."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "The events are distinct: A concerns Nvidia’s share rise following Lutnick’s congressional grilling, while B is the Senate’s passage of export-control bills. The articles explicitly place the Senate action amid the Nvidia scandal and congressional scrutiny of Lutnick, establishing a concrete shared episode. The prior judgments disagree, but the primary reporting supports this specific context; it does not establish that the stock rise caused or responded to the vote.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries amid mounting pressure to curb China’s access to sensitive US technology amid the Nvidia scandal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "B is a specific development in the Iran war, which A explicitly includes among the defining geopolitical events of 2026. They are not the same occurrence: A is a retrospective and B is Rubio’s assessment of the conflict.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Nvidia’s cloud-provider reporting request and the Senate’s chip export-control legislation are separate measures within the concrete episode of scrutiny over chip export enforcement and the Nvidia scandal. The articles do not establish that either measure caused or directly responded to the other, so the prior symmetric specific-context judgment is supported, not a directional causal link.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The rush to toughen chip export controls comes amid revelations that Nvidia CEO Jensen Huang had an affair with a suspected Chinese spy"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "The articles concern distinct coverage of Micron’s same earnings announcement: A focuses on its forward revenue outlook, while B focuses on the earnings, share drop, and market-rally implications. Their shared earnings episode supports a specific-context link, but the supplied text does not demonstrate that A’s outlook affected B’s market outcome. This revises the prior IMPACT claim, which asserts more causality than the articles establish.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        },
+        {
+          "article_id": "b0dc8574-74ff-5155-a0ad-197545bde59b",
+          "quote": "Micron beats on earnings as revenue more than quadruples. Stock still drops"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "aeabd91ef5a262df",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "Both reports concern the Iran conflict and attacks in the Strait of Hormuz: A says attacks there continue, while B reports Iranian tanker attacks spreading beyond the strait. They describe distinct developments, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "as attacks in Hormuz continue"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "b632217f95d94b36",
+      "event_b_id": "e4e613d7d9558e9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A is BN’s announcement that it will withdraw ministers and support from Anwar’s government. B is commentary on Anwar’s government stability, published before that announcement, describing the government as having avoided collapse. They concern the same concrete political situation and its stability, but the commentary is not a continuation or response to the later announcement; the prior FOLLOW_UP direction is therefore unsupported. The specific-context characterization is supported.",
+      "evidence": [
+        {
+          "article_id": "9c8e7125-45f8-5066-bea2-47d75e0ff4de",
+          "quote": "Barisan Nasional (BN), or National Front, coalition has said it will withdraw all its ministers from the government"
+        },
+        {
+          "article_id": "7b21adc9-5540-58c9-878c-aa8bd03485ce",
+          "quote": "Anwar Ibrahim has avoided the collapse of his unity government"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "c3f391fbbdfc5b9c",
+      "event_b_id": "dc0f8641c7d2f4b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.8,
+      "reason": "Both articles concern Anthropic’s approach to controlling AI development: A describes its broader position on pacing development, while B concerns restricting use of Claude for pretraining new models. This is a concrete shared company policy context, but the supplied article text does not establish direct causation or that the events are identical.",
+      "evidence": [
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "push for restrictions on the pace of development of increasingly powerful AI models"
+        },
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "quote": "Anthropic to block Claude from being used to pretrain new AI models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "d5d53068fbbd318e",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "A concerns possible further Singapore action against Megaspeed after the U.S. blacklisted its Indonesian unit over chip-diversion risks. B concerns Senate export controls amid the Nvidia scandal and chip-diversion concerns, explicitly including Megaspeed’s suspected diversion in its coverage. These are distinct developments within the concrete chip-diversion episode, but the evidence does not show that either caused or responded to the other. This supports a specific shared context, rather than treating shared Nvidia references alone as sufficient.",
+      "evidence": [
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "days after the U.S. blacklisted its Indonesian unit over chip diversion risks"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Commerce Department recently blacklisted Megaspeed for suspected chip diversion to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "eb838bec65fb967f",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "A addresses Singapore’s response to new US advanced-semiconductor licensing requirements, while B reports the Senate’s passage of chip export-control bills. They are distinct developments but part of the concrete episode of tightening US chip-export controls and their implications for Singapore. The prior claims correctly noted this connection, while also recognizing that the articles do not establish the licensing requirements and Senate bills as the same measure.",
+      "evidence": [
+        {
+          "article_id": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+          "quote": "Starting from last month, Singapore is among five economies subject to additional US licensing requirements for the export, re-export and in-country transfer of advanced semiconductors."
+        },
+        {
+          "article_id": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+          "quote": "The United States Senate has approved export control legislation to stem the flow of advanced artificial intelligence chips to foreign adversaries"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ec8def0b51e88d38",
+      "event_b_id": "f43a625e5b394738",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.97,
+      "reason": "The defense bill’s failure and the Senate’s chip-export-control vote are separate occurrences, but explicitly connected within the same legislative episode: the export-control bills had been intended to ride on the defense bill, and lawmakers acted separately after that legislation faltered. The prior claim’s chronology is insufficient by itself, but the articles provide this direct procedural connection.",
+      "evidence": [
+        {
+          "article_id": "31efd8a8-c930-5ecc-a241-80e42e99b170",
+          "quote": "Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster."
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The bill, which included language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act, passed by unanimous consent after the annual defense bill it was supposed to ride on failed to pass for the first time in over six decades."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

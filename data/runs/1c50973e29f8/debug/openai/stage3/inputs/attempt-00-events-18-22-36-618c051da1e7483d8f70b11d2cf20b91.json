@@ -1,0 +1,95 @@
+{
+  "events": [
+    {
+      "event_id": "18",
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "article": {
+        "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+        "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T13:07:07+00:00",
+        "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "The Department of Transportation",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T13:07:07+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "22",
+      "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+      "summary": "The Saudi-led coalition released footage it says shows the interception of a missile and a drone launched by Houthis.",
+      "article": {
+        "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+        "incipit": "The Saudi-led coalition released footage it says shows the interception of a missile and a drone launched by Houthis.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T02:25:07+00:00",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Saudi",
+          "label": "NORP"
+        },
+        {
+          "name": "Houthi",
+          "label": "ORG"
+        },
+        {
+          "name": "Houthis",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T02:25:07+00:00",
+      "category": "conflict",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "36",
+      "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+      "summary": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+      "article": {
+        "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+        "incipit": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T15:30:19+00:00",
+        "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Schwab",
+          "label": "PERSON"
+        },
+        {
+          "name": "Thinkorswim",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T15:30:19+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

@@ -38,7 +38,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #64a4f4; outline-offs
 .hero-copy { position: relative; z-index: 2; max-width: 590px; padding-top: 14px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #37648e; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .eyebrow::before { content: ""; width: 25px; height: 1px; background: #4e91dd; }
-.hero h1 { margin: 29px 0 23px; font-size: clamp(50px, 6.5vw, 94px); line-height: 1.07; letter-spacing: -.078em; font-weight: 700; }
+.hero h1 { margin: 29px 0 23px; font-size: clamp(48px, 5vw, 74px); line-height: 1.07; letter-spacing: -.078em; font-weight: 700; word-break: keep-all; overflow-wrap: normal; }
 .hero h1 span { color: var(--blue); display: block; }
 .hero-lede { max-width: 440px; color: #526d88; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.9; word-break: keep-all; }
 .hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 35px; }
