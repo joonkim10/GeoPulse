@@ -43,4 +43,4 @@ externalPort = 80
 deploymentTarget = "cloudrun"
 
 [deployment.run]
-args = ["python", "mcp_server.py"]
+args = ["python", "admin_server.py"]

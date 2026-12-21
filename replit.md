@@ -53,16 +53,14 @@ checkpoint creates a new run directory; the source run stays unchanged, and the
 latest pointer changes only after the new run passes validation. The admin page
 offers the same two checkpoints and displays the source run ID before execution.
 
-The admin server development workflow is intended for the Replit preview.
-Cloud Run uses the existing `python mcp_server.py` command. That process serves
-the public demo, proxies the existing admin service on loopback, and preserves
-the OAuth-protected MCP endpoint at `/mcp`. The public admin API requires Auth0
-authentication, the `geopulse:admin` permission, an authorized SPA client, and
-an explicit subject allowlist. Set `AUTH0_ISSUER_URL`,
-`GEOPULSE_ADMIN_AUDIENCE`, `GEOPULSE_ADMIN_CLIENT_ID`, and
-`GEOPULSE_ADMIN_SUBJECTS` in the Production environment. Keep the separate
-`AUTH0_AUDIENCE` value for the MCP resource. See `docs_admin_auth.md` for the
-Auth0 setup steps and public callback/origin configuration.
+The admin server serves both the public demo and the operations dashboard.
+Cloud Run runs `python admin_server.py`; the server reads the deployment port
+from `PORT` and keeps the Replit preview on port 5000 by default. The public
+admin API requires Auth0 authentication, the `geopulse:admin` permission, an
+authorized SPA client, and an explicit subject allowlist. Set
+`AUTH0_ISSUER_URL`, `GEOPULSE_ADMIN_AUDIENCE`, `GEOPULSE_ADMIN_CLIENT_ID`, and
+`GEOPULSE_ADMIN_SUBJECTS` in the Production environment. See `docs_admin_auth.md`
+for Auth0 setup and callback/origin configuration.
 
 ## Event analysis
 
