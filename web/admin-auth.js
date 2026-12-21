@@ -149,6 +149,7 @@
     }
 
     await ready;
+    if (!required) return originalFetch(input, init);
     if (!authClient) return new Response('{"error":"Authentication is required"}', {
       status: 401,
       headers: { "Content-Type": "application/json" },
