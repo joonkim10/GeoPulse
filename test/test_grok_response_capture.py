@@ -57,8 +57,8 @@ class GrokResponseCaptureTests(unittest.TestCase):
                 "run-scoped",
             )
 
-    def test_full_response_is_saved_before_multiple_json_blocks_are_rejected(self):
-        first = output_text("97", "unknown")
+    def test_full_response_is_saved_before_only_final_message_is_parsed(self):
+        first = output_text("97", "region")
         second = output_text("97", "unknown")
         response = SimpleNamespace(
             id="resp_test_123",
@@ -67,6 +67,8 @@ class GrokResponseCaptureTests(unittest.TestCase):
             output=[
                 {
                     "type": "message",
+                    "role": "assistant",
+                    "status": "completed",
                     "content": [{"type": "output_text", "text": first}],
                 },
                 {
@@ -76,6 +78,8 @@ class GrokResponseCaptureTests(unittest.TestCase):
                 },
                 {
                     "type": "message",
+                    "role": "assistant",
+                    "status": "completed",
                     "content": [{"type": "output_text", "text": second}],
                 },
             ],
@@ -96,9 +100,16 @@ class GrokResponseCaptureTests(unittest.TestCase):
                     client, stage, batch, 0, debug_dir
                 )
 
-            self.assertIsNone(parsed)
-            self.assertEqual(log["error_code"], "multiple_json_blocks")
+            self.assertEqual(parsed[0]["location_type"], "unknown")
+            self.assertIsNone(log["error_code"])
             self.assertEqual(log["response_id"], "resp_test_123")
+            self.assertEqual(log["intermediate_message_count"], 1)
+            self.assertEqual(log["final_message_count"], 1)
+            self.assertEqual(log["adopted_output_index"], 2)
+            self.assertEqual(
+                log["excluded_output_items"],
+                [{"output_index": 0, "reason": "message_before_last_web_search"}],
+            )
             response_path = debug_dir / log["raw_response_path"]
             settings_path = debug_dir / log["debug_settings_path"]
             input_path = debug_dir / "stage3" / "inputs" / settings_path.name

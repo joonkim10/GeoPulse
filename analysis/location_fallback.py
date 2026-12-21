@@ -1001,10 +1001,91 @@ def _search_info(response):
     return count, found
 
 
-def _extract_text_blocks(response):
+def _classify_output_messages(response, terminal_after_search=False):
+    """Keep output order and identify assistant messages after the final search."""
+    raw_output = _get(response, "output", None)
+    output = raw_output if isinstance(raw_output, (list, tuple)) else []
+    message_items = [
+        (output_index, item)
+        for output_index, item in enumerate(output)
+        if _get(item, "type") == "message"
+    ]
+    search_indices = [
+        output_index
+        for output_index, item in enumerate(output)
+        if _get(item, "type") == "web_search_call"
+    ]
+    last_search_index = max(search_indices) if search_indices else None
+    excluded = []
+
+    if terminal_after_search and last_search_index is not None:
+        intermediate = [
+            (output_index, item)
+            for output_index, item in message_items
+            if output_index < last_search_index
+        ]
+        after_search = [
+            (output_index, item)
+            for output_index, item in message_items
+            if output_index > last_search_index
+        ]
+        for output_index, _ in intermediate:
+            excluded.append(
+                {
+                    "output_index": output_index,
+                    "reason": "message_before_last_web_search",
+                }
+            )
+    else:
+        intermediate = []
+        after_search = message_items
+
+    candidates = []
+    final_assistant_count = 0
+    for output_index, item in after_search:
+        role = _get(item, "role", None)
+        if role not in (None, "assistant"):
+            excluded.append(
+                {"output_index": output_index, "reason": "non_assistant_message"}
+            )
+            continue
+        final_assistant_count += 1
+        status = _get(item, "status", None)
+        if status not in (None, "completed"):
+            excluded.append(
+                {"output_index": output_index, "reason": "message_not_completed"}
+            )
+            continue
+        candidates.append((output_index, item))
+
+    return {
+        "last_search_output_index": last_search_index,
+        "intermediate_message_count": len(intermediate),
+        "final_message_count": final_assistant_count,
+        "candidate_output_indices": [
+            output_index for output_index, _ in candidates
+        ],
+        "candidate_messages": candidates,
+        "excluded_output_items": excluded,
+    }
+
+
+def _output_index_from_source(source):
+    """Return the original Responses output index for a selected text block."""
+    match = re.match(r"^output\[(\d+)\]", str(source or ""))
+    return int(match.group(1)) if match else None
+
+
+def _extract_text_blocks(response, *, terminal_after_search=False):
     """response.output_text 의 암묵적 문자열 결합을 피하고 블록별로 분리 추출한다."""
     raw_output = _get(response, "output", None)
     output = raw_output if isinstance(raw_output, (list, tuple)) else []
+    segmentation = _classify_output_messages(
+        response, terminal_after_search=terminal_after_search
+    )
+    candidate_indices = {
+        index for index, _ in segmentation["candidate_messages"]
+    }
     blocks = []
     refusals = []
     output_types = []
@@ -1016,6 +1097,8 @@ def _extract_text_blocks(response):
             refusals.append(str(_get(out, "refusal") or _get(out, "text") or ""))
             continue
         if out_type != "message":
+            continue
+        if terminal_after_search and out_idx not in candidate_indices:
             continue
         content = _get(out, "content", None)
         if not isinstance(content, (list, tuple)):
@@ -1054,6 +1137,7 @@ def _extract_text_blocks(response):
         "refusals": refusals,
         "output_types": output_types,
         "used_fallback": used_fallback,
+        "segmentation": segmentation,
     }
 
 
@@ -1359,6 +1443,7 @@ def _validate_candidate(
     *,
     allow_fence,
     allow_prose,
+    require_exact_ids=False,
 ):
     """단일 파싱 결과를 복구 정책 + 스키마 재검증 + event_id 정합성 기준으로 검증한다."""
     is_recovered_path = parse_diag["parse_mode"] != "strict"
@@ -1438,8 +1523,8 @@ def _validate_candidate(
         )
 
     id_diag = _check_event_ids(parsed["results"], expected_ids)
-    # 복구 응답은 오채택 방지를 위해 event_id 오염/중복/누락/빈 결과를 허용하지 않는다.
-    if is_recovered_path:
+    # 복구 응답과 Stage 3 최종 응답은 event_id 오염/중복/누락을 허용하지 않는다.
+    if is_recovered_path or require_exact_ids:
         if (
             id_diag["unknown_event_ids"]
             or id_diag["duplicate_event_ids"]
@@ -1450,7 +1535,7 @@ def _validate_candidate(
                 {**id_diag, "schema_errors": []},
                 _ResponseParseError(
                     "invalid_event_ids",
-                    f"recovered event_id mismatch: missing={id_diag['missing_event_ids']}, "
+                    f"response event_id mismatch: missing={id_diag['missing_event_ids']}, "
                     f"unknown={id_diag['unknown_event_ids']}, "
                     f"duplicate={id_diag['duplicate_event_ids']}",
                     transient=True,
@@ -1462,7 +1547,7 @@ def _validate_candidate(
                 {**id_diag, "schema_errors": []},
                 _ResponseParseError(
                     "invalid_event_ids",
-                    "recovered response returned empty results for non-empty batch",
+                    "response returned empty results for non-empty batch",
                     transient=True,
                 ),
             )
@@ -1847,6 +1932,13 @@ def _request(client, stage, batch, attempt, debug_dir=None):
         raw_output_sha256=None,
         parse_mode="none",
         recovered=False,
+        last_search_output_index=None,
+        intermediate_message_count=0,
+        final_message_count=0,
+        candidate_output_indices=[],
+        final_candidate_output_index=None,
+        adopted_output_index=None,
+        excluded_output_items=[],
         external_text_detected=False,
         external_text_kind="none",
         json_object_count=0,
@@ -1933,8 +2025,18 @@ def _request(client, stage, batch, attempt, debug_dir=None):
             log[field] = _get(usage, field, 0) or 0
 
         # 상태 실패/미완료/검색 미실행 이전에도 원문과 블록 메타데이터를 먼저 확보한다.
-        extracted = _extract_text_blocks(response)
+        extracted = _extract_text_blocks(
+            response, terminal_after_search=(stage.number == 3)
+        )
         extracted_blocks = extracted["blocks"]
+        segmentation = extracted["segmentation"]
+        log.update(
+            last_search_output_index=segmentation["last_search_output_index"],
+            intermediate_message_count=segmentation["intermediate_message_count"],
+            final_message_count=segmentation["final_message_count"],
+            candidate_output_indices=segmentation["candidate_output_indices"],
+            excluded_output_items=segmentation["excluded_output_items"],
+        )
         combined = "\n---BLOCK---\n".join(b["text"] for b in extracted_blocks)
         log.update(
             output_item_types=extracted["output_types"],
@@ -2009,6 +2111,34 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 )
             citations = found_citations
 
+        if (
+            stage.number == 3
+            and segmentation["last_search_output_index"] is not None
+        ):
+            candidates = segmentation["candidate_messages"]
+            if len(candidates) != 1:
+                if len(candidates) > 1:
+                    log["excluded_output_items"].extend(
+                        {
+                            "output_index": index,
+                            "reason": "ambiguous_multiple_final_messages",
+                        }
+                        for index, _ in candidates
+                    )
+                    code = "ambiguous_final_messages"
+                    message = (
+                        "multiple assistant messages follow the last web_search_call"
+                    )
+                else:
+                    code = "no_final_message_after_search"
+                    message = (
+                        "no completed assistant message follows the last web_search_call"
+                    )
+                raise _ResponseParseError(
+                    code, message, transient=True, retryable=True
+                )
+            log["final_candidate_output_index"] = candidates[0][0]
+
         non_empty = extracted["non_empty"]
         if not non_empty:
             raise _ResponseParseError(
@@ -2051,12 +2181,16 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 expected_ids,
                 allow_fence=allow_fence,
                 allow_prose=allow_prose,
+                require_exact_ids=(stage.number == 3),
             )
             if val_diag:
                 log.update(val_diag)
             if err is not None:
                 raise err
             log["recovered"] = parse_diag["parse_mode"] != "strict"
+            log["adopted_output_index"] = _output_index_from_source(
+                non_empty[0]["source"]
+            )
 
         else:
             analyses = []
@@ -2088,6 +2222,15 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                     retryable=True,
                 )
             if len(json_candidates) != 1:
+                if len(json_candidates) > 1:
+                    log["excluded_output_items"].extend(
+                        {
+                            "output_index": _output_index_from_source(block["source"]),
+                            "reason": "multiple_json_blocks_in_final_message",
+                            "source": block["source"],
+                        }
+                        for block, _, _ in json_candidates
+                    )
                 raise _ResponseParseError(
                     "multiple_json_blocks"
                     if len(json_candidates) > 1
@@ -2145,12 +2288,16 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 expected_ids,
                 allow_fence=allow_fence,
                 allow_prose=allow_prose,
+                require_exact_ids=(stage.number == 3),
             )
             if val_diag:
                 log.update(val_diag)
             if err is not None:
                 raise err
             log.update(parse_mode="selected_single_block", recovered=True)
+            log["adopted_output_index"] = _output_index_from_source(
+                selected_block["source"]
+            )
 
         # 이상 징후(복구, 외부 설명문, 다중 블록, 폴백 사용)가 있었으면 원문 프리뷰 보존
         _attach_raw_previews(

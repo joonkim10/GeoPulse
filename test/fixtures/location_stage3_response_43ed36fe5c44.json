@@ -1,0 +1,52 @@
+{
+  "run_id": "43ed36fe5c44",
+  "log_line": 48090,
+  "status": "completed",
+  "expected_event_ids": ["97", "99", "126"],
+  "output_item_types": [
+    "reasoning",
+    "message",
+    "web_search_call",
+    "web_search_call",
+    "web_search_call",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "message",
+    "web_search_call",
+    "web_search_call",
+    "web_search_call",
+    "web_search_call",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "message",
+    "web_search_call",
+    "web_search_call",
+    "reasoning",
+    "reasoning",
+    "reasoning",
+    "message"
+  ],
+  "message_texts": [
+    {
+      "output_index": 1,
+      "text": "{\"results\":[{\"event_id\":\"97\",\"location_type\":\"region\",\"location_name\":\"Alberta\",\"city\":\"\",\"region\":\"Alberta\",\"country\":\"Canada\",\"country_code\":\"CA\",\"confidence\":0.9,\"evidence\":\"\",\"reason\":\"\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"99\",\"location_type\":\"country\",\"location_name\":\"South Korea\",\"city\":\"\",\"region\":\"\",\"country\":\"South Korea\",\"country_code\":\"KR\",\"confidence\":0.85,\"evidence\":\"\",\"reason\":\"\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"126\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"\",\"searchable\":false,\"source_url\":\"\"}]}"
+    },
+    {
+      "output_index": 9,
+      "text": "{\"results\":[{\"event_id\":\"97\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"Alberta is marked actor location and must be confirmed in a later stage.\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"99\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"South Korea is marked actor location; the statement is not independently placed at a non-actor venue.\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"126\",\"location_type\":\"city\",\"location_name\":\"Belgrade\",\"city\":\"Belgrade\",\"region\":\"\",\"country\":\"Serbia\",\"country_code\":\"RS\",\"confidence\":0.86,\"evidence\":\"\",\"reason\":\"\",\"searchable\":true,\"source_url\":\"\"}]}"
+    },
+    {
+      "output_index": 19,
+      "text": "{\"results\":[{\"event_id\":\"97\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"\",\"searchable\":true,\"source_url\":\"\"}]}"
+    },
+    {
+      "output_index": 25,
+      "text": "{\"results\":[{\"event_id\":\"97\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"The breach is tied to Alberta government systems, which are marked actor location and cannot be settled here.\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"99\",\"location_type\":\"unknown\",\"location_name\":\"\",\"city\":\"\",\"region\":\"\",\"country\":\"\",\"country_code\":\"\",\"confidence\":0,\"evidence\":\"\",\"reason\":\"The presidential-office comment concerns a South Korean policy and is marked actor location, not a confirmed venue.\",\"searchable\":true,\"source_url\":\"\"},{\"event_id\":\"126\",\"location_type\":\"city\",\"location_name\":\"Belgrade\",\"city\":\"Belgrade\",\"region\":\"\",\"country\":\"Serbia\",\"country_code\":\"RS\",\"confidence\":0.88,\"evidence\":\"The first meeting in Belgrade between representatives of the new Serbian parliamentary majority, European Commission President Ursula von der Leyen and EU Enlargement Commissioner Marta Kos was marked by messages of mutual support and understanding.\",\"reason\":\"DW reports the EU-Serbia talks and pledges of support took place at a meeting in Belgrade.\",\"searchable\":true,\"source_url\":\"https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129\"}]}"
+    }
+  ]
+}

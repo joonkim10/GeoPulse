@@ -64,10 +64,20 @@ def result(n, token="0", located=False, **changes):
 
 
 def answer(*rows, search=True, citations=(ONE, TWO)):
+    text = json.dumps({"results": rows})
+    output = [{"type": "web_search_call", "status": "completed"}] if search else []
+    output.append(
+        {
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [{"type": "output_text", "text": text}],
+        }
+    )
     return SimpleNamespace(
-        output_text=json.dumps({"results": rows}),
+        output_text=text,
         status="completed",
-        output=[{"type": "web_search_call", "status": "completed"}] if search else [],
+        output=output,
         citations=citations,
         usage=SimpleNamespace(input_tokens=200, output_tokens=100),
     )
