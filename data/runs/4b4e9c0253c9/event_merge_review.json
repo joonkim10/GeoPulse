@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "run_id": "4b4e9c0253c9",
+  "verification_level": "event_level",
+  "relationship_count": 4,
+  "relationships": [
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "2a6e047a60275746",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.99,
+      "reason": "Both articles report the Bank of England’s December 17 decision to keep its policy rate at 4%. The roundup gives the broader context, while the other article details the same hold and vote.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of England held rates steady on Thursday (Dec 17) at 4 per cent"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Rate-setters voted 5-4 in favour of keeping rates at 4%"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "6269a425b31bf916",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.99,
+      "reason": "The roundup specifically reports the Bank of Japan’s December hike to 1.5%, and B reports that same decision and its signal of further increases. The prior claims distinguishing ECB from BOJ decisions concern a different occurrence within A; they do not change that A also covers the BOJ hike.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of Japan this week hiked rates by 25 basis points to 1.5 per cent"
+        },
+        {
+          "article_id": "5d2c2322-ab4e-5ab9-9064-cfda20e7136a",
+          "quote": "the BOJ raised its policy rate by 25 basis points to 1.5 per cent"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "5807e78f95b20365",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "B previews senators’ questions at Lutnick’s Senate Banking Committee hearing; A reports the completed hearing and his testimony. The reports refer to the same hearing, not merely the same topic. Prior claims characterizing this as a follow-up are superseded by the event-level evidence that the testimony itself is the shared occurrence.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "c4eac600d09d5cee",
+      "event_b_id": "e5a7226f81478df5",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "Both describe passage of the same U.S. measure restricting or banning Chinese vehicles. The Senate-passage versus Congress-passage discrepancy in the prior claim reflects different descriptions/stages of the same legislative event, rather than a demonstrated separate follow-up occurrence.",
+      "evidence": [
+        {
+          "article_id": "187c7e69-3926-5d84-bc3f-4356fd13e8a4",
+          "quote": "The Senate passed a bill restricting connected vehicles and technology tied to China"
+        },
+        {
+          "article_id": "478941ea-b8b6-58e1-8368-44ab8969219e",
+          "quote": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

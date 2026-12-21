@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_id": "af7ceb593bfb",
+  "verification_level": "event_level",
+  "relationship_count": 2,
+  "relationships": [
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "5807e78f95b20365",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "B previews senators’ questions at Lutnick’s Senate Banking Committee hearing; A reports the completed hearing and his testimony. The reports refer to the same hearing, not merely the same topic. Prior claims characterizing this as a follow-up are superseded by the event-level evidence that the testimony itself is the shared occurrence.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "c4eac600d09d5cee",
+      "event_b_id": "e5a7226f81478df5",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "Both describe passage of the same U.S. measure restricting or banning Chinese vehicles. The Senate-passage versus Congress-passage discrepancy in the prior claim reflects different descriptions/stages of the same legislative event, rather than a demonstrated separate follow-up occurrence.",
+      "evidence": [
+        {
+          "article_id": "187c7e69-3926-5d84-bc3f-4356fd13e8a4",
+          "quote": "The Senate passed a bill restricting connected vehicles and technology tied to China"
+        },
+        {
+          "article_id": "478941ea-b8b6-58e1-8368-44ab8969219e",
+          "quote": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

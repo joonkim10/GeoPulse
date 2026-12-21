@@ -1,0 +1,106 @@
+{
+  "run_id": "f5f6a034edf1",
+  "review_set": "../review_set.json",
+  "events": 90,
+  "criterion": "At least one mapped venue country code matches an expected country. The GPT baseline uses saved final203 results. Grok uses the updated prompt with local place labels.",
+  "baseline": {
+    "model": "gpt-6-luna",
+    "matches": 80,
+    "unmatched_indices": [
+      2,
+      4,
+      23,
+      61,
+      103,
+      123,
+      131,
+      148,
+      150,
+      181
+    ]
+  },
+  "trials": [
+    {
+      "model": "grok-4.3",
+      "reasoning_effort": "none",
+      "matches": 75,
+      "unmatched_indices": [
+        2,
+        4,
+        17,
+        18,
+        23,
+        61,
+        103,
+        107,
+        123,
+        136,
+        145,
+        148,
+        150,
+        181,
+        200
+      ],
+      "local_mapped_events": 39,
+      "llm_fallback_targets": 52,
+      "llm_api_calls": 15,
+      "llm_retries": 4,
+      "llm_failed_events": 0,
+      "input_tokens": 31699,
+      "output_tokens": 5677,
+      "estimated_cost_usd": 0.04857465000000001
+    },
+    {
+      "model": "grok-4.3",
+      "reasoning_effort": "low",
+      "matches": 75,
+      "unmatched_indices": [
+        2,
+        4,
+        17,
+        18,
+        23,
+        37,
+        61,
+        102,
+        123,
+        136,
+        139,
+        145,
+        150,
+        181,
+        198
+      ],
+      "local_mapped_events": 39,
+      "llm_fallback_targets": 52,
+      "llm_api_calls": 13,
+      "llm_retries": 2,
+      "llm_failed_events": 0,
+      "input_tokens": 28848,
+      "output_tokens": 17564,
+      "estimated_cost_usd": 0.07768520000000001
+    },
+    {
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "matches": 83,
+      "unmatched_indices": [
+        4,
+        61,
+        103,
+        123,
+        136,
+        150,
+        181
+      ],
+      "local_mapped_events": 39,
+      "llm_fallback_targets": 52,
+      "llm_api_calls": 11,
+      "llm_retries": 0,
+      "llm_failed_events": 0,
+      "input_tokens": 38029,
+      "output_tokens": 21354,
+      "estimated_cost_usd": 0.184214
+    }
+  ]
+}

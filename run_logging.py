@@ -80,7 +80,7 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
 
     try:
         with redirect_stdout(stdout_stream), redirect_stderr(stderr_stream):
-            operation()
+            result = operation()
     except KeyboardInterrupt:
         logger.warning("Run interrupted by user")
         status = 130
@@ -88,7 +88,14 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
         logger.exception("Run failed")
         status = 1
     else:
-        logger.info("Run completed")
+        run_status = getattr(result, "run_status", None)
+        if run_status == "completed_with_warnings":
+            logger.warning("Run completed with warnings: published with partial failure in location extraction")
+        elif run_status == "partial_failure":
+            logger.warning("Run ended with partial failure")
+            status = 3
+        else:
+            logger.info("Run completed")
     finally:
         stdout_stream.flush()
         stderr_stream.flush()

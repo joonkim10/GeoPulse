@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "statistics": {
+    "api_failures": 0,
+    "mapped_events": 1,
+    "local_mapped_events": 0,
+    "llm_success_events": 1,
+    "llm_failed_events": 0,
+    "llm_skipped_events": 0,
+    "llm_disabled_events": 0,
+    "llm_recovery_calls": 0,
+    "geocoding_errors": 0,
+    "geocoding_skipped": 0,
+    "llm_fallback_targets": 1,
+    "llm_retries": 0,
+    "llm_cache_hits": 0,
+    "llm_errors": 0,
+    "llm_resolved_events": 1,
+    "llm_resolved_city": 0,
+    "llm_resolved_region": 0,
+    "llm_resolved_country": 1,
+    "final_unresolved_events": 0,
+    "input_events": 1,
+    "location_candidates": 1,
+    "resolved_events": 1,
+    "partially_resolved_events": 0,
+    "multi_location_events": 0,
+    "global_events": 0,
+    "unresolved_events": 0,
+    "ambiguous_locations": 0,
+    "geocoding_cache_hits": 1,
+    "geocoding_api_calls": 0,
+    "llm_api_calls": 1,
+    "input_tokens": 619,
+    "output_tokens": 89,
+    "estimated_cost_usd": 0.00010640000000000001,
+    "duration_seconds": 2.761
+  },
+  "events": [
+    {
+      "event_id": "8b3485e3116a5bad",
+      "initial_candidates": [
+        "Hungary"
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "Hungary",
+          "role_reason": "verified model evidence",
+          "field": "title",
+          "article_id": "0b54d512-59b3-53fe-b1ba-e24ab76814f9",
+          "excerpt": "Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar",
+          "disambiguation": "verified geocode",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "HU",
+          "standard_name": "Hungary",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "Hungary"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 4,
+          "article_count": 1,
+          "reliability": "high",
+          "name": "Hungary",
+          "country": "Hungary",
+          "country_code": "HU",
+          "admin_region": null,
+          "latitude": 47.0,
+          "longitude": 20.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "original_name": "Hungary",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.98,
+          "evidence_article_ids": [
+            "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+          ],
+          "is_map_venue": true,
+          "coordinate_is_approximate": true
+        }
+      ],
+      "llm_calls": [
+        1
+      ],
+      "llm_status": "success",
+      "llm_fallback": {
+        "event_id": "0",
+        "location_type": "country",
+        "location_name": "Hungary",
+        "city": "",
+        "region": "",
+        "country": "Hungary",
+        "country_code": "HU",
+        "confidence": 0.98,
+        "evidence": "Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar",
+        "reason": "The reported unlawful surveillance was conducted by Hungary's domestic intelligence service, establishing Hungary as the event's jurisdiction."
+      },
+      "llm_geocoding": [
+        {
+          "field": "country",
+          "name": "Hungary",
+          "cache_hit": false,
+          "attempts": [],
+          "country_hint": "HU"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "model": "gpt-6-luna",
+      "endpoint": "https://api.openai.com/v1/responses",
+      "batch_size": 1,
+      "retry": 0,
+      "http_status": 200,
+      "request_id": "req_cdb39c0c941245ceb854b339e82c03a1",
+      "error": null,
+      "error_code": null,
+      "error_message": null,
+      "param": null,
+      "input_tokens": 619,
+      "output_tokens": 89,
+      "success_events": 1,
+      "failed_events": 0,
+      "duration_seconds": 1.777,
+      "estimated_cost_usd": 0.00010640000000000001,
+      "call": 1
+    }
+  ],
+  "model": "gpt-6-luna",
+  "tier": "default",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "status": "success",
+  "stages": {
+    "llm": "success",
+    "geocoding": "success"
+  },
+  "run_id": "f5f6a034edf1"
+}

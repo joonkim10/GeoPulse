@@ -1,0 +1,2998 @@
+{
+  "schema_version": 2,
+  "run_id": "af7ceb593bfb",
+  "verification_level": "event_level",
+  "relationship_count": 71,
+  "relationships": [
+    {
+      "event_a_id": "00c1affaf215bda6",
+      "event_b_id": "962496d3936719e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.55,
+      "reason": "Both concern changes intended to modernize or improve the national air-traffic system, but the articles do not establish that the AI proposal is part of the specific $50.1 billion funding request. The shared aviation-modernization context is concrete, though the linkage is limited.",
+      "evidence": [
+        {
+          "article_id": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+          "quote": "rebuild the national airspace system"
+        },
+        {
+          "article_id": "8e08f2ae-548e-5184-9bab-d51dd377e735",
+          "quote": "AI to take some air traffic control duties"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "event_b_title": "FAA officials push for AI to take some air traffic control duties, NYT reports",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both concern changes intended to modernize or improve the national air-traffic system, but the articles do not establish that the AI proposal is part of the specific $50.1 billion funding request. The shared aviation-modernization context is concrete, though the linkage is limited."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+          "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+          "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+        },
+        {
+          "article_id": "8e08f2ae-548e-5184-9bab-d51dd377e735",
+          "title": "FAA officials push for AI to take some air traffic control duties, NYT reports",
+          "url": "https://www.channelnewsasia.com/business/faa-officials-push-ai-take-some-air-traffic-control-duties-nyt-reports-6726741"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "9a09a6ffc3f256ca",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "The summit explicitly discussed disruptions to navigation in the Black Sea, and the strike was on a bridge to Crimea in the same Ukraine-related Black Sea regional security context. The supplied articles do not establish that the summit addressed this particular strike, so this is a contextual link, not causation or response.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea"
+        },
+        {
+          "article_id": "2643cfcf-c619-54d1-9f68-0bb33a50c959",
+          "quote": "Ukraine strikes Russian bridge to Crimea"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The summit explicitly discussed disruptions to navigation in the Black Sea, and the strike was on a bridge to Crimea in the same Ukraine-related Black Sea regional security context. The supplied articles do not establish that the summit addressed this particular strike, so this is a contextual link, not causation or response."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "2643cfcf-c619-54d1-9f68-0bb33a50c959",
+          "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+          "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "The summit addressed freedom-of-navigation disruptions in the Strait of Hormuz, while B reports tanker attacks in that same waterway. This is a concrete shared maritime-security context, but there is no evidence the summit was a response to these particular attacks.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The summit addressed freedom-of-navigation disruptions in the Strait of Hormuz, while B reports tanker attacks in that same waterway. This is a concrete shared maritime-security context, but there is no evidence the summit was a response to these particular attacks."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+          "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.92,
+      "reason": "The summit addressed navigation disruptions in the Strait of Hormuz, while B reports Iranian tanker attacks spreading beyond that strait and a declared new phase of its management. The shared route and maritime-security issue support a concrete contextual link, but not a specific response or causal relationship.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The summit addressed navigation disruptions in the Strait of Hormuz, while B reports Iranian tanker attacks spreading beyond that strait and a declared new phase of its management. The shared route and maritime-security issue support a concrete contextual link, but not a specific response or causal relationship."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+          "url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "2a6e047a60275746",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.99,
+      "reason": "Event A is a roundup covering several central-bank decisions; it explicitly reports the Bank of England holding rates at 4% on Dec. 17, the same decision that is the central occurrence in event B. The roundup is broader, so these are related reports rather than identical event definitions. The prior disagreement compared the ECB’s separate rate increase with the Bank of England hold; that does not describe A’s central occurrence as a whole.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of England held rates steady on Thursday (Dec 17) at 4 per cent"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Rate-setters voted 5-4 in favour of keeping rates at 4%"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Most major central banks hiked in unison this year, but 2027 looks different",
+      "event_b_title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Event A is a roundup covering several central-bank decisions; it explicitly reports the Bank of England holding rates at 4% on Dec. 17, the same decision that is the central occurrence in event B. The roundup is broader, so these are related reports rather than identical event definitions. The prior disagreement compared the ECB’s separate rate increase with the Bank of England hold; that does not describe A’s central occurrence as a whole."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "title": "Most major central banks hiked in unison this year, but 2027 looks different",
+          "url": "https://www.channelnewsasia.com/business/most-major-central-banks-hiked-in-unison-year-2027-looks-different-6725401"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "6269a425b31bf916",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.99,
+      "reason": "Event A is a roundup of major central-bank policy moves and specifically includes the Bank of Japan’s Dec. 18 rate hike; event B reports that same decision. The roundup is broader than the specific BOJ occurrence, so the event records are related, not identical. Prior claims treating ECB and BOJ hikes as separate are correct about those individual decisions but do not account for A’s coverage of the BOJ decision.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of Japan this week hiked rates by 25 basis points to 1.5 per cent"
+        },
+        {
+          "article_id": "5d2c2322-ab4e-5ab9-9064-cfda20e7136a",
+          "quote": "The Bank of Japan raised interest rates to a 31-year high on Friday (Dec 18)"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Most major central banks hiked in unison this year, but 2027 looks different",
+      "event_b_title": "Bank of Japan raises rates to 31-year high, signals more hikes",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Event A is a roundup of major central-bank policy moves and specifically includes the Bank of Japan’s Dec. 18 rate hike; event B reports that same decision. The roundup is broader than the specific BOJ occurrence, so the event records are related, not identical. Prior claims treating ECB and BOJ hikes as separate are correct about those individual decisions but do not account for A’s coverage of the BOJ decision."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "title": "Most major central banks hiked in unison this year, but 2027 looks different",
+          "url": "https://www.channelnewsasia.com/business/most-major-central-banks-hiked-in-unison-year-2027-looks-different-6725401"
+        },
+        {
+          "article_id": "5d2c2322-ab4e-5ab9-9064-cfda20e7136a",
+          "title": "Bank of Japan raises rates to 31-year high, signals more hikes",
+          "url": "https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716"
+        }
+      ]
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.91,
+      "reason": "The tanker attacks and disruption to Gulf energy deliveries are explicitly linked to upward pressure on energy prices; the ECB cites the resulting persistent energy inflation in explaining its rate increase. The central-bank roundup also reports that rate decision, so the occurrences are connected by a demonstrated impact, not merely shared Iran-related context.",
+      "evidence": [
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day"
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "The impacts on fuel exports and deliveries through the Strait of Hormuz and from the Gulf region more generally"
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "The energy shock that started in March has proven more persistent over recent months"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Most major central banks hiked in unison this year, but 2027 looks different",
+      "event_b_title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "The tanker attacks and disruption to Gulf energy deliveries are explicitly linked to upward pressure on energy prices; the ECB cites the resulting persistent energy inflation in explaining its rate increase. The central-bank roundup also reports that rate decision, so the occurrences are connected by a demonstrated impact, not merely shared Iran-related context."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+          "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "title": "ECB raises interest rates again amid Iran war energy inflation",
+          "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.78,
+      "reason": "The ECB rate increase described within A is explicitly tied to the energy shock, including impacts on fuel exports and deliveries through Hormuz and the Gulf. B reports Iranian tanker attacks in that same energy-disruption context. The link is an impact on the ECB rate decision, not that the two articles describe the same occurrence; the prior claim's specific-context label understates the stated inflation and rate-policy consequence.",
+      "evidence": [
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz."
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "The impacts on fuel exports and deliveries through the Strait of Hormuz and from the Gulf region more generally"
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "The European Central Bank (ECB) on Thursday announced another increase in its benchmark interest rates"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Most major central banks hiked in unison this year, but 2027 looks different",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "The ECB rate increase described within A is explicitly tied to the energy shock, including impacts on fuel exports and deliveries through Hormuz and the Gulf. B reports Iranian tanker attacks in that same energy-disruption context. The link is an impact on the ECB rate decision, not that the two articles describe the same occurrence; the prior claim's specific-context label understates the stated inflation and rate-policy consequence."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        },
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "title": "ECB raises interest rates again amid Iran war energy inflation",
+          "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "095b6532a66a327c",
+      "event_b_id": "7c17623f149f47fd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "A reports coalition division over the approach to a possible AfD ban, while B reports the Bundesrat's vote to establish a group to assess that ban. The articles concern distinct occurrences but the same concrete ban proposal and political process. The earlier specific-context claim is consistent with the article descriptions, though the supplied article text does not explicitly state that the commission itself is what caused the coalition division.",
+      "evidence": [
+        {
+          "article_id": "55082c25-300e-5118-85f5-d6b7a2477ada",
+          "quote": "The governing coalition showed signs of division on a possible ban for the far-right Alternative for Germany party."
+        },
+        {
+          "article_id": "e64200b7-76d3-5566-919a-c21256840649",
+          "quote": "Germany's Bundesrat has voted to set up a working group to assess legal grounds for banning the far-right Alternative for Germany party (AfD)"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Germany news: Coalition divided over approach to AfD ban",
+      "event_b_title": "German states approve commission to explore banning far-right AfD",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports coalition division over the approach to a possible AfD ban, while B reports the Bundesrat's vote to establish a group to assess that ban. The articles concern distinct occurrences but the same concrete ban proposal and political process. The earlier specific-context claim is consistent with the article descriptions, though the supplied article text does not explicitly state that the commission itself is what caused the coalition division."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "55082c25-300e-5118-85f5-d6b7a2477ada",
+          "title": "Germany news: Coalition divided over approach to AfD ban",
+          "url": "https://www.dw.com/en/germany-news-coalition-divided-over-approach-to-afd-ban/live-80260581?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "e64200b7-76d3-5566-919a-c21256840649",
+          "title": "German states approve commission to explore banning far-right AfD",
+          "url": "https://www.dw.com/en/german-states-approve-commission-to-explore-banning-far-right-afd/a-80261448?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "2b18593b889363a5",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A reports Lutnick's Senate hearing about alleged Nvidia chip smuggling; B reports his chip-bricking proposal for chips smuggled into China. These are distinct occurrences within the same concrete issue of preventing such smuggling. The articles do not explicitly establish that the proposal was a response to the hearing, so the prior RESPONSE characterization overstates the documented link.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Howard Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed"
+        },
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports Lutnick's Senate hearing about alleged Nvidia chip smuggling; B reports his chip-bricking proposal for chips smuggled into China. These are distinct occurrences within the same concrete issue of preventing such smuggling. The articles do not explicitly establish that the proposal was a response to the hearing, so the prior RESPONSE characterization overstates the documented link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A reports Lutnick’s hearing; B reports Nvidia’s share rise and outlook in the aftermath of that grilling. These are distinct occurrences linked by the concrete shared hearing context. The prior FOLLOW_UP direction is not established: B is a subsequent article, but chronology alone does not demonstrate a continuation of A’s event.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports Lutnick’s hearing; B reports Nvidia’s share rise and outlook in the aftermath of that grilling. These are distinct occurrences linked by the concrete shared hearing context. The prior FOLLOW_UP direction is not established: B is a subsequent article, but chronology alone does not demonstrate a continuation of A’s event."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "804393d5baacefc7",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "These are separate occurrences, but they share a concrete context: the US response to suspected semiconductor export-control violations. The hearing examined alleged Nvidia-chip smuggling into China, while Nvidia's reporting request concerns suspected export-control violations. The articles do not establish that the hearing caused or prompted Nvidia's request.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Central to Thursday's hearing was how those chips were able to get to China and whether Lutnick's commerce department had done enough to prevent this."
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are separate occurrences, but they share a concrete context: the US response to suspected semiconductor export-control violations. The hearing examined alleged Nvidia-chip smuggling into China, while Nvidia's reporting request concerns suspected export-control violations. The articles do not establish that the hearing caused or prompted Nvidia's request."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A covers Lutnick’s Senate grilling; B’s analysis explicitly includes the commerce secretary being grilled for hours as one example of the congressional challenge to Trump. The analysis and hearing are distinct occurrences but share that concrete political episode. Prior claims pointing to B’s other focus, the Epstein bill, do not displace the cited hearing as part of B’s central frame.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A covers Lutnick’s Senate grilling; B’s analysis explicitly includes the commerce secretary being grilled for hours as one example of the congressional challenge to Trump. The analysis and hearing are distinct occurrences but share that concrete political episode. Prior claims pointing to B’s other focus, the Epstein bill, do not displace the cited hearing as part of B’s central frame."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+          "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.95,
+      "reason": "B explicitly reports traders' response during Lutnick's testimony, so the testimony in A is the trigger for the market reaction covered in B. The articles concern distinct occurrences rather than the same event. This resolves the prior disagreement: the reports share the testimony as their subject, but B is specifically a response to it, not a duplicate account of the hearing.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "B explicitly reports traders' response during Lutnick's testimony, so the testimony in A is the trigger for the market reaction covered in B. The articles concern distinct occurrences rather than the same event. This resolves the prior disagreement: the reports share the testimony as their subject, but B is specifically a response to it, not a duplicate account of the hearing."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.97,
+      "reason": "A is Lutnick’s Senate hearing about suspected Nvidia-chip smuggling through Megaspeed and the delay in blacklisting it. B is a subsequent blacklist action against Megaspeed Indonesia, explicitly framed as occurring after that hearing. They are separate occurrences within the same concrete enforcement episode. The headlines establish sequence and context, but not that the hearing caused or constituted a follow-up that was directly prompted by it; therefore SPECIFIC_CONTEXT is better supported than the prior claims of FOLLOW_UP.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is Lutnick’s Senate hearing about suspected Nvidia-chip smuggling through Megaspeed and the delay in blacklisting it. B is a subsequent blacklist action against Megaspeed Indonesia, explicitly framed as occurring after that hearing. They are separate occurrences within the same concrete enforcement episode. The headlines establish sequence and context, but not that the hearing caused or constituted a follow-up that was directly prompted by it; therefore SPECIFIC_CONTEXT is better supported than the prior claims of FOLLOW_UP."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.96,
+      "reason": "A is Lutnick’s Senate testimony and dispute with Bessent over responsibility for the Megaspeed blacklist. B is a later meeting in which Trump said Lutnick and Bessent had resolved their differences over China chip-export restrictions. The Reuters/CNA report directly situates the later meeting in the aftermath of the testimony, but the articles do not establish that the hearing itself caused the meeting or its outcome. This supports a specific shared dispute, not the prior claims’ broader policy-only linkage.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "he also sought to shift responsibility for the delay to Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "a day after Lutnick blamed Bessent and US Trade Representative Jamieson Greer for controversial China chip export decisions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is Lutnick’s Senate testimony and dispute with Bessent over responsibility for the Megaspeed blacklist. B is a later meeting in which Trump said Lutnick and Bessent had resolved their differences over China chip-export restrictions. The Reuters/CNA report directly situates the later meeting in the aftermath of the testimony, but the articles do not establish that the hearing itself caused the meeting or its outcome. This supports a specific shared dispute, not the prior claims’ broader policy-only linkage."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+          "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2516b67b671480e9",
+      "event_b_id": "2a6e047a60275746",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.93,
+      "reason": "The UK inflation report is explicitly cited in coverage of the Bank of England's rate decision, and the report's inflation and fuel-price data are presented as relevant evidence in policymakers' assessment. The connection is more specific than shared topic or context: the inflation report informs the later rate decision.",
+      "evidence": [
+        {
+          "article_id": "bd3d0991-6af1-530c-86a8-d34fadf6b858",
+          "quote": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Data released this week showed inflation, which measures price rises over time, was 3.6% in the year to November, unchanged from the month before due in part to falling petrol and diesel prices."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "event_b_title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "The UK inflation report is explicitly cited in coverage of the Bank of England's rate decision, and the report's inflation and fuel-price data are presented as relevant evidence in policymakers' assessment. The connection is more specific than shared topic or context: the inflation report informs the later rate decision."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "bd3d0991-6af1-530c-86a8-d34fadf6b858",
+          "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+          "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2a6e047a60275746",
+      "event_b_id": "41f73e18e114741e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "The second article is an explainer about UK interest rates and mortgage effects, providing concrete context for the Bank of England's contemporaneous decision to hold rates. They are not the same occurrence; the shared process is the UK rate-setting decision and its consequences.",
+      "evidence": [
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Rate-setters voted 5-4 in favour of keeping rates at 4%"
+        },
+        {
+          "article_id": "99df544c-8d8c-59f6-9320-07ef6d275daf",
+          "quote": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+      "event_b_title": "What's happening to UK interest rates and what does it mean for mortgages?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The second article is an explainer about UK interest rates and mortgage effects, providing concrete context for the Bank of England's contemporaneous decision to hold rates. They are not the same occurrence; the shared process is the UK rate-setting decision and its consequences."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "99df544c-8d8c-59f6-9320-07ef6d275daf",
+          "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+          "url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "5807e78f95b20365",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both concern the concrete episode of US enforcement of chip export controls to China: A is Lutnick's proposed safeguard against chips reaching banned locations, while B concerns Senate scrutiny of how Nvidia chips reached China. The articles do not establish direct causation between the proposal and the hearing.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick wants to require chipmakers to add software to export-controlled chips"
+        },
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "event_b_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both concern the concrete episode of US enforcement of chip export controls to China: A is Lutnick's proposed safeguard against chips reaching banned locations, while B concerns Senate scrutiny of how Nvidia chips reached China. The articles do not establish direct causation between the proposal and the hearing."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+        },
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.72,
+      "reason": "B is explicitly framed as what comes next for Nvidia after Lutnick's congressional grilling, documenting continuation of the same episode. The evidence does not show that A's proposed chip-bricking policy caused Nvidia's share movement; the link is follow-up coverage, not that causal claim.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "event_b_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B is explicitly framed as what comes next for Nvidia after Lutnick's congressional grilling, documenting continuation of the same episode. The evidence does not show that A's proposed chip-bricking policy caused Nvidia's share movement; the link is follow-up coverage, not that causal claim."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "B reports trader response during Lutnick's testimony, and A reports a policy proposal Lutnick described. They are tied to the same testimony episode, although the provided text does not explicitly establish that this proposal drove the options activity.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "event_b_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "B reports trader response during Lutnick's testimony, and A reports a policy proposal Lutnick described. They are tied to the same testimony episode, although the provided text does not explicitly establish that this proposal drove the options activity."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "These are distinct occurrences: Lutnick’s proposed chip-bricking policy and the officials’ resolution of their dispute over China chip-export restrictions. The second article specifically describes that dispute as involving export decisions and Megaspeed’s blacklist, so the events share a concrete policy episode; it does not establish that the proposal caused or responded to the meeting. This is more specific than merely sharing a China-chip topic, though the proposal itself is not mentioned in the second article.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick wants to require chipmakers to add software to export-controlled chips"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "differences over restrictions on exports of high-tech Nvidia chips to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences: Lutnick’s proposed chip-bricking policy and the officials’ resolution of their dispute over China chip-export restrictions. The second article specifically describes that dispute as involving export decisions and Megaspeed’s blacklist, so the events share a concrete policy episode; it does not establish that the proposal caused or responded to the meeting. This is more specific than merely sharing a China-chip topic, though the proposal itself is not mentioned in the second article."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2d453800a7e5c5a4",
+      "event_b_id": "4864f527c631afa5",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "A discusses India’s broader export-oriented economic strategy and trade deals; B reports a specific Canada–India trade deal and investment commitment. This is a concrete instance within the broader trade expansion discussed in A, but the supplied article text does not establish a direct causal link or say this deal caused an outcome described in A.",
+      "evidence": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "quote": "pivot the Indian economy toward exports"
+        },
+        {
+          "article_id": "69e8b9ae-06f0-56c1-8a1d-e698a2a0870c",
+          "quote": "Canada to commit US$250 billion in India investments under trade deal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+      "event_b_title": "Canada to commit US$250 billion in India investments under trade deal, minister says",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A discusses India’s broader export-oriented economic strategy and trade deals; B reports a specific Canada–India trade deal and investment commitment. This is a concrete instance within the broader trade expansion discussed in A, but the supplied article text does not establish a direct causal link or say this deal caused an outcome described in A."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+          "url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html"
+        },
+        {
+          "article_id": "69e8b9ae-06f0-56c1-8a1d-e698a2a0870c",
+          "title": "Canada to commit US$250 billion in India investments under trade deal, minister says",
+          "url": "https://www.channelnewsasia.com/asia/canada-india-trade-investments-piyush-goyal-6725421"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2d453800a7e5c5a4",
+      "event_b_id": "7fdc703e3f4d7cab",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "The India–EU agreement is a concrete trade deal within the wider export-oriented trade strategy described in A. The articles do not establish that the deal caused the strategy or vice versa; the prior claim's broad-context interpretation is supported by the event descriptions.",
+      "evidence": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "quote": "New Delhi has been aggressively working to pivot the Indian economy toward exports"
+        },
+        {
+          "article_id": "b7430a9b-1459-559b-b982-578af08f3606",
+          "quote": "India and EU sign landmark trade deal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+      "event_b_title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The India–EU agreement is a concrete trade deal within the wider export-oriented trade strategy described in A. The articles do not establish that the deal caused the strategy or vice versa; the prior claim's broad-context interpretation is supported by the event descriptions."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+          "url": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html"
+        },
+        {
+          "article_id": "b7430a9b-1459-559b-b982-578af08f3606",
+          "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+          "url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2e4ee23777b33201",
+      "event_b_id": "6fc9b19750723cd0",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A is Japan’s approval of a major defence-spending increase, with China named as a strategic challenge and Beijing criticizing Tokyo. B is China’s warning to Japan over Taiwan amid ongoing bilateral tensions. These are distinct events but are specifically situated in the same China-Japan regional security episode. The evidence does not establish that the defence-spending approval prompted the Taiwan warning, so the prior RESPONSE claim overstates causation; the shared context supports SPECIFIC_CONTEXT.",
+      "evidence": [
+        {
+          "article_id": "1b4c5205-829c-5a4f-bcfe-ef772b1c09a0",
+          "quote": "China was Japan's \"greatest strategic challenge\""
+        },
+        {
+          "article_id": "98ddb321-d921-58a3-b2e2-429e69c2cd98",
+          "quote": "China and Japan have been trading barbs since November 2025"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+      "event_b_title": "China warns Japan to 'stop crossing the line' on Taiwan",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is Japan’s approval of a major defence-spending increase, with China named as a strategic challenge and Beijing criticizing Tokyo. B is China’s warning to Japan over Taiwan amid ongoing bilateral tensions. These are distinct events but are specifically situated in the same China-Japan regional security episode. The evidence does not establish that the defence-spending approval prompted the Taiwan warning, so the prior RESPONSE claim overstates causation; the shared context supports SPECIFIC_CONTEXT."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1b4c5205-829c-5a4f-bcfe-ef772b1c09a0",
+          "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+          "url": "https://www.bbc.co.uk/news/articles/c804w4evprzko?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "98ddb321-d921-58a3-b2e2-429e69c2cd98",
+          "title": "China warns Japan to 'stop crossing the line' on Taiwan",
+          "url": "https://www.dw.com/en/china-warns-japan-to-stop-crossing-the-line-on-taiwan/a-80263067?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "31bdfac2003e891b",
+      "event_b_id": "391fe11872082660",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "Event A is a market update that includes Micron moving up the AI food chain; Event B concerns Micron's earnings and the market reaction. The shared specific context is Micron's earnings-driven performance, not a demonstrated follow-up or cause-effect link. The articles in A about Anthropic's Nasdaq-100 inclusion are a separate item within the mixed headline and do not establish a link to B.",
+      "evidence": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "quote": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain"
+        },
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "quote": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+      "event_b_title": "Micron earnings test tech-fueled stock market rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Event A is a market update that includes Micron moving up the AI food chain; Event B concerns Micron's earnings and the market reaction. The shared specific context is Micron's earnings-driven performance, not a demonstrated follow-up or cause-effect link. The articles in A about Anthropic's Nasdaq-100 inclusion are a separate item within the mixed headline and do not establish a link to B."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+          "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html"
+        },
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "title": "Micron's beat-and-raise wasn't enough. What's hitting the stock and where we stand",
+          "url": "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "31bdfac2003e891b",
+      "event_b_id": "926adb12eddfd89e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "Both articles specifically discuss Micron's AI-business position and growth outlook, but they describe different occurrences: a market update and Micron's year-end reassurance on AI demand. The sparse A article does not establish that it reports on or follows up B's forecast.",
+      "evidence": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "quote": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain"
+        },
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+      "event_b_title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles specifically discuss Micron's AI-business position and growth outlook, but they describe different occurrences: a market update and Micron's year-end reassurance on AI demand. The sparse A article does not establish that it reports on or follows up B's forecast."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+          "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html"
+        },
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+          "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "31bdfac2003e891b",
+      "event_b_id": "a2c8cfb508ecbf21",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "Both articles place Micron's AI-related business in context: A says Micron is moving up the AI food chain, while B documents the planned $100 billion AI chip investment and its regional economic context. They are separate occurrences, with no evidence that one caused or continued the other. A's Anthropic/Nasdaq-100 item is unrelated to B.",
+      "evidence": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "quote": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "quote": "Now comes Micron’s $100 billion AI chip bet"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+      "event_b_title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles place Micron's AI-related business in context: A says Micron is moving up the AI food chain, while B documents the planned $100 billion AI chip investment and its regional economic context. They are separate occurrences, with no evidence that one caused or continued the other. A's Anthropic/Nasdaq-100 item is unrelated to B."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+          "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+          "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "31bdfac2003e891b",
+      "event_b_id": "af89e7ff5f3a082f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "A includes Anthropic’s planned Nasdaq-100 inclusion, while B reports its share-price surge on the same date. They are distinct developments within a concrete shared episode involving Anthropic’s Nasdaq listing and trading. The provided text does not establish that inclusion caused the surge, so the prior claim's broader linkage is treated as specific context, not causation or impact.",
+      "evidence": [
+        {
+          "article_id": "3bfd628d-419f-5742-b9c6-6ea71a64e34c",
+          "quote": "Anthropic is set to join the Nasdaq-100."
+        },
+        {
+          "article_id": "0694ae25-feaa-5a48-be6f-8929e82293fa",
+          "quote": "Anthropic soars 12% to close above $2 trillion market cap for the first time"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+      "event_b_title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A includes Anthropic’s planned Nasdaq-100 inclusion, while B reports its share-price surge on the same date. They are distinct developments within a concrete shared episode involving Anthropic’s Nasdaq listing and trading. The provided text does not establish that inclusion caused the surge, so the prior claim's broader linkage is treated as specific context, not causation or impact."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3bfd628d-419f-5742-b9c6-6ea71a64e34c",
+          "title": "Anthropic is set to join the Nasdaq-100. The shares should be in demand",
+          "url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html"
+        },
+        {
+          "article_id": "0694ae25-feaa-5a48-be6f-8929e82293fa",
+          "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+          "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "31bdfac2003e891b",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.62,
+      "reason": "A's headline mentions Micron, and B reports Micron's role in the chip rally during the same day's market session. The supplied text supports a shared market-session context, but not the prior claim's more specific assertion about Micron's trading impact in A; A's other headlines concern a Nasdaq-100 inclusion and Micron's AI positioning.",
+      "evidence": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "quote": "plus, Micron moves up the AI food chain"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "US stocks close higher for third day but Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+      "event_b_title": "US stocks close higher for third day but Micron weighs on chip rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A's headline mentions Micron, and B reports Micron's role in the chip rally during the same day's market session. The supplied text supports a shared market-session context, but not the prior claim's more specific assertion about Micron's trading impact in A; A's other headlines concern a Nasdaq-100 inclusion and Micron's AI positioning."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "81466226-e0aa-595f-b12e-930896b18625",
+          "title": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+          "url": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "title": "US stocks close higher for third day but Micron weighs on chip rally",
+          "url": "https://www.channelnewsasia.com/business/us-stocks-close-higher-third-day-micron-weighs-chip-rally-6724531"
+        }
+      ]
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "926adb12eddfd89e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both reports concern the same Micron earnings period: A covers the earnings result and immediate stock response, while B covers the company's forward revenue outlook and continued AI demand. They are related reports in the same earnings episode, but not the same occurrence. Prior assessments differed between treating them as the same event and as separate related developments; the distinct result and outlook content supports a specific-context link rather than SAME_EVENT.",
+      "evidence": [
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "quote": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading."
+        },
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron earnings test tech-fueled stock market rally",
+      "event_b_title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concern the same Micron earnings period: A covers the earnings result and immediate stock response, while B covers the company's forward revenue outlook and continued AI demand. They are related reports in the same earnings episode, but not the same occurrence. Prior assessments differed between treating them as the same event and as separate related developments; the distinct result and outlook content supports a specific-context link rather than SAME_EVENT."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "title": "Micron's beat-and-raise wasn't enough. What's hitting the stock and where we stand",
+          "url": "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html"
+        },
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+          "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "a2c8cfb508ecbf21",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "These are separate occurrences—the earnings-related share drop and the New York megafab project—but the megafab account specifically ties Micron's financial trajectory and the project's viability to AI-driven memory demand. That concrete business context supports a link, not sameness; the prior claims that they were wholly separate overlook this connection, while shared company and AI topic alone would not suffice.",
+      "evidence": [
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "quote": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading."
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "quote": "Micron's financial trajectory suggests no slowdown in demand for its memory."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron earnings test tech-fueled stock market rally",
+      "event_b_title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are separate occurrences—the earnings-related share drop and the New York megafab project—but the megafab account specifically ties Micron's financial trajectory and the project's viability to AI-driven memory demand. That concrete business context supports a link, not sameness; the prior claims that they were wholly separate overlook this connection, while shared company and AI topic alone would not suffice."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "title": "Micron's beat-and-raise wasn't enough. What's hitting the stock and where we stand",
+          "url": "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+          "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.94,
+      "reason": "Both events concern the same day’s Micron-related stock-market movement: A reports the sharp share decline and risk to the rally, while B reports the market close with Micron weighing on the chip rally. A’s share decline is the demonstrated influence on the later market outcome, so A_TO_B is appropriate. The prior claims pointing B_TO_A confuse the order of the reports with the direction of impact; the follow-up framing is weaker than the explicit impact relationship.",
+      "evidence": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "sharp drop in Micron shares in extended trading"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron earnings test tech-fueled stock market rally",
+      "event_b_title": "US stocks close higher for third day but Micron weighs on chip rally",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "Both events concern the same day’s Micron-related stock-market movement: A reports the sharp share decline and risk to the rally, while B reports the market close with Micron weighing on the chip rally. A’s share decline is the demonstrated influence on the later market outcome, so A_TO_B is appropriate. The prior claims pointing B_TO_A confuse the order of the reports with the direction of impact; the follow-up framing is weaker than the explicit impact relationship."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "title": "Micron earnings test tech-fueled stock market rally",
+          "url": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "title": "US stocks close higher for third day but Micron weighs on chip rally",
+          "url": "https://www.channelnewsasia.com/business/us-stocks-close-higher-third-day-micron-weighs-chip-rally-6724531"
+        }
+      ]
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "d5430578387f7b4c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "A explicitly places the Micron share drop in the context of Thursday’s tech-led rally. B is a market commentary about buying during the market’s oversold condition after that same Thursday rally. The events are distinct, but share a concrete market episode. The prior DIFFERENT_EVENT judgment overlooks that shared rally context; the prior directional IMPACT judgment overstates the evidence, since B’s incipit does not demonstrate an effect of A on the buying decision.",
+      "evidence": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "Thursday's bumper tech-led rally in U.S. stock indexes"
+        },
+        {
+          "article_id": "37d3fbf3-1d43-51c5-899b-7079aef3c54f",
+          "quote": "even after Thursday's incredible rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron earnings test tech-fueled stock market rally",
+      "event_b_title": "We're buying again in a market still oversold even after Thursday's incredible rally",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A explicitly places the Micron share drop in the context of Thursday’s tech-led rally. B is a market commentary about buying during the market’s oversold condition after that same Thursday rally. The events are distinct, but share a concrete market episode. The prior DIFFERENT_EVENT judgment overlooks that shared rally context; the prior directional IMPACT judgment overstates the evidence, since B’s incipit does not demonstrate an effect of A on the buying decision."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "title": "Micron earnings test tech-fueled stock market rally",
+          "url": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        },
+        {
+          "article_id": "37d3fbf3-1d43-51c5-899b-7079aef3c54f",
+          "title": "We're buying again in a market still oversold even after Thursday's incredible rally",
+          "url": "https://www.cnbc.com/investingclub/2026/12/18/were-buying-again-in-a-market-still-oversold-after-thursdays-big-rally.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "3b6143377b506a7b",
+      "event_b_id": "72416bdc39ceab3d",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both reports concern the same period of unrest and planned protests in France; A describes the tourism and hotel impact, while B reports the fresh protests amid holiday shopping. The article excerpts do not establish a direct causal direction, so this is a shared concrete episode rather than a causal or impact link. This supports the prior related-event hint, but not its stronger implication that unrest specifically deterred tourists unless stated in the provided event articles.",
+      "evidence": [
+        {
+          "article_id": "1cbe784d-7629-5426-b589-23c0cd4ba657",
+          "quote": "More protests are planned on Saturday (Dec 19)"
+        },
+        {
+          "article_id": "0d951a21-1e16-5b89-ad25-11c023095cae",
+          "quote": "France faces fresh protests amid Christmas shopping rush"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Paris luxury hotels offer discounts as unrest drives tourists away",
+      "event_b_title": "France faces fresh protests amid Christmas shopping rush",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concern the same period of unrest and planned protests in France; A describes the tourism and hotel impact, while B reports the fresh protests amid holiday shopping. The article excerpts do not establish a direct causal direction, so this is a shared concrete episode rather than a causal or impact link. This supports the prior related-event hint, but not its stronger implication that unrest specifically deterred tourists unless stated in the provided event articles."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1cbe784d-7629-5426-b589-23c0cd4ba657",
+          "title": "Paris luxury hotels offer discounts as unrest drives tourists away",
+          "url": "https://www.channelnewsasia.com/world/paris-protests-luxury-hotels-losses-holiday-discounts-tourists-cancellations-6725801"
+        },
+        {
+          "article_id": "0d951a21-1e16-5b89-ad25-11c023095cae",
+          "title": "France faces fresh protests amid Christmas shopping rush",
+          "url": "https://www.channelnewsasia.com/world/france-protests-christmas-shopping-yellow-vests-movement-students-6726766"
+        }
+      ]
+    },
+    {
+      "event_a_id": "475331e53374a0de",
+      "event_b_id": "5c20253e9c50986e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are distinct reports, but both explicitly address the current rise or mounting presence of cyberattacks and its implications for defenders. The shared cyber-threat context is concrete, though neither report establishes that one event caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "825a43e2-ffc1-58d9-ad13-0128fd68bfcf",
+          "quote": "the tech industry is \"struggling with cyber-attacks\""
+        },
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "quote": "A massive uptick in AI-driven cyberattacks has CISOs on notice"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+      "event_b_title": "Cybersecurity leaders are not alright",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The events are distinct reports, but both explicitly address the current rise or mounting presence of cyberattacks and its implications for defenders. The shared cyber-threat context is concrete, though neither report establishes that one event caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "825a43e2-ffc1-58d9-ad13-0128fd68bfcf",
+          "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+          "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "title": "Cybersecurity leaders are not alright",
+          "url": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright"
+        }
+      ]
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.87,
+      "reason": "A is Trump's veto announcement; B is an analysis describing the resulting congressional rebuke and declining Republican loyalty. The analysis explicitly identifies the Epstein bill rebuke as part of the political setback, so A affected the episode discussed in B. The cited override article in B is a later development, not the event in A; chronology alone would not establish the link, but the analysis does.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "The veto was announced 20 minutes before the bill was set to become law"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "Between a fierce rebuke on a Epstein bill and his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+      "event_b_title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "A is Trump's veto announcement; B is an analysis describing the resulting congressional rebuke and declining Republican loyalty. The analysis explicitly identifies the Epstein bill rebuke as part of the political setback, so A affected the episode discussed in B. The cited override article in B is a later development, not the event in A; chronology alone would not establish the link, but the analysis does."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+          "url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+          "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "cc8701173618546a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The House reading reports Trump's veto of the Epstein bill; Congress's later override is explicitly a response to that same veto. These are distinct but directly linked occurrences.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "Trump's last-minute veto of Epstein bill is read to House"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+      "event_b_title": "What will happen to Epstein files after Congress overrides Trump veto?",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "The House reading reports Trump's veto of the Epstein bill; Congress's later override is explicitly a response to that same veto. These are distinct but directly linked occurrences."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+          "url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "title": "What will happen to Epstein files after Congress overrides Trump veto?",
+          "url": "https://www.dw.com/en/what-will-happen-to-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "The later article discusses the legal and disclosure consequences surrounding the same Epstein law following the veto, making this a concrete shared legislative episode. Its uncertainty is about release under the new law, not simply a reaction to the veto itself; the prior claim overstates that direct response link.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "last-minute veto of Epstein bill"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+      "event_b_title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The later article discusses the legal and disclosure consequences surrounding the same Epstein law following the veto, making this a concrete shared legislative episode. Its uncertainty is about release under the new law, not simply a reaction to the veto itself; the prior claim overstates that direct response link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+          "url": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "4c74582a9e1e152f",
+      "event_b_id": "a2c8cfb508ecbf21",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "A addresses copper's role in the AI boom trade; B documents Micron's major chip-fab buildout as part of the AI buildout. The articles do not establish direct causation or impact, but the shared AI-infrastructure expansion is a concrete context linking the market trend and this specific buildout. This supports the prior claim, though the link is contextual rather than a demonstrated market effect.",
+      "evidence": [
+        {
+          "article_id": "1dd9e346-11d6-55d2-ae0d-53feb39d0abc",
+          "quote": "Copper has been the metals market's artificial intelligence boom trade."
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "quote": "New York's Rust Belt finds itself at the center of the AI buildout."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+      "event_b_title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A addresses copper's role in the AI boom trade; B documents Micron's major chip-fab buildout as part of the AI buildout. The articles do not establish direct causation or impact, but the shared AI-infrastructure expansion is a concrete context linking the market trend and this specific buildout. This supports the prior claim, though the link is contextual rather than a demonstrated market effect."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd9e346-11d6-55d2-ae0d-53feb39d0abc",
+          "title": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+          "url": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html"
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+          "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "4fb7aa22f8cf777c",
+      "event_b_id": "c3f391fbbdfc5b9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "A concerns legislative guardrails on AI; B explicitly describes lawmakers and others pushing restrictions on the pace of AI development. They are distinct policy efforts, but share the concrete context of efforts to regulate AI development. The prior claim is supported as contextual alignment, not as evidence that one effort caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "ee73d795-6a6a-5038-bb67-bbe1cdbbfcc9",
+          "quote": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress"
+        },
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "lawmakers push for restrictions on the pace of development of increasingly powerful AI models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
+      "event_b_title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A concerns legislative guardrails on AI; B explicitly describes lawmakers and others pushing restrictions on the pace of AI development. They are distinct policy efforts, but share the concrete context of efforts to regulate AI development. The prior claim is supported as contextual alignment, not as evidence that one effort caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ee73d795-6a6a-5038-bb67-bbe1cdbbfcc9",
+          "title": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
+          "url": "https://www.channelnewsasia.com/business/schumer-says-putting-guardrails-ai-will-top-democrats-agenda-in-new-congress-6726146"
+        },
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        }
+      ]
+    },
+    {
+      "event_a_id": "516ab6ef5fa21796",
+      "event_b_id": "8ee0aefe88ac6eac",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.94,
+      "reason": "Event A concerns the political consequences of Sara Duterte's ouster; event B reports her remarks accepting the removal and asking followers not to protest. Those remarks are a reaction to the ouster, not the ouster itself. Thus, despite one prior claim treating them as the same event, the central occurrences differ and B responds to A.",
+      "evidence": [
+        {
+          "article_id": "3d0fde12-0b57-5bd6-853a-7b45c3db907f",
+          "quote": "The impeachment of Philippine Vice President Sara Duterte has upended the nation's 2028 presidential race."
+        },
+        {
+          "article_id": "08dbbfb3-3fc9-5738-b87b-a0402a2c5a3f",
+          "quote": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What Sara Duterte's ouster means for Philippine politics",
+      "event_b_title": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "Event A concerns the political consequences of Sara Duterte's ouster; event B reports her remarks accepting the removal and asking followers not to protest. Those remarks are a reaction to the ouster, not the ouster itself. Thus, despite one prior claim treating them as the same event, the central occurrences differ and B responds to A."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "3d0fde12-0b57-5bd6-853a-7b45c3db907f",
+          "title": "What Sara Duterte's ouster means for Philippine politics",
+          "url": "https://www.dw.com/en/what-sara-duterte-s-ouster-means-for-philippine-politics/a-80262201?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "08dbbfb3-3fc9-5738-b87b-a0402a2c5a3f",
+          "title": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest",
+          "url": "https://www.aljazeera.com/news/2026/12/19/philippines-ex-vp-duterte-accepts-removal-asks-followers-not-to-protest?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.91,
+      "reason": "Event A includes Lutnick's congressional testimony on the Nvidia scandal, and event B explicitly reports what comes next for Nvidia after his grilling. Thus B is a documented follow-up to the proceeding covered in A. The earlier conflicting judgment focused on a separate stock rally mentioned before the testimony; that does not negate the follow-up relationship between the central events.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal."
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "event_b_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "Event A includes Lutnick's congressional testimony on the Nvidia scandal, and event B explicitly reports what comes next for Nvidia after his grilling. Thus B is a documented follow-up to the proceeding covered in A. The earlier conflicting judgment focused on a separate stock rally mentioned before the testimony; that does not negate the follow-up relationship between the central events."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+          "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "B’s analysis explicitly includes Lutnick being grilled among examples of Congress challenging Trump, so the hearing is a concrete part of the broader political episode. A is the planned questioning that led into that grilling. The connection is contextual, not a claim that either occurrence caused the other.",
+      "evidence": [
+        {
+          "article_id": "e2ae9aab-36ee-5241-a0a0-79889ca3bb96",
+          "quote": "Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "event_b_title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "B’s analysis explicitly includes Lutnick being grilled among examples of Congress challenging Trump, so the hearing is a concrete part of the broader political episode. A is the planned questioning that led into that grilling. The connection is contextual, not a claim that either occurrence caused the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e2ae9aab-36ee-5241-a0a0-79889ca3bb96",
+          "title": "Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China",
+          "url": "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+          "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The articles concern the same Lutnick testimony episode: A describes the anticipated questioning and B reports traders’ options-market response during that testimony. B’s account documents a response associated with the testimony, rather than a separate hearing occurrence. This supports an impact link, not SAME_EVENT, because B’s central occurrence is the market response.",
+      "evidence": [
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "event_b_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "The articles concern the same Lutnick testimony episode: A describes the anticipated questioning and B reports traders’ options-market response during that testimony. B’s account documents a response associated with the testimony, rather than a separate hearing occurrence. This supports an impact link, not SAME_EVENT, because B’s central occurrence is the market response."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.82,
+      "reason": "A covers the Senate scrutiny and testimony over chip-export enforcement; B explicitly reports Commerce blacklisting entities after Lutnick’s Senate hearing. This is a documented later development in the same enforcement episode, not the same occurrence. The reports establish sequence and context, though not that the hearing caused the blacklist.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal."
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "event_b_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A covers the Senate scrutiny and testimony over chip-export enforcement; B explicitly reports Commerce blacklisting entities after Lutnick’s Senate hearing. This is a documented later development in the same enforcement episode, not the same occurrence. The reports establish sequence and context, though not that the hearing caused the blacklist."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+          "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.79,
+      "reason": "A concerns Lutnick’s Senate hearing on enforcement of China chip-export controls. B describes the later meeting at which Lutnick and Bessent resolved their differences over those restrictions. This is a subsequent development connected to the policy dispute, not the same occurrence. The prior claims that the meeting merely shared broad context understate the article’s explicit link to the officials’ dispute over the same export restrictions; however, the evidence does not say the hearing itself caused the meeting.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Lutnick testified before the Senate banking committee on Thursday"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Lutnick and Treasury Secretary Scott Bessent had met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A concerns Lutnick’s Senate hearing on enforcement of China chip-export controls. B describes the later meeting at which Lutnick and Bessent resolved their differences over those restrictions. This is a subsequent development connected to the policy dispute, not the same occurrence. The prior claims that the meeting merely shared broad context understate the article’s explicit link to the officials’ dispute over the same export restrictions; however, the evidence does not say the hearing itself caused the meeting."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+          "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "5c20253e9c50986e",
+      "event_b_id": "f348e46dfa3bf6f2",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.72,
+      "reason": "The cybersecurity report describes leaders' concern about AI-enabled attacks, while the Microsoft report describes accelerated post-quantum security measures amid AI-related threats and an NSA warning. They share a concrete cybersecurity-threat context, but the available text does not establish that the report's concerns triggered Microsoft's action or that they are the same occurrence. The earlier SPECIFIC_CONTEXT assessment is supported; its framing as merely connected by generic AI-security concerns should be narrowed to this specific overlap.",
+      "evidence": [
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "quote": "A massive uptick in AI-driven cyberattacks has CISOs on notice"
+        },
+        {
+          "article_id": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+          "quote": "as the rapid advancement of artificial intelligence models puts the foundations of online security at risk"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Cybersecurity leaders are not alright",
+      "event_b_title": "Microsoft speeds up post-quantum encryption overhaul after NSA warning on AI threats",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The cybersecurity report describes leaders' concern about AI-enabled attacks, while the Microsoft report describes accelerated post-quantum security measures amid AI-related threats and an NSA warning. They share a concrete cybersecurity-threat context, but the available text does not establish that the report's concerns triggered Microsoft's action or that they are the same occurrence. The earlier SPECIFIC_CONTEXT assessment is supported; its framing as merely connected by generic AI-security concerns should be narrowed to this specific overlap."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "title": "Cybersecurity leaders are not alright",
+          "url": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright"
+        },
+        {
+          "article_id": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+          "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+          "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "71119ae71b097f22",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "The reports are distinct developments, but both concern government involvement in Nvidia leadership: B discusses Trump and Bessent’s involvement in Jensen Huang’s reinstatement and potential scrutiny, while A concerns Lutnick’s congressional grilling and Nvidia’s prospects. This concrete shared governance-and-scrutiny episode supports specific context, not sameness or a demonstrated causal link.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "event_b_title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The reports are distinct developments, but both concern government involvement in Nvidia leadership: B discusses Trump and Bessent’s involvement in Jensen Huang’s reinstatement and potential scrutiny, while A concerns Lutnick’s congressional grilling and Nvidia’s prospects. This concrete shared governance-and-scrutiny episode supports specific context, not sameness or a demonstrated causal link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        },
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+          "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both articles concern the same Lutnick congressional testimony: A describes Nvidia’s share movement in the context of his grilling, while B specifically reports options trading during his testimony. They are distinct developments in the same concrete hearing episode, not the same event. The earlier claim of B_TO_A FOLLOW_UP overstates the evidence: A’s incipit reports a share gain but does not establish it as a documented continuation of B.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Nvidia options did something interesting during Lutnick's testimony"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "event_b_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concern the same Lutnick congressional testimony: A describes Nvidia’s share movement in the context of his grilling, while B specifically reports options trading during his testimony. They are distinct developments in the same concrete hearing episode, not the same event. The earlier claim of B_TO_A FOLLOW_UP overstates the evidence: A’s incipit reports a share gain but does not establish it as a documented continuation of B."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "A concerns Lutnick’s congressional grilling and Nvidia’s share performance; B concerns the related China chip-export dispute between Lutnick and Bessent, including their disagreement over responsibility for export controls. The articles connect through the concrete policy dispute underlying the hearing, but they describe different occurrences. The prior claim of a shared specific context is broadly supported, though B reports the officials’ later meeting and resolution rather than the hearing itself.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "straightened out' China chip export dispute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A concerns Lutnick’s congressional grilling and Nvidia’s share performance; B concerns the related China chip-export dispute between Lutnick and Bessent, including their disagreement over responsibility for export controls. The articles connect through the concrete policy dispute underlying the hearing, but they describe different occurrences. The prior claim of a shared specific context is broadly supported, though B reports the officials’ later meeting and resolution rather than the hearing itself."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+          "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "6c9189069e5838bb",
+      "event_b_id": "6d8dd507d6cb07ec",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "These are distinct occurrences—an Israeli leader’s statement about remaining in Gaza and a farm’s recovery—but both are concretely situated in Gaza amid the war’s destruction. The articles do not establish that either occurrence caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "bc8d1232-dceb-5bb3-a9e2-a3056ada6848",
+          "quote": "Israel won't leave Gaza for 'foreseeable future'"
+        },
+        {
+          "article_id": "e70a611a-f821-5ae1-9a6f-73ab14cae52f",
+          "quote": "Amid the rubble, Gaza’s ‘red gold’ strawberries grow again"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'",
+      "event_b_title": "Amid the rubble, Gaza’s ‘red gold’ strawberries grow again",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences—an Israeli leader’s statement about remaining in Gaza and a farm’s recovery—but both are concretely situated in Gaza amid the war’s destruction. The articles do not establish that either occurrence caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "bc8d1232-dceb-5bb3-a9e2-a3056ada6848",
+          "title": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'",
+          "url": "https://www.channelnewsasia.com/world/israel-gaza-war-hamas-eisenkot-6726461"
+        },
+        {
+          "article_id": "e70a611a-f821-5ae1-9a6f-73ab14cae52f",
+          "title": "Amid the rubble, Gaza’s ‘red gold’ strawberries grow again",
+          "url": "https://www.aljazeera.com/features/2026/12/19/amid-the-rubble-gazas-red-gold-strawberries-grow-again?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "Both articles concretely concern congressional scrutiny of government involvement in Nvidia and Jensen Huang-related matters. A discusses potential Democratic scrutiny of Trump's involvement and Huang's reinstatement; B explicitly compares market reactions to Lutnick's congressional testimony with Huang's testimony. This is a shared specific context, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress could not be more different than during Nvidia CEO Jensen Huang's two weeks ago"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+      "event_b_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concretely concern congressional scrutiny of government involvement in Nvidia and Jensen Huang-related matters. A discusses potential Democratic scrutiny of Trump's involvement and Huang's reinstatement; B explicitly compares market reactions to Lutnick's congressional testimony with Huang's testimony. This is a shared specific context, not the same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+          "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "A concerns government involvement and potential scrutiny of Bessent's and Trump's roles in Nvidia-related matters. B covers Bessent and Lutnick resolving a dispute over China chip export restrictions, including Nvidia chips. These are separate occurrences but share the concrete context of government officials' involvement in Nvidia chip policy. The prior claim is broadly consistent, though its characterization of the link as scrutiny specifically of the same dispute is not established.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Commerce Secretary Howard Lutnick and Treasury Secretary Scott Bessent had met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A concerns government involvement and potential scrutiny of Bessent's and Trump's roles in Nvidia-related matters. B covers Bessent and Lutnick resolving a dispute over China chip export restrictions, including Nvidia chips. These are separate occurrences but share the concrete context of government officials' involvement in Nvidia chip policy. The prior claim is broadly consistent, though its characterization of the link as scrutiny specifically of the same dispute is not established."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+          "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "e38006460d3625e6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "Both articles explicitly connect congressional scrutiny to Huang’s reinstatement as Nvidia CEO. They address distinct events—the CNBC survey about government involvement in CEO selection and a report about Huang’s congressional admissions—but the shared scrutiny context is concrete. The prior claim is broadly supported, though it should not be read as evidence that the two are the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "quote": "It is likely to intensify scrutiny of Huang just weeks after he was reinstated as the AI giant's chief executive."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+      "event_b_title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles explicitly connect congressional scrutiny to Huang’s reinstatement as Nvidia CEO. They address distinct events—the CNBC survey about government involvement in CEO selection and a report about Huang’s congressional admissions—but the shared scrutiny context is concrete. The prior claim is broadly supported, though it should not be read as evidence that the two are the same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+          "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html"
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+          "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "72416bdc39ceab3d",
+      "event_b_id": "91440cb770ecb566",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "The protest report places French discontent in the run-up to the next presidential election, while the Lisnard article describes a candidate shaking up that presidential race. These are distinct occurrences but share the concrete context of the same approaching election. The prior claim is supportable on that basis, not because the protests are shown to affect Lisnard’s campaign.",
+      "evidence": [
+        {
+          "article_id": "0d951a21-1e16-5b89-ad25-11c023095cae",
+          "quote": "France has seen an explosion of discontent heading into elections next year to replace the outgoing centrist president, Emmanuel Macron."
+        },
+        {
+          "article_id": "bffd386f-318a-53ad-9622-7406e9a3c0da",
+          "quote": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "France faces fresh protests amid Christmas shopping rush",
+      "event_b_title": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The protest report places French discontent in the run-up to the next presidential election, while the Lisnard article describes a candidate shaking up that presidential race. These are distinct occurrences but share the concrete context of the same approaching election. The prior claim is supportable on that basis, not because the protests are shown to affect Lisnard’s campaign."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "0d951a21-1e16-5b89-ad25-11c023095cae",
+          "title": "France faces fresh protests amid Christmas shopping rush",
+          "url": "https://www.channelnewsasia.com/world/france-protests-christmas-shopping-yellow-vests-movement-students-6726766"
+        },
+        {
+          "article_id": "bffd386f-318a-53ad-9622-7406e9a3c0da",
+          "title": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?",
+          "url": "https://www.aljazeera.com/news/2026/12/19/who-is-david-lisnard-the-cannes-mayor-shaking-up-french-presidential-race?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "These are distinct occurrences, but both are concretely situated in the same export-control episode involving Nvidia chips and cloud provider Megaspeed: A reports Nvidia’s cloud-provider compliance request, while B reports the U.S. blacklisting Megaspeed amid allegations of chip diversion. The prior claim broadly identified this connection; the event text supports it more concretely than a generic topic overlap.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "ffe8650f-2fc4-58a0-9ca8-aec0fe5b0062",
+          "quote": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "event_b_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences, but both are concretely situated in the same export-control episode involving Nvidia chips and cloud provider Megaspeed: A reports Nvidia’s cloud-provider compliance request, while B reports the U.S. blacklisting Megaspeed amid allegations of chip diversion. The prior claim broadly identified this connection; the event text supports it more concretely than a generic topic overlap."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        },
+        {
+          "article_id": "ffe8650f-2fc4-58a0-9ca8-aec0fe5b0062",
+          "title": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal",
+          "url": "https://www.channelnewsasia.com/world/megaspeed-indonesia-us-blacklist-nvidia-6726436"
+        }
+      ]
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A is Nvidia’s reporting request to cloud providers; B is the Trump-announced resolution of a dispute between officials over restrictions on exporting Nvidia chips to China. The articles establish a concrete shared export-control process, but do not show that either occurrence caused or responded to the other. The prior claim’s general connection is supported, though the events remain distinct.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is Nvidia’s reporting request to cloud providers; B is the Trump-announced resolution of a dispute between officials over restrictions on exporting Nvidia chips to China. The articles establish a concrete shared export-control process, but do not show that either occurrence caused or responded to the other. The prior claim’s general connection is supported, though the events remain distinct."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.83,
+      "reason": "These are separate occurrences: Micron’s outlook announcement and a later stock-market close. The market report explicitly says Micron weighed on the chip rally, indicating its market impact; this is more specific than the prior claim’s symmetric shared context.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron offers year-end reassurance on AI buildout. But skepticism remains"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "US stocks close higher for third day but Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "event_b_title": "US stocks close higher for third day but Micron weighs on chip rally",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "These are separate occurrences: Micron’s outlook announcement and a later stock-market close. The market report explicitly says Micron weighed on the chip rally, indicating its market impact; this is more specific than the prior claim’s symmetric shared context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+          "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "title": "US stocks close higher for third day but Micron weighs on chip rally",
+          "url": "https://www.channelnewsasia.com/business/us-stocks-close-higher-third-day-micron-weighs-chip-rally-6724531"
+        }
+      ]
+    },
+    {
+      "event_a_id": "94bd5db89ba42b70",
+      "event_b_id": "ac35ca1cc3508673",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "The chip remark and the troop-cost/trade discussions are distinct occurrences, but both are documented within the same Trump–Lee meeting. This shared meeting context is concrete; it does not establish that either occurrence caused or affected the other.",
+      "evidence": [
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "quote": "at the beginning of a meeting with South Korean President Lee Jae Myung"
+        },
+        {
+          "article_id": "91f15e91-6fa7-5eca-b568-284d1e7e9238",
+          "quote": "Donald Trump and South Korean President Lee Jae-myung have agreed to continue consultations"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump threatens to pull US troops in meeting with South Korean leader",
+      "event_b_title": "Trump calls Taiwan-made chips 'made in China'",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The chip remark and the troop-cost/trade discussions are distinct occurrences, but both are documented within the same Trump–Lee meeting. This shared meeting context is concrete; it does not establish that either occurrence caused or affected the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "title": "Trump calls Taiwan-made chips 'made in China'",
+          "url": "https://www.dw.com/en/trump-calls-taiwan-made-chips-made-in-china/a-80265398?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "91f15e91-6fa7-5eca-b568-284d1e7e9238",
+          "title": "Trump presses South Korea on trade gap, troop costs at summit",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-lee-jae-myung-south-korea-trade-surpls-defence-spending-6726846"
+        }
+      ]
+    },
+    {
+      "event_a_id": "9926dc1b646fbd30",
+      "event_b_id": "cc8701173618546a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A’s central occurrence is the congressional rebuke to Trump over the Epstein bill as part of broader Republican dissent; B concerns Congress’s veto override of that same bill and the consequences. These are distinct occurrences within the same concrete legislative episode. The prior claim of a follow-up is too narrow for the central event in A, while the separate Lutnick hearing is peripheral to A’s analysis.",
+      "evidence": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "Between a fierce rebuke on a Epstein bill"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto of the Epstein Files Transparency Act II"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+      "event_b_title": "What will happen to Epstein files after Congress overrides Trump veto?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A’s central occurrence is the congressional rebuke to Trump over the Epstein bill as part of broader Republican dissent; B concerns Congress’s veto override of that same bill and the consequences. These are distinct occurrences within the same concrete legislative episode. The prior claim of a follow-up is too narrow for the central event in A, while the separate Lutnick hearing is peripheral to A’s analysis."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+          "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "title": "What will happen to Epstein files after Congress overrides Trump veto?",
+          "url": "https://www.dw.com/en/what-will-happen-to-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "9926dc1b646fbd30",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A’s central occurrence includes the congressional rebuke over the Epstein bill, and B discusses the legal challenge to the resulting new law and its implications for release of the files. The articles therefore share a specific legislative episode, but the available text does not establish that the later legal challenge is a direct response to the particular congressional loyalty analysis. The prior response claim relied on a different, peripheral article in A’s cluster; the supplied A analysis itself supports only the more limited shared-context link.",
+      "evidence": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "a fierce rebuke on a Epstein bill"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "The Trump administration has threatened a legal fight over the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+      "event_b_title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A’s central occurrence includes the congressional rebuke over the Epstein bill, and B discusses the legal challenge to the resulting new law and its implications for release of the files. The articles therefore share a specific legislative episode, but the available text does not establish that the later legal challenge is a direct response to the particular congressional loyalty analysis. The prior response claim relied on a different, peripheral article in A’s cluster; the supplied A analysis itself supports only the more limited shared-context link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+          "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "a8d72b4d8f6bba58",
+      "event_b_id": "fc6ad002e0fa58ae",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.86,
+      "reason": "A reports Anwar dismissing the threat to his government’s majority; B reports UMNO affirming it would remain in that government afterward. The reports form a documented continuation of the same political-stability episode, though the available text does not establish that Anwar’s remarks caused UMNO’s affirmation.",
+      "evidence": [
+        {
+          "article_id": "76a5c508-f75b-5e88-abfe-9c35dbbae732",
+          "quote": "Anwar Ibrahim said his unity government will keep its parliamentary majority even if UMNO withdraws"
+        },
+        {
+          "article_id": "f7bf43d5-9476-504d-b0e4-f0feac9a5db6",
+          "quote": "UMNO’s affirmation of support comes a day after"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Anwar dismisses threat to Malaysia’s unity government, pledges to continue reforms",
+      "event_b_title": "UMNO says it remains in Anwar's unity government amid talk of withdrawal",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A reports Anwar dismissing the threat to his government’s majority; B reports UMNO affirming it would remain in that government afterward. The reports form a documented continuation of the same political-stability episode, though the available text does not establish that Anwar’s remarks caused UMNO’s affirmation."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "76a5c508-f75b-5e88-abfe-9c35dbbae732",
+          "title": "Anwar dismisses threat to Malaysia’s unity government, pledges to continue reforms",
+          "url": "https://www.channelnewsasia.com/asia/anwar-ibrahim-says-no-threat-malaysia-unity-government-6724766"
+        },
+        {
+          "article_id": "f7bf43d5-9476-504d-b0e4-f0feac9a5db6",
+          "title": "UMNO says it remains in Anwar's unity government amid talk of withdrawal",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-umno-unity-government-madani-anwar-brahim-6725101"
+        }
+      ]
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both occurrences are explicitly tied to Lutnick's Senate testimony/hearing: A concerns market response during his testimony, while B is a Commerce blacklisting reported as following that hearing. They are distinct events but share that concrete episode context.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Nvidia options did something interesting during Lutnick's testimony"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "event_b_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both occurrences are explicitly tied to Lutnick's Senate testimony/hearing: A concerns market response during his testimony, while B is a Commerce blacklisting reported as following that hearing. They are distinct events but share that concrete episode context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A is about Lutnick's congressional testimony and market activity around Nvidia; B concerns the China chip-export dispute that the article says Lutnick discussed in testimony, followed by a meeting resolving the officials' differences. The connection is the specific testimony/dispute episode, not a continuation of A's options trading. This corrects the prior FOLLOW_UP direction: the articles do not document B as a follow-up to A's market response.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Lutnick's testimony"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "In congressional testimony on Thursday, Lutnick said that it was in fact Bessent and Greer who were responsible for the blacklist."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is about Lutnick's congressional testimony and market activity around Nvidia; B concerns the China chip-export dispute that the article says Lutnick discussed in testimony, followed by a meeting resolving the officials' differences. The connection is the specific testimony/dispute episode, not a continuation of A's options trading. This corrects the prior FOLLOW_UP direction: the articles do not document B as a follow-up to A's market response."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "e38006460d3625e6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A's article explicitly contrasts Lutnick's testimony with Nvidia CEO Jensen Huang's testimony two weeks earlier; B concerns Huang's congressional testimony. They are separate testimony occurrences, but A directly identifies B's testimony as the comparison context. The prior claim's general framing is supported by this explicit contrast.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "during Nvidia CEO Jensen Huang's two weeks ago"
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "quote": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia options did something interesting during Lutnick's testimony",
+      "event_b_title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A's article explicitly contrasts Lutnick's testimony with Nvidia CEO Jensen Huang's testimony two weeks earlier; B concerns Huang's congressional testimony. They are separate testimony occurrences, but A directly identifies B's testimony as the comparison context. The prior claim's general framing is supported by this explicit contrast."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "title": "Nvidia options did something interesting during Lutnick's testimony",
+          "url": "https://www.cnbc.com/2026/12/17/nvidia-options-did-something-interesting-during-lutnicks-testimony-.html"
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+          "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "ac35ca1cc3508673",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "These are separate remarks at the same concrete episode: Trump's meeting with South Korean President Lee in Florida on Friday. A is his description of Taiwan-made chips; B is his account that Lutnick and Bessent resolved their China chip-export dispute. The shared meeting context links them, but neither report establishes that one remark caused or affected the other.",
+      "evidence": [
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "quote": "while speaking with reporters at the beginning of a meeting with South Korean President Lee Jae Myung"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "during a state visit by South Korean President Lee Jae-myung"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump calls Taiwan-made chips 'made in China'",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are separate remarks at the same concrete episode: Trump's meeting with South Korean President Lee in Florida on Friday. A is his description of Taiwan-made chips; B is his account that Lutnick and Bessent resolved their China chip-export dispute. The shared meeting context links them, but neither report establishes that one remark caused or affected the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "title": "Trump calls Taiwan-made chips 'made in China'",
+          "url": "https://www.dw.com/en/trump-calls-taiwan-made-chips-made-in-china/a-80265398?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "b11eafa70827e7fc",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "Both reports concern the same continuing episode of Iranian tanker attacks around the Strait of Hormuz and the associated oil-market movements. The later report adds the spread of attacks beyond the strait and the Guards Navy’s declared management phase; these are connected developments, not the identical market report or occurrence.",
+      "evidence": [
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+      "event_b_title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concern the same continuing episode of Iranian tanker attacks around the Strait of Hormuz and the associated oil-market movements. The later report adds the spread of attacks beyond the strait and the Guards Navy’s declared management phase; these are connected developments, not the identical market report or occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+          "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+          "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "b9d2e05e3060cf35",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A is the Megaspeed blacklist action, while B is the resolution of the Bessent–Lutnick dispute over China chip export restrictions. B explicitly discusses the Megaspeed blacklist and the disagreement over who was responsible for placing the company on it, giving the events a concrete shared episode. The evidence does not establish that either event caused the other, so the prior claim is retained only as a specific-context link, not a directional one.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Bessent has said that the Treasury Department and other elements of the US government had for months supported placing Megaspeed on the blacklist, but that Lutnick's Commerce Department held up that process."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+      "event_b_title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is the Megaspeed blacklist action, while B is the resolution of the Bessent–Lutnick dispute over China chip export restrictions. B explicitly discusses the Megaspeed blacklist and the disagreement over who was responsible for placing the company on it, giving the events a concrete shared episode. The evidence does not establish that either event caused the other, so the prior claim is retained only as a specific-context link, not a directional one."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-china-chip-export-dispute-6726536"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c06542c85a8166b9",
+      "event_b_id": "fbd630e7a7118f12",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "Both articles concern the same concrete UN secretary-general selection deadlock: B discusses the inability to agree on a successor, while A reports the caretaker proposal after that failure. They describe distinct developments in one selection process.",
+      "evidence": [
+        {
+          "article_id": "d6799988-ba49-5bae-82ee-5a35111eb056",
+          "quote": "after failing to pick new secretary-general"
+        },
+        {
+          "article_id": "ff185354-6175-56b0-bc05-1e76ea2d4a0b",
+          "quote": "The UN can’t agree on a new secretary general"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "UN to appoint caretaker leader after failing to pick new secretary-general",
+      "event_b_title": "Commentary: The UN can’t agree on a new secretary general – that deadlock matters for the world",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concern the same concrete UN secretary-general selection deadlock: B discusses the inability to agree on a successor, while A reports the caretaker proposal after that failure. They describe distinct developments in one selection process."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d6799988-ba49-5bae-82ee-5a35111eb056",
+          "title": "UN to appoint caretaker leader after failing to pick new secretary-general",
+          "url": "https://www.aljazeera.com/news/2026/12/19/un-to-appoint-caretaker-leader-after-failing-to-pick-new-secretary-general?traffic_source=rss"
+        },
+        {
+          "article_id": "ff185354-6175-56b0-bc05-1e76ea2d4a0b",
+          "title": "Commentary: The UN can’t agree on a new secretary general – that deadlock matters for the world",
+          "url": "https://www.channelnewsasia.com/commentary/united-nations-secretary-general-deadlock-matters-world-6725331"
+        }
+      ]
+    },
+    {
+      "event_a_id": "cc8701173618546a",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.97,
+      "reason": "A reports Congress overriding Trump's veto so the Epstein files law took effect; B reports the resulting uncertainty over releasing files under that new law, including a threatened legal fight. B is a documented continuation of the law's implementation, rather than merely a broadly related topic. This substantiates the prior claim of a connection, while identifying the relationship more precisely as follow-up.",
+      "evidence": [
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto of the Epstein Files Transparency Act II, which has now gone into effect"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "The Trump administration has threatened a legal fight over the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "What will happen to Epstein files after Congress overrides Trump veto?",
+      "event_b_title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A reports Congress overriding Trump's veto so the Epstein files law took effect; B reports the resulting uncertainty over releasing files under that new law, including a threatened legal fight. B is a documented continuation of the law's implementation, rather than merely a broadly related topic. This substantiates the prior claim of a connection, while identifying the relationship more precisely as follow-up."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "title": "What will happen to Epstein files after Congress overrides Trump veto?",
+          "url": "https://www.dw.com/en/what-will-happen-to-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "title": "Release of new Epstein files face uncertain path even with new law, legal experts say",
+          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    }
+  ]
+}

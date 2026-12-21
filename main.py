@@ -158,11 +158,12 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     print(f"[FINAL EVENTS] {len(events)}개")
 
     # 9. 사건 위치 추출 및 LLM 보완
-    resolve_locations(
+    location_status = resolve_locations(
         enriched_events,
         audit_path=ctx.artifact_path("location_extraction_audit.json"),
         cache=ctx.cache_dir / "geocoding.sqlite3",
         run_id=ctx.run_id,
+        use_grok=use_grok,
     )
     enriched_output_path = ctx.artifact_path("entity_enriched_events.json")
     save_entities(enriched_events, enriched_output_path)
@@ -186,10 +187,22 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     # 10. 최종 사건의 관련주 추출
     extract_stocks(enriched_events, ctx, use_grok=use_grok)
 
+    return _publish_run(ctx, location_status)
+
+
+def _publish_run(ctx, location_status):
+    """Only a verified, published run can finish with warnings."""
     # 11. 교차 산출물 무결성 및 SHA-256 검사
     print("\n===== INTEGRITY VALIDATION =====")
     try:
         summary = validate_run_artifacts(ctx.run_dir, ctx.run_id, require_analysis=True)
+        if location_status in ("success", "partial_failure", "failed"):
+            status = {
+                "success": "success",
+                "partial_failure": "completed_with_warnings",
+                "failed": "partial_failure",
+            }[location_status]
+            summary.update(status=status, location_status=location_status)
         manifest = build_run_manifest(ctx.run_dir, ctx.run_id, summary=summary)
         verify_manifest_against_disk(ctx.run_dir, manifest)
     except ArtifactIntegrityError as error:
@@ -204,6 +217,7 @@ def main(selected_feed_ids=None, use_grok=True, run_id=None, data_dir=None):
     # 12. 원자적 배포
     print("\n===== ATOMIC PUBLICATION =====")
     pointer = ctx.publish(manifest)
+    ctx.run_status = summary.get("status", "success")
     print(f"[INTEGRITY OK] run_id={ctx.run_id} events={summary['events']} articles={summary['articles']}")
     print(f"[PUBLISHED] {ctx.latest_pointer_path} -> {pointer['run_id']}")
     return ctx
@@ -222,7 +236,7 @@ if __name__ == "__main__":
         action="store_false",
         dest="use_grok",
         default=True,
-        help="Disable Grok news search and stock extraction for this run.",
+        help="Disable Grok API calls for news, location inference and stocks.",
     )
     parser.add_argument(
         "--run-id",

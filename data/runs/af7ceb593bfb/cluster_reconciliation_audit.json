@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "run_id": "af7ceb593bfb",
+  "model": "gpt-6-luna",
+  "tier": "default",
+  "prompt_version": "7e61c52d11873ce082716dfc9b2e3c7044fc07efe6ebee0624598815956d5467",
+  "max_rounds": 3,
+  "statistics": {
+    "input_events": 200,
+    "candidates": 13,
+    "rounds": 2,
+    "merges": 4,
+    "same_event_article_pairs": 15,
+    "cache_hits": 13,
+    "api_calls": 2,
+    "input_tokens": 24562,
+    "output_tokens": 586,
+    "uncertain": 6,
+    "merge": 4,
+    "keep_separate": 7,
+    "output_events": 196,
+    "pending": 0,
+    "comparisons": 17,
+    "estimated_cost_usd": 0.0027492000000000003,
+    "duration_seconds": 6.187,
+    "failed": 0,
+    "blocked": 0,
+    "retry_calls": 0
+  },
+  "event_id_map": {
+    "391fe11872082660": "391fe11872082660",
+    "5807e78f95b20365": "5807e78f95b20365",
+    "6269a425b31bf916": "6269a425b31bf916",
+    "8023c87d5156d19c": "8023c87d5156d19c",
+    "8bae3e3f05073477": "23a900d60201fdf5",
+    "8dfc23a80cf117fd": "8dfc23a80cf117fd",
+    "957a15ddaed3fc63": "957a15ddaed3fc63",
+    "b453ff8824961aaa": "b453ff8824961aaa",
+    "d815d6a7985286fd": "d815d6a7985286fd",
+    "064a7a849dcfef47": "064a7a849dcfef47",
+    "31bdfac2003e891b": "31bdfac2003e891b",
+    "4123d1d5cdef49b1": "4123d1d5cdef49b1",
+    "56489d02bc3e79de": "516ab6ef5fa21796",
+    "7305675cd9e89d4b": "7305675cd9e89d4b",
+    "8b11f4b1b7276969": "8b11f4b1b7276969",
+    "8ee0aefe88ac6eac": "8ee0aefe88ac6eac",
+    "94bd5db89ba42b70": "94bd5db89ba42b70",
+    "9926dc1b646fbd30": "9926dc1b646fbd30",
+    "9a09a6ffc3f256ca": "9a09a6ffc3f256ca",
+    "ac85f02f07bec27c": "ac85f02f07bec27c",
+    "b9d2e05e3060cf35": "b9d2e05e3060cf35",
+    "c4eac600d09d5cee": "c4eac600d09d5cee",
+    "f348e46dfa3bf6f2": "f348e46dfa3bf6f2",
+    "f53fb05122b290b4": "1741d0ca8b6bd3d0",
+    "f813ae4b88629224": "f813ae4b88629224",
+    "00c1affaf215bda6": "00c1affaf215bda6",
+    "00dbc811aaf9ec61": "00dbc811aaf9ec61",
+    "0111c2134851e903": "0111c2134851e903",
+    "027485a6eaeccf2e": "027485a6eaeccf2e",
+    "03d33f474ee088c5": "03d33f474ee088c5",
+    "055262bbcadb7dd8": "055262bbcadb7dd8",
+    "0630cdb15a8f8f88": "0630cdb15a8f8f88",
+    "095b6532a66a327c": "095b6532a66a327c",
+    "09e8e3d6c25df565": "09e8e3d6c25df565",
+    "0e1a8b9acf75f3a2": "0e1a8b9acf75f3a2",
+    "0f511d2083a0dce7": "0f511d2083a0dce7",
+    "0fb4f5e3289e6fb2": "0fb4f5e3289e6fb2",
+    "106d6f539ed5cee0": "106d6f539ed5cee0",
+    "1091f5a196eb1f44": "1091f5a196eb1f44",
+    "11b947727f62651d": "11b947727f62651d",
+    "13327ec4f200cb48": "13327ec4f200cb48",
+    "13946225f33d64de": "13946225f33d64de",
+    "1435ebb331d41091": "1435ebb331d41091",
+    "149f0c4781c03f13": "149f0c4781c03f13",
+    "15f6d8ca4b9a45d1": "15f6d8ca4b9a45d1",
+    "187398b420b7a7c6": "1741d0ca8b6bd3d0",
+    "1b83d55bc3fb4328": "1b83d55bc3fb4328",
+    "1c5f0f931ed42e37": "1c5f0f931ed42e37",
+    "1de641842a85f5ca": "1de641842a85f5ca",
+    "1f37d97909925c61": "1f37d97909925c61",
+    "1feba67e7a94f68a": "1feba67e7a94f68a",
+    "20c920897b19e240": "20c920897b19e240",
+    "247bc75aca1bb9fc": "247bc75aca1bb9fc",
+    "2516b67b671480e9": "2516b67b671480e9",
+    "25622ee04bbb9d6d": "25622ee04bbb9d6d",
+    "26ddc7acaa1deb62": "26ddc7acaa1deb62",
+    "28804ee98bf370b2": "28804ee98bf370b2",
+    "2a6e047a60275746": "2a6e047a60275746",
+    "2b18593b889363a5": "2b18593b889363a5",
+    "2d453800a7e5c5a4": "2d453800a7e5c5a4",
+    "2f9a271f7ff93828": "2e4ee23777b33201",
+    "2febadf2296195c4": "2febadf2296195c4",
+    "35aaaa371ededf4c": "35aaaa371ededf4c",
+    "363598751da4f729": "363598751da4f729",
+    "36ead6ab51f32009": "36ead6ab51f32009",
+    "3b6143377b506a7b": "3b6143377b506a7b",
+    "3c15ebfdf01221db": "3c15ebfdf01221db",
+    "415ba78e15817ca8": "415ba78e15817ca8",
+    "41be970db98e6ffc": "41be970db98e6ffc",
+    "41f73e18e114741e": "41f73e18e114741e",
+    "4225e82d0f615c6e": "4225e82d0f615c6e",
+    "428011bb730a3fce": "428011bb730a3fce",
+    "4335a04fd275bdde": "4335a04fd275bdde",
+    "44ff872f2812d0be": "44ff872f2812d0be",
+    "475331e53374a0de": "475331e53374a0de",
+    "47ba9ff6cdc8ab8c": "47ba9ff6cdc8ab8c",
+    "4864f527c631afa5": "4864f527c631afa5",
+    "4982f4995b0cedf6": "2e4ee23777b33201",
+    "4bee3656163b5cdc": "4bee3656163b5cdc",
+    "4c049aee3db0e7e4": "4c049aee3db0e7e4",
+    "4c74582a9e1e152f": "4c74582a9e1e152f",
+    "4e790c7416ad50c5": "4e790c7416ad50c5",
+    "4fb7aa22f8cf777c": "4fb7aa22f8cf777c",
+    "53548baae3994872": "53548baae3994872",
+    "53e7e95bcac347df": "53e7e95bcac347df",
+    "53ee1f258274273a": "53ee1f258274273a",
+    "54b4acfb56300bdf": "54b4acfb56300bdf",
+    "572bce826d54320b": "572bce826d54320b",
+    "5b472552e960398c": "5b472552e960398c",
+    "5c1f9501ba0a3371": "5c1f9501ba0a3371",
+    "5c20253e9c50986e": "5c20253e9c50986e",
+    "5cdf170018ebdb9a": "5cdf170018ebdb9a",
+    "5ed83fe0065673b1": "5ed83fe0065673b1",
+    "601ded978e4b3284": "601ded978e4b3284",
+    "60b31752deab1cba": "60b31752deab1cba",
+    "61237d48d760c2f0": "61237d48d760c2f0",
+    "65f98a862d3145d2": "65f98a862d3145d2",
+    "66d724577b2afc2f": "66d724577b2afc2f",
+    "683aaa272d149ac4": "683aaa272d149ac4",
+    "68fa560ae4a32091": "68fa560ae4a32091",
+    "6933ab201c2f3907": "6933ab201c2f3907",
+    "6ad681fa4b25dbdd": "6ad681fa4b25dbdd",
+    "6c9189069e5838bb": "6c9189069e5838bb",
+    "6d8dd507d6cb07ec": "6d8dd507d6cb07ec",
+    "6fc9b19750723cd0": "6fc9b19750723cd0",
+    "7062d3886965e397": "7062d3886965e397",
+    "71119ae71b097f22": "71119ae71b097f22",
+    "7161ca9700381108": "7161ca9700381108",
+    "72416bdc39ceab3d": "72416bdc39ceab3d",
+    "73364692d87a6bcb": "73364692d87a6bcb",
+    "7346cf2c0f36bf3e": "7346cf2c0f36bf3e",
+    "73d19b0716369361": "73d19b0716369361",
+    "79cbe6f6489c94c5": "79cbe6f6489c94c5",
+    "7b4b1743da382365": "7b4b1743da382365",
+    "7c17623f149f47fd": "7c17623f149f47fd",
+    "7d59561d1f8475e4": "7d59561d1f8475e4",
+    "7dd129e2a744b2ca": "7dd129e2a744b2ca",
+    "7e692c69462a368a": "7e692c69462a368a",
+    "7f6527351a07c8af": "7f6527351a07c8af",
+    "7fcf9f6d96f36df2": "7fcf9f6d96f36df2",
+    "7fdc703e3f4d7cab": "7fdc703e3f4d7cab",
+    "8007536bf078fafa": "8007536bf078fafa",
+    "804393d5baacefc7": "804393d5baacefc7",
+    "81d4131a704a0326": "23a900d60201fdf5",
+    "8623b0ff9f11aec0": "8623b0ff9f11aec0",
+    "86683448a9bea0a0": "86683448a9bea0a0",
+    "8883e4e652543a41": "8883e4e652543a41",
+    "88ca61ebd748e3cb": "88ca61ebd748e3cb",
+    "89bb39f5c55f5fe5": "89bb39f5c55f5fe5",
+    "89cc50703453594e": "89cc50703453594e",
+    "8b2694afab751d8c": "8b2694afab751d8c",
+    "8b3485e3116a5bad": "8b3485e3116a5bad",
+    "8c219d247d4709eb": "8c219d247d4709eb",
+    "910753aa4d602549": "910753aa4d602549",
+    "91440cb770ecb566": "91440cb770ecb566",
+    "926adb12eddfd89e": "926adb12eddfd89e",
+    "92df9ec409186ef2": "92df9ec409186ef2",
+    "93dd231a5f88a4ba": "93dd231a5f88a4ba",
+    "9593a8d8712bb24d": "9593a8d8712bb24d",
+    "962496d3936719e9": "962496d3936719e9",
+    "98905489cc05b780": "98905489cc05b780",
+    "9a0f2388f357f9dd": "9a0f2388f357f9dd",
+    "9c7f46470bfa0f0f": "9c7f46470bfa0f0f",
+    "9c7fb7a358229a73": "9c7fb7a358229a73",
+    "9fb9782d8c901a19": "9fb9782d8c901a19",
+    "a2c8cfb508ecbf21": "a2c8cfb508ecbf21",
+    "a36c01375ac8cda9": "a36c01375ac8cda9",
+    "a61632cecc8ed497": "a61632cecc8ed497",
+    "a67bb83deda142c5": "516ab6ef5fa21796",
+    "a8d72b4d8f6bba58": "a8d72b4d8f6bba58",
+    "a9589344bebf0bd4": "a9589344bebf0bd4",
+    "a9e478150dbc343d": "a9e478150dbc343d",
+    "aa1231f0510ba693": "aa1231f0510ba693",
+    "aa7517d838bddb18": "aa7517d838bddb18",
+    "aaadc65673869184": "aaadc65673869184",
+    "ab84348d57a8245a": "ab84348d57a8245a",
+    "ac35ca1cc3508673": "ac35ca1cc3508673",
+    "ad105a68e4bc8197": "ad105a68e4bc8197",
+    "ada8f1113cf572c2": "ada8f1113cf572c2",
+    "af89e7ff5f3a082f": "af89e7ff5f3a082f",
+    "afe5091528079849": "afe5091528079849",
+    "b11eafa70827e7fc": "b11eafa70827e7fc",
+    "b178f26a7fb3f555": "b178f26a7fb3f555",
+    "b280c02571063b70": "b280c02571063b70",
+    "ba9f97acaafec0a1": "ba9f97acaafec0a1",
+    "bdd7cf60c352d946": "bdd7cf60c352d946",
+    "c06542c85a8166b9": "c06542c85a8166b9",
+    "c1324cb31a8a98dd": "c1324cb31a8a98dd",
+    "c1e5b7ac50d6c0c9": "c1e5b7ac50d6c0c9",
+    "c2ca15b4db7ab438": "c2ca15b4db7ab438",
+    "c3f391fbbdfc5b9c": "c3f391fbbdfc5b9c",
+    "c4112adfcbaaf538": "c4112adfcbaaf538",
+    "c6592fdb6f21eec5": "c6592fdb6f21eec5",
+    "c6b0573568420f5e": "c6b0573568420f5e",
+    "c7c8f9b1a74f6888": "c7c8f9b1a74f6888",
+    "c8c5fa4e503e0839": "c8c5fa4e503e0839",
+    "ca63e02a378a7ef9": "ca63e02a378a7ef9",
+    "cb486d65265e876c": "cb486d65265e876c",
+    "cc8701173618546a": "cc8701173618546a",
+    "cca13a20fb0175cb": "cca13a20fb0175cb",
+    "cd523882560662b9": "cd523882560662b9",
+    "d28e0f3cdf7ae0d1": "d28e0f3cdf7ae0d1",
+    "d3fd64b0afb1f7f5": "d3fd64b0afb1f7f5",
+    "d5430578387f7b4c": "d5430578387f7b4c",
+    "d658f39c9380459f": "d658f39c9380459f",
+    "dcae425b3310078f": "dcae425b3310078f",
+    "e0c2c77132d536e9": "e0c2c77132d536e9",
+    "e38006460d3625e6": "e38006460d3625e6",
+    "e5a7226f81478df5": "e5a7226f81478df5",
+    "e84704120640c4ee": "e84704120640c4ee",
+    "e9c550f4f9c3d217": "e9c550f4f9c3d217",
+    "efe14e0b4b5436f4": "efe14e0b4b5436f4",
+    "efe8a05db3aa8732": "efe8a05db3aa8732",
+    "f41ab91339bd78c1": "f41ab91339bd78c1",
+    "f69c2153a05e2490": "f69c2153a05e2490",
+    "fbd630e7a7118f12": "fbd630e7a7118f12",
+    "fc6ad002e0fa58ae": "fc6ad002e0fa58ae",
+    "fc9776a65f7bc8f4": "fc9776a65f7bc8f4",
+    "fcad0da206ecc102": "fcad0da206ecc102",
+    "fd151540b8fadb9b": "fd151540b8fadb9b",
+    "1741d0ca8b6bd3d0": "1741d0ca8b6bd3d0",
+    "2e4ee23777b33201": "2e4ee23777b33201",
+    "516ab6ef5fa21796": "516ab6ef5fa21796",
+    "23a900d60201fdf5": "23a900d60201fdf5"
+  },
+  "comparisons": [
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "064a7a849dcfef47",
+        "6269a425b31bf916"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster A is mixed: its DW report is about the ECB’s December rate increase, whereas its CNA roundup also covers the Bank of Japan’s separate increase. Cluster B’s reports concern that BOJ decision. Thus not every report in A is about the occurrence covered by B.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "61a30c52bf4a38bbe8d3b274d941f8601ce64ad4ea0ba22f5b5e9b13139ccf96",
+      "final_event_ids": [
+        "064a7a849dcfef47",
+        "6269a425b31bf916"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "187398b420b7a7c6",
+        "5807e78f95b20365"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster B mixes a preview of senators’ questions and a market reaction with reports of Lutnick’s Senate Banking Committee testimony. A’s remarks defending Jensen Huang appear to have been made during that testimony, but the full clusters do not all report that same occurrence; the preview and stock-market rally are distinct surrounding events.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "db8b407a86337663705f0b83131884c698fa306b81fcceb3f046bd51fe2b1c4e",
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0",
+        "5807e78f95b20365"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "187398b420b7a7c6",
+        "f53fb05122b290b4"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters report Lutnick’s testimony at the Senate Banking Committee on Thursday concerning Nvidia and chip-export enforcement. A focuses on his remarks about Jensen Huang, while B covers the same hearing’s broader questioning, criticism, and calls to resign; the added hearing detail is not a separate occurrence.",
+        "evidence": [
+          {
+            "article_id": "81e88e0d-1cbd-5bde-97b1-33bd54e9e897",
+            "quote": "one senator told Commerce Secretary Howard Lutnick"
+          },
+          {
+            "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+            "quote": "during a three-hour Senate Banking Committee hearing"
+          },
+          {
+            "article_id": "16dc5761-bc12-58bf-aff7-f94473478e59",
+            "quote": "after Senate hearing"
+          }
+        ]
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": true,
+      "cache_key": "8b69e0f713b8342157268cf6034422d1019902f83be1bf782035291142abb301",
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "2f9a271f7ff93828",
+        "4982f4995b0cedf6"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both reports concern Japan’s same major defense-budget and military-buildup policy shift, driven by the government’s stated sense of crisis. A emphasizes the approved spending boost and China-related reaction; B describes the broader security strategy and buildup. Those are complementary aspects of the same policy move.",
+        "evidence": [
+          {
+            "article_id": "1b4c5205-829c-5a4f-bcfe-ef772b1c09a0",
+            "quote": "Japan approves major defence spending boost"
+          },
+          {
+            "article_id": "b61f30a2-353d-5cf1-8fa9-402c84834de6",
+            "quote": "hiked its defense budget"
+          }
+        ]
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": true,
+      "cache_key": "bcf6615677d31a626037d2d04102757b8a5274c47535e5d06ae0fffa20267d00",
+      "final_event_ids": [
+        "2e4ee23777b33201"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "391fe11872082660",
+        "926adb12eddfd89e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A covers Micron’s reported earnings and the immediate after-hours share decline, including its potential effect on a tech-led market rally. Cluster B centers on Micron’s reassurance about its AI buildout and forward revenue outlook. These are connected aspects of the earnings news, but the distinct market reaction and subsequent outlook coverage are not the same primary occurrence.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "11292b7461fa436bca887aa1bf49c83ba1a74c83a8b7626d952ce04fdc27012b",
+      "final_event_ids": [
+        "391fe11872082660",
+        "926adb12eddfd89e"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "4982f4995b0cedf6",
+        "6269a425b31bf916"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A concerns Japan’s national security strategy and defense-budget buildup; B concerns the Bank of Japan’s monetary-policy rate increase. These are distinct government actions, despite sharing Japan and the date.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "9a4a6180f8b0bda288724773e097c53f4d2a8f9fd942930012bff39f6e5ae005",
+      "superseded": true,
+      "final_event_ids": [
+        "2e4ee23777b33201",
+        "6269a425b31bf916"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "56489d02bc3e79de",
+        "a67bb83deda142c5"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "All reports focus on Sara Duterte’s removal/impeachment and its political consequences in the Philippines, particularly the effect on the 2028 presidential race and the Duterte family’s continuing political influence. The different framing—including B’s reference to wider trials and national pressures—does not identify a separate removal event.",
+        "evidence": [
+          {
+            "article_id": "3d0fde12-0b57-5bd6-853a-7b45c3db907f",
+            "quote": "The impeachment of Philippine Vice President Sara Duterte has upended the nation's 2028 presidential race."
+          },
+          {
+            "article_id": "c05a3495-dac1-543f-8d73-579ab0babf04",
+            "quote": "Sara Duterte's ouster removes frontrunner from Philippine 2028 presidential race"
+          },
+          {
+            "article_id": "4a8d4109-aeab-5029-bf88-ae9021294235",
+            "quote": "Sara Duterte’s removal brings a new phase of political uncertainty"
+          }
+        ]
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": true,
+      "cache_key": "688d41eff6b8c5c00fb0ad3be02e10c649c013539669c139c1955f0190ae5c59",
+      "final_event_ids": [
+        "516ab6ef5fa21796"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "5807e78f95b20365",
+        "ab84348d57a8245a"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A includes planned questions ahead of the hearing, coverage of Lutnick’s testimony, and a stock-market report published before it. Cluster B is specifically an analysis of Nvidia options flows and traders’ response during the testimony. It is a market reaction to the hearing, not the same primary occurrence as all reports in cluster A.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "d8788f882579545bba0a298dca41fc3310a86532a18b1d5481a4ca9ba2b7a1f6",
+      "final_event_ids": [
+        "5807e78f95b20365",
+        "ab84348d57a8245a"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "5807e78f95b20365",
+        "f53fb05122b290b4"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Most A articles concern the Senate Banking Committee hearing on December 17: some preview Lutnick's testimony and one reports the chip-stock rally ahead of it. B covers the hearing itself, but also includes a December 18 prediction-market reaction. That reaction is a distinct follow-up, so the full clusters are not uniformly about one occurrence, and the supplied B article gives too little detail to determine whether its market item is the cluster’s only other occurrence or how the cluster should be treated as a whole.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "2ab8aed83deb8e595de8ac9bbe6f374c66e2b9c33ff16f56c49884af113b0720",
+      "superseded": true,
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0",
+        "5807e78f95b20365"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "81d4131a704a0326",
+        "8bae3e3f05073477"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "All reports describe the same US administration move to enable deportation of Somali refugees lacking green cards, with the State Department’s security-threat designation as its rationale. Differences in wording about the number affected or whether deportation is framed as possible or planned do not indicate separate actions.",
+        "evidence": [
+          {
+            "article_id": "0965aed4-4ebe-5b07-8424-e5bb3e84f8f2",
+            "quote": "US says thousands of Somali refugees could be deported"
+          },
+          {
+            "article_id": "1fa31ffc-cb0a-5d9c-9f51-d4a53d50dbbd",
+            "quote": "Trump administration moves to deport 4,400 Somali refugees"
+          },
+          {
+            "article_id": "4cbff72d-c2a4-5ff9-b0d6-8d2e58e7258b",
+            "quote": "US Secretary of State Marco Rubio has cleared the way to deport thousands of Somali refugees without a green card."
+          },
+          {
+            "article_id": "b7e83129-ed19-5a01-b5ef-59bbfde396bc",
+            "quote": "Rubio clears way to deport Somali refugees without permanent residence"
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": true,
+      "cache_key": "ffeec463f78d522fb0556295726a8c78da0e840fb76dae97fb90f99b88974baa",
+      "final_event_ids": [
+        "23a900d60201fdf5"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "8ee0aefe88ac6eac",
+        "a67bb83deda142c5"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "A reports Sara Duterte's remarks accepting the impeachment verdict/removal and asking followers not to protest; B broadly discusses her removal and the surrounding political situation. The reports overlap in subject, but B's article does not establish that it is primarily about the same concrete occurrence as A's post-verdict statements, nor does it provide detail about the referenced twin trials. The full-cluster match is therefore unresolved.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "3b71d3ffd94977c36643ba12a3c3c61525ce9bda4885a4e5e0b1d7e463c6003c",
+      "superseded": true,
+      "final_event_ids": [
+        "516ab6ef5fa21796",
+        "8ee0aefe88ac6eac"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "ab84348d57a8245a",
+        "f53fb05122b290b4"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "The reports overlap in Lutnick’s congressional testimony, but cluster A is specifically about Nvidia options trading around the testimony, whereas B covers the hearing itself and its political fallout. B also contains a separate report about prediction-market odds after the hearing. Since that cluster includes both the hearing and a subsequent market reaction, it is not established that every report in both clusters is primarily about one occurrence.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "7425149f00a8af838207a633b035a073626d12ca1e1043bfea1d37b3d28e9e98",
+      "superseded": true,
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0",
+        "ab84348d57a8245a"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "c4eac600d09d5cee",
+        "e5a7226f81478df5"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A reports the Senate’s passage of the vehicle-security bill; B reports Congress completing passage and sending it to Trump. These are distinct legislative steps in the same bill’s process, not the same concrete occurrence.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "31ef8fe0e49f6308716fea740b9d46ea5ce38b9119149f2a485139b99360167c",
+      "final_event_ids": [
+        "c4eac600d09d5cee",
+        "e5a7226f81478df5"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "1741d0ca8b6bd3d0",
+        "5807e78f95b20365"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "A is mixed: its BBC and TechCrunch articles report Lutnick’s Senate Banking Committee testimony on the Nvidia chip-smuggling controversy, but the CNBC article reports prediction-market odds shifting after the hearing—a separate market reaction. B mixes preview coverage and reports of the hearing itself with a separate pre-hearing chip-stock rally. Thus not every article in either cluster is primarily about the same concrete occurrence.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "aace9cd396e4d14f24389c74d0016ef3284c4132c1c55a768f848b0c9bc5d63d",
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0",
+        "5807e78f95b20365"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "1741d0ca8b6bd3d0",
+        "ab84348d57a8245a"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A includes coverage of Lutnick’s hearing, but also a report about prediction-market odds after the hearing. B is explicitly about traders’ options-flow response during Lutnick’s testimony, a market reaction rather than the testimony itself. Shared timing and subject do not make those market events the same occurrence as the hearing or as A’s separate prediction-market report.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "611dbddfa5d158f4feb822e9cf74598b6952c1968b927654f5e0f434b7eb2380",
+      "final_event_ids": [
+        "1741d0ca8b6bd3d0",
+        "ab84348d57a8245a"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "2e4ee23777b33201",
+        "6269a425b31bf916"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A reports Japan’s government approving a military and defence-spending buildup in response to security concerns, while Cluster B reports the Bank of Japan raising its policy interest rate to 1.5% to address inflation and signaling possible further hikes. These are distinct policy actions by different actors with different purposes and outcomes; their shared country and timing do not make them the same occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "a4334c3831ffd949a31089452b4ff9b4032271ef84ccdd1a1f3764128d94f96a",
+      "final_event_ids": [
+        "2e4ee23777b33201",
+        "6269a425b31bf916"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "516ab6ef5fa21796",
+        "8ee0aefe88ac6eac"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A’s reports analyze the political consequences of Sara Duterte’s impeachment/removal and the resulting 2028 race. B reports Duterte’s subsequent public remarks accepting the verdict/removal and asking followers not to protest. These are connected developments, but the response is a distinct occurrence from the impeachment outcome and its political analysis.",
+        "evidence": []
+      },
+      "status": "cached",
+      "errors": [],
+      "applied": false,
+      "cache_key": "ad81af5c0ab3a2986ebf76a688098cf76785334008a5baea0419cfaed8fe6d92",
+      "final_event_ids": [
+        "516ab6ef5fa21796",
+        "8ee0aefe88ac6eac"
+      ]
+    }
+  ],
+  "relationship_rechecks": [
+    {
+      "previous_statistics": {
+        "candidates": 147,
+        "api_calls": 4,
+        "cache_hits": 133,
+        "retry_calls": 0,
+        "unchanged": 0,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 52,
+        "uncertain": 8,
+        "input_tokens": 64147,
+        "output_tokens": 2955,
+        "reclassified": 96,
+        "verified": 83,
+        "merge_review": 4,
+        "estimated_cost_usd": 0.0078922,
+        "duration_seconds": 8.558
+      },
+      "statistics": {
+        "candidates": 132,
+        "api_calls": 1,
+        "cache_hits": 14,
+        "retry_calls": 0,
+        "unchanged": 117,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 50,
+        "uncertain": 9,
+        "input_tokens": 3663,
+        "output_tokens": 143,
+        "reclassified": 89,
+        "verified": 71,
+        "merge_review": 2,
+        "estimated_cost_usd": 0.0004378,
+        "duration_seconds": 1.319
+      },
+      "affected": 15
+    }
+  ],
+  "pending": []
+}

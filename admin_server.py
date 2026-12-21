@@ -200,10 +200,43 @@ def _setup_server_logger():
     LOGGER.addHandler(handler)
 
 
+def _pipeline_status(run_id, return_code):
+    """Recognize a published location warning, including the legacy exit code 3."""
+    if return_code not in (0, 3):
+        return "failed"
+
+    default = "completed" if return_code == 0 else "failed"
+    published = resolve_published_run(RUNS_DIR)
+    if published is None or published[0] != run_id:
+        return default
+
+    _, run_dir, manifest = published
+    summary = manifest.get("summary")
+    if not isinstance(summary, dict) or manifest.get("integrity_verified") is not True:
+        return "failed"
+    if summary.get("status") not in ("partial_failure", "completed_with_warnings"):
+        return default
+    if summary.get("run_id") != run_id or summary.get("location_status") != "partial_failure":
+        return "failed"
+    try:
+        verify_manifest_against_disk(run_dir, manifest)
+    except (ArtifactIntegrityError, OSError) as error:
+        LOGGER.error("Cannot verify published run %s: %s", run_id, error)
+        return "failed"
+    return "completed_with_warnings"
+
+
 def _load_run_state():
     try:
         data = json.loads(RUN_STATE_PATH.read_text(encoding="utf-8"))
         if isinstance(data, dict):
+            # Older servers stored exit 3 as failed even after successful publication.
+            if (
+                data.get("status") in ("failed", "partial_failure")
+                and data.get("return_code") == 3
+                and not data.get("stop_requested")
+            ):
+                data["status"] = _pipeline_status(data.get("id"), data["return_code"])
             return data
     except (OSError, ValueError):
         pass
@@ -1037,6 +1070,7 @@ def _state_payload():
                 "status",
                 "started_at",
                 "finished_at",
+                "return_code",
                 "selected_feed_count",
                 "use_grok",
             )
@@ -1121,7 +1155,7 @@ def _run_pipeline(run_id, feed_ids, use_grok=True):
             RUN_STATE["status"] = (
                 "stopped"
                 if was_stop_requested
-                else "completed" if process.returncode == 0 else "failed"
+                else _pipeline_status(run_id, process.returncode)
             )
             RUN_STATE["return_code"] = process.returncode
             RUN_STATE["finished_at"] = _utc_now()

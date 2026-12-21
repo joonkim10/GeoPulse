@@ -1,0 +1,1415 @@
+{
+  "schema_version": 2,
+  "run_id": "f5f6a034edf1",
+  "verification_level": "event_level",
+  "relationship_count": 67,
+  "relationships": [
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "9a09a6ffc3f256ca",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "The summit explicitly discussed disruptions to navigation in the Black Sea, and the strike was on a bridge to Crimea in the same Ukraine-related Black Sea regional security context. The supplied articles do not establish that the summit addressed this particular strike, so this is a contextual link, not causation or response.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea"
+        },
+        {
+          "article_id": "2643cfcf-c619-54d1-9f68-0bb33a50c959",
+          "quote": "Ukraine strikes Russian bridge to Crimea"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "The summit addressed freedom-of-navigation disruptions in the Strait of Hormuz, while B reports tanker attacks in that same waterway. This is a concrete shared maritime-security context, but there is no evidence the summit was a response to these particular attacks.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.92,
+      "reason": "The summit addressed navigation disruptions in the Strait of Hormuz, while B reports Iranian tanker attacks spreading beyond that strait and a declared new phase of its management. The shared route and maritime-security issue support a concrete contextual link, but not a specific response or causal relationship.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "2a6e047a60275746",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.95,
+      "reason": "A is a roundup that explicitly reports the same Bank of England December rate-hold decision detailed in B. The separate ECB article attached to A does not change that central occurrence; the earlier different-event hint compares that ECB hike rather than the roundup’s Bank of England item.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "the Bank of England unexpectedly opted to skip a December rate increase"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "policymakers have warned an increase \"as soon as February is possible\""
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "41f73e18e114741e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A’s roundup discusses the Bank of England’s December hold and possible future hike, while B is a general explainer about how UK interest rates affect mortgages. This gives concrete shared context, but B’s supplied article text does not specifically address that December decision. The prior different-event claim focuses on A’s separate ECB occurrence, not the Bank of England occurrence central to the roundup.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of England held rates steady on Thursday (Dec 17) at 4 per cent"
+        },
+        {
+          "article_id": "99df544c-8d8c-59f6-9320-07ef6d275daf",
+          "quote": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "56493be21e008ef1",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "The ECB-rate occurrence reported within A is explicitly contextualized by the energy shock attributed to the Iran-US conflict; B reports developments in that same conflict. The evidence establishes a concrete shared episode, not that the particular weapons seizure caused the rate decision. The prior link’s context is supported, but should not be read as a direct causal link.",
+      "evidence": [
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "It cited the \"energy shock that started in March\" amid the outbreak of conflict between Iran and the US."
+        },
+        {
+          "article_id": "f2bcecd7-8f1d-5cf2-927c-4b62ac4eda99",
+          "quote": "Iran claims the US continues to arm dissidents"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "The ECB rate hike and the tanker attacks are distinct occurrences, but both are concretely situated in the Iran-US conflict and its energy shock. The articles do not establish that these particular attacks caused the rate decision; the link is shared episode context, not direct causation.",
+      "evidence": [
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "It cited the \"energy shock that started in March\" amid the outbreak of conflict between Iran and the US."
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "Crude oil prices jumped Thursday as Iran escalated attacks on tankers in the Middle East over the past 24 hours."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.73,
+      "reason": "The ECB hike and the later report of Iranian tanker attacks and oil gains are separate events, but the articles place them within the same Iran-US conflict and its energy shock. The coverage does not show that the particular reported tanker developments caused the ECB decision. The connection is shared concrete conflict context, not simply a shared topic.",
+      "evidence": [
+        {
+          "article_id": "306a274d-bc12-59dc-9d84-9e53bd6c5637",
+          "quote": "It cited the \"energy shock that started in March\" amid the outbreak of conflict between Iran and the US."
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "095b6532a66a327c",
+      "event_b_id": "1257d20b5f444c3d",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "The coalition's division over how to approach a possible AfD ban and the states' move to establish a commission examining the legal basis for a ban are distinct developments within the same concrete ban process. The articles do not establish that the commission vote caused the reported coalition division or that these are the very same occurrence.",
+      "evidence": [
+        {
+          "article_id": "55082c25-300e-5118-85f5-d6b7a2477ada",
+          "quote": "The governing coalition showed signs of division on a possible ban for the far-right Alternative for Germany party."
+        },
+        {
+          "article_id": "e64200b7-76d3-5566-919a-c21256840649",
+          "quote": "Germany's Bundesrat has voted to set up a working group to assess legal grounds for banning the far-right Alternative for Germany party (AfD) or cutting off its public funding."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "2b18593b889363a5",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A reports Lutnick's Senate hearing about alleged Nvidia chip smuggling; B reports his chip-bricking proposal for chips smuggled into China. These are distinct occurrences within the same concrete issue of preventing such smuggling. The articles do not explicitly establish that the proposal was a response to the hearing, so the prior RESPONSE characterization overstates the documented link.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Howard Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed"
+        },
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A is the Senate hearing; B is subsequent coverage of Nvidia's outlook and its share rise after Lutnick's congressional grilling. They are distinct occurrences, but B explicitly situates its subject after that grilling. The supplied reporting does not demonstrate that the hearing caused or affected the share movement, so chronology alone does not support FOLLOW_UP or IMPACT.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Lutnick's testimony did not hurt Nvidia shares."
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "804393d5baacefc7",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "These are separate occurrences, but they share a concrete context: the US response to suspected semiconductor export-control violations. The hearing examined alleged Nvidia-chip smuggling into China, while Nvidia's reporting request concerns suspected export-control violations. The articles do not establish that the hearing caused or prompted Nvidia's request.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Central to Thursday's hearing was how those chips were able to get to China and whether Lutnick's commerce department had done enough to prevent this."
+        },
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "The events are not the same: A is Lutnick's Senate hearing about chip smuggling and his conduct, while B is an analysis of Republican opposition to Trump that also cites the hearing as an example of congressional adversity. That explicit inclusion connects the hearing to the specific political episode discussed in B; the shared political setting alone would not be enough.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Howard Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.95,
+      "reason": "B explicitly reports traders' response during Lutnick's testimony, so the testimony in A is the trigger for the market reaction covered in B. The articles concern distinct occurrences rather than the same event. This resolves the prior disagreement: the reports share the testimony as their subject, but B is specifically a response to it, not a duplicate account of the hearing.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.97,
+      "reason": "A is Lutnick’s Senate hearing about suspected Nvidia-chip smuggling through Megaspeed and the delay in blacklisting it. B is a subsequent blacklist action against Megaspeed Indonesia, explicitly framed as occurring after that hearing. They are separate occurrences within the same concrete enforcement episode. The headlines establish sequence and context, but not that the hearing caused or constituted a follow-up that was directly prompted by it; therefore SPECIFIC_CONTEXT is better supported than the prior claims of FOLLOW_UP.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.96,
+      "reason": "A is Lutnick’s Senate testimony and dispute with Bessent over responsibility for the Megaspeed blacklist. B is a later meeting in which Trump said Lutnick and Bessent had resolved their differences over China chip-export restrictions. The Reuters/CNA report directly situates the later meeting in the aftermath of the testimony, but the articles do not establish that the hearing itself caused the meeting or its outcome. This supports a specific shared dispute, not the prior claims’ broader policy-only linkage.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "he also sought to shift responsibility for the delay to Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "a day after Lutnick blamed Bessent and US Trade Representative Jamieson Greer for controversial China chip export decisions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1c5f0f931ed42e37",
+      "event_b_id": "428011bb730a3fce",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.93,
+      "reason": "The EFF’s call is explicitly described as following the settlement that let schools disable AI in Search. The events are distinct, but the settlement prompted the EFF’s broader request and extension. This supports the prior response claim.",
+      "evidence": [
+        {
+          "article_id": "f83d76fb-36e2-5048-b5c4-09aff7ba3219",
+          "quote": "schools would be allowed to use its search engine even if they ban AI"
+        },
+        {
+          "article_id": "11d478a6-bbe3-5dc1-b164-db63bc12900f",
+          "quote": "urged Google to let all users disable AI features in Search after a settlement allowed schools to do so"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2516b67b671480e9",
+      "event_b_id": "2a6e047a60275746",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.9,
+      "reason": "The inflation report is explicitly cited in the rate-decision coverage: it reports that inflation was unchanged partly due to falling fuel prices, and the coverage says policymakers considered that evidence when deciding whether to raise rates. This is a demonstrated influence on the policy decision, rather than merely a shared topic. The prior SPECIFIC_CONTEXT label captures the association but understates the documented impact.",
+      "evidence": [
+        {
+          "article_id": "bd3d0991-6af1-530c-86a8-d34fadf6b858",
+          "quote": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing"
+        },
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Data released this week showed inflation, which measures price rises over time, was 3.6% in the year to November, unchanged from the month before due in part to falling petrol and diesel prices."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2a6e047a60275746",
+      "event_b_id": "41f73e18e114741e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.81,
+      "reason": "The explainer is about the UK interest-rate and mortgage context in which the Bank of England's rate decision occurred; it does not report a separate event that caused or followed the decision.",
+      "evidence": [
+        {
+          "article_id": "a5e712b4-e46c-5854-a1a4-298f27bb794e",
+          "quote": "Rate-setters voted 5-4 in favour of keeping rates at 4%"
+        },
+        {
+          "article_id": "99df544c-8d8c-59f6-9320-07ef6d275daf",
+          "quote": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "5807e78f95b20365",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both concern the concrete episode of US enforcement of chip export controls to China: A is Lutnick's proposed safeguard against chips reaching banned locations, while B concerns Senate scrutiny of how Nvidia chips reached China. The articles do not establish direct causation between the proposal and the hearing.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick wants to require chipmakers to add software to export-controlled chips"
+        },
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.72,
+      "reason": "B is explicitly framed as what comes next for Nvidia after Lutnick's congressional grilling, documenting continuation of the same episode. The evidence does not show that A's proposed chip-bricking policy caused Nvidia's share movement; the link is follow-up coverage, not that causal claim.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "B reports trader response during Lutnick's testimony, and A reports a policy proposal Lutnick described. They are tied to the same testimony episode, although the provided text does not explicitly establish that this proposal drove the options activity.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2b18593b889363a5",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "These are distinct occurrences: Lutnick’s proposed chip-bricking policy and the officials’ resolution of their dispute over China chip-export restrictions. The second article specifically describes that dispute as involving export decisions and Megaspeed’s blacklist, so the events share a concrete policy episode; it does not establish that the proposal caused or responded to the meeting. This is more specific than merely sharing a China-chip topic, though the proposal itself is not mentioned in the second article.",
+      "evidence": [
+        {
+          "article_id": "19dd11d1-3e96-5d6d-912c-c4c90d351ac2",
+          "quote": "Lutnick wants to require chipmakers to add software to export-controlled chips"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "differences over restrictions on exports of high-tech Nvidia chips to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d453800a7e5c5a4",
+      "event_b_id": "4864f527c631afa5",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "A discusses India’s broader export-oriented economic strategy and trade deals; B reports a specific Canada–India trade deal and investment commitment. This is a concrete instance within the broader trade expansion discussed in A, but the supplied article text does not establish a direct causal link or say this deal caused an outcome described in A.",
+      "evidence": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "quote": "pivot the Indian economy toward exports"
+        },
+        {
+          "article_id": "69e8b9ae-06f0-56c1-8a1d-e698a2a0870c",
+          "quote": "Canada to commit US$250 billion in India investments under trade deal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2d453800a7e5c5a4",
+      "event_b_id": "7fdc703e3f4d7cab",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "The India–EU agreement is a concrete trade deal within the wider export-oriented trade strategy described in A. The articles do not establish that the deal caused the strategy or vice versa; the prior claim's broad-context interpretation is supported by the event descriptions.",
+      "evidence": [
+        {
+          "article_id": "59690799-9b2e-5d70-9779-7f7a0b25bdd9",
+          "quote": "New Delhi has been aggressively working to pivot the Indian economy toward exports"
+        },
+        {
+          "article_id": "b7430a9b-1459-559b-b982-578af08f3606",
+          "quote": "India and EU sign landmark trade deal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2e4ee23777b33201",
+      "event_b_id": "6fc9b19750723cd0",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A is Japan’s approval of a major defence-spending increase, with China named as a strategic challenge and Beijing criticizing Tokyo. B is China’s warning to Japan over Taiwan amid ongoing bilateral tensions. These are distinct events but are specifically situated in the same China-Japan regional security episode. The evidence does not establish that the defence-spending approval prompted the Taiwan warning, so the prior RESPONSE claim overstates causation; the shared context supports SPECIFIC_CONTEXT.",
+      "evidence": [
+        {
+          "article_id": "1b4c5205-829c-5a4f-bcfe-ef772b1c09a0",
+          "quote": "China was Japan's \"greatest strategic challenge\""
+        },
+        {
+          "article_id": "98ddb321-d921-58a3-b2e2-429e69c2cd98",
+          "quote": "China and Japan have been trading barbs since November 2025"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "301439f93c33d882",
+      "event_b_id": "3658155001944115",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A reports Burnham's specific proposal to replace the House of Lords with a senate; B is an explainer of announcements in his wider plan. These are distinct occurrences but connected as a specific component of the same plan. The prior assessments disagree between related and same-event; the articles support a shared plan context, not that the explainer and the proposal announcement are the identical occurrence.",
+      "evidence": [
+        {
+          "article_id": "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa",
+          "quote": "Burnham says half-size senate to replace House of Lords"
+        },
+        {
+          "article_id": "27ebfe8d-e989-5d76-9c98-f00c8a535f8b",
+          "quote": "key announcements made in Burnham’s wide-ranging plan for the UK"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "926adb12eddfd89e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both reports concern the same Micron earnings period: A covers the earnings result and immediate stock response, while B covers the company's forward revenue outlook and continued AI demand. They are related reports in the same earnings episode, but not the same occurrence. Prior assessments differed between treating them as the same event and as separate related developments; the distinct result and outlook content supports a specific-context link rather than SAME_EVENT.",
+      "evidence": [
+        {
+          "article_id": "807a43dd-3096-561c-932a-a2128c5c3a0b",
+          "quote": "Despite the strong numbers, Micron shares lost more than 6% in after-hours trading."
+        },
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.94,
+      "reason": "Both events concern the same day’s Micron-related stock-market movement: A reports the sharp share decline and risk to the rally, while B reports the market close with Micron weighing on the chip rally. A’s share decline is the demonstrated influence on the later market outcome, so A_TO_B is appropriate. The prior claims pointing B_TO_A confuse the order of the reports with the direction of impact; the follow-up framing is weaker than the explicit impact relationship.",
+      "evidence": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "sharp drop in Micron shares in extended trading"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "391fe11872082660",
+      "event_b_id": "d5430578387f7b4c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "A explicitly places the Micron share drop in the context of Thursday’s tech-led rally. B is a market commentary about buying during the market’s oversold condition after that same Thursday rally. The events are distinct, but share a concrete market episode. The prior DIFFERENT_EVENT judgment overlooks that shared rally context; the prior directional IMPACT judgment overstates the evidence, since B’s incipit does not demonstrate an effect of A on the buying decision.",
+      "evidence": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "Thursday's bumper tech-led rally in U.S. stock indexes"
+        },
+        {
+          "article_id": "37d3fbf3-1d43-51c5-899b-7079aef3c54f",
+          "quote": "even after Thursday's incredible rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "475331e53374a0de",
+      "event_b_id": "5c20253e9c50986e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are distinct reports, but both explicitly address the current rise or mounting presence of cyberattacks and its implications for defenders. The shared cyber-threat context is concrete, though neither report establishes that one event caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "825a43e2-ffc1-58d9-ad13-0128fd68bfcf",
+          "quote": "the tech industry is \"struggling with cyber-attacks\""
+        },
+        {
+          "article_id": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+          "quote": "A massive uptick in AI-driven cyberattacks has CISOs on notice"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "475331e53374a0de",
+      "event_b_id": "a61632cecc8ed497",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "These are separate statements by different people, but each addresses cyberattacks and the security threat environment, including AI-driven attacks in B. Their shared subject is specific enough for common context, without evidence of direct causation, response, or continuation.",
+      "evidence": [
+        {
+          "article_id": "825a43e2-ffc1-58d9-ad13-0128fd68bfcf",
+          "quote": "the tech industry is \"struggling with cyber-attacks\""
+        },
+        {
+          "article_id": "c077e6a3-feb6-5243-98f2-93da76710804",
+          "quote": "AI-powered cyberattacks are a manageable risk"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.87,
+      "reason": "A is Trump's veto announcement; B is an analysis describing the resulting congressional rebuke and declining Republican loyalty. The analysis explicitly identifies the Epstein bill rebuke as part of the political setback, so A affected the episode discussed in B. The cited override article in B is a later development, not the event in A; chronology alone would not establish the link, but the analysis does.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "The veto was announced 20 minutes before the bill was set to become law"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "Between a fierce rebuke on a Epstein bill and his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "cc8701173618546a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The House reading reports Trump's veto of the Epstein bill; Congress's later override is explicitly a response to that same veto. These are distinct but directly linked occurrences.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "Trump's last-minute veto of Epstein bill is read to House"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "47ba9ff6cdc8ab8c",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "The later article discusses the legal and disclosure consequences surrounding the same Epstein law following the veto, making this a concrete shared legislative episode. Its uncertainty is about release under the new law, not simply a reaction to the veto itself; the prior claim overstates that direct response link.",
+      "evidence": [
+        {
+          "article_id": "e3304b91-b6c9-5972-a46b-7cc961625c8a",
+          "quote": "last-minute veto of Epstein bill"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "4c74582a9e1e152f",
+      "event_b_id": "a2c8cfb508ecbf21",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "A addresses copper's role in the AI boom trade; B documents Micron's major chip-fab buildout as part of the AI buildout. The articles do not establish direct causation or impact, but the shared AI-infrastructure expansion is a concrete context linking the market trend and this specific buildout. This supports the prior claim, though the link is contextual rather than a demonstrated market effect.",
+      "evidence": [
+        {
+          "article_id": "1dd9e346-11d6-55d2-ae0d-53feb39d0abc",
+          "quote": "Copper has been the metals market's artificial intelligence boom trade."
+        },
+        {
+          "article_id": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+          "quote": "New York's Rust Belt finds itself at the center of the AI buildout."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "4fb7aa22f8cf777c",
+      "event_b_id": "c3f391fbbdfc5b9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "A concerns legislative guardrails on AI; B explicitly describes lawmakers and others pushing restrictions on the pace of AI development. They are distinct policy efforts, but share the concrete context of efforts to regulate AI development. The prior claim is supported as contextual alignment, not as evidence that one effort caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "ee73d795-6a6a-5038-bb67-bbe1cdbbfcc9",
+          "quote": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress"
+        },
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "lawmakers push for restrictions on the pace of development of increasingly powerful AI models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "56493be21e008ef1",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "These are distinct developments, but both are presented as part of the Iran war: one reports Iran's allegation about weapons and dissidents, the other attacks on tankers. The shared war is a concrete common episode, not the same occurrence. The earlier claim's characterization as related is consistent with this, though it does not itself establish the link.",
+      "evidence": [
+        {
+          "article_id": "f2bcecd7-8f1d-5cf2-927c-4b62ac4eda99",
+          "quote": "Iran war live: Tehran accuses US of arming dissidents, seizes weapons"
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "Iran attacked more commercial ships in October and November than any other month of the war."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "683aaa272d149ac4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.91,
+      "reason": "Event A includes Lutnick's congressional testimony on the Nvidia scandal, and event B explicitly reports what comes next for Nvidia after his grilling. Thus B is a documented follow-up to the proceeding covered in A. The earlier conflicting judgment focused on a separate stock rally mentioned before the testimony; that does not negate the follow-up relationship between the central events.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal."
+        },
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "9926dc1b646fbd30",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "B’s analysis explicitly includes Lutnick being grilled among examples of Congress challenging Trump, so the hearing is a concrete part of the broader political episode. A is the planned questioning that led into that grilling. The connection is contextual, not a claim that either occurrence caused the other.",
+      "evidence": [
+        {
+          "article_id": "e2ae9aab-36ee-5241-a0a0-79889ca3bb96",
+          "quote": "Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick"
+        },
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "his commerce secretary being grilled for hours"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The articles concern the same Lutnick testimony episode: A describes the anticipated questioning and B reports traders’ options-market response during that testimony. B’s account documents a response associated with the testimony, rather than a separate hearing occurrence. This supports an impact link, not SAME_EVENT, because B’s central occurrence is the market response.",
+      "evidence": [
+        {
+          "article_id": "12a2149d-c66b-5b8a-8256-8525b6e617e1",
+          "quote": "Senators are expected to press Lutnick"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.82,
+      "reason": "A covers the Senate scrutiny and testimony over chip-export enforcement; B explicitly reports Commerce blacklisting entities after Lutnick’s Senate hearing. This is a documented later development in the same enforcement episode, not the same occurrence. The reports establish sequence and context, though not that the hearing caused the blacklist.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal."
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "5807e78f95b20365",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.79,
+      "reason": "A concerns Lutnick’s Senate hearing on enforcement of China chip-export controls. B describes the later meeting at which Lutnick and Bessent resolved their differences over those restrictions. This is a subsequent development connected to the policy dispute, not the same occurrence. The prior claims that the meeting merely shared broad context understate the article’s explicit link to the officials’ dispute over the same export restrictions; however, the evidence does not say the hearing itself caused the meeting.",
+      "evidence": [
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Lutnick testified before the Senate banking committee on Thursday"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Lutnick and Treasury Secretary Scott Bessent had met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "71119ae71b097f22",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "The reports are distinct developments, but both concern government involvement in Nvidia leadership: B discusses Trump and Bessent’s involvement in Jensen Huang’s reinstatement and potential scrutiny, while A concerns Lutnick’s congressional grilling and Nvidia’s prospects. This concrete shared governance-and-scrutiny episode supports specific context, not sameness or a demonstrated causal link.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both articles concern the same Lutnick congressional testimony: A describes Nvidia’s share movement in the context of his grilling, while B specifically reports options trading during his testimony. They are distinct developments in the same concrete hearing episode, not the same event. The earlier claim of B_TO_A FOLLOW_UP overstates the evidence: A’s incipit reports a share gain but does not establish it as a documented continuation of B.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Nvidia options did something interesting during Lutnick's testimony"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "A concerns Lutnick’s congressional grilling and Nvidia’s share performance; B concerns the related China chip-export dispute between Lutnick and Bessent, including their disagreement over responsibility for export controls. The articles connect through the concrete policy dispute underlying the hearing, but they describe different occurrences. The prior claim of a shared specific context is broadly supported, though B reports the officials’ later meeting and resolution rather than the hearing itself.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "straightened out' China chip export dispute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "ab84348d57a8245a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "Both articles concretely concern congressional scrutiny of government involvement in Nvidia and Jensen Huang-related matters. A discusses potential Democratic scrutiny of Trump's involvement and Huang's reinstatement; B explicitly compares market reactions to Lutnick's congressional testimony with Huang's testimony. This is a shared specific context, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Traders' response to Commerce Secretary Howard Lutnick's testimony to congress could not be more different than during Nvidia CEO Jensen Huang's two weeks ago"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "A concerns government involvement and potential scrutiny of Bessent's and Trump's roles in Nvidia-related matters. B covers Bessent and Lutnick resolving a dispute over China chip export restrictions, including Nvidia chips. These are separate occurrences but share the concrete context of government officials' involvement in Nvidia chip policy. The prior claim is broadly consistent, though its characterization of the link as scrutiny specifically of the same dispute is not established.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Commerce Secretary Howard Lutnick and Treasury Secretary Scott Bessent had met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "71119ae71b097f22",
+      "event_b_id": "e38006460d3625e6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "Both articles explicitly connect congressional scrutiny to Huang’s reinstatement as Nvidia CEO. They address distinct events—the CNBC survey about government involvement in CEO selection and a report about Huang’s congressional admissions—but the shared scrutiny context is concrete. The prior claim is broadly supported, though it should not be read as evidence that the two are the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "4fec9bbb-e291-57bb-a96f-876c3460e45f",
+          "quote": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "quote": "It is likely to intensify scrutiny of Huang just weeks after he was reinstated as the AI giant's chief executive."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "72416bdc39ceab3d",
+      "event_b_id": "91440cb770ecb566",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.77,
+      "reason": "The protest report places French discontent in the run-up to the next presidential election, while the Lisnard article describes a candidate shaking up that presidential race. These are distinct occurrences but share the concrete context of the same approaching election. The prior claim is supportable on that basis, not because the protests are shown to affect Lisnard’s campaign.",
+      "evidence": [
+        {
+          "article_id": "0d951a21-1e16-5b89-ad25-11c023095cae",
+          "quote": "France has seen an explosion of discontent heading into elections next year to replace the outgoing centrist president, Emmanuel Macron."
+        },
+        {
+          "article_id": "bffd386f-318a-53ad-9622-7406e9a3c0da",
+          "quote": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "These are distinct occurrences, but both are concretely situated in the same export-control episode involving Nvidia chips and cloud provider Megaspeed: A reports Nvidia’s cloud-provider compliance request, while B reports the U.S. blacklisting Megaspeed amid allegations of chip diversion. The prior claim broadly identified this connection; the event text supports it more concretely than a generic topic overlap.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "ffe8650f-2fc4-58a0-9ca8-aec0fe5b0062",
+          "quote": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A is Nvidia’s reporting request to cloud providers; B is the Trump-announced resolution of a dispute between officials over restrictions on exporting Nvidia chips to China. The articles establish a concrete shared export-control process, but do not show that either occurrence caused or responded to the other. The prior claim’s general connection is supported, though the events remain distinct.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "met and \"straightened out\" their differences over restrictions on exports of high-tech Nvidia chips to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "8ee0aefe88ac6eac",
+      "event_b_id": "a67bb83deda142c5",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.92,
+      "reason": "A reports Sara Duterte’s response to her removal and asks followers not to protest; B analyzes the same removal and the resulting political situation. They are distinct reports about the same concrete impeachment-ouster episode, not the same occurrence. This supports the prior related-event interpretation rather than the same-event claim.",
+      "evidence": [
+        {
+          "article_id": "08dbbfb3-3fc9-5738-b87b-a0402a2c5a3f",
+          "quote": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest"
+        },
+        {
+          "article_id": "4a8d4109-aeab-5029-bf88-ae9021294235",
+          "quote": "Sara Duterte’s removal brings a new phase of political uncertainty"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "8ee0aefe88ac6eac",
+      "event_b_id": "c446965cc030d619",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.92,
+      "reason": "A reports Duterte’s statements accepting removal; B analyzes the political consequences of her ouster, including the effect on the 2028 race. Both concern the same specific impeachment-removal episode, but B is analysis of its implications rather than the same occurrence as A’s remarks. Prior claims variously described this as follow-up, response, specific context, or same event; the article text supports specific shared context, not a response between the reports.",
+      "evidence": [
+        {
+          "article_id": "08dbbfb3-3fc9-5738-b87b-a0402a2c5a3f",
+          "quote": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest"
+        },
+        {
+          "article_id": "c05a3495-dac1-543f-8d73-579ab0babf04",
+          "quote": "Sara Duterte's ouster removes frontrunner from Philippine 2028 presidential race"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.83,
+      "reason": "These are separate occurrences: Micron’s outlook announcement and a later stock-market close. The market report explicitly says Micron weighed on the chip rally, indicating its market impact; this is more specific than the prior claim’s symmetric shared context.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron offers year-end reassurance on AI buildout. But skepticism remains"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "US stocks close higher for third day but Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "94bd5db89ba42b70",
+      "event_b_id": "ac35ca1cc3508673",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "The Taiwan-chip remark was made during Trump's meeting with South Korean President Lee, the summit covered by A. They are distinct occurrences within the same concrete summit episode, rather than the same event. The prior claim is supported by the article text.",
+      "evidence": [
+        {
+          "article_id": "91f15e91-6fa7-5eca-b568-284d1e7e9238",
+          "quote": "Trump presses South Korea on trade gap, troop costs at summit"
+        },
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "quote": "while speaking with reporters at the beginning of a meeting with South Korean President Lee Jae Myung"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "98edd7d4cf5dfcac",
+      "event_b_id": "c2ca15b4db7ab438",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "Crux's funding finances power infrastructure for the AI buildout, while Williams explicitly discusses AI-related investments and spending as a source of inflationary demand. This is a concrete shared AI-buildout process, but neither report establishes that one occurrence caused or affected the other. The prior claim's proposed link is supported at this level, not as a causal relationship.",
+      "evidence": [
+        {
+          "article_id": "722bee03-6472-52e8-8fa1-be847fbe5e21",
+          "quote": "power infrastructure needed to meet rising electricity demand from the AI buildout."
+        },
+        {
+          "article_id": "4cf2d497-5492-525c-ad36-c52103220352",
+          "quote": "demand shock through the AI-related investments and spending"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9926dc1b646fbd30",
+      "event_b_id": "cc8701173618546a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A’s central occurrence is the congressional rebuke to Trump over the Epstein bill as part of broader Republican dissent; B concerns Congress’s veto override of that same bill and the consequences. These are distinct occurrences within the same concrete legislative episode. The prior claim of a follow-up is too narrow for the central event in A, while the separate Lutnick hearing is peripheral to A’s analysis.",
+      "evidence": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "Between a fierce rebuke on a Epstein bill"
+        },
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto of the Epstein Files Transparency Act II"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9926dc1b646fbd30",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A’s central occurrence includes the congressional rebuke over the Epstein bill, and B discusses the legal challenge to the resulting new law and its implications for release of the files. The articles therefore share a specific legislative episode, but the available text does not establish that the later legal challenge is a direct response to the particular congressional loyalty analysis. The prior response claim relied on a different, peripheral article in A’s cluster; the supplied A analysis itself supports only the more limited shared-context link.",
+      "evidence": [
+        {
+          "article_id": "05ddc43b-0e40-5a0c-a04b-de60f262b6c2",
+          "quote": "a fierce rebuke on a Epstein bill"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "The Trump administration has threatened a legal fight over the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "a8d72b4d8f6bba58",
+      "event_b_id": "fc6ad002e0fa58ae",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.86,
+      "reason": "A reports Anwar dismissing the threat to his government’s majority; B reports UMNO affirming it would remain in that government afterward. The reports form a documented continuation of the same political-stability episode, though the available text does not establish that Anwar’s remarks caused UMNO’s affirmation.",
+      "evidence": [
+        {
+          "article_id": "76a5c508-f75b-5e88-abfe-9c35dbbae732",
+          "quote": "Anwar Ibrahim said his unity government will keep its parliamentary majority even if UMNO withdraws"
+        },
+        {
+          "article_id": "f7bf43d5-9476-504d-b0e4-f0feac9a5db6",
+          "quote": "UMNO’s affirmation of support comes a day after"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both occurrences are explicitly tied to Lutnick's Senate testimony/hearing: A concerns market response during his testimony, while B is a Commerce blacklisting reported as following that hearing. They are distinct events but share that concrete episode context.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Nvidia options did something interesting during Lutnick's testimony"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A is about Lutnick's congressional testimony and market activity around Nvidia; B concerns the China chip-export dispute that the article says Lutnick discussed in testimony, followed by a meeting resolving the officials' differences. The connection is the specific testimony/dispute episode, not a continuation of A's options trading. This corrects the prior FOLLOW_UP direction: the articles do not document B as a follow-up to A's market response.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "Lutnick's testimony"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "In congressional testimony on Thursday, Lutnick said that it was in fact Bessent and Greer who were responsible for the blacklist."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ab84348d57a8245a",
+      "event_b_id": "e38006460d3625e6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A's article explicitly contrasts Lutnick's testimony with Nvidia CEO Jensen Huang's testimony two weeks earlier; B concerns Huang's congressional testimony. They are separate testimony occurrences, but A directly identifies B's testimony as the comparison context. The prior claim's general framing is supported by this explicit contrast.",
+      "evidence": [
+        {
+          "article_id": "551f0348-ff83-5363-bb6b-a8c7a581cd1c",
+          "quote": "during Nvidia CEO Jensen Huang's two weeks ago"
+        },
+        {
+          "article_id": "4a0121fb-cd10-5e39-86cc-431f46f4712e",
+          "quote": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ac35ca1cc3508673",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "These are separate remarks at the same concrete episode: Trump's meeting with South Korean President Lee in Florida on Friday. A is his description of Taiwan-made chips; B is his account that Lutnick and Bessent resolved their China chip-export dispute. The shared meeting context links them, but neither report establishes that one remark caused or affected the other.",
+      "evidence": [
+        {
+          "article_id": "b4400e04-e41a-5835-945e-fd8a97ff16e8",
+          "quote": "while speaking with reporters at the beginning of a meeting with South Korean President Lee Jae Myung"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "during a state visit by South Korean President Lee Jae-myung"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "b9d2e05e3060cf35",
+      "event_b_id": "c7c8f9b1a74f6888",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A is the Megaspeed blacklist action, while B is the resolution of the Bessent–Lutnick dispute over China chip export restrictions. B explicitly discusses the Megaspeed blacklist and the disagreement over who was responsible for placing the company on it, giving the events a concrete shared episode. The evidence does not establish that either event caused the other, so the prior claim is retained only as a specific-context link, not a directional one.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "5f4fd27e-82b1-5c43-a44c-9b0805b76d18",
+          "quote": "Bessent has said that the Treasury Department and other elements of the US government had for months supported placing Megaspeed on the blacklist, but that Lutnick's Commerce Department held up that process."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "c06542c85a8166b9",
+      "event_b_id": "fbd630e7a7118f12",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "Both articles concern the same concrete UN secretary-general selection deadlock: B discusses the inability to agree on a successor, while A reports the caretaker proposal after that failure. They describe distinct developments in one selection process.",
+      "evidence": [
+        {
+          "article_id": "d6799988-ba49-5bae-82ee-5a35111eb056",
+          "quote": "after failing to pick new secretary-general"
+        },
+        {
+          "article_id": "ff185354-6175-56b0-bc05-1e76ea2d4a0b",
+          "quote": "The UN can’t agree on a new secretary general"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "cc8701173618546a",
+      "event_b_id": "fd151540b8fadb9b",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.97,
+      "reason": "A reports Congress overriding Trump's veto so the Epstein files law took effect; B reports the resulting uncertainty over releasing files under that new law, including a threatened legal fight. B is a documented continuation of the law's implementation, rather than merely a broadly related topic. This substantiates the prior claim of a connection, while identifying the relationship more precisely as follow-up.",
+      "evidence": [
+        {
+          "article_id": "7c220f61-9aae-5f10-a7f5-175a64a8ff35",
+          "quote": "the US Congress has overturned the president's veto of the Epstein Files Transparency Act II, which has now gone into effect"
+        },
+        {
+          "article_id": "8cf7e067-1e0f-530d-b0b4-8d416578102e",
+          "quote": "The Trump administration has threatened a legal fight over the new Epstein law"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

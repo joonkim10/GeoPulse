@@ -1,0 +1,723 @@
+[
+  {
+    "index": 0,
+    "event_id": "301439f93c33d882",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "UK PM Burnham says half-size senate to replace House of Lords"
+  },
+  {
+    "index": 1,
+    "event_id": "391fe11872082660",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Micron earnings test tech-fueled stock market rally"
+  },
+  {
+    "index": 2,
+    "event_id": "5807e78f95b20365",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal"
+  },
+  {
+    "index": 4,
+    "event_id": "1741d0ca8b6bd3d0",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing"
+  },
+  {
+    "index": 5,
+    "event_id": "567a15c4853a7021",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Trump administration moves to deport 4,400 Somali refugees"
+  },
+  {
+    "index": 6,
+    "event_id": "6269a425b31bf916",
+    "expected_countries": [
+      "JP"
+    ],
+    "title": "Bank of Japan raises rates to 31-year high, signals more hikes"
+  },
+  {
+    "index": 7,
+    "event_id": "8023c87d5156d19c",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "India coal mine blast kills 42, few hopes left for trapped workers"
+  },
+  {
+    "index": 8,
+    "event_id": "8dfc23a80cf117fd",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "2026 expected to be UK's warmest year on record, Met Office says"
+  },
+  {
+    "index": 10,
+    "event_id": "c446965cc030d619",
+    "expected_countries": [
+      "PH"
+    ],
+    "title": "What Sara Duterte's ouster means for Philippine politics"
+  },
+  {
+    "index": 11,
+    "event_id": "f36baac64793b7fd",
+    "expected_countries": [
+      "LB"
+    ],
+    "title": "UN peacekeepers to phase out Lebanon withdrawal over next year"
+  },
+  {
+    "index": 13,
+    "event_id": "1257d20b5f444c3d",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "German states back commission to assess possible ban on far-right AfD"
+  },
+  {
+    "index": 14,
+    "event_id": "2e4ee23777b33201",
+    "expected_countries": [
+      "JP"
+    ],
+    "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'"
+  },
+  {
+    "index": 15,
+    "event_id": "4123d1d5cdef49b1",
+    "expected_countries": [
+      "PE"
+    ],
+    "title": "At least 21 killed by mudslide in Peruvian Andes"
+  },
+  {
+    "index": 16,
+    "event_id": "7305675cd9e89d4b",
+    "expected_countries": [
+      "IT"
+    ],
+    "title": "Drowned infants wash ashore as 15 migrants die off Lampedusa"
+  },
+  {
+    "index": 17,
+    "event_id": "850b6aea58838f63",
+    "expected_countries": [
+      "CL"
+    ],
+    "title": "Chile firefighters and forestry workers get long jail terms for starting deadly blazes"
+  },
+  {
+    "index": 18,
+    "event_id": "8ee0aefe88ac6eac",
+    "expected_countries": [
+      "PH"
+    ],
+    "title": "Philippines’ ex-VP Duterte accepts removal, asks followers not to protest"
+  },
+  {
+    "index": 22,
+    "event_id": "ac85f02f07bec27c",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Volkswagen to build new Audi vehicle at EV startup Scout Motors' U.S. plant"
+  },
+  {
+    "index": 23,
+    "event_id": "b9d2e05e3060cf35",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+  },
+  {
+    "index": 24,
+    "event_id": "c4eac600d09d5cee",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "US lawmakers vote to ban Chinese vehicle sales until 2042"
+  },
+  {
+    "index": 27,
+    "event_id": "00dbc811aaf9ec61",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Singapore unveils first of 20 F-35 fighter jets in US, aircrew training to begin in 2027"
+  },
+  {
+    "index": 31,
+    "event_id": "03d33f474ee088c5",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "FDA clears cancer blood test, but does it save lives?"
+  },
+  {
+    "index": 32,
+    "event_id": "055262bbcadb7dd8",
+    "expected_countries": [
+      "FJ"
+    ],
+    "title": "Fiji extends state of disaster as El Niño fuels severe drought"
+  },
+  {
+    "index": 34,
+    "event_id": "095b6532a66a327c",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "Germany news: Coalition divided over approach to AfD ban"
+  },
+  {
+    "index": 36,
+    "event_id": "0e1a8b9acf75f3a2",
+    "expected_countries": [
+      "CN"
+    ],
+    "title": "China reports first Mers cases since 2015, with one death"
+  },
+  {
+    "index": 37,
+    "event_id": "0f511d2083a0dce7",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "Charting a comeback for one of Scotland's rarest birds"
+  },
+  {
+    "index": 41,
+    "event_id": "11b947727f62651d",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "EVs are booming in Europe, but German carmakers are falling behind"
+  },
+  {
+    "index": 42,
+    "event_id": "13327ec4f200cb48",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "UK's first plastic wet wipes ban begins in Wales but enforcement is limited"
+  },
+  {
+    "index": 50,
+    "event_id": "1f37d97909925c61",
+    "expected_countries": [
+      "NL"
+    ],
+    "title": "AI boom fuels stronger Dutch economic growth, central bank says"
+  },
+  {
+    "index": 51,
+    "event_id": "1feba67e7a94f68a",
+    "expected_countries": [
+      "FR"
+    ],
+    "title": "Shamonda: A cattle virus has infected humans for the first time"
+  },
+  {
+    "index": 54,
+    "event_id": "2516b67b671480e9",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs"
+  },
+  {
+    "index": 55,
+    "event_id": "25622ee04bbb9d6d",
+    "expected_countries": [
+      "MX"
+    ],
+    "title": "How Tulum's 'barefoot-luxury' tourism boom went bust"
+  },
+  {
+    "index": 56,
+    "event_id": "26ddc7acaa1deb62",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "No boom, no bust: GM, Ford lose U.S. share as Cox forecasts slow sales growth in 2027"
+  },
+  {
+    "index": 58,
+    "event_id": "2a6e047a60275746",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "Interest rates held at 4% in knife-edge vote but February rise possible"
+  },
+  {
+    "index": 60,
+    "event_id": "2d453800a7e5c5a4",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse"
+  },
+  {
+    "index": 61,
+    "event_id": "2febadf2296195c4",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt"
+  },
+  {
+    "index": 63,
+    "event_id": "363598751da4f729",
+    "expected_countries": [
+      "BE"
+    ],
+    "title": "Belgian inmates stage prison break worthy of cinema"
+  },
+  {
+    "index": 64,
+    "event_id": "3658155001944115",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "Housing, health and welfare: BBC reporters on what PM's plan means for you"
+  },
+  {
+    "index": 65,
+    "event_id": "36ead6ab51f32009",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "US judge bars use of Guantanamo to hold immigrants awaiting deportation"
+  },
+  {
+    "index": 67,
+    "event_id": "3b6143377b506a7b",
+    "expected_countries": [
+      "FR"
+    ],
+    "title": "Paris luxury hotels offer discounts as unrest drives tourists away"
+  },
+  {
+    "index": 68,
+    "event_id": "3c15ebfdf01221db",
+    "expected_countries": [
+      "FR"
+    ],
+    "title": "France drops 'conjugal duty' from civil code"
+  },
+  {
+    "index": 71,
+    "event_id": "41f73e18e114741e",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "What's happening to UK interest rates and what does it mean for mortgages?"
+  },
+  {
+    "index": 74,
+    "event_id": "4335a04fd275bdde",
+    "expected_countries": [
+      "CD"
+    ],
+    "title": "UN extends peacekeeping mission in DR Congo for a year"
+  },
+  {
+    "index": 75,
+    "event_id": "44ff872f2812d0be",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion"
+  },
+  {
+    "index": 78,
+    "event_id": "4864f527c631afa5",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "Canada to commit US$250 billion in India investments under trade deal, minister says"
+  },
+  {
+    "index": 81,
+    "event_id": "4e790c7416ad50c5",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "JPMorgan, BofA to help finance US$21 billion Japan-backed US chip project"
+  },
+  {
+    "index": 83,
+    "event_id": "53548baae3994872",
+    "expected_countries": [
+      "NE",
+      "NG"
+    ],
+    "title": "Thousands of Arab nomads expelled from Niger seek refuge in Nigeria"
+  },
+  {
+    "index": 84,
+    "event_id": "53e7e95bcac347df",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "How much power does Germany's first AfD state premier have?"
+  },
+  {
+    "index": 85,
+    "event_id": "54b4acfb56300bdf",
+    "expected_countries": [
+      "BR"
+    ],
+    "title": "Brazil's data centers face $15 billion in lost investments over tax incentive delays"
+  },
+  {
+    "index": 87,
+    "event_id": "572bce826d54320b",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "Berlin Christmas market attack reshaped how Germany tackles terror"
+  },
+  {
+    "index": 89,
+    "event_id": "5c1f9501ba0a3371",
+    "expected_countries": [
+      "MX"
+    ],
+    "title": "Secret burial sites found in Mexico amid outcry over missing"
+  },
+  {
+    "index": 91,
+    "event_id": "5cdf170018ebdb9a",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "Inside India newsletter: Trump wants a Boeing boom in India. Its airlines may not be ready"
+  },
+  {
+    "index": 92,
+    "event_id": "5ed83fe0065673b1",
+    "expected_countries": [
+      "DE"
+    ],
+    "title": "Germany: Former transport minister sentenced for deceiving parliament"
+  },
+  {
+    "index": 93,
+    "event_id": "601ded978e4b3284",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "NYC subway killing: Jacky Liang's family demands tougher juvenile laws"
+  },
+  {
+    "index": 97,
+    "event_id": "66d724577b2afc2f",
+    "expected_countries": [
+      "UA"
+    ],
+    "title": "Ukraine wants to boost mobilization despite war fatigue"
+  },
+  {
+    "index": 98,
+    "event_id": "681840b5e039f8f1",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "New project to promote 'Scotland's Great Barrier Reef'"
+  },
+  {
+    "index": 102,
+    "event_id": "6ad681fa4b25dbdd",
+    "expected_countries": [
+      "JP"
+    ],
+    "title": "Japan warns of possible major earthquakes after magnitude 7.2 tremor off Hokkaido"
+  },
+  {
+    "index": 103,
+    "event_id": "6c9189069e5838bb",
+    "expected_countries": [
+      "PS"
+    ],
+    "title": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'"
+  },
+  {
+    "index": 105,
+    "event_id": "7062d3886965e397",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "NYC Council passes delivery bill that targets Amazon’s package network"
+  },
+  {
+    "index": 107,
+    "event_id": "7161ca9700381108",
+    "expected_countries": [
+      "CN"
+    ],
+    "title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls"
+  },
+  {
+    "index": 108,
+    "event_id": "72416bdc39ceab3d",
+    "expected_countries": [
+      "FR"
+    ],
+    "title": "France faces fresh protests amid Christmas shopping rush"
+  },
+  {
+    "index": 118,
+    "event_id": "7f6527351a07c8af",
+    "expected_countries": [
+      "BO"
+    ],
+    "title": "Bolivian teachers clash with police at rally against education reforms"
+  },
+  {
+    "index": 119,
+    "event_id": "7fcf9f6d96f36df2",
+    "expected_countries": [
+      "TZ"
+    ],
+    "title": "Eight people die as floods hit Tanzania's main city"
+  },
+  {
+    "index": 123,
+    "event_id": "8623b0ff9f11aec0",
+    "expected_countries": [
+      "KR"
+    ],
+    "title": "Why South Korea’s central bank is staring at a potential strike for the first time in 76 years"
+  },
+  {
+    "index": 125,
+    "event_id": "8883e4e652543a41",
+    "expected_countries": [
+      "HK"
+    ],
+    "title": "Rayson jumps 44% in Hong Kong debut after $128 million IPO"
+  },
+  {
+    "index": 127,
+    "event_id": "89bb39f5c55f5fe5",
+    "expected_countries": [
+      "SD"
+    ],
+    "title": "‘My son struggles to breathe’: Sudan’s displaced face medicine shortages"
+  },
+  {
+    "index": 128,
+    "event_id": "89cc50703453594e",
+    "expected_countries": [
+      "PG"
+    ],
+    "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market"
+  },
+  {
+    "index": 130,
+    "event_id": "8b3485e3116a5bad",
+    "expected_countries": [
+      "HU"
+    ],
+    "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary"
+  },
+  {
+    "index": 131,
+    "event_id": "8c219d247d4709eb",
+    "expected_countries": [
+      "GB"
+    ],
+    "title": "Grooming gangs made victims 'dig their own graves', inquiry told"
+  },
+  {
+    "index": 133,
+    "event_id": "91440cb770ecb566",
+    "expected_countries": [
+      "FR"
+    ],
+    "title": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?"
+  },
+  {
+    "index": 135,
+    "event_id": "92df9ec409186ef2",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "India’s deep tech ambitions collide with its VCs’ risk appetite"
+  },
+  {
+    "index": 136,
+    "event_id": "93dd231a5f88a4ba",
+    "expected_countries": [
+      "SG"
+    ],
+    "title": "Beyond the hype: The race to bring robots into everyday life in Asia"
+  },
+  {
+    "index": 139,
+    "event_id": "98905489cc05b780",
+    "expected_countries": [
+      "IM"
+    ],
+    "title": "Gas bills to rise by £237 a year from January"
+  },
+  {
+    "index": 142,
+    "event_id": "9c7f46470bfa0f0f",
+    "expected_countries": [
+      "CN"
+    ],
+    "title": "Can Hainan's Free Trade Port deliver lasting economic growth?"
+  },
+  {
+    "index": 145,
+    "event_id": "a2c8cfb508ecbf21",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet"
+  },
+  {
+    "index": 148,
+    "event_id": "a67bb83deda142c5",
+    "expected_countries": [
+      "PH"
+    ],
+    "title": "The twin trials dragging down a Filipino political dynasty"
+  },
+  {
+    "index": 149,
+    "event_id": "a8d72b4d8f6bba58",
+    "expected_countries": [
+      "MY"
+    ],
+    "title": "Anwar dismisses threat to Malaysia’s unity government, pledges to continue reforms"
+  },
+  {
+    "index": 150,
+    "event_id": "a9589344bebf0bd4",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?"
+  },
+  {
+    "index": 167,
+    "event_id": "c1324cb31a8a98dd",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "US stocks close higher for third day but Micron weighs on chip rally"
+  },
+  {
+    "index": 168,
+    "event_id": "c1e5b7ac50d6c0c9",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI"
+  },
+  {
+    "index": 171,
+    "event_id": "c4112adfcbaaf538",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Broken water main causes large sinkhole in Brooklyn, New York, leading to building evacuations"
+  },
+  {
+    "index": 173,
+    "event_id": "c7c8f9b1a74f6888",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Bessent, Lutnick 'straightened out' China chip export dispute: Trump"
+  },
+  {
+    "index": 175,
+    "event_id": "ca63e02a378a7ef9",
+    "expected_countries": [
+      "IN"
+    ],
+    "title": "India weighs $3.6 billion plan to get airlines to buy locally made smaller jets"
+  },
+  {
+    "index": 177,
+    "event_id": "cc8701173618546a",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "What will happen to Epstein files after Congress overrides Trump veto?"
+  },
+  {
+    "index": 178,
+    "event_id": "cca13a20fb0175cb",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Watch: Why is the US population growing at its lowest rate in history?"
+  },
+  {
+    "index": 181,
+    "event_id": "d3fd64b0afb1f7f5",
+    "expected_countries": [
+      "RS"
+    ],
+    "title": "Are Serbia and the EU turning a new page?"
+  },
+  {
+    "index": 184,
+    "event_id": "d7dbedb196dbbd27",
+    "expected_countries": [
+      "RO"
+    ],
+    "title": "Drones hit three ships off Romania, leaving one captain missing"
+  },
+  {
+    "index": 189,
+    "event_id": "e5a7226f81478df5",
+    "expected_countries": [
+      "US"
+    ],
+    "title": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump"
+  },
+  {
+    "index": 198,
+    "event_id": "fc6ad002e0fa58ae",
+    "expected_countries": [
+      "MY"
+    ],
+    "title": "UMNO says it remains in Anwar's unity government amid talk of withdrawal"
+  },
+  {
+    "index": 199,
+    "event_id": "fc9776a65f7bc8f4",
+    "expected_countries": [
+      "CN"
+    ],
+    "title": "Is China's AI boom starting to show signs of being a bubble?"
+  },
+  {
+    "index": 200,
+    "event_id": "fcad0da206ecc102",
+    "expected_countries": [
+      "SG"
+    ],
+    "title": "Billions in tax savings for US multinationals in Singapore do not prove profit shifting, tax experts say"
+  }
+]

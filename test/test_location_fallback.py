@@ -36,7 +36,7 @@ class FallbackTests(unittest.TestCase):
         response = SimpleNamespace(status='completed', output_text=json.dumps({'results': [row()]}),
                                    usage=SimpleNamespace(input_tokens=10, output_tokens=5))
         client = SimpleNamespace(responses=SimpleNamespace(create=unittest.mock.Mock(side_effect=[ValueError('temporary'), response])))
-        with patch('preprocessing.event_cluster.get_client', return_value=client), patch.dict('os.environ', {'LOCATION_LLM_LIMIT': '10'}):
+        with patch('analysis.location_api.get_client', return_value=client), patch.dict('os.environ', {'LOCATION_LLM_LIMIT': '10'}):
             e = event(); run_fallback([e], [{'initial_candidates': []}], geo)
             self.assertEqual(e['location_status'], 'RESOLVED')
             self.assertTrue(e['primary_location']['coordinate_is_approximate'])
@@ -48,7 +48,7 @@ class FallbackTests(unittest.TestCase):
         geo = Geo()
         response = SimpleNamespace(status='completed', output_text='{}', usage=None)
         client = SimpleNamespace(responses=SimpleNamespace(create=unittest.mock.Mock(return_value=response)))
-        with patch('preprocessing.event_cluster.get_client', return_value=client), patch.dict('os.environ', {'LOCATION_LLM_RETRIES': '0'}):
+        with patch('analysis.location_api.get_client', return_value=client), patch.dict('os.environ', {'LOCATION_LLM_RETRIES': '0'}):
             e = event(); run_fallback([e], [{'initial_candidates': []}], geo)
         self.assertEqual(e['location_status'], 'UNRESOLVED')
         self.assertEqual(geo.db.execute('SELECT count(*) FROM location_inference').fetchone()[0], 0)

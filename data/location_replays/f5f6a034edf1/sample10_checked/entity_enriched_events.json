@@ -1,0 +1,1831 @@
+[
+  {
+    "event_id": "301439f93c33d882",
+    "title": "UK PM Burnham says half-size senate to replace House of Lords",
+    "summary": "After a rare public statement from the office of King Charles III, Burnham said he would work closely with Buckingham Palace and other political parties to see through the changes.",
+    "category": "politics",
+    "category_distribution": {
+      "politics": 4
+    },
+    "article_count": 4,
+    "source_count": 3,
+    "sources": [
+      "BBC",
+      "BBC News",
+      "DW"
+    ],
+    "first_published_at": "2026-12-17T20:47:12+00:00",
+    "last_published_at": "2026-12-18T16:36:56+00:00",
+    "cohesion": 0.6255,
+    "representative_url": "https://www.dw.com/en/uk-pm-burnham-says-half-size-senate-to-replace-house-of-lords/a-80261159?maca=en-rss-en-all-1573-xml-mrss",
+    "related_event_ids": [
+      "3658155001944115"
+    ],
+    "articles": [
+      {
+        "uuid": "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa",
+        "title": "UK PM Burnham says half-size senate to replace House of Lords",
+        "published_at": "2026-12-18T10:53:00+00:00",
+        "publisher": "DW",
+        "topics": [
+          "news"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.dw.com/en/uk-pm-burnham-says-half-size-senate-to-replace-house-of-lords/a-80261159?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "After a rare public statement from the office of King Charles III, Burnham said he would work closely with Buckingham Palace and other political parties to see through the changes.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "environment",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9983,
+        "peak": 0.1687,
+        "semantic_score": 0.5324,
+        "category_margin": 0.0934,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4052,
+        "semantic_margin": 0.1272,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.3579,
+          "politics": 0.5324,
+          "economy": 0.4014,
+          "technology": 0.3598,
+          "disaster": 0.3528,
+          "environment": 0.439,
+          "energy": 0.3675,
+          "society": 0.3707
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3421,
+          "sports": 0.3762,
+          "entertainment": 0.3853,
+          "lifestyle": 0.3261,
+          "minor_technology": 0.3218,
+          "local_news": 0.4052,
+          "offbeat": 0.2876,
+          "personal_stories": 0.3433,
+          "misc_noise": 0.3682,
+          "culture": 0.3369
+        }
+      },
+      {
+        "uuid": "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+        "title": "'End of the peer show' and 'The King Lords it over PM'",
+        "published_at": "2026-12-18T00:59:00+00:00",
+        "publisher": "BBC News",
+        "topics": [
+          "politics",
+          "UK",
+          "House of Lords",
+          "media"
+        ],
+        "countries": [
+          "United Kingdom"
+        ],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.com/news/articles/cq9vww0y23lwo",
+        "incipit": "UK newspaper front pages focused on Prime Minister Andy Burnham's plan to replace the House of Lords with an elected senate, after Buckingham Palace sought assurances that the chamber's existing strengths would be safeguarded.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "entertainment",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.8401,
+        "peak": 0.1593,
+        "semantic_score": 0.5857,
+        "category_margin": 0.0332,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.5525,
+        "semantic_margin": 0.0332,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4196,
+          "politics": 0.5857,
+          "economy": 0.4169,
+          "technology": 0.4213,
+          "disaster": 0.3803,
+          "environment": 0.4259,
+          "energy": 0.3972,
+          "society": 0.4627
+        },
+        "irrelevant_scores": {
+          "gaming": 0.4041,
+          "sports": 0.4675,
+          "entertainment": 0.5525,
+          "lifestyle": 0.427,
+          "minor_technology": 0.3965,
+          "local_news": 0.4167,
+          "offbeat": 0.4288,
+          "personal_stories": 0.4632,
+          "misc_noise": 0.442,
+          "culture": 0.4514
+        }
+      },
+      {
+        "uuid": "012da8b5-dc7b-51cf-93f5-88c946a33bf6",
+        "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+        "published_at": "2026-12-17T20:47:12+00:00",
+        "publisher": "BBC",
+        "topics": [
+          "business"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_campaign=rss&at_medium=RSS",
+        "incipit": "The PM says he is confident he can address concerns raised by Buckingham Palace about plans to replace the Lords with an indirectly elected senate.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "economy",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9847,
+        "peak": 0.1152,
+        "semantic_score": 0.5217,
+        "category_margin": 0.0583,
+        "classification_uncertain": false,
+        "irrelevant_category": "entertainment",
+        "irrelevant_score": 0.4384,
+        "semantic_margin": 0.0833,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4008,
+          "politics": 0.5217,
+          "economy": 0.4634,
+          "technology": 0.3705,
+          "disaster": 0.364,
+          "environment": 0.4271,
+          "energy": 0.4135,
+          "society": 0.4066
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3526,
+          "sports": 0.4191,
+          "entertainment": 0.4384,
+          "lifestyle": 0.3472,
+          "minor_technology": 0.3281,
+          "local_news": 0.421,
+          "offbeat": 0.3271,
+          "personal_stories": 0.4064,
+          "misc_noise": 0.4183,
+          "culture": 0.3674
+        }
+      },
+      {
+        "uuid": "bf2087e3-f7bb-529c-ac1d-b4116b454df1",
+        "title": "Chris Mason: Burnham seems determined to scrap the Lords - but can he deliver?",
+        "published_at": "2026-12-18T16:36:56+00:00",
+        "publisher": "BBC",
+        "topics": [],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/cqn0d03ywprro?at_campaign=rss&at_medium=RSS",
+        "incipit": "Andy Burnham faces a huge challenge to get his Lords plan through - a row with the Palace is just the start of it.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "personal_stories",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.8066,
+        "peak": 0.0647,
+        "semantic_score": 0.4935,
+        "category_margin": 0.0286,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4649,
+        "semantic_margin": 0.0286,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.444,
+          "politics": 0.4935,
+          "economy": 0.4445,
+          "technology": 0.4083,
+          "disaster": 0.4161,
+          "environment": 0.4047,
+          "energy": 0.3961,
+          "society": 0.4421
+        },
+        "irrelevant_scores": {
+          "gaming": 0.4271,
+          "sports": 0.4543,
+          "entertainment": 0.4556,
+          "lifestyle": 0.4143,
+          "minor_technology": 0.3842,
+          "local_news": 0.4304,
+          "offbeat": 0.422,
+          "personal_stories": 0.4649,
+          "misc_noise": 0.4626,
+          "culture": 0.3891
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Andy Burnham",
+        "normalized": "andy burnham",
+        "label": "PERSON",
+        "aliases": [
+          "Andy Burnham",
+          "Burnham"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa",
+          "bf2087e3-f7bb-529c-ac1d-b4116b454df1"
+        ],
+        "in_event_summary": true,
+        "article_count": 3
+      },
+      {
+        "name": "Buckingham Palace",
+        "normalized": "buckingham palace",
+        "label": "FAC",
+        "aliases": [
+          "Buckingham Palace"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "012da8b5-dc7b-51cf-93f5-88c946a33bf6",
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 3
+      },
+      {
+        "name": "senate",
+        "normalized": "senate",
+        "label": "ORG",
+        "aliases": [
+          "senate"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "012da8b5-dc7b-51cf-93f5-88c946a33bf6",
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 3
+      },
+      {
+        "name": "United Kingdom",
+        "normalized": "united kingdom",
+        "label": "GPE",
+        "aliases": [
+          "UK"
+        ],
+        "mentions": 3,
+        "article_ids": [
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 2
+      },
+      {
+        "name": "Palace",
+        "normalized": "palace",
+        "label": "ORG",
+        "aliases": [
+          "Palace"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "012da8b5-dc7b-51cf-93f5-88c946a33bf6",
+          "bf2087e3-f7bb-529c-ac1d-b4116b454df1"
+        ],
+        "in_event_summary": false,
+        "article_count": 2
+      },
+      {
+        "name": "House",
+        "normalized": "house",
+        "label": "ORG",
+        "aliases": [
+          "House"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "King Charles III",
+        "normalized": "king charles iii",
+        "label": "PERSON",
+        "aliases": [
+          "King Charles III"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "PM Burnham",
+        "normalized": "pm burnham",
+        "label": "ORG",
+        "aliases": [
+          "PM Burnham"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Burnham",
+        "normalized": "burnham",
+        "label": "ORG",
+        "aliases": [
+          "Burnham"
+        ],
+        "mentions": 1,
+        "article_ids": [
+          "012da8b5-dc7b-51cf-93f5-88c946a33bf6"
+        ],
+        "in_event_summary": false,
+        "article_count": 1
+      },
+      {
+        "name": "Chris Mason",
+        "normalized": "chris mason",
+        "label": "PERSON",
+        "aliases": [
+          "Chris Mason"
+        ],
+        "mentions": 1,
+        "article_ids": [
+          "bf2087e3-f7bb-529c-ac1d-b4116b454df1"
+        ],
+        "in_event_summary": false,
+        "article_count": 1
+      },
+      {
+        "name": "House of Lords",
+        "normalized": "house of lords",
+        "label": "ORG",
+        "aliases": [
+          "House of Lords"
+        ],
+        "mentions": 1,
+        "article_ids": [
+          "012da8b5-dc7b-51cf-93f5-88c946a33bf6"
+        ],
+        "in_event_summary": false,
+        "article_count": 1
+      },
+      {
+        "name": "the House of Lords",
+        "normalized": "the house of lords",
+        "label": "ORG",
+        "aliases": [
+          "the House of Lords"
+        ],
+        "mentions": 1,
+        "article_ids": [
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803"
+        ],
+        "in_event_summary": false,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 3,
+        "article_count": 2,
+        "reliability": "high",
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "United Kingdom",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.93,
+        "evidence_article_ids": [
+          "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+          "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+        ],
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 3,
+      "article_count": 2,
+      "reliability": "high",
+      "name": "United Kingdom",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "United Kingdom",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.93,
+      "evidence_article_ids": [
+        "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+        "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "25622ee04bbb9d6d",
+    "title": "How Tulum's 'barefoot-luxury' tourism boom went bust",
+    "summary": "Millennials flocked to the Mexican vacation spot during Covid, but locals say a downturn in visitors could help Tulum get back to its roots.",
+    "category": "disaster",
+    "category_distribution": {
+      "disaster": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "BBC"
+    ],
+    "first_published_at": "2026-12-19T01:58:10+00:00",
+    "last_published_at": "2026-12-19T01:58:10+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.bbc.co.uk/news/articles/c6x28qqjdpdwo?at_campaign=rss&at_medium=RSS",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "f09b146d-3545-54c3-a59a-4901b0c29f15",
+        "title": "How Tulum's 'barefoot-luxury' tourism boom went bust",
+        "published_at": "2026-12-19T01:58:10+00:00",
+        "publisher": "BBC",
+        "topics": [
+          "world",
+          "environment"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6x28qqjdpdwo?at_campaign=rss&at_medium=RSS",
+        "incipit": "Millennials flocked to the Mexican vacation spot during Covid, but locals say a downturn in visitors could help Tulum get back to its roots.",
+        "body": "",
+        "category": "disaster",
+        "secondary_category": "culture",
+        "best_relevant_category": "disaster",
+        "relevance_prob": 0.8327,
+        "peak": 0.0759,
+        "semantic_score": 0.5247,
+        "category_margin": 0.0321,
+        "classification_uncertain": false,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4926,
+        "semantic_margin": 0.0321,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4543,
+          "politics": 0.4471,
+          "economy": 0.4627,
+          "technology": 0.4458,
+          "disaster": 0.5247,
+          "environment": 0.488,
+          "energy": 0.4505,
+          "society": 0.4796
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3473,
+          "sports": 0.4387,
+          "entertainment": 0.4395,
+          "lifestyle": 0.4717,
+          "minor_technology": 0.3872,
+          "local_news": 0.436,
+          "offbeat": 0.4344,
+          "personal_stories": 0.4657,
+          "misc_noise": 0.4356,
+          "culture": 0.4926
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Covid",
+        "normalized": "covid",
+        "label": "PERSON",
+        "aliases": [
+          "Covid"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "f09b146d-3545-54c3-a59a-4901b0c29f15"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Mexican",
+        "normalized": "mexican",
+        "label": "NORP",
+        "aliases": [
+          "Mexican"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "f09b146d-3545-54c3-a59a-4901b0c29f15"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "name": "Tulum",
+        "label": "GPE",
+        "reliability": "medium",
+        "mentions": 1,
+        "article_count": 1,
+        "country": "Mexico",
+        "country_code": "MX",
+        "admin_region": "23",
+        "latitude": 20.21173,
+        "longitude": -87.46325,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "original_name": "Tulum",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.93,
+        "evidence_article_ids": [
+          "f09b146d-3545-54c3-a59a-4901b0c29f15"
+        ],
+        "is_map_venue": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "name": "Tulum",
+      "label": "GPE",
+      "reliability": "medium",
+      "mentions": 1,
+      "article_count": 1,
+      "country": "Mexico",
+      "country_code": "MX",
+      "admin_region": "23",
+      "latitude": 20.21173,
+      "longitude": -87.46325,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "original_name": "Tulum",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.93,
+      "evidence_article_ids": [
+        "f09b146d-3545-54c3-a59a-4901b0c29f15"
+      ],
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "44ff872f2812d0be",
+    "title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+    "summary": "The single-vehicle crash, which did not result in any injuries, occurred in a recently expanded service area.",
+    "category": "technology",
+    "category_distribution": {
+      "technology": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "TechCrunch"
+    ],
+    "first_published_at": "2026-12-17T22:55:45+00:00",
+    "last_published_at": "2026-12-17T22:55:45+00:00",
+    "cohesion": null,
+    "representative_url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "8dd84074-b809-5c83-ac02-f1f51b3eeb67",
+        "title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+        "published_at": "2026-12-17T22:55:45+00:00",
+        "publisher": "TechCrunch",
+        "topics": [
+          "technology",
+          "transportation",
+          "cybercab",
+          "tesla"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion",
+        "incipit": "The single-vehicle crash, which did not result in any injuries, occurred in a recently expanded service area.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "energy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.8854,
+        "peak": 0.1097,
+        "semantic_score": 0.5375,
+        "category_margin": 0.0275,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4967,
+        "semantic_margin": 0.0409,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4399,
+          "politics": 0.4379,
+          "economy": 0.4833,
+          "technology": 0.5375,
+          "disaster": 0.4623,
+          "environment": 0.3956,
+          "energy": 0.51,
+          "society": 0.4891
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3985,
+          "sports": 0.3922,
+          "entertainment": 0.3636,
+          "lifestyle": 0.3549,
+          "minor_technology": 0.4178,
+          "local_news": 0.4575,
+          "offbeat": 0.3776,
+          "personal_stories": 0.4967,
+          "misc_noise": 0.4066,
+          "culture": 0.3356
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Tesla Cybercab",
+        "normalized": "tesla cybercab",
+        "label": "ORG",
+        "aliases": [
+          "Tesla Cybercab"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "8dd84074-b809-5c83-ac02-f1f51b3eeb67"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Texas",
+        "normalized": "texas",
+        "label": "GPE",
+        "aliases": [
+          "Texas"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "8dd84074-b809-5c83-ac02-f1f51b3eeb67"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 2,
+        "article_count": 1,
+        "reliability": "medium",
+        "name": "Texas",
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": "Texas",
+        "latitude": 30.909581,
+        "longitude": -97.328656,
+        "precision": "region",
+        "geocoding_source": "us_census_2020",
+        "original_name": "Texas",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.93,
+        "evidence_article_ids": [
+          "8dd84074-b809-5c83-ac02-f1f51b3eeb67"
+        ],
+        "is_map_venue": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "medium",
+      "name": "Texas",
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": "Texas",
+      "latitude": 30.909581,
+      "longitude": -97.328656,
+      "precision": "region",
+      "geocoding_source": "us_census_2020",
+      "original_name": "Texas",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.93,
+      "evidence_article_ids": [
+        "8dd84074-b809-5c83-ac02-f1f51b3eeb67"
+      ],
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "6fc9b19750723cd0",
+    "title": "China warns Japan to 'stop crossing the line' on Taiwan",
+    "summary": "China and Japan have been trading barbs since November 2025, when Japanese PM Sanae Takaichi warned of the dangers a Chinese attack on Taiwan would pose. A new Japan-Taiwan trade deal is set to ramp up the pressure.",
+    "category": "politics",
+    "category_distribution": {
+      "politics": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "DW"
+    ],
+    "first_published_at": "2026-12-18T14:51:00+00:00",
+    "last_published_at": "2026-12-18T14:51:00+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.dw.com/en/china-warns-japan-to-stop-crossing-the-line-on-taiwan/a-80263067?maca=en-rss-en-all-1573-xml-mrss",
+    "related_event_ids": [
+      "2e4ee23777b33201"
+    ],
+    "articles": [
+      {
+        "uuid": "98ddb321-d921-58a3-b2e2-429e69c2cd98",
+        "title": "China warns Japan to 'stop crossing the line' on Taiwan",
+        "published_at": "2026-12-18T14:51:00+00:00",
+        "publisher": "DW",
+        "topics": [
+          "world"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.dw.com/en/china-warns-japan-to-stop-crossing-the-line-on-taiwan/a-80263067?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "China and Japan have been trading barbs since November 2025, when Japanese PM Sanae Takaichi warned of the dangers a Chinese attack on Taiwan would pose. A new Japan-Taiwan trade deal is set to ramp up the pressure.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "conflict",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9998,
+        "peak": 0.1667,
+        "semantic_score": 0.5155,
+        "category_margin": 0.0065,
+        "classification_uncertain": true,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.3491,
+        "semantic_margin": 0.1664,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.509,
+          "politics": 0.5155,
+          "economy": 0.4662,
+          "technology": 0.4322,
+          "disaster": 0.4266,
+          "environment": 0.4148,
+          "energy": 0.4347,
+          "society": 0.4279
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3262,
+          "sports": 0.3485,
+          "entertainment": 0.3344,
+          "lifestyle": 0.3323,
+          "minor_technology": 0.2501,
+          "local_news": 0.3491,
+          "offbeat": 0.3132,
+          "personal_stories": 0.2929,
+          "misc_noise": 0.306,
+          "culture": 0.3407
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Japan",
+        "normalized": "japan",
+        "label": "GPE",
+        "aliases": [
+          "Japan"
+        ],
+        "mentions": 6,
+        "article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Taiwan",
+        "normalized": "taiwan",
+        "label": "GPE",
+        "aliases": [
+          "Taiwan"
+        ],
+        "mentions": 6,
+        "article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "China",
+        "normalized": "china",
+        "label": "GPE",
+        "aliases": [
+          "China"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Chinese",
+        "normalized": "chinese",
+        "label": "NORP",
+        "aliases": [
+          "Chinese"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Japanese",
+        "normalized": "japanese",
+        "label": "NORP",
+        "aliases": [
+          "Japanese"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 6,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Japan",
+        "country": "Japan",
+        "country_code": "JP",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Japan",
+        "location_role": "CONTEXT_LOCATION",
+        "confidence": 0.6,
+        "evidence_article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "is_map_venue": false
+      },
+      {
+        "label": "GPE",
+        "mentions": 6,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Taiwan",
+        "country": "Taiwan",
+        "country_code": "TW",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Taiwan",
+        "location_role": "CONTEXT_LOCATION",
+        "confidence": 0.6,
+        "evidence_article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "is_map_venue": false
+      },
+      {
+        "label": "GPE",
+        "mentions": 4,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "China",
+        "country": "China",
+        "country_code": "CN",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "China",
+        "location_role": "ACTOR_LOCATION",
+        "confidence": 0.6,
+        "evidence_article_ids": [
+          "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+        ],
+        "is_map_venue": false
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": null,
+    "location_status": "UNRESOLVED"
+  },
+  {
+    "event_id": "7fdc703e3f4d7cab",
+    "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+    "summary": "India and EU sign landmark trade deal, opening markets and reshaping ties amid Trump's global tariff wars.",
+    "category": "economy",
+    "category_distribution": {
+      "economy": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "BBC"
+    ],
+    "first_published_at": "2026-12-17T06:22:05+00:00",
+    "last_published_at": "2026-12-17T06:22:05+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_campaign=rss&at_medium=RSS",
+    "related_event_ids": [
+      "2d453800a7e5c5a4"
+    ],
+    "articles": [
+      {
+        "uuid": "b7430a9b-1459-559b-b982-578af08f3606",
+        "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+        "published_at": "2026-12-17T06:22:05+00:00",
+        "publisher": "BBC",
+        "topics": [
+          "business"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_campaign=rss&at_medium=RSS",
+        "incipit": "India and EU sign landmark trade deal, opening markets and reshaping ties amid Trump's global tariff wars.",
+        "body": "",
+        "category": "economy",
+        "secondary_category": "politics",
+        "best_relevant_category": "economy",
+        "relevance_prob": 0.9982,
+        "peak": 0.1528,
+        "semantic_score": 0.5865,
+        "category_margin": 0.0311,
+        "classification_uncertain": false,
+        "irrelevant_category": "lifestyle",
+        "irrelevant_score": 0.4597,
+        "semantic_margin": 0.1267,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4573,
+          "politics": 0.5553,
+          "economy": 0.5865,
+          "technology": 0.5177,
+          "disaster": 0.3932,
+          "environment": 0.5527,
+          "energy": 0.4762,
+          "society": 0.4573
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3902,
+          "sports": 0.4508,
+          "entertainment": 0.4166,
+          "lifestyle": 0.4597,
+          "minor_technology": 0.3847,
+          "local_news": 0.3761,
+          "offbeat": 0.3947,
+          "personal_stories": 0.357,
+          "misc_noise": 0.4128,
+          "culture": 0.4145
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "European Union",
+        "normalized": "european union",
+        "label": "ORG",
+        "aliases": [
+          "EU"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "b7430a9b-1459-559b-b982-578af08f3606"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "India",
+        "normalized": "india",
+        "label": "GPE",
+        "aliases": [
+          "India"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "b7430a9b-1459-559b-b982-578af08f3606"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Trump",
+        "normalized": "trump",
+        "label": "PERSON",
+        "aliases": [
+          "Trump"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "b7430a9b-1459-559b-b982-578af08f3606"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 4,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "India",
+        "country": "India",
+        "country_code": "IN",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "India",
+        "location_role": "CONTEXT_LOCATION",
+        "confidence": 0.6,
+        "evidence_article_ids": [
+          "b7430a9b-1459-559b-b982-578af08f3606"
+        ],
+        "is_map_venue": false
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": null,
+    "location_status": "GLOBAL"
+  },
+  {
+    "event_id": "8b3485e3116a5bad",
+    "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
+    "summary": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar, who unseated him to become prime minister, and the opposition.",
+    "category": "politics",
+    "category_distribution": {
+      "politics": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "DW"
+    ],
+    "first_published_at": "2026-12-19T07:24:00+00:00",
+    "last_published_at": "2026-12-19T07:24:00+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "0b54d512-59b3-53fe-b1ba-e24ab76814f9",
+        "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
+        "published_at": "2026-12-19T07:24:00+00:00",
+        "publisher": "DW",
+        "topics": [
+          "world"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar, who unseated him to become prime minister, and the opposition.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "technology",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9935,
+        "peak": 0.1382,
+        "semantic_score": 0.5838,
+        "category_margin": 0.0303,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4833,
+        "semantic_margin": 0.1005,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.5376,
+          "politics": 0.5838,
+          "economy": 0.4318,
+          "technology": 0.5535,
+          "disaster": 0.3979,
+          "environment": 0.5189,
+          "energy": 0.456,
+          "society": 0.5044
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3612,
+          "sports": 0.4236,
+          "entertainment": 0.432,
+          "lifestyle": 0.3753,
+          "minor_technology": 0.4287,
+          "local_news": 0.3773,
+          "offbeat": 0.4752,
+          "personal_stories": 0.4833,
+          "misc_noise": 0.4377,
+          "culture": 0.4535
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Hungary",
+        "normalized": "hungary",
+        "label": "GPE",
+        "aliases": [
+          "Hungary"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Peter Magyar",
+        "normalized": "peter magyar",
+        "label": "PERSON",
+        "aliases": [
+          "Peter Magyar"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Viktor Orban",
+        "normalized": "viktor orban",
+        "label": "PERSON",
+        "aliases": [
+          "Viktor Orban"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 4,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Hungary",
+        "country": "Hungary",
+        "country_code": "HU",
+        "admin_region": null,
+        "latitude": 47.0,
+        "longitude": 20.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Hungary",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 4,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Hungary",
+      "country": "Hungary",
+      "country_code": "HU",
+      "admin_region": null,
+      "latitude": 47.0,
+      "longitude": 20.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Hungary",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [
+        "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "363598751da4f729",
+    "title": "Belgian inmates stage prison break worthy of cinema",
+    "summary": "Two prisoners escaped from Mons prison in Belgium after cutting through their cell bars.",
+    "category": "society",
+    "category_distribution": {
+      "society": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "Al Jazeera"
+    ],
+    "first_published_at": "2026-12-19T01:34:42+00:00",
+    "last_published_at": "2026-12-19T01:34:42+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/belgian-inmates-stage-prison-break-worthy-of-cinema?traffic_source=rss",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "d7f91499-826d-5dcf-b606-617d265cfff6",
+        "title": "Belgian inmates stage prison break worthy of cinema",
+        "published_at": "2026-12-19T01:34:42+00:00",
+        "publisher": "Al Jazeera",
+        "topics": [
+          "show types"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/belgian-inmates-stage-prison-break-worthy-of-cinema?traffic_source=rss",
+        "incipit": "Two prisoners escaped from Mons prison in Belgium after cutting through their cell bars.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "conflict",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.7557,
+        "peak": 0.0506,
+        "semantic_score": 0.4525,
+        "category_margin": 0.0098,
+        "classification_uncertain": true,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4299,
+        "semantic_margin": 0.0226,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4427,
+          "politics": 0.4179,
+          "economy": 0.3577,
+          "technology": 0.4019,
+          "disaster": 0.388,
+          "environment": 0.4037,
+          "energy": 0.3463,
+          "society": 0.4525
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3523,
+          "sports": 0.417,
+          "entertainment": 0.4252,
+          "lifestyle": 0.3361,
+          "minor_technology": 0.336,
+          "local_news": 0.3866,
+          "offbeat": 0.4043,
+          "personal_stories": 0.4019,
+          "misc_noise": 0.3536,
+          "culture": 0.4299
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Belgian",
+        "normalized": "belgian",
+        "label": "NORP",
+        "aliases": [
+          "Belgian"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "d7f91499-826d-5dcf-b606-617d265cfff6"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Belgium",
+        "normalized": "belgium",
+        "label": "GPE",
+        "aliases": [
+          "Belgium"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "d7f91499-826d-5dcf-b606-617d265cfff6"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 2,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Belgium",
+        "country": "Belgium",
+        "country_code": "BE",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Belgium",
+        "location_role": "CONTEXT_LOCATION",
+        "confidence": 0.6,
+        "evidence_article_ids": [
+          "d7f91499-826d-5dcf-b606-617d265cfff6"
+        ],
+        "is_map_venue": false
+      },
+      {
+        "label": "GPE",
+        "mentions": 1,
+        "article_count": 1,
+        "reliability": "medium",
+        "name": "Mons",
+        "country": "Belgium",
+        "country_code": "BE",
+        "admin_region": "WAL",
+        "latitude": 50.45413,
+        "longitude": 3.95229,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "original_name": "Mons",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.93,
+        "evidence_article_ids": [
+          "d7f91499-826d-5dcf-b606-617d265cfff6"
+        ],
+        "is_map_venue": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 1,
+      "article_count": 1,
+      "reliability": "medium",
+      "name": "Mons",
+      "country": "Belgium",
+      "country_code": "BE",
+      "admin_region": "WAL",
+      "latitude": 50.45413,
+      "longitude": 3.95229,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "original_name": "Mons",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.93,
+      "evidence_article_ids": [
+        "d7f91499-826d-5dcf-b606-617d265cfff6"
+      ],
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "54b4acfb56300bdf",
+    "title": "Brazil's data centers face $15 billion in lost investments over tax incentive delays",
+    "summary": "",
+    "category": "technology",
+    "category_distribution": {
+      "technology": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "CNA"
+    ],
+    "first_published_at": "2026-12-18T16:19:30+00:00",
+    "last_published_at": "2026-12-18T16:19:30+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.channelnewsasia.com/business/brazils-data-centers-face-15-billion-in-lost-investments-over-tax-incentive-delays-6726071",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "fec0bea7-cc43-5da1-aa76-6f2f781547e5",
+        "title": "Brazil's data centers face $15 billion in lost investments over tax incentive delays",
+        "published_at": "2026-12-18T16:19:30+00:00",
+        "publisher": "CNA",
+        "topics": [
+          "business"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/business/brazils-data-centers-face-15-billion-in-lost-investments-over-tax-incentive-delays-6726071",
+        "incipit": "",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9987,
+        "peak": 0.1426,
+        "semantic_score": 0.5464,
+        "category_margin": 0.052,
+        "classification_uncertain": false,
+        "irrelevant_category": "minor_technology",
+        "irrelevant_score": 0.4131,
+        "semantic_margin": 0.1333,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4189,
+          "politics": 0.4608,
+          "economy": 0.4944,
+          "technology": 0.5464,
+          "disaster": 0.4217,
+          "environment": 0.4265,
+          "energy": 0.4846,
+          "society": 0.431
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3686,
+          "sports": 0.3945,
+          "entertainment": 0.3743,
+          "lifestyle": 0.3357,
+          "minor_technology": 0.4131,
+          "local_news": 0.3884,
+          "offbeat": 0.342,
+          "personal_stories": 0.3703,
+          "misc_noise": 0.3682,
+          "culture": 0.3658
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Brazil",
+        "normalized": "brazil",
+        "label": "GPE",
+        "aliases": [
+          "Brazil"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "fec0bea7-cc43-5da1-aa76-6f2f781547e5"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 2,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Brazil",
+        "country": "Brazil",
+        "country_code": "BR",
+        "admin_region": null,
+        "latitude": -10.0,
+        "longitude": -55.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Brazil",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.89,
+        "evidence_article_ids": [
+          "fec0bea7-cc43-5da1-aa76-6f2f781547e5"
+        ],
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Brazil",
+      "country": "Brazil",
+      "country_code": "BR",
+      "admin_region": null,
+      "latitude": -10.0,
+      "longitude": -55.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Brazil",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.89,
+      "evidence_article_ids": [
+        "fec0bea7-cc43-5da1-aa76-6f2f781547e5"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "7161ca9700381108",
+    "title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+    "summary": "High-end European names are now being supplanted by more affordable homegrown labels tailored to local tastes.",
+    "category": "technology",
+    "category_distribution": {
+      "technology": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "CNA"
+    ],
+    "first_published_at": "2026-12-19T02:47:06+00:00",
+    "last_published_at": "2026-12-19T02:47:06+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.channelnewsasia.com/east-asia/china-luxury-brands-domestic-market-6726551",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "a0f4357c-e50e-5d86-91c9-39b80bffbbd8",
+        "title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+        "published_at": "2026-12-19T02:47:06+00:00",
+        "publisher": "CNA",
+        "topics": [
+          "east asia"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.channelnewsasia.com/east-asia/china-luxury-brands-domestic-market-6726551",
+        "incipit": "High-end European names are now being supplanted by more affordable homegrown labels tailored to local tastes.",
+        "body": "",
+        "category": "technology",
+        "secondary_category": "economy",
+        "best_relevant_category": "technology",
+        "relevance_prob": 0.9415,
+        "peak": 0.0802,
+        "semantic_score": 0.4868,
+        "category_margin": 0.0136,
+        "classification_uncertain": true,
+        "irrelevant_category": "culture",
+        "irrelevant_score": 0.4313,
+        "semantic_margin": 0.0556,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4146,
+          "politics": 0.4366,
+          "economy": 0.4732,
+          "technology": 0.4868,
+          "disaster": 0.3785,
+          "environment": 0.4016,
+          "energy": 0.3946,
+          "society": 0.396
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3459,
+          "sports": 0.3815,
+          "entertainment": 0.4141,
+          "lifestyle": 0.4302,
+          "minor_technology": 0.3745,
+          "local_news": 0.4003,
+          "offbeat": 0.4204,
+          "personal_stories": 0.4116,
+          "misc_noise": 0.3995,
+          "culture": 0.4313
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Chinese",
+        "normalized": "chinese",
+        "label": "NORP",
+        "aliases": [
+          "Chinese"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "European",
+        "normalized": "european",
+        "label": "NORP",
+        "aliases": [
+          "European"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Shanghai",
+        "normalized": "shanghai",
+        "label": "GPE",
+        "aliases": [
+          "Shanghai"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 2,
+        "article_count": 1,
+        "reliability": "medium",
+        "name": "Shanghai",
+        "country": "China",
+        "country_code": "CN",
+        "admin_region": "23",
+        "latitude": 31.22222,
+        "longitude": 121.45806,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "original_name": "Shanghai",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.96,
+        "evidence_article_ids": [
+          "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+        ],
+        "is_map_venue": true,
+        "coordinate_is_approximate": false
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "medium",
+      "name": "Shanghai",
+      "country": "China",
+      "country_code": "CN",
+      "admin_region": "23",
+      "latitude": 31.22222,
+      "longitude": 121.45806,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "original_name": "Shanghai",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.96,
+      "evidence_article_ids": [
+        "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": false
+    },
+    "location_status": "RESOLVED"
+  },
+  {
+    "event_id": "0111c2134851e903",
+    "title": "Why some cyclists run red lights - and what could stop them",
+    "summary": "What the evidence tell us about how best to tackle it - including a potential role for behavioural science.",
+    "category": "society",
+    "category_distribution": {
+      "society": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "BBC"
+    ],
+    "first_published_at": "2026-12-18T00:01:55+00:00",
+    "last_published_at": "2026-12-18T00:01:55+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o?at_campaign=rss&at_medium=RSS",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "8110ab6e-3d81-51fa-b111-d5b5b0f532e3",
+        "title": "Why some cyclists run red lights - and what could stop them",
+        "published_at": "2026-12-18T00:01:55+00:00",
+        "publisher": "BBC",
+        "topics": [
+          "business"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o?at_campaign=rss&at_medium=RSS",
+        "incipit": "What the evidence tell us about how best to tackle it - including a potential role for behavioural science.",
+        "body": "",
+        "category": "society",
+        "secondary_category": "local_news",
+        "best_relevant_category": "society",
+        "relevance_prob": 0.763,
+        "peak": 0.0619,
+        "semantic_score": 0.506,
+        "category_margin": 0.0234,
+        "classification_uncertain": false,
+        "irrelevant_category": "local_news",
+        "irrelevant_score": 0.4826,
+        "semantic_margin": 0.0234,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.4398,
+          "politics": 0.416,
+          "economy": 0.434,
+          "technology": 0.464,
+          "disaster": 0.4483,
+          "environment": 0.4761,
+          "energy": 0.4697,
+          "society": 0.506
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3823,
+          "sports": 0.4581,
+          "entertainment": 0.4139,
+          "lifestyle": 0.4162,
+          "minor_technology": 0.4385,
+          "local_news": 0.4826,
+          "offbeat": 0.4194,
+          "personal_stories": 0.4763,
+          "misc_noise": 0.4578,
+          "culture": 0.4239
+        }
+      }
+    ],
+    "entities": [],
+    "map_locations": [],
+    "location_schema_version": 2,
+    "primary_location": null,
+    "location_status": "UNRESOLVED"
+  }
+]

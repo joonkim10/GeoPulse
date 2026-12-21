@@ -182,6 +182,14 @@ class Locations(unittest.TestCase):
                 valid(place("Example", "US", None, x, y, "district", "mock")), ok
             )
 
+    @patch.dict(
+        "os.environ",
+        {
+            "XAI_API_KEY": "location-test",
+            "OPENAI_API_KEY": "other",
+            "LOCATION_GROK_MODEL": "",
+        },
+    )
     @patch("openai.OpenAI")
     def test_llm(self, api):
         api.return_value.responses.create.return_value = SimpleNamespace(
@@ -190,6 +198,12 @@ class Locations(unittest.TestCase):
         )
         e = self.event("Tokyo in focus", "Tokyo")
         resolve(e, self.geo, 1)
+        self.assertEqual(api.call_args.kwargs["base_url"], "https://api.x.ai/v1")
+        self.assertEqual(api.call_args.kwargs["api_key"], "location-test")
+        self.assertEqual(api.call_args.kwargs["max_retries"], 0)
+        self.assertEqual(
+            api.return_value.responses.create.call_args.kwargs["model"], "grok-4.7"
+        )
         self.assertNotEqual(e["primary_location"]["latitude"], 2)
         self.assertGreater(self.geo.stats["estimated_cost_usd"], 0)
 

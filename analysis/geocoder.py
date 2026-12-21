@@ -16,16 +16,42 @@ import requests
 from countryinfo import all_countries
 
 CACHE = Path(__file__).resolve().parents[1] / "data/cache/geocoding.sqlite3"
-ALIASES = {
+COUNTRY_ALIASES = {
     "us": "united states",
     "usa": "united states",
     "uk": "united kingdom",
     "britain": "united kingdom",
+    "great britain": "united kingdom",
+    "dr congo": "democratic republic of the congo",
+    "drc": "democratic republic of the congo",
     "turkiye": "turkey",
+    # Group both the PS country and the US city under one search key.
+    "palestine": "palestinian territory",
+}
+ALIASES = {
+    **COUNTRY_ALIASES,
+    "nyc": "new york",
     "washington dc": "washington",
     "washington state": "washington",
     "georgia state": "georgia",
     "new york city": "new york",
+}
+
+# Additional labels accepted only in country fields.
+COUNTRY_VARIANTS = {
+    "CI": ("Côte d'Ivoire", "Côte d’Ivoire"),
+    "CZ": ("Czech Republic",),
+    "KR": ("Republic of Korea",),
+    "PS": (
+        "State of Palestine",
+        "Palestine, State of",
+        "Palestinian Territories",
+        "Occupied Palestinian Territory",
+        "Occupied Palestinian Territories",
+        "Palestinian Territory, Occupied",
+    ),
+    "RU": ("Russian Federation",),
+    "US": ("United States of America",),
 }
 
 
@@ -59,6 +85,51 @@ def valid(p):
 @lru_cache
 def countries():
     return geonamescache.GeonamesCache().get_countries()
+
+
+@lru_cache
+def country_labels(cc):
+    """Country names accepted for this code, excluding demonyms and subdivisions."""
+    name = countries()[cc]["name"]
+    names = {name, name.removeprefix("The "), *COUNTRY_VARIANTS.get(cc, ())}
+    names.update(
+        alias for alias, target in COUNTRY_ALIASES.items() if target == norm(name)
+    )
+    return frozenset(names)
+
+
+@lru_cache
+def country_names(cc):
+    """English spellings and demonyms, for matching evidence, never coordinates."""
+    names = set(country_labels(cc))
+    names.update(
+        {
+            "PH": ["Philippine"],
+            "GB": ["Scotland", "England", "Wales", "Northern Ireland"],
+        }.get(cc, [])
+    )
+    for c in all_countries():
+        if (
+            (c.iso() or {}).get("alpha2") == cc
+            and c.demonym()
+            and c.demonym() not in ("Congolese", "Korean")
+        ) and cc != "HK":
+            names.add(c.demonym())
+    return names
+
+
+@lru_cache
+def region_countries():
+    regions = defaultdict(set)
+    # GeoNames admin1CodesASCII.txt lists PS.WE and PS.GZ above the governorates.
+    for region in ("West Bank", "Gaza Strip"):
+        regions[key(region)].add("PS")
+    for c in all_countries():
+        cc = (c.iso() or {}).get("alpha2")
+        if cc in countries():
+            for region in c.provinces() or []:
+                regions[key(region)].add(cc)
+    return regions
 
 
 def place(name, cc, admin, lat, lon, precision, source):
@@ -205,7 +276,11 @@ class Geocoder:
     def lookup(self, name, cc=""):
         name = key(name)
         cc = cc.upper()
-        cache_key = json.dumps([1, name, cc, getattr(self.provider, "source", None)])
+        # Older entries predate the merged country/city candidate set.
+        version = 2 if name == "palestinian territory" else 1
+        cache_key = json.dumps(
+            [version, name, cc, getattr(self.provider, "source", None)]
+        )
         log = {"cache_hit": False, "attempts": [], "country_hint": cc}
         row = self.db.execute(
             "SELECT payload FROM candidates WHERE key=?", (cache_key,)
@@ -226,9 +301,11 @@ class Geocoder:
             for attempt in range(2):
                 if self.stats["geocoding_api_calls"] >= self.limit:
                     log["skipped"] = "budget"
+                    self.stats["geocoding_skipped"] += 1
                     return [], log
                 if self.provider.source == "geonames" and not self.reserve_credit():
                     log["skipped"] = "provider quota"
+                    self.stats["geocoding_skipped"] += 1
                     return [], log
                 time.sleep(max(0, self.next_call - time.monotonic()))
                 self.next_call = time.monotonic() + 1
@@ -241,14 +318,40 @@ class Geocoder:
                     ]
                     log["attempts"].append("success")
                     break
-                except Exception as exc:
+                except (
+                    requests.RequestException,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                ) as exc:
                     log["attempts"].append(type(exc).__name__)
                     status = getattr(getattr(exc, "response", None), "status_code", 0)
-                    if status == 429 or isinstance(exc, ValueError):
+                    log.setdefault("http_statuses", []).append(status or None)
+                    transient = (
+                        status in (408, 429)
+                        or status >= 500
+                        or isinstance(
+                            exc,
+                            (
+                                requests.Timeout,
+                                requests.ConnectionError,
+                                TimeoutError,
+                                ConnectionError,
+                            ),
+                        )
+                    )
+                    if (
+                        status in (401, 403)
+                        or isinstance(exc, ValueError)
+                        or (attempt and status == 429)
+                    ):
                         self.limit = 0
-                    if attempt or 400 <= status < 500 or isinstance(exc, ValueError):
+                    if attempt or not transient:
+                        self.stats["geocoding_errors"] += 1
                         self.failed[cache_key] = "previous_failure"
                         return [], log
+                    time.sleep(2**attempt)
         if options:
             with self.db:
                 self.db.execute(

@@ -25,6 +25,7 @@
     running: "진행 중", stopping: "종료 중", stopped: "강제 종료됨",
     queued: "대기 중", pending: "대기 중",
     starting: "시작 중", in_progress: "진행 중", completed: "완료",
+    completed_with_warnings: "경고와 함께 완료",
     complete: "완료", success: "성공", succeeded: "성공",
     failed: "실패", error: "오류", cancelled: "취소됨", canceled: "취소됨",
     idle: "대기", interrupted: "중단"
@@ -151,20 +152,24 @@
     }
 
     const normalized = String(run.status || "unknown").toLowerCase();
-    statusNode.classList.add(active ? "status-running" : normalized === "failed" || normalized === "error" ? "status-failed" : "status-idle");
+    const warning = normalized === "completed_with_warnings";
+    const failed = normalized === "failed" || normalized === "error";
+    statusNode.classList.add(active ? "status-running" : warning ? "status-warning" : failed ? "status-failed" : "status-idle");
     statusNode.textContent = statusLabels[normalized] || `상태: ${safeText(run.status, "확인 불가")}`;
     const started = formatDate(run.started_at);
     const finished = formatDate(run.finished_at);
     const grokStatus = run.use_grok === true
-      ? " · Grok 검색 켬"
-      : run.use_grok === false ? " · Grok 검색 끔" : "";
+      ? " · Grok 켬"
+      : run.use_grok === false ? " · Grok 끔" : "";
     if (active) {
       $("#run-description").textContent = normalized === "stopping"
         ? `현재 파이프라인 종료를 요청했습니다${started ? ` · 시작 ${started}` : ""}. 대시보드는 계속 사용할 수 있습니다.`
         : `파이프라인 실행 중${started ? ` · 시작 ${started}` : ""}${grokStatus}. 상태와 로그를 자동으로 확인합니다.`;
     } else if (normalized === "stopped") {
       $("#run-description").textContent = `관리자 요청으로 파이프라인을 강제 종료했습니다${finished ? ` · ${finished}` : ""}. 이 실행은 정상 완료 결과로 배포되지 않았습니다.`;
-    } else if (normalized === "failed" || normalized === "error") {
+    } else if (warning) {
+      $("#run-description").textContent = `데이터 검증과 게시를 완료했습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 일부 사건의 위치 추출에 실패했습니다. 위치 추출 감사 기록을 확인하세요.`;
+    } else if (failed) {
       $("#run-description").textContent = `최근 실행이 오류로 종료되었습니다${finished ? ` · ${finished}` : ""}${grokStatus}. 자세한 내용은 실행 로그를 확인하세요.`;
     } else if (normalized === "idle" && !run.id) {
       $("#run-description").textContent = "관리 페이지에서 실행한 기록이 없습니다. RSS 피드를 선택해 첫 실행을 시작할 수 있습니다.";
@@ -457,8 +462,8 @@
     const useGrok = $("#grok-search-enabled").checked;
     $("#confirm-feed-count").textContent = `피드 ${formatNumber(state.selected.size)}개`;
     $("#confirm-grok-setting").textContent = useGrok
-      ? "Grok 웹 검색이 켜져 있습니다. 추가 API 사용료가 발생할 수 있습니다."
-      : "Grok 웹 검색이 꺼져 있습니다. 선택한 RSS 피드만 수집합니다.";
+      ? "뉴스 웹 검색과 위치 보완에 Grok을 사용하며 API 요금이 발생할 수 있습니다."
+      : "Grok 호출을 끕니다. 선택한 RSS 피드만 수집하고 위치는 로컬 규칙과 캐시로 판정합니다.";
     $("#confirm-dialog").showModal();
   }
 

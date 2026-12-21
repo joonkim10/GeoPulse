@@ -1,20 +1,25 @@
 {
   "schema_version": 1,
-  "run_id": "90f160166537",
-  "run_dir": "90f160166537",
+  "run_id": "98bc2cafe6e5",
+  "run_dir": "98bc2cafe6e5",
   "manifest": "manifest.json",
-  "published_at": "2026-12-18T15:04:14+00:00",
+  "published_at": "2026-12-20T16:14:42+00:00",
   "summary": {
-    "run_id": "90f160166537",
-    "articles": 305,
-    "passed": 233,
-    "review": 23,
-    "dropped": 49,
+    "run_id": "98bc2cafe6e5",
+    "articles": 255,
+    "passed": 190,
+    "review": 24,
+    "dropped": 41,
     "approved_review": 0,
-    "clustering_input": 233,
-    "events": 191,
-    "enriched_events": 191,
-    "relationships": 154,
-    "audit_comparisons": 1622
+    "clustering_input": 190,
+    "events": 160,
+    "enriched_events": 160,
+    "relationships": 24,
+    "audit_comparisons": 1253,
+    "reconciliation_merges": 0,
+    "verified_relationships": 24,
+    "stock_relations": 0,
+    "status": "success",
+    "location_status": "success"
   }
 }

@@ -302,6 +302,7 @@ class AnalysisPipelineTests(unittest.TestCase):
         )
         self.assertIn("--no-grok", self.logs.getvalue())
         self.grok.assert_not_called()
+        self.assertFalse(self.fallback.call_args.kwargs["use_grok"])
 
     def test_budget_exhaustion_retires_stale_links(self):
         with patch.object(ec, "MAX_API_CALLS", 4):

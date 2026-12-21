@@ -6,7 +6,7 @@ extracts named entities from the resulting event clusters.
 ## Run
 
 Start the **Run GeoPulse** workflow to open the admin page in the Replit preview.
-Select one or more RSS feeds and choose whether to use Grok web search, then
+Select one or more RSS feeds and choose whether to use Grok, then
 confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
 OpenAI. Each run writes to `data/runs/{run_id}/`. After cross-file validation
 and SHA-256 checks, the pipeline publishes `manifest.json` and atomically
@@ -32,7 +32,8 @@ Select specific feeds from the shell by repeating `--feed-id`:
 python main.py --feed-id BBC:world --feed-id CNA:business
 ```
 
-Use `--no-grok` to collect only from RSS feeds and skip Grok stock extraction for this run.
+Use `--no-grok` to collect only from RSS feeds, use local rules and cached results
+for locations, and skip stock extraction. Other analysis stages still use OpenAI.
 
 The admin server is intended for the Replit development preview. It has no login;
 do not expose it through a public deployment without adding authentication.
@@ -61,6 +62,9 @@ resolution and optional stock extraction use the final event IDs.
   to 3, with 0 disabling merges. Clustering, verification, reconciliation
   and rechecks share `GEOPULSE_MAX_API_CALLS` (default 300). Location fallback
   keeps its [separate limits](docs_location_resolution.md).
+- Location inference calls the xAI Responses API with `XAI_API_KEY` and no search tools.
+  Set `LOCATION_LLM_LIMIT=0` to disable new location requests independently
+  of news and stock searches. OpenAI location caches cannot supply Grok results.
 - Stock extraction defaults to off. Set `GEOPULSE_STOCK_EXTRACTION=1` and
   `XAI_API_KEY` to enable paid Grok search for final events. It uses
   `GEOPULSE_GROK_MODEL`. `GEOPULSE_STOCK_MAX_CALLS` defaults to 80 including
@@ -84,6 +88,6 @@ latest audit output.
 
 Event clustering requires the `OPENAI_API_KEY` secret. Add it in Replit's Secrets before running the pipeline. OpenAI usage may incur charges.
 
-News collection supplements the selected RSS feeds with Grok web search by default. The admin page can turn it off per run, or use `--no-grok` from the shell. When enabled, Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the `XAI_API_KEY` secret is missing or the request fails, collection continues with RSS results. Grok usage may incur charges.
+News collection supplements the selected RSS feeds with Grok web search by default. The admin page can turn off Grok calls per run, or use `--no-grok` from the shell. When enabled, Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the `XAI_API_KEY` secret is missing, collection continues with RSS results and any location requests requiring Grok report a configuration error. Grok usage may incur charges.
 
 The first run may take time while the sentence-transformers models download.

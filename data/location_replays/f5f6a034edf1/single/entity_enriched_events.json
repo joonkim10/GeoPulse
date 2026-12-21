@@ -1,0 +1,166 @@
+[
+  {
+    "event_id": "8b3485e3116a5bad",
+    "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
+    "summary": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar, who unseated him to become prime minister, and the opposition.",
+    "category": "politics",
+    "category_distribution": {
+      "politics": 1
+    },
+    "article_count": 1,
+    "source_count": 1,
+    "sources": [
+      "DW"
+    ],
+    "first_published_at": "2026-12-19T07:24:00+00:00",
+    "last_published_at": "2026-12-19T07:24:00+00:00",
+    "cohesion": null,
+    "representative_url": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
+    "related_event_ids": [],
+    "articles": [
+      {
+        "uuid": "0b54d512-59b3-53fe-b1ba-e24ab76814f9",
+        "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
+        "published_at": "2026-12-19T07:24:00+00:00",
+        "publisher": "DW",
+        "topics": [
+          "world"
+        ],
+        "countries": [],
+        "languages": [
+          "en"
+        ],
+        "original_url": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
+        "incipit": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar, who unseated him to become prime minister, and the opposition.",
+        "body": "",
+        "category": "politics",
+        "secondary_category": "technology",
+        "best_relevant_category": "politics",
+        "relevance_prob": 0.9935,
+        "peak": 0.1382,
+        "semantic_score": 0.5838,
+        "category_margin": 0.0303,
+        "classification_uncertain": false,
+        "irrelevant_category": "personal_stories",
+        "irrelevant_score": 0.4833,
+        "semantic_margin": 0.1005,
+        "status": "passed",
+        "reason": "Relevant news",
+        "category_scores": {
+          "conflict": 0.5376,
+          "politics": 0.5838,
+          "economy": 0.4318,
+          "technology": 0.5535,
+          "disaster": 0.3979,
+          "environment": 0.5189,
+          "energy": 0.456,
+          "society": 0.5044
+        },
+        "irrelevant_scores": {
+          "gaming": 0.3612,
+          "sports": 0.4236,
+          "entertainment": 0.432,
+          "lifestyle": 0.3753,
+          "minor_technology": 0.4287,
+          "local_news": 0.3773,
+          "offbeat": 0.4752,
+          "personal_stories": 0.4833,
+          "misc_noise": 0.4377,
+          "culture": 0.4535
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "Hungary",
+        "normalized": "hungary",
+        "label": "GPE",
+        "aliases": [
+          "Hungary"
+        ],
+        "mentions": 4,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Peter Magyar",
+        "normalized": "peter magyar",
+        "label": "PERSON",
+        "aliases": [
+          "Peter Magyar"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      },
+      {
+        "name": "Viktor Orban",
+        "normalized": "viktor orban",
+        "label": "PERSON",
+        "aliases": [
+          "Viktor Orban"
+        ],
+        "mentions": 2,
+        "article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "in_event_summary": true,
+        "article_count": 1
+      }
+    ],
+    "map_locations": [
+      {
+        "label": "GPE",
+        "mentions": 4,
+        "article_count": 1,
+        "reliability": "high",
+        "name": "Hungary",
+        "country": "Hungary",
+        "country_code": "HU",
+        "admin_region": null,
+        "latitude": 47.0,
+        "longitude": 20.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "original_name": "Hungary",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [
+          "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+        ],
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
+      }
+    ],
+    "location_schema_version": 2,
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 4,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Hungary",
+      "country": "Hungary",
+      "country_code": "HU",
+      "admin_region": null,
+      "latitude": 47.0,
+      "longitude": 20.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Hungary",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [
+        "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
+  }
+]

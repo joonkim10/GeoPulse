@@ -1,0 +1,790 @@
+{
+  "schema_version": 1,
+  "statistics": {
+    "api_failures": 0,
+    "mapped_events": 8,
+    "local_mapped_events": 4,
+    "llm_success_events": 5,
+    "llm_failed_events": 0,
+    "llm_skipped_events": 0,
+    "llm_disabled_events": 0,
+    "llm_recovery_calls": 0,
+    "geocoding_errors": 0,
+    "geocoding_skipped": 0,
+    "llm_fallback_targets": 5,
+    "llm_retries": 0,
+    "llm_cache_hits": 1,
+    "llm_errors": 0,
+    "llm_resolved_events": 4,
+    "llm_resolved_city": 0,
+    "llm_resolved_region": 0,
+    "llm_resolved_country": 4,
+    "final_unresolved_events": 1,
+    "input_events": 10,
+    "location_candidates": 11,
+    "resolved_events": 8,
+    "partially_resolved_events": 0,
+    "multi_location_events": 0,
+    "global_events": 1,
+    "unresolved_events": 1,
+    "ambiguous_locations": 0,
+    "geocoding_cache_hits": 13,
+    "geocoding_api_calls": 0,
+    "llm_api_calls": 1,
+    "input_tokens": 948,
+    "output_tokens": 279,
+    "estimated_cost_usd": 0.0002343,
+    "duration_seconds": 2.815
+  },
+  "events": [
+    {
+      "event_id": "301439f93c33d882",
+      "initial_candidates": [
+        "United Kingdom"
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "United Kingdom",
+          "role_reason": "domestic institutional action",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "UK PM Burnham says half-size senate to replace House of Lords",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "GB",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "GB",
+          "standard_name": "United Kingdom",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "United Kingdom"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 3,
+          "article_count": 2,
+          "reliability": "high",
+          "name": "United Kingdom",
+          "country": "United Kingdom",
+          "country_code": "GB",
+          "admin_region": null,
+          "latitude": 54.0,
+          "longitude": -2.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "original_name": "United Kingdom",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.93,
+          "evidence_article_ids": [
+            "58d3ccbf-3cbe-57aa-9c92-5dbacf3b8803",
+            "abe3f9b1-c42e-547e-bc6f-fb8fd16ac6fa"
+          ],
+          "is_map_venue": true,
+          "coordinate_is_approximate": true
+        }
+      ],
+      "llm_status": "not_required"
+    },
+    {
+      "event_id": "25622ee04bbb9d6d",
+      "initial_candidates": [],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "Mexico",
+          "attempts": [],
+          "options": 1,
+          "candidates": [],
+          "cache_hit": false,
+          "role_reason": "verified model evidence",
+          "excerpt": "Millennials flocked to the Mexican vacation spot during Covid",
+          "article_id": "f09b146d-3545-54c3-a59a-4901b0c29f15",
+          "disambiguation": "verified geocode",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "MX",
+          "standard_name": "Mexico",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "name": "Mexico",
+          "original_name": "Mexico",
+          "inferred": true,
+          "label": "GPE",
+          "reliability": "high",
+          "mentions": 1,
+          "article_count": 1,
+          "country": "Mexico",
+          "country_code": "MX",
+          "admin_region": null,
+          "latitude": 23.0,
+          "longitude": -102.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.97,
+          "evidence_article_ids": [
+            "f09b146d-3545-54c3-a59a-4901b0c29f15"
+          ],
+          "coordinate_is_approximate": true,
+          "is_map_venue": true
+        }
+      ],
+      "llm_calls": [
+        1
+      ],
+      "llm_status": "success",
+      "llm_fallback": {
+        "event_id": "1",
+        "location_type": "city",
+        "location_name": "Tulum",
+        "city": "Tulum",
+        "region": "Quintana Roo",
+        "country": "Mexico",
+        "country_code": "MX",
+        "confidence": 0.97,
+        "evidence": "Millennials flocked to the Mexican vacation spot during Covid",
+        "reason": "The reported tourism boom and downturn concern the vacation destination Tulum."
+      },
+      "llm_geocoding": [
+        {
+          "field": "country",
+          "name": "Mexico",
+          "cache_hit": false,
+          "attempts": [],
+          "country_hint": "MX"
+        }
+      ]
+    },
+    {
+      "event_id": "44ff872f2812d0be",
+      "initial_candidates": [
+        "Texas"
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "Texas",
+          "role_reason": "incident or venue",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "us_census_2020",
+          "country_code": "US",
+          "standard_name": "Texas",
+          "precision": "region"
+        }
+      ],
+      "ner_candidates": [
+        "Texas"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 2,
+          "article_count": 1,
+          "reliability": "medium",
+          "name": "Texas",
+          "country": "United States",
+          "country_code": "US",
+          "admin_region": "Texas",
+          "latitude": 30.909581,
+          "longitude": -97.328656,
+          "precision": "region",
+          "geocoding_source": "us_census_2020",
+          "original_name": "Texas",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.93,
+          "evidence_article_ids": [
+            "8dd84074-b809-5c83-ac02-f1f51b3eeb67"
+          ],
+          "is_map_venue": true
+        }
+      ],
+      "llm_status": "not_required"
+    },
+    {
+      "event_id": "6fc9b19750723cd0",
+      "initial_candidates": [
+        "Japan",
+        "Taiwan",
+        "China"
+      ],
+      "excluded": [
+        {
+          "name": "Japan",
+          "reason": "CONTEXT_LOCATION"
+        },
+        {
+          "name": "China",
+          "reason": "ACTOR_LOCATION"
+        }
+      ],
+      "decisions": [
+        {
+          "original_name": "Japan",
+          "role_reason": "mention",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "China warns Japan to 'stop crossing the line' on Taiwan",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "CONTEXT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "JP",
+          "standard_name": "Japan",
+          "precision": "country"
+        },
+        {
+          "original_name": "Taiwan",
+          "role_reason": "incident or venue",
+          "field": "summary",
+          "article_id": null,
+          "excerpt": "since November 2025, when Japanese PM Sanae Takaichi warned of the dangers a Chinese attack on Taiwan would pose",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "TW",
+          "standard_name": "Taiwan",
+          "precision": "country"
+        },
+        {
+          "original_name": "China",
+          "role_reason": "actor affiliation",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "China warns Japan to 'stop crossing the line' on Taiwan",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "ACTOR_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "CN",
+          "standard_name": "China",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "Japan",
+        "Taiwan",
+        "China"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 6,
+          "article_count": 1,
+          "reliability": "high",
+          "name": "Taiwan",
+          "country": "Taiwan",
+          "country_code": "TW",
+          "admin_region": null,
+          "latitude": 23.5,
+          "longitude": 121.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "original_name": "Taiwan",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.93,
+          "evidence_article_ids": [
+            "98ddb321-d921-58a3-b2e2-429e69c2cd98"
+          ],
+          "is_map_venue": true,
+          "coordinate_is_approximate": true
+        }
+      ],
+      "llm_status": "not_required"
+    },
+    {
+      "event_id": "7fdc703e3f4d7cab",
+      "initial_candidates": [
+        "India"
+      ],
+      "excluded": [
+        {
+          "name": "India",
+          "reason": "CONTEXT_LOCATION"
+        }
+      ],
+      "decisions": [
+        {
+          "original_name": "India",
+          "role_reason": "mention",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "CONTEXT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "IN",
+          "standard_name": "India",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "India"
+      ],
+      "location_status": "GLOBAL",
+      "accepted": [],
+      "llm_status": "not_required"
+    },
+    {
+      "event_id": "8b3485e3116a5bad",
+      "initial_candidates": [
+        "Hungary"
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "Hungary",
+          "role_reason": "verified model evidence",
+          "field": "title",
+          "article_id": "0b54d512-59b3-53fe-b1ba-e24ab76814f9",
+          "excerpt": "Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar",
+          "disambiguation": "verified geocode",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "HU",
+          "standard_name": "Hungary",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "Hungary"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 4,
+          "article_count": 1,
+          "reliability": "high",
+          "name": "Hungary",
+          "country": "Hungary",
+          "country_code": "HU",
+          "admin_region": null,
+          "latitude": 47.0,
+          "longitude": 20.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "original_name": "Hungary",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.98,
+          "evidence_article_ids": [
+            "0b54d512-59b3-53fe-b1ba-e24ab76814f9"
+          ],
+          "is_map_venue": true,
+          "coordinate_is_approximate": true
+        }
+      ],
+      "llm_status": "cached",
+      "llm_fallback": {
+        "event_id": "5",
+        "location_type": "country",
+        "location_name": "Hungary",
+        "city": "",
+        "region": "",
+        "country": "Hungary",
+        "country_code": "HU",
+        "confidence": 0.98,
+        "evidence": "Hungary's domestic intelligence service conducted unlawful surveillance on Peter Magyar",
+        "reason": "The reported unlawful surveillance was conducted by Hungary's domestic intelligence service, establishing Hungary as the event's jurisdiction."
+      },
+      "llm_geocoding": [
+        {
+          "field": "country",
+          "name": "Hungary",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "HU"
+        }
+      ]
+    },
+    {
+      "event_id": "363598751da4f729",
+      "initial_candidates": [
+        "Belgium",
+        "Mons"
+      ],
+      "excluded": [
+        {
+          "name": "Belgium",
+          "reason": "CONTEXT_LOCATION"
+        }
+      ],
+      "decisions": [
+        {
+          "original_name": "Belgium",
+          "role_reason": "mention",
+          "field": "summary",
+          "article_id": null,
+          "excerpt": "Two prisoners escaped from Mons prison in Belgium after cutting through their cell bars.",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "CONTEXT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "BE",
+          "standard_name": "Belgium",
+          "precision": "country"
+        },
+        {
+          "original_name": "Mons",
+          "role_reason": "activity at named site",
+          "field": "summary",
+          "article_id": null,
+          "excerpt": "Two prisoners escaped from Mons prison in Belgium after cutting through their cell bars.",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "geonames_local",
+          "country_code": "BE",
+          "standard_name": "Mons",
+          "precision": "city"
+        }
+      ],
+      "ner_candidates": [
+        "Belgium"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 1,
+          "article_count": 1,
+          "reliability": "medium",
+          "name": "Mons",
+          "country": "Belgium",
+          "country_code": "BE",
+          "admin_region": "WAL",
+          "latitude": 50.45413,
+          "longitude": 3.95229,
+          "precision": "city",
+          "geocoding_source": "geonames_local",
+          "original_name": "Mons",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.93,
+          "evidence_article_ids": [
+            "d7f91499-826d-5dcf-b606-617d265cfff6"
+          ],
+          "is_map_venue": true
+        }
+      ],
+      "llm_status": "not_required"
+    },
+    {
+      "event_id": "54b4acfb56300bdf",
+      "initial_candidates": [
+        "Brazil"
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "original_name": "Brazil",
+          "role_reason": "verified model evidence",
+          "field": "title",
+          "article_id": "fec0bea7-cc43-5da1-aa76-6f2f781547e5",
+          "excerpt": "Brazil's data centers face $15 billion in lost investments over tax incentive delays",
+          "disambiguation": "verified geocode",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "BR",
+          "standard_name": "Brazil",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "Brazil"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "label": "GPE",
+          "mentions": 2,
+          "article_count": 1,
+          "reliability": "high",
+          "name": "Brazil",
+          "country": "Brazil",
+          "country_code": "BR",
+          "admin_region": null,
+          "latitude": -10.0,
+          "longitude": -55.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "original_name": "Brazil",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.89,
+          "evidence_article_ids": [
+            "fec0bea7-cc43-5da1-aa76-6f2f781547e5"
+          ],
+          "is_map_venue": true,
+          "coordinate_is_approximate": true
+        }
+      ],
+      "llm_calls": [
+        1
+      ],
+      "llm_status": "success",
+      "llm_fallback": {
+        "event_id": "7",
+        "location_type": "country",
+        "location_name": "Brazil",
+        "city": "",
+        "region": "",
+        "country": "Brazil",
+        "country_code": "BR",
+        "confidence": 0.89,
+        "evidence": "Brazil's data centers face $15 billion in lost investments over tax incentive delays",
+        "reason": "The investment losses and tax incentive delays concern data centers in Brazil."
+      },
+      "llm_geocoding": [
+        {
+          "field": "country",
+          "name": "Brazil",
+          "cache_hit": false,
+          "attempts": [],
+          "country_hint": "BR"
+        }
+      ]
+    },
+    {
+      "event_id": "7161ca9700381108",
+      "initial_candidates": [
+        "Shanghai"
+      ],
+      "excluded": [
+        {
+          "name": "Shanghai",
+          "reason": "CONTEXT_LOCATION"
+        }
+      ],
+      "decisions": [
+        {
+          "original_name": "Shanghai",
+          "role_reason": "mention",
+          "field": "title",
+          "article_id": null,
+          "excerpt": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+          "disambiguation": "unique",
+          "options": 1,
+          "candidates": [],
+          "metadata_country": "",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "",
+          "location_role": "CONTEXT_LOCATION",
+          "geocoding_source": "geonames_local",
+          "country_code": "CN",
+          "standard_name": "Shanghai",
+          "precision": "city"
+        },
+        {
+          "original_name": "China",
+          "attempts": [],
+          "options": 1,
+          "candidates": [],
+          "cache_hit": false,
+          "role_reason": "verified model evidence",
+          "excerpt": "Chinese brands become prized tenants at Shanghai's luxury malls",
+          "article_id": "a0f4357c-e50e-5d86-91c9-39b80bffbbd8",
+          "disambiguation": "verified geocode",
+          "location_role": "EVENT_LOCATION",
+          "geocoding_source": "countryinfo",
+          "country_code": "CN",
+          "standard_name": "China",
+          "precision": "country"
+        }
+      ],
+      "ner_candidates": [
+        "Shanghai"
+      ],
+      "location_status": "RESOLVED",
+      "accepted": [
+        {
+          "name": "China",
+          "original_name": "China",
+          "inferred": true,
+          "label": "GPE",
+          "reliability": "high",
+          "mentions": 1,
+          "article_count": 1,
+          "country": "China",
+          "country_code": "CN",
+          "admin_region": null,
+          "latitude": 35.0,
+          "longitude": 105.0,
+          "precision": "country",
+          "geocoding_source": "countryinfo",
+          "location_role": "EVENT_LOCATION",
+          "confidence": 0.96,
+          "evidence_article_ids": [
+            "a0f4357c-e50e-5d86-91c9-39b80bffbbd8"
+          ],
+          "coordinate_is_approximate": true,
+          "is_map_venue": true
+        }
+      ],
+      "llm_calls": [
+        1
+      ],
+      "llm_status": "success",
+      "llm_fallback": {
+        "event_id": "8",
+        "location_type": "city",
+        "location_name": "Shanghai",
+        "city": "Shanghai",
+        "region": "Shanghai",
+        "country": "China",
+        "country_code": "CN",
+        "confidence": 0.96,
+        "evidence": "Chinese brands become prized tenants at Shanghai's luxury malls",
+        "reason": "The reported change in luxury mall tenants is located in Shanghai."
+      },
+      "llm_geocoding": [
+        {
+          "field": "city",
+          "name": "Shanghai",
+          "cache_hit": false,
+          "attempts": [],
+          "country_hint": "CN"
+        },
+        {
+          "field": "region",
+          "name": "Shanghai",
+          "cache_hit": true,
+          "attempts": [],
+          "country_hint": "CN"
+        },
+        {
+          "field": "country",
+          "name": "China",
+          "cache_hit": false,
+          "attempts": [],
+          "country_hint": "CN"
+        }
+      ]
+    },
+    {
+      "event_id": "0111c2134851e903",
+      "initial_candidates": [],
+      "excluded": [],
+      "decisions": [],
+      "ner_candidates": [],
+      "location_status": "UNRESOLVED",
+      "accepted": [],
+      "llm_calls": [
+        1
+      ],
+      "llm_status": "success",
+      "llm_fallback": {
+        "event_id": "9",
+        "location_type": "unknown",
+        "location_name": "",
+        "city": "",
+        "region": "",
+        "country": "",
+        "country_code": "",
+        "confidence": 0.18,
+        "evidence": "Why some cyclists run red lights",
+        "reason": "The report does not identify a location where the behavior or proposed measures occur."
+      },
+      "unresolved_reason": "insufficient_evidence"
+    }
+  ],
+  "requests": [
+    {
+      "model": "gpt-6-luna",
+      "endpoint": "https://api.openai.com/v1/responses",
+      "batch_size": 4,
+      "retry": 0,
+      "http_status": 200,
+      "request_id": "req_530760c65d8042af81358dfa7d5f456f",
+      "error": null,
+      "error_code": null,
+      "error_message": null,
+      "param": null,
+      "input_tokens": 948,
+      "output_tokens": 279,
+      "success_events": 4,
+      "failed_events": 0,
+      "duration_seconds": 1.917,
+      "estimated_cost_usd": 0.0002343,
+      "call": 1
+    }
+  ],
+  "model": "gpt-6-luna",
+  "tier": "default",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "status": "success",
+  "stages": {
+    "llm": "success",
+    "geocoding": "success"
+  },
+  "run_id": "f5f6a034edf1"
+}

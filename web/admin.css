@@ -103,6 +103,7 @@ h1 span { color: #7d8d84; font-weight: 500; }
 .status-unknown { color: #d7e1da; background: rgba(241, 246, 241, .12); }
 .status-idle { color: #d5e5d9; background: rgba(166, 213, 184, .18); }
 .status-running { color: #153b31; background: #bce0c9; }
+.status-warning { color: #ffe7ac; background: rgba(204, 145, 32, .28); }
 .status-failed { color: #ffdfd2; background: rgba(196, 111, 93, .42); }
 .run-description { color: #d2e2d8; font-size: 11px; margin-top: 5px; }
 .run-strip-actions { display: flex; align-items: center; gap: 18px; position: relative; z-index: 1; }

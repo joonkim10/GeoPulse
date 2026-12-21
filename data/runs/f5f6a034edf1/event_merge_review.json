@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "run_id": "f5f6a034edf1",
+  "verification_level": "event_level",
+  "relationship_count": 4,
+  "relationships": [
+    {
+      "event_a_id": "064a7a849dcfef47",
+      "event_b_id": "6269a425b31bf916",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.97,
+      "reason": "Event A is a roundup, but it explicitly reports the Bank of Japan’s specific December rate increase also covered by Event B. The ECB rate decision mentioned in the roundup is peripheral and does not change the identity of the BoJ occurrence. Prior judgments that treated the ECB and BoJ decisions as separate do not address this pair’s central occurrence; the roundup and detailed report match on the BoJ hike.",
+      "evidence": [
+        {
+          "article_id": "38d550be-96a0-5669-877a-b5844afee1da",
+          "quote": "The Bank of Japan this week hiked rates by 25 basis points to 1.5 per cent"
+        },
+        {
+          "article_id": "5d2c2322-ab4e-5ab9-9064-cfda20e7136a",
+          "quote": "the BOJ raised its policy rate by 25 basis points to 1.5 per cent"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1741d0ca8b6bd3d0",
+      "event_b_id": "5807e78f95b20365",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "A reports Lutnick's Senate Banking Committee testimony; B previews that hearing and includes coverage of the testimony itself. The multiple accounts in B do not describe a separate hearing. Thus the preview is a lead-in, but the central occurrence in both events is the same hearing, rather than merely a follow-up occurrence.",
+      "evidence": [
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "during a three-hour Senate Banking Committee hearing"
+        },
+        {
+          "article_id": "8bf171f2-5a44-5533-a1d3-5ef864264c51",
+          "quote": "Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "a67bb83deda142c5",
+      "event_b_id": "c446965cc030d619",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.96,
+      "reason": "Both articles center on Sara Duterte’s December 17 impeachment conviction and removal from office. Their differing focus on the political consequences does not make the underlying occurrence different. This is stronger than the prior RELATED_EVENT assessment: the sources identify the same removal, not merely related political coverage.",
+      "evidence": [
+        {
+          "article_id": "4a8d4109-aeab-5029-bf88-ae9021294235",
+          "quote": "Sara Duterte’s removal brings a new phase of political uncertainty"
+        },
+        {
+          "article_id": "d2c8c25d-0688-5c4b-affd-01f593f3a56b",
+          "quote": "a sitting vice president was convicted in an impeachment trial and removed from office"
+        },
+        {
+          "article_id": "3d0fde12-0b57-5bd6-853a-7b45c3db907f",
+          "quote": "The impeachment of Philippine Vice President Sara Duterte"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "c4eac600d09d5cee",
+      "event_b_id": "e5a7226f81478df5",
+      "relation": "SAME_EVENT",
+      "relationship_type": "SAME_EVENT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "Both describe passage of the same U.S. measure restricting or banning Chinese vehicles. The Senate-passage versus Congress-passage discrepancy in the prior claim reflects different descriptions/stages of the same legislative event, rather than a demonstrated separate follow-up occurrence.",
+      "evidence": [
+        {
+          "article_id": "187c7e69-3926-5d84-bc3f-4356fd13e8a4",
+          "quote": "The Senate passed a bill restricting connected vehicles and technology tied to China"
+        },
+        {
+          "article_id": "478941ea-b8b6-58e1-8368-44ab8969219e",
+          "quote": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

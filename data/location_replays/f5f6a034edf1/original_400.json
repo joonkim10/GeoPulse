@@ -1,0 +1,22 @@
+{
+  "event_id": "301439f93c33d882",
+  "input_contains_json": false,
+  "instruction_contains_json": true,
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "store": false,
+  "max_output_tokens": 2500,
+  "text": {
+    "format": {
+      "type": "json_object"
+    }
+  },
+  "error": "BadRequestError",
+  "http_status": 400,
+  "request_id": "req_069c973f6eeb4b77b8cd8668fc9ed582",
+  "message": "Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'.",
+  "code": null,
+  "param": "input",
+  "exception_cause": "NoneType",
+  "duration_seconds": 1.595
+}

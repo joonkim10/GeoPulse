@@ -1,0 +1,512 @@
+{
+  "schema_version": 2,
+  "run_id": "50e7f34b6af1",
+  "verification_level": "event_level",
+  "relationship_count": 24,
+  "relationships": [
+    {
+      "event_a_id": "00c1affaf215bda6",
+      "event_b_id": "3c6ff7efa48e2d95",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A proposes rebuilding the national airspace system, while B reports debate over using AI for air-traffic-control duties and the FAA's existing airspace-management tools. These are concrete parts of the same US air-traffic modernization context, but the articles do not establish that one proposal caused or directly affected the other. The prior SPECIFIC_CONTEXT assessment is supported, though it does not establish a direct link.",
+      "evidence": [
+        {
+          "article_id": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+          "quote": "rebuild the national airspace system"
+        },
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "quote": "The FAA has already begun using AI-powered systems"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "9180a29d7f5e87e4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Germany’s summit specifically addressed disruptions to Black Sea navigation, while the Romanian reports concern attacks on merchant ships in that sea. These are distinct occurrences linked by the concrete maritime-security context; the articles do not establish that the summit responded to these particular attacks.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "held an eight-nation summit to discuss disruptions to freedom of navigation in the Black Sea"
+        },
+        {
+          "article_id": "234c633f-b264-5269-8c3b-8ff2ace1da89",
+          "quote": "drone attacks on Dec 18 that struck three merchant ships in the Black Sea"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "b11eafa70827e7fc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "The summit discussed navigation disruptions in the Strait of Hormuz, and the separate report documents tanker attacks there. The shared, specifically identified shipping-security episode connects them, but the sources do not show that the summit was a response to these reported attacks.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "027485a6eaeccf2e",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.68,
+      "reason": "Both occurrences concretely concern maritime security and navigation in the Strait of Hormuz: the summit addressed navigation disruptions, while the report describes Iranian tanker attacks and a new phase of Strait management. They remain distinct events, and no direct summit response is documented.",
+      "evidence": [
+        {
+          "article_id": "29c70655-2267-5840-a8cd-9f49c8764f04",
+          "quote": "disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "declared a \"new phase\" of management of the strategically vital Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "0cf3c27b2998ab96",
+      "event_b_id": "c7d712123c985b80",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "These are distinct events, but both excerpts situate their subject in the context of continuing violence affecting Palestinians: A concerns renewed evictions in Sheikh Jarrah, while B discusses Israel's public-relations effort amid that violence. This supports a concrete shared context, not a causal or follow-up link. The prior claim's connection is broadly supported, though its phrasing about Sheikh Jarrah specifically is not stated in B's excerpt.",
+      "evidence": [
+        {
+          "article_id": "d7ba8585-4e07-5a97-b617-1a0306251154",
+          "quote": "the state and settlers are back"
+        },
+        {
+          "article_id": "5d218851-ab56-5d03-9d4b-03e688e77e58",
+          "quote": "violence against Palestinians continues"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "1ea607cf7064bff4",
+      "event_b_id": "38fe42e814fbe444",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "A reports Netanyahu's call for nationwide demonstrations against Eisenkot's government. B reports the resulting protest by Netanyahu supporters and Eisenkot's response to the violence. The articles identify the calls as preceding and motivating the demonstrations; although one prior claim reversed the direction, the event sequence supports A_TO_B.",
+      "evidence": [
+        {
+          "article_id": "2459c8ec-5e46-5c70-8d64-893378d9cf66",
+          "quote": "Netanyahu has called for nationwide demonstrations to topple Eisenkot’s coalition"
+        },
+        {
+          "article_id": "5b167574-9704-5272-ae4e-a1260bb02b92",
+          "quote": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "28804ee98bf370b2",
+      "event_b_id": "4c7a446fdf19b0e4",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A reports a broad recent increase in cyberattacks, while B reports a specific Home Affairs incident. B’s reporting explicitly places that incident within the recent wave, so it is a concrete example in the shared episode. This supports a specific-context link, not causation. The prior judgments differed because some treated A only as general coverage; the article text directly connecting the incident to the wave resolves that disagreement.",
+      "evidence": [
+        {
+          "article_id": "0e043154-4efb-5989-9ec0-2c86d43f78b2",
+          "quote": "There has been an explosion in hacking in the last two months"
+        },
+        {
+          "article_id": "da51f98e-2213-5f9a-926f-5f52217968bf",
+          "quote": "the latest in a wave of cyberincidents in the country"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "29786e9c21ce2438",
+      "event_b_id": "43ada52f490ae7ca",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "The Somali refugee deportation proceedings and Homan's stated plan to increase ICE arrests are distinct actions, but the article on A places the Somali deportation announcement within the administration's broader immigration enforcement drive. This supports shared specific policy context, not a direct causal link or proof that B's planned arrests target these refugees.",
+      "evidence": [
+        {
+          "article_id": "43ec235c-51f3-56ed-9393-f965dd874d57",
+          "quote": "The announcement fits into the sweeping third-country deportation drive Trump has stepped up"
+        },
+        {
+          "article_id": "c97383ad-a158-5fd0-91af-71a167043eab",
+          "quote": "vowed to intensify the ICE-led immigration crackdown in the new year."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "39f0cd127afb605d",
+      "event_b_id": "b1d21f515860e3e0",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "These are separate attacks, but the Magdeburg remembrance article explicitly places the Berlin attack in the same German commemoration context. The shared commemorative episode is concrete, not merely a shared topic.",
+      "evidence": [
+        {
+          "article_id": "bec2066e-b9bd-57cc-9808-906c419e8a29",
+          "quote": "Germany is honoring the victims of terror attacks on two Christmas markets: 10 years ago in Berlin and two years ago in Magdeburg."
+        },
+        {
+          "article_id": "d1227705-0b53-5bd2-b3d9-51014079241d",
+          "quote": "the terror attack on Berlin's Breitscheidplatz Christmas market on December 19, 2016"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "3c6ff7efa48e2d95",
+      "event_b_id": "fd980336d63fb836",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "A covers reported FAA efforts to bring AI into air-traffic duties, including the SMART program; B covers workplace concerns about the SMART rollout. They are distinct developments within the same concrete FAA AI integration process. The prior FOLLOW_UP claim overstates the evidence: the supplied articles establish related subject matter, but not that B documents a continuation or direct response to A.",
+      "evidence": [
+        {
+          "article_id": "e8b07baf-bc61-506d-bd64-95587f06d0e9",
+          "quote": "The FAA has already begun using AI-powered systems including the Strategic Management of Airspace, Routes and Trajectories (SMART)"
+        },
+        {
+          "article_id": "9af1610a-5048-509d-9854-2ded33da5393",
+          "quote": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "44a64491564a2810",
+      "event_b_id": "dd1a8d2d7872c3fa",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.74,
+      "reason": "The temporary transaction limit and the minister's denial of reported cyber theft are distinct developments, but both articles explicitly situate them in the context of Malaysian bank cyberthreats and cyberattacks. The supplied text does not establish that the limit was a response to the specific theft claims or that those claims prompted the measure.",
+      "evidence": [
+        {
+          "article_id": "d43426f6-7858-5007-be53-2f85144936e0",
+          "quote": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats"
+        },
+        {
+          "article_id": "e8badf78-c9d5-52fc-9553-093680f43d90",
+          "quote": "Communications Minister Fahmi Fadzil dismissed claims circulating on social media that money had been stolen from bank accounts through cyber intrusions."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "4fb7aa22f8cf777c",
+      "event_b_id": "c3f391fbbdfc5b9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "A concerns legislative guardrails on AI; B explicitly describes lawmakers and others pushing restrictions on the pace of AI development. They are distinct policy efforts, but share the concrete context of efforts to regulate AI development. The prior claim is supported as contextual alignment, not as evidence that one effort caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "ee73d795-6a6a-5038-bb67-bbe1cdbbfcc9",
+          "quote": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress"
+        },
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "lawmakers push for restrictions on the pace of development of increasingly powerful AI models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are separate company-specific stock developments, but A explicitly describes Nvidia’s gain as part of a Thursday tech-market rally, and B describes Micron’s drop as putting that same Thursday rally at risk. This supports a concrete shared market episode, not a demonstrated impact of Nvidia’s rise on Micron’s rally risk. The prior DIFFERENT_EVENT judgment overlooks the shared rally; the prior IMPACT judgment overstates what the text establishes.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "Nvidia shares rose nearly 12% on Thursday"
+        },
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.73,
+      "reason": "A reports Nvidia’s Thursday share gain in the context of Lutnick’s congressional grilling; B reports blacklisting action after a Lutnick Senate hearing and concerns about diversion of Nvidia chips. They are distinct occurrences but concretely tied to the same Nvidia chip-smuggling controversy and hearing context. The prior DIFFERENT_EVENT judgment misses this shared episode; neither article establishes that one occurrence caused or affected the other.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "683aaa272d149ac4",
+      "event_b_id": "df7312c0a8756f40",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "A’s Nvidia stock report and B’s account of Lutnick’s Senate hearing are separate occurrences, but both explicitly concern the same hearing and Nvidia chip-smuggling controversy. The hearing is the concrete shared context; the supplied text does not demonstrate that it caused or affected the stock move. This supports the prior event-link judgment, but not a directional follow-up or impact claim.",
+      "evidence": [
+        {
+          "article_id": "1dd5c231-4f19-5021-9d60-738a5f708c6a",
+          "quote": "What’s next for Nvidia after Lutnick’s grilling in Congress"
+        },
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Central to Thursday's hearing was how those chips were able to get to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "6c84ae1d24de2037",
+      "event_b_id": "7e1c37eb4bf08d99",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.87,
+      "reason": "B is the Houthis’ warning to target Saudi ports; A is a subsequent drone strike on a Jeddah gas facility. A’s article says the facility was attacked hours after the warning, directly framing the strike as a response. This supports the prior claim’s link, though the warning and strike remain distinct occurrences.",
+      "evidence": [
+        {
+          "article_id": "72196af9-ea48-55c3-9e29-a9dda853a405",
+          "quote": "Yemen's Houthis threaten Saudi ports after Ras Isa operation"
+        },
+        {
+          "article_id": "e5242e65-8f46-5e15-ad74-5f2360b80244",
+          "quote": "Khazeen gas company attacked hours after Houthis warned they would target Saudi Red Sea ports."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "b9d2e05e3060cf35",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "These are distinct occurrences, but both are concretely situated in the same export-control episode involving Nvidia chips and cloud provider Megaspeed: A reports Nvidia’s cloud-provider compliance request, while B reports the U.S. blacklisting Megaspeed amid allegations of chip diversion. The prior claim broadly identified this connection; the event text supports it more concretely than a generic topic overlap.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "ffe8650f-2fc4-58a0-9ca8-aec0fe5b0062",
+          "quote": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "804393d5baacefc7",
+      "event_b_id": "df7312c0a8756f40",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A is Nvidia’s new request that cloud providers report suspected export-control violations; B is Lutnick’s Senate hearing concerning Nvidia chip smuggling and enforcement of export controls. The articles place these distinct events within the same concrete Nvidia export-control controversy, but do not establish that either event caused or responded to the other. This confirms the prior shared-context link.",
+      "evidence": [
+        {
+          "article_id": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+          "quote": "Nvidia is now asking cloud providers to report known or suspected violations of export controls"
+        },
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed, a Singaporean company suspected in the US of funnelling Nvidia chips to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "9d9e571de4f7a0b8",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "The articles concern distinct coverage of Micron’s same earnings announcement: A focuses on its forward revenue outlook, while B focuses on the earnings, share drop, and market-rally implications. Their shared earnings episode supports a specific-context link, but the supplied text does not demonstrate that A’s outlook affected B’s market outcome. This revises the prior IMPACT claim, which asserts more causality than the articles establish.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron predicted that year-over-year revenue will almost triple in the current quarter"
+        },
+        {
+          "article_id": "b0dc8574-74ff-5155-a0ad-197545bde59b",
+          "quote": "Micron beats on earnings as revenue more than quadruples. Stock still drops"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "926adb12eddfd89e",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.83,
+      "reason": "These are separate occurrences: Micron’s outlook announcement and a later stock-market close. The market report explicitly says Micron weighed on the chip rally, indicating its market impact; this is more specific than the prior claim’s symmetric shared context.",
+      "evidence": [
+        {
+          "article_id": "2a523fac-9a56-542a-b6a4-447cfcbe9ff9",
+          "quote": "Micron offers year-end reassurance on AI buildout. But skepticism remains"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "US stocks close higher for third day but Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9d9e571de4f7a0b8",
+      "event_b_id": "c1324cb31a8a98dd",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.86,
+      "reason": "The market-close report describes the same day’s stock and chip rally and explicitly says Micron weighed on it; A identifies the sharp drop in Micron shares as the market risk. Thus A’s share decline affected B’s market outcome. The prior correctly identifies the link, but its evidence order does not alter the A-to-B direction.",
+      "evidence": [
+        {
+          "article_id": "80282e42-3432-5856-b621-0ab36eee2c84",
+          "quote": "at risk from a sharp drop in Micron shares in extended trading"
+        },
+        {
+          "article_id": "8356911d-2af4-50d9-aefb-460b32d75556",
+          "quote": "US stocks close higher for third day but Micron weighs on chip rally"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "a64dccecdac9e667",
+      "event_b_id": "c3f391fbbdfc5b9c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "Both articles address Anthropic’s efforts to slow or restrict AI development. They appear to discuss a concrete shared policy position, but the sparse text does not establish that they describe the same occurrence or a direct causal relationship.",
+      "evidence": [
+        {
+          "article_id": "cab73c92-d504-50f1-90c5-51f3cbb504c3",
+          "quote": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?"
+        },
+        {
+          "article_id": "0c317c20-ada6-50a9-9823-7bf19285f702",
+          "quote": "Anthropic wants to pace AI development. Wall Street is betting on acceleration."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "b11eafa70827e7fc",
+      "event_b_id": "efe8a05db3aa8732",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "Both reports concern the same continuing episode of Iranian tanker attacks around the Strait of Hormuz and the associated oil-market movements. The later report adds the spread of attacks beyond the strait and the Guards Navy’s declared management phase; these are connected developments, not the identical market report or occurrence.",
+      "evidence": [
+        {
+          "article_id": "9e20b14a-7f66-58c9-a324-eb546a12e296",
+          "quote": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day"
+        },
+        {
+          "article_id": "97eacce4-8be9-551e-85a8-5623828e1691",
+          "quote": "Iranian tanker attacks spread beyond Strait of Hormuz"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "b9d2e05e3060cf35",
+      "event_b_id": "df7312c0a8756f40",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "The Lutnick hearing and the Megaspeed blacklist are distinct occurrences within the same specific Nvidia chip-smuggling case: the hearing addressed alleged smuggling through Megaspeed, and the blacklist article explicitly ties the action to the hearing. This supports a shared case context, but not a documented causal or follow-up relationship between the occurrences.",
+      "evidence": [
+        {
+          "article_id": "b5efb586-0b59-56d9-8706-4ce70adeb927",
+          "quote": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing"
+        },
+        {
+          "article_id": "3fdc95b6-8afb-51cd-b4bb-0afd2e8cf110",
+          "quote": "Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}
