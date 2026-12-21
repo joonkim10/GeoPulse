@@ -28,10 +28,13 @@ import json  # JSON 직렬화/역직렬화
 import math  # JSON number 유한값(finite) 검증
 import os  # 환경변수 읽기
 import re  # 정규식 기반 문자열 검사
+import tempfile  # 응답 스냅샷 임시 파일
 import time  # 시간 측정/대기
+import uuid  # 병렬 요청의 고유 스냅샷 이름
 from collections import deque  # 배치 큐 관리용 양방향 큐
 from concurrent.futures import ThreadPoolExecutor  # 병렬 API 호출용 스레드 풀
 from dataclasses import dataclass  # Stage 설정을 불변 데이터클래스로 정의
+from pathlib import Path  # 실행별 디버그 산출물 경로
 from urllib.parse import urlsplit  # URL 파싱/검증
 
 from analysis import (
@@ -659,6 +662,153 @@ def _clip(text, limit):
     if len(text) <= limit:
         return text
     return text[:limit] + f"...[truncated:{len(text)}]"
+
+
+def _atomic_debug_write(path, content):
+    """Persist one debug artifact durably, then publish it with an atomic rename."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(temporary, 0o600)
+        os.replace(temporary, path)
+        if hasattr(os, "O_DIRECTORY"):
+            directory_fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def _debug_json_bytes(value):
+    return (
+        json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n"
+    ).encode("utf-8")
+
+
+def _response_json_value(value):
+    """Convert an SDK response object to its JSON body, excluding private fields."""
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, dict):
+        return {str(k): _response_json_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_response_json_value(v) for v in value]
+    dump = getattr(value, "model_dump", None)
+    if callable(dump):
+        try:
+            return dump(mode="json")
+        except TypeError:
+            return dump()
+    attributes = getattr(value, "__dict__", None)
+    if isinstance(attributes, dict):
+        return {
+            key: _response_json_value(item)
+            for key, item in attributes.items()
+            if not key.startswith("_")
+        }
+    raise TypeError(f"Unsupported response value: {type(value).__name__}")
+
+
+def _save_grok_request(debug_dir, stage, batch, attempt, request):
+    """Snapshot the Stage 3 prompt, schema, payload and non-secret request settings."""
+    if debug_dir is None or stage.number != 3 or stage.provider != "xai":
+        return None
+
+    root = Path(debug_dir) / "stage3"
+    root.mkdir(parents=True, exist_ok=True)
+    prompt_path = root / "prompt.txt"
+    schema_path = root / "schema.json"
+    _atomic_debug_write(
+        prompt_path, _PROMPTS[stage.number].encode("utf-8")
+    )
+    _atomic_debug_write(
+        schema_path, _debug_json_bytes(_SCHEMAS[stage.number])
+    )
+
+    call_key = (
+        f"attempt-{attempt:02d}-events-"
+        + "-".join(
+            re.sub(r"[^A-Za-z0-9_-]", "_", str(item.data.get("event_id", "")))[:48]
+            for item in batch
+        )
+        + "-"
+        + uuid.uuid4().hex
+    )
+    input_name = f"{call_key}.json"
+    settings_name = f"{call_key}.json"
+    input_path = root / "inputs" / input_name
+    settings_path = root / "requests" / settings_name
+    response_path = root / "responses" / f"{call_key}.json"
+
+    try:
+        input_payload = json.loads(request["input"])
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("Could not snapshot Stage 3 request input") from exc
+    _atomic_debug_write(input_path, _debug_json_bytes(input_payload))
+
+    text_format = request.get("text", {}).get("format", {})
+    settings = {
+        "run_id": Path(debug_dir).parent.parent.name,
+        "stage": stage.identity(),
+        "timeout_seconds": stage.timeout,
+        "batch_size": len(batch),
+        "attempt": attempt,
+        "event_ids": [str(item.data.get("event_id", "")) for item in batch],
+        "endpoint": "https://api.x.ai/v1/responses",
+        "prompt_file": "prompt.txt",
+        "schema_file": "schema.json",
+        "input_file": f"inputs/{input_name}",
+        "request_input_sha256": hashlib.sha256(
+            request["input"].encode("utf-8")
+        ).hexdigest(),
+        "request": {
+            key: value
+            for key, value in request.items()
+            if key not in ("input", "instructions", "text")
+        },
+        "text_format": {
+            "type": text_format.get("type"),
+            "name": text_format.get("name"),
+            "strict": text_format.get("strict"),
+        },
+    }
+    _atomic_debug_write(settings_path, _debug_json_bytes(settings))
+    return {
+        "call_key": call_key,
+        "settings_path": settings_path,
+        "response_path": response_path,
+        "relative_settings_path": str(settings_path.relative_to(Path(debug_dir))),
+        "relative_response_path": str(response_path.relative_to(Path(debug_dir))),
+    }
+
+
+def _save_grok_response(debug_dir, capture, response, stage, batch, attempt, request_id):
+    """Save the entire response object immediately after the API call returns."""
+    if capture is None:
+        return None, None
+    payload = {
+        "run_id": Path(debug_dir).parent.parent.name,
+        "captured_at": time.time(),
+        "stage": stage.identity(),
+        "attempt": attempt,
+        "event_ids": [str(item.data.get("event_id", "")) for item in batch],
+        "sdk_request_id": api.safe(request_id),
+        "response_id": api.safe(_get(response, "id", None)),
+        "response": _response_json_value(response),
+    }
+    _atomic_debug_write(capture["response_path"], _debug_json_bytes(payload))
+    return (
+        capture["relative_response_path"],
+        payload["response_id"],
+    )
 
 
 def _sanitize_raw(text, limit):
@@ -1660,7 +1810,7 @@ def _record_price(stage, log, usage):
     )
 
 
-def _request(client, stage, batch, attempt):
+def _request(client, stage, batch, attempt, debug_dir=None):
     """One paid Responses call. Workers do not touch SQLite or shared counters."""
     # [해석] 유료 Responses API 호출 1회. 워커 스레드는 SQLite나 공유 카운터에 접근하지 않는다.
     # - 응답 원문/블록 메타데이터/해시를 기록해 오류 원인을 추적할 수 있게 한다.
@@ -1745,8 +1895,24 @@ def _request(client, stage, batch, attempt):
             tools=[{"type": "web_search"}], include=["no_inline_citations"]
         )  # 웹 검색 도구 활성화
 
+    capture = None
     try:
+        capture = _save_grok_request(debug_dir, stage, batch, attempt, request)
+        if capture:
+            log["debug_settings_path"] = capture["relative_settings_path"]
         response = client.responses.create(**request)  # API 호출
+        if capture:
+            response_path, response_id = _save_grok_response(
+                debug_dir,
+                capture,
+                response,
+                stage,
+                batch,
+                attempt,
+                _get(response, "_request_id", None),
+            )
+            log["raw_response_path"] = response_path
+            log["response_id"] = response_id
         status = _get(response, "status", None)
         incomplete = _get(response, "incomplete_details", None)
         incomplete_reason = _get(incomplete, "reason", None) if incomplete else None
@@ -2251,7 +2417,7 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
     return invalid
 
 
-def _dispatch(stage, items, geo, pages, calls, remaining):
+def _dispatch(stage, items, geo, pages, calls, remaining, debug_dir=None):
     """Keep the first probe serial, enforce total/phase budgets before submitting,
     and apply all changes on the thread owning the geocoder's SQLite connection."""
     # [해석] 첫 프로브는 직렬로 실행하고, 제출 전에 전체/단계 예산을 강제하며,
@@ -2300,7 +2466,14 @@ def _dispatch(stage, items, geo, pages, calls, remaining):
                     batch, attempt = queue.popleft()
                     jobs.append(
                         (
-                            pool.submit(_request, client, stage, batch, attempt),
+                            pool.submit(
+                                _request,
+                                client,
+                                stage,
+                                batch,
+                                attempt,
+                                debug_dir,
+                            ),
                             batch,
                             attempt,
                         )
@@ -2440,7 +2613,9 @@ def _finish(item, stats):
         audit["circuit_reason"] = last["circuit_reason"]  # 회로 차단 사유 기록
 
 
-def run_fallback(events, audits, geo, previous=None, *, use_grok=True):
+def run_fallback(
+    events, audits, geo, previous=None, *, use_grok=True, debug_dir=None
+):
     """Mutate the existing events/audits and return the request list expected by run()."""
     # [해석] 기존 events/audits 를 제자리에서 변경하고, run() 이 기대하는 요청 목록을 반환한다.
     mode = os.getenv("LOCATION_PIPELINE", "staged").strip().lower()  # 파이프라인 모드
@@ -2493,7 +2668,7 @@ def run_fallback(events, audits, geo, previous=None, *, use_grok=True):
                 break  # 단계 비활성화
             remaining = max(0, limit - stats["llm_api_calls"])  # 남은 전체 예산
             blocked = _dispatch(
-                stage, active, geo, pages, calls, remaining
+                stage, active, geo, pages, calls, remaining, debug_dir
             )  # 단계 실행
             if blocked or stage.number == 4:
                 break  # 차단 또는 마지막 단계면 중단

@@ -802,10 +802,24 @@ def run(
         GeoNames(user) if user else None,
         int(os.getenv("LOCATION_GEOCODING_LIMIT", "10")),
     )
+    debug_dir = (
+        Path(audit_path).parent / "debug" / "grok"
+        if audit_path is not None
+        else DEFAULT_DATA_DIR / "runs" / run_id / "debug" / "grok"
+        if run_id is not None
+        else None
+    )
     try:
         rows = [resolve(e, geo) for e in events]
         local_count = sum(bool(row["accepted"]) for row in rows)
-        calls = run_fallback(events, rows, geo, previous=previous, use_grok=use_grok)
+        calls = run_fallback(
+            events,
+            rows,
+            geo,
+            previous=previous,
+            use_grok=use_grok,
+            debug_dir=debug_dir,
+        )
     finally:
         geo.db.close()
     counts = geo.stats
