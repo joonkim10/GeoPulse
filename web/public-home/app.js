@@ -367,13 +367,8 @@
   }
 
   function buildMap() {
-    const mapConfig = window.GeoPulseMapConfig || {};
-    if (!window.L || !window.protomapsL) {
-      mapElement.innerHTML = '<div class="map-fallback">Protomaps 지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</div>';
-      return;
-    }
-    if (!mapConfig.apiKey) {
-      mapElement.innerHTML = '<div class="map-fallback">Protomaps API 키가 설정되지 않았습니다. VITE_PROTOMAPS_API_KEY를 확인해 주세요.</div>';
+    if (!window.L) {
+      mapElement.innerHTML = '<div class="map-fallback">OpenStreetMap 지도를 불러오려면 인터넷 연결이 필요합니다.</div>';
       return;
     }
 
@@ -386,11 +381,10 @@
     }).setView([32, 62], 3);
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    map.attributionControl.setPrefix(false);
-    protomapsL.leafletLayer({
-      url: `https://api.protomaps.com/tiles/v4/{z}/{x}/{y}.mvt?key=${encodeURIComponent(mapConfig.apiKey)}`,
-      flavor: "light",
-      lang: "ko"
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
     }).addTo(map);
 
     arcLayer = L.layerGroup().addTo(map);

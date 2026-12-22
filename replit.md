@@ -6,11 +6,9 @@ extracts named entities from the resulting event clusters.
 ## Run
 
 Start the **Run GeoPulse** workflow to open the public GeoPulse demo in the Replit preview.
-The map uses local illustrative events and Protomaps vector tiles; it does not read
+The map uses local illustrative events and OpenStreetMap tiles; it does not read
 pipeline data or call admin APIs. Use `/admin` to open the existing operations
 dashboard in the development preview.
-The browser receives `VITE_PROTOMAPS_API_KEY` for map tile requests. Restrict that
-key's allowed origins to the development preview and published site.
 Select one or more RSS feeds and choose whether to use Grok, then
 confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
 OpenAI. Each run writes to `data/runs/{run_id}/`. After cross-file validation

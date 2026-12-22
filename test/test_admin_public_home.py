@@ -26,13 +26,7 @@ class PublicHomeRouteTests(unittest.TestCase):
             thread.join(timeout=2)
 
     def test_landing_and_explorer_are_static_and_do_not_call_admin_api(self):
-        with patch.dict(
-            "os.environ",
-            {
-                "GEOPULSE_ADMIN_AUTH_REQUIRED": "0",
-                "VITE_PROTOMAPS_API_KEY": "test-protomaps-key",
-            },
-        ):
+        with patch.dict("os.environ", {"GEOPULSE_ADMIN_AUTH_REQUIRED": "0"}):
             with self.server() as base:
                 with urlopen(base, timeout=3) as response:
                     landing = response.read().decode("utf-8")
@@ -57,25 +51,22 @@ class PublicHomeRouteTests(unittest.TestCase):
                 with urlopen(f"{base}/explore", timeout=3) as response:
                     explorer = response.read().decode("utf-8")
                     self.assertEqual(response.status, 200)
-                    self.assertIn("https://api.protomaps.com", response.headers["Content-Security-Policy"])
+                    self.assertIn(
+                        "https://*.tile.openstreetmap.org",
+                        response.headers["Content-Security-Policy"],
+                    )
                     self.assertIn('id="map"', explorer)
                     self.assertIn("leaflet.css", explorer)
                     self.assertIn("인과로 연결된 사건", explorer)
-                    self.assertIn("protomaps-leaflet@5.0.0", explorer)
-                    self.assertIn('src="/map-config.js"', explorer)
+                    self.assertNotIn("protomaps-leaflet", explorer)
+                    self.assertNotIn("map-config.js", explorer)
                     self.assertIn('href="/styles.css"', explorer)
                     self.assertIn('src="/app.js"', explorer)
 
-                with urlopen(f"{base}/map-config.js", timeout=3) as response:
-                    map_config = response.read().decode("utf-8")
-                    self.assertEqual(response.status, 200)
-                    self.assertIn("GeoPulseMapConfig", map_config)
-                    self.assertIn("test-protomaps-key", map_config)
-
                 with urlopen(f"{base}/app.js", timeout=3) as response:
                     explorer_script = response.read().decode("utf-8")
-                    self.assertIn("api.protomaps.com/tiles/v4/", explorer_script)
-                    self.assertIn("protomapsL.leafletLayer", explorer_script)
+                    self.assertIn("tile.openstreetmap.org/{z}/{x}/{y}.png", explorer_script)
+                    self.assertIn("OpenStreetMap</a>", explorer_script)
                     self.assertIn("event_level_verified === true", explorer_script)
                     self.assertIn("relationship.evidence.length >= 2", explorer_script)
                     self.assertIn('relationship_type: "RESPONSE"', explorer_script)
