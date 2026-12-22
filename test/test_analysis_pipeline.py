@@ -52,6 +52,7 @@ class AnalysisPipelineTests(unittest.TestCase):
                 GEOPULSE_STOCK_MAX_CALLS="2",
                 GEOPULSE_STOCK_TTL_HOURS="24",
                 GEOPULSE_MAP_LOCALIZATION="0",
+                OPENAI_API_KEY="unit-test-key",
                 XAI_API_KEY="mock",
                 GEONAMES_USERNAME="",
                 LOCATION_LLM_LIMIT="0",
@@ -104,6 +105,11 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.api = Mock()
         self.api.responses.create.side_effect = self.respond
         stack.enter_context(patch.object(ec, "get_client", return_value=self.api))
+        self.stock_api = Mock()
+        self.stock_api.responses.create.side_effect = self.search
+        stack.enter_context(
+            patch("analysis.stock_extractor.OpenAI", return_value=self.stock_api)
+        )
         self.grok = stack.enter_context(
             patch("collectors.news.grok_search", side_effect=self.search)
         )
@@ -175,7 +181,8 @@ class AnalysisPipelineTests(unittest.TestCase):
             results.append(row)
         return SimpleNamespace(status="completed", output_text=json.dumps({"results": results}))
 
-    def search(self, prompt, name, schema):
+    def search(self, **kwargs):
+        prompt = kwargs["input"]
         self.stock_inputs = json.loads(prompt.split("\nEvents:\n")[1])
         source = "https://wire.example/port"
         listing = "https://www.nasdaq.com/issuer/xamp"
@@ -198,13 +205,25 @@ class AnalysisPipelineTests(unittest.TestCase):
         ]
         return {
             "status": "completed",
-            "citations": [source, listing],
             "output": [
                 {
+                    "type": "web_search_call",
+                    "status": "completed",
+                    "action": {"type": "search", "query": "event listing"},
+                },
+                {
                     "type": "message",
-                    "content": [{"type": "output_text", "text": json.dumps({"results": rows})}],
+                    "content": [{
+                        "type": "output_text",
+                        "text": json.dumps({"results": rows}),
+                        "annotations": [
+                            {"type": "url_citation", "url": url, "title": "Source"}
+                            for url in (source, listing)
+                        ],
+                    }],
                 }
             ],
+            "usage": {"input_tokens": 20, "output_tokens": 10},
         }
 
     def execute(self, run_id="offline-run", **options):
@@ -287,7 +306,7 @@ class AnalysisPipelineTests(unittest.TestCase):
         before = self.api.responses.create.call_count
         second = self.execute("cached")
         self.assertEqual(self.api.responses.create.call_count, before)
-        self.grok.assert_called_once()
+        self.stock_api.responses.create.assert_called_once()
         self.assertEqual(
             second.read_report("stock_extraction_audit.json")["statistics"]["cache_hits"], 3
         )
@@ -301,8 +320,8 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.assertEqual(
             ctx.read_report("cluster_reconciliation_audit.json")["statistics"]["failed"], 1
         )
-        self.assertIn("--no-grok", self.logs.getvalue())
         self.grok.assert_not_called()
+        self.stock_api.responses.create.assert_called_once()
         self.assertFalse(self.fallback.call_args.kwargs["use_grok"])
 
     def test_budget_exhaustion_retires_stale_links(self):

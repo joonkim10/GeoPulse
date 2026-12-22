@@ -175,7 +175,7 @@ def _run_checkpoint_pipeline(
     )
     generate_map_display_events(enriched_events, ctx)
     save_entities(enriched_events, ctx.artifact_path("entity_enriched_events.json"))
-    extract_stocks(enriched_events, ctx, use_grok=use_grok)
+    extract_stocks(enriched_events, ctx)
     return _publish_run(ctx, location_status)
 
 
@@ -371,7 +371,7 @@ def main(
     print(f"[NER] Saved: {enriched_output_path}")
 
     # 10. 최종 사건의 관련주 추출
-    extract_stocks(enriched_events, ctx, use_grok=use_grok)
+    extract_stocks(enriched_events, ctx)
 
     return _publish_run(ctx, location_status)
 
@@ -427,7 +427,7 @@ if __name__ == "__main__":
         action="store_false",
         dest="use_grok",
         default=True,
-        help="Disable Grok API calls for news, location inference and stocks.",
+        help="Disable Grok API calls for news and location inference; OpenAI stock analysis remains separate.",
     )
     parser.add_argument(
         "--run-id",

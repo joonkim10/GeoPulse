@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
+from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from requests import RequestException
 
 from collectors import news
 from pipeline.run_context import RunContext, atomic_write_json, utc_now
@@ -25,7 +25,15 @@ try:
     )
 except OSError:
     PROMPT = ""
-VERSION = "1"
+VERSION = "2"
+MODEL = "gpt-6-luna"
+REASONING_EFFORT = "medium"
+WEB_SEARCH_TOOL = {"type": "web_search"}
+WEB_SEARCH_COST_USD = 0.01
+INPUT_COST_PER_MILLION_USD = 0.10
+CACHED_INPUT_COST_PER_MILLION_USD = 0.01
+INPUT_CACHE_WRITE_COST_PER_MILLION_USD = 0.125
+OUTPUT_COST_PER_MILLION_USD = 0.50
 RELATIONS = Literal["DIRECT", "SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
 US = r"[A-Z]{1,5}(?:[.-][A-Z])?"
 KR = r"[0-9]{6}"
@@ -121,6 +129,13 @@ class Settings:
             number("RETRIES", 1, 0, 2),
             number("TTL_HOURS", 24, 0, 168),
         )
+
+
+def _client():
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    return OpenAI(api_key=api_key, timeout=120.0, max_retries=0)
 
 
 def contexts(events, links):
@@ -309,7 +324,7 @@ def select(row, citations):
     ), excluded
 
 
-def request(batch):
+def request(batch, client):
     prompt = (
         PROMPT
         + "\nMarkets (exchange: country): "
@@ -317,7 +332,29 @@ def request(batch):
         + "\nEvents:\n"
         + json.dumps(batch, ensure_ascii=False)
     )
-    return news.grok_search(prompt, "event_stocks", SCHEMA)
+    response = client.responses.create(
+        model=MODEL,
+        reasoning={"effort": REASONING_EFFORT},
+        tools=[WEB_SEARCH_TOOL],
+        tool_choice="required",
+        max_tool_calls=12,
+        max_output_tokens=max(4096, 2048 * len(batch)),
+        store=False,
+        input=prompt,
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "event_stocks",
+                "strict": True,
+                "schema": SCHEMA,
+            }
+        },
+    )
+    if isinstance(response, dict):
+        return response
+    if hasattr(response, "model_dump"):
+        return response.model_dump(mode="json")
+    raise TypeError("Invalid OpenAI Responses API response")
 
 
 def decode(payload, expected):
@@ -344,7 +381,16 @@ def decode(payload, expected):
 
 def cache_path(directory, context):
     key = json.dumps(
-        [VERSION, PROMPT, SCHEMA, news.GROK_MODEL, sorted(MARKETS), context],
+        [
+            VERSION,
+            PROMPT,
+            SCHEMA,
+            MODEL,
+            REASONING_EFFORT,
+            WEB_SEARCH_TOOL,
+            sorted(MARKETS),
+            context,
+        ],
         sort_keys=True,
         ensure_ascii=False,
     )
@@ -371,7 +417,59 @@ def restore(path, key, ttl):
     return None
 
 
-def _search(inputs, audit, settings, cache, calls):
+def _usage(payload):
+    usage = payload.get("usage")
+    if not isinstance(usage, dict):
+        usage = {}
+    input_tokens = usage.get("input_tokens")
+    output_tokens = usage.get("output_tokens")
+    input_tokens = input_tokens if type(input_tokens) is int and input_tokens >= 0 else 0
+    output_tokens = output_tokens if type(output_tokens) is int and output_tokens >= 0 else 0
+    input_details = usage.get("input_tokens_details")
+    input_details = input_details if isinstance(input_details, dict) else {}
+    cached_tokens = input_details.get("cached_tokens")
+    cache_write_tokens = input_details.get("cache_write_tokens")
+    cached_tokens = cached_tokens if type(cached_tokens) is int and cached_tokens >= 0 else 0
+    cache_write_tokens = (
+        cache_write_tokens
+        if type(cache_write_tokens) is int and cache_write_tokens >= 0
+        else 0
+    )
+    cached_tokens = min(cached_tokens, input_tokens)
+    cache_write_tokens = min(cache_write_tokens, input_tokens - cached_tokens)
+    uncached_tokens = input_tokens - cached_tokens - cache_write_tokens
+    search_calls = sum(
+        item.get("type") == "web_search_call"
+        and item.get("status") == "completed"
+        and isinstance(item.get("action"), dict)
+        and item["action"].get("type") == "search"
+        for item in payload.get("output", [])
+        if isinstance(item, dict)
+    )
+    estimate = (
+        uncached_tokens * INPUT_COST_PER_MILLION_USD
+        + cached_tokens * CACHED_INPUT_COST_PER_MILLION_USD
+        + cache_write_tokens * INPUT_CACHE_WRITE_COST_PER_MILLION_USD
+        + output_tokens * OUTPUT_COST_PER_MILLION_USD
+    ) / 1_000_000 + search_calls * WEB_SEARCH_COST_USD
+    output_details = usage.get("output_tokens_details")
+    output_details = output_details if isinstance(output_details, dict) else {}
+    reasoning_tokens = output_details.get("reasoning_tokens")
+    if type(reasoning_tokens) is not int or reasoning_tokens < 0:
+        reasoning_tokens = 0
+    return {
+        "input_tokens": input_tokens,
+        "cached_input_tokens": cached_tokens,
+        "cache_write_tokens": cache_write_tokens,
+        "output_tokens": output_tokens,
+        "reasoning_tokens": reasoning_tokens,
+        "web_search_calls": search_calls,
+        "estimated_cost_usd": estimate,
+        "cost_basis": "estimated_openai_tokens_and_web_search",
+    }
+
+
+def _search(inputs, audit, settings, cache, calls, client_factory=None):
     pending = {}
     paths = {}
     for context in inputs:
@@ -380,11 +478,23 @@ def _search(inputs, audit, settings, cache, calls):
         hit = restore(path, key, settings.ttl_hours)
         if hit:
             audit[key].update(hit, status="cached")
-        elif not os.getenv("XAI_API_KEY", "").strip():
-            audit[key].update(status="failed", failure="missing_credentials")
         else:
             pending[key] = context
     if not pending:
+        return
+    if not os.getenv("OPENAI_API_KEY", "").strip():
+        for key in pending:
+            audit[key].update(status="failed", failure="missing_credentials")
+        return
+    try:
+        client = (client_factory or _client)()
+    except Exception as exc:  # noqa: BLE001 - keep provider details out of the audit
+        for key in pending:
+            audit[key].update(status="failed", failure=type(exc).__name__)
+        return
+    if client is None:
+        for key in pending:
+            audit[key].update(status="failed", failure="client_unavailable")
         return
     retry_after = 0
     with ThreadPoolExecutor(max_workers=settings.workers) as pool:
@@ -407,10 +517,17 @@ def _search(inputs, audit, settings, cache, calls):
             for offset in range(0, len(batches), settings.workers):
                 # Do not queue the entire run before we know if the key is valid.
                 window = batches[offset : offset + settings.workers]
-                jobs = [pool.submit(request, [pending[k] for k in group]) for group in window]
+                jobs = [
+                    pool.submit(request, [pending[k] for k in group], client)
+                    for group in window
+                ]
                 for group, job in zip(window, jobs):
                     entry = {
                         "call_id": len(calls) + 1,
+                        "provider": "openai",
+                        "model": MODEL,
+                        "reasoning_effort": REASONING_EFFORT,
+                        "web_search_enabled": True,
                         "event_ids": group,
                         "attempt": attempt + 1,
                         "input_tokens": 0,
@@ -419,40 +536,32 @@ def _search(inputs, audit, settings, cache, calls):
                     }
                     calls.append(entry)
                     print(
-                        f"[API CALL] Grok stocks batch={entry['call_id']} events={len(group)} attempt={attempt + 1}"
+                        f"[API CALL] GPT-6 Luna stock batch={entry['call_id']} events={len(group)} attempt={attempt + 1}"
                     )
                     retry = True
                     rows = {}
                     sources = set()
                     try:
                         payload = job.result()
-                        entry.update(news.grok_usage(payload))
+                        entry.update(_usage(payload))
                         rows, sources = decode(payload, group)
                         entry["sources"] = sorted(sources)
-                        entry["web_search"] = bool(sources) or any(
-                            item.get("type") == "web_search_call"
-                            and item.get("status") == "completed"
-                            for item in payload["output"]
-                        )
+                        entry["web_search"] = entry["web_search_calls"] > 0
                         if not entry["web_search"]:
                             rows = {}
                             entry["error"] = "missing_web_search"
-                    except (
-                        RequestException,
-                        ValueError,
-                        OSError,
-                        RuntimeError,
-                        KeyError,
-                        TypeError,
-                        AttributeError,
-                    ) as exc:
-                        code = getattr(getattr(exc, "response", None), "status_code", None)
+                    except Exception as exc:  # noqa: BLE001 - isolate provider and parsing failures
+                        response = getattr(exc, "response", None)
+                        code = getattr(exc, "status_code", None)
+                        if code is None:
+                            code = getattr(response, "status_code", None)
                         entry.update(error=type(exc).__name__, http_status=code)
                         retry = not code or code in (408, 409, 429) or code >= 500
                         if code in (401, 403):
                             stop_reason = f"HTTP {code} authorization failed"
                         if code in (429, 503):
-                            delay = exc.response.headers.get("Retry-After", "")
+                            headers = getattr(response, "headers", {}) or {}
+                            delay = headers.get("Retry-After", "")
                             if delay:
                                 # Do not retry before a long or date-based cooldown.
                                 if delay.isdigit() and len(delay) <= 2 and int(delay) <= 30:
@@ -505,12 +614,27 @@ def _search(inputs, audit, settings, cache, calls):
                     return
 
 
-def run_stage(events, ctx: RunContext, *, use_grok=True):
+def run_stage(events, ctx: RunContext, *, use_grok=None, client_factory=None):
     links = ctx.read_report("event_relationships.json")["relationships"]
-    return extract(events, links, ctx, use_grok=use_grok)
+    return extract(
+        events,
+        links,
+        ctx,
+        use_grok=use_grok,
+        client_factory=client_factory,
+    )
 
 
-def extract(events, links, ctx: RunContext, settings=None, *, use_grok=True):
+def extract(
+    events,
+    links,
+    ctx: RunContext,
+    settings=None,
+    *,
+    use_grok=None,
+    client_factory=None,
+):
+    """Extract stock candidates; use_grok is kept as a compatibility-only keyword."""
     print("\n===== EVENT STOCK EXTRACTION =====")
     start = time.monotonic()
     ids = [e["event_id"] for e in events]
@@ -533,9 +657,7 @@ def extract(events, links, ctx: RunContext, settings=None, *, use_grok=True):
     except ValueError:
         skip_reason = "invalid GEOPULSE_STOCK_* numeric configuration"
         settings = Settings(enabled=False)
-    if not use_grok:
-        skip_reason = "Grok disabled for this run (--no-grok)"
-    elif not settings.enabled:
+    if not settings.enabled:
         skip_reason = skip_reason or "GEOPULSE_STOCK_EXTRACTION is disabled (set to 0 to disable)"
     elif not events:
         skip_reason = "no final events"
@@ -543,13 +665,20 @@ def extract(events, links, ctx: RunContext, settings=None, *, use_grok=True):
         skip_reason = "missing prompts/stock_extraction.txt"
     elif not settings.limit:
         skip_reason = "GEOPULSE_STOCK_MAX_CALLS=0"
-    elif not os.getenv("XAI_API_KEY", "").strip():
-        skip_reason = "XAI_API_KEY is not configured"
+    elif not os.getenv("OPENAI_API_KEY", "").strip():
+        skip_reason = "OPENAI_API_KEY is not configured"
 
-    enabled = use_grok and settings.enabled and bool(PROMPT.strip())
+    enabled = settings.enabled and bool(PROMPT.strip())
     if enabled and events:
         # Valid, recent results can still be reused when no API calls are allowed.
-        _search(contexts(events, links), audit, settings, ctx.cache_dir / "stock_extraction", calls)
+        _search(
+            contexts(events, links),
+            audit,
+            settings,
+            ctx.cache_dir / "stock_extraction",
+            calls,
+            client_factory=client_factory,
+        )
         if not calls and not skip_reason:
             skip_reason = "all events served from cache"
     if skip_reason:
@@ -592,7 +721,10 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
         "api_calls": len(calls),
         "retry_calls": sum(c["attempt"] > 1 for c in calls),
         "input_tokens": sum(c["input_tokens"] for c in calls),
+        "cached_input_tokens": sum(c.get("cached_input_tokens", 0) for c in calls),
         "output_tokens": sum(c["output_tokens"] for c in calls),
+        "reasoning_tokens": sum(c.get("reasoning_tokens", 0) for c in calls),
+        "web_search_calls": sum(c.get("web_search_calls", 0) for c in calls),
         "estimated_cost_usd": sum(c["estimated_cost_usd"] for c in calls)
         if all(c["estimated_cost_usd"] is not None for c in calls)
         else None,
@@ -612,7 +744,10 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
             "run_id": ctx.run_id,
             "enabled": enabled,
             "skip_reason": skip_reason,
-            "model": news.GROK_MODEL,
+            "provider": "openai",
+            "model": MODEL,
+            "reasoning_effort": REASONING_EFFORT,
+            "web_search": True,
             "prompt_version": VERSION,
             "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
             "statistics": stats,

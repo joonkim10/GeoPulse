@@ -194,6 +194,7 @@ def _run_mocked_pipeline(
             GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1",
             GEOPULSE_REVIEW_LLM_TRIAGE="0",
             GEOPULSE_MAP_LOCALIZATION="0",
+            OPENAI_API_KEY="",
         ),
         patch("preprocessing.event_cluster.print_events"),
         patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),

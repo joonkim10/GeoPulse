@@ -1,4 +1,4 @@
-"""Synthetic securities and mocked xAI Responses. No market data calls."""
+"""Synthetic securities and mocked OpenAI Responses. No external API calls."""
 
 import io
 import json
@@ -42,13 +42,28 @@ def row(key, *companies):
 def response(*rows):
     return {
         "status": "completed",
-        "citations": [A, B, L, K],
-        "usage": {"input_tokens": 120, "output_tokens": 30, "cost_in_usd_ticks": 15000000},
+        "usage": {
+            "input_tokens": 120,
+            "output_tokens": 30,
+            "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+            "output_tokens_details": {"reasoning_tokens": 12},
+        },
         "output": [
-            {"type": "web_search_call", "status": "completed"},
+            {
+                "type": "web_search_call",
+                "status": "completed",
+                "action": {"type": "search", "query": "event and issuer"},
+            },
             {
                 "type": "message",
-                "content": [{"type": "output_text", "text": json.dumps({"results": rows})}],
+                "content": [{
+                    "type": "output_text",
+                    "text": json.dumps({"results": rows}),
+                    "annotations": [
+                        {"type": "url_citation", "url": url, "title": "Evidence"}
+                        for url in (A, B, L, K)
+                    ],
+                }],
             },
         ],
     }
@@ -73,19 +88,19 @@ class StockTests(unittest.TestCase):
         ]
         self.links = []
         for p in (
-            patch.dict(os.environ, XAI_API_KEY="unit-key", GEOPULSE_STOCK_EXTRACTION="1"),
+            patch.dict(os.environ, OPENAI_API_KEY="unit-key", GEOPULSE_STOCK_EXTRACTION="1"),
             patch("analysis.stock_extractor.time.sleep"),
         ):
             p.start()
             self.addCleanup(p.stop)
-        patcher = patch("collectors.news.requests.post")
-        self.api = patcher.start()
+        self.client = Mock()
+        self.api = self.client.responses.create
+        patcher = patch("analysis.stock_extractor.OpenAI", return_value=self.client)
+        patcher.start()
         self.addCleanup(patcher.stop)
 
     def execute(self, *responses, **kw):
-        self.api.side_effect = [
-            r if isinstance(r, Exception) else Mock(json=Mock(return_value=r)) for r in responses
-        ]
+        self.api.side_effect = responses
         stats = sx.extract(self.events, self.links, self.ctx, sx.Settings(enabled=True, **kw))
         self.data = self.ctx.read_json("event_stock_relations.json")
         self.audit = self.ctx.read_report("stock_extraction_audit.json")
@@ -111,12 +126,15 @@ class StockTests(unittest.TestCase):
         stats = self.execute(response(row("a", candidate()), row("b")))
         self.assertEqual(self.stocks[0]["verification_status"], "VERIFIED")
         self.assertEqual(stats["events_without_stocks"], 1)
-        self.assertEqual(stats["estimated_cost_usd"], 0.0015)
+        self.assertAlmostEqual(stats["estimated_cost_usd"], 0.010027)
         req = self.api.call_args.kwargs
-        self.assertEqual(req["json"]["tools"], [{"type": "web_search"}])
-        self.assertEqual(req["json"]["model"], sx.news.GROK_MODEL)
-        self.assertTrue(req["json"]["text"]["format"]["strict"])
-        text = req["json"]["input"][0]["content"]
+        self.assertEqual(req["tools"], [{"type": "web_search"}])
+        self.assertEqual(req["model"], "gpt-6-luna")
+        self.assertEqual(req["reasoning"], {"effort": "medium"})
+        self.assertEqual(req["tool_choice"], "required")
+        self.assertEqual(req["max_tool_calls"], 12)
+        self.assertTrue(req["text"]["format"]["strict"])
+        text = req["input"]
         for part in [
             "2026-01-02",
             "Original body",
@@ -255,11 +273,11 @@ class StockTests(unittest.TestCase):
         with patch.dict(os.environ, {"GEOPULSE_STOCK_EXTRACTION": "0"}, clear=True):
             self.assertFalse(sx.Settings.load().enabled)
 
-    def test_invalid_configuration_does_not_call_grok(self):
+    def test_invalid_configuration_does_not_call_openai(self):
         with patch.dict(
             os.environ,
             {
-                "XAI_API_KEY": "unit-key",
+                "OPENAI_API_KEY": "unit-key",
                 "GEOPULSE_STOCK_EXTRACTION": "1",
                 "GEOPULSE_STOCK_BATCH_SIZE": "invalid",
             },
@@ -290,7 +308,7 @@ class StockTests(unittest.TestCase):
         self.assertEqual(self.execute(error)["retry_calls"], 0)
 
     def test_missing_credentials(self):
-        with patch.dict(os.environ, XAI_API_KEY=""):
+        with patch.dict(os.environ, OPENAI_API_KEY=""):
             self.assertEqual(self.execute()["failed_events"], 1)
             self.assertEqual(self.entry["failure"], "missing_credentials")
             self.api.assert_not_called()
@@ -298,7 +316,9 @@ class StockTests(unittest.TestCase):
     def test_untrusted_listing_host(self):
         url = "https://nasdaq.com.example.org/issuer"
         data = response(row("a", candidate(listing_url=url)))
-        data["citations"].append(url)
+        data["output"][1]["content"][0]["annotations"].append(
+            {"type": "url_citation", "url": url, "title": "Untrusted listing"}
+        )
         self.execute(data)
         self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
 
@@ -314,11 +334,11 @@ class StockTests(unittest.TestCase):
         for settings, reason in (
             (sx.Settings(enabled=False), "GEOPULSE_STOCK_EXTRACTION"),
             (sx.Settings(enabled=True, limit=0), "GEOPULSE_STOCK_MAX_CALLS=0"),
-            (sx.Settings(enabled=True), "XAI_API_KEY"),
+            (sx.Settings(enabled=True), "OPENAI_API_KEY"),
         ):
             with (
                 self.subTest(reason=reason),
-                patch.dict(os.environ, XAI_API_KEY=""),
+                patch.dict(os.environ, OPENAI_API_KEY=""),
                 redirect_stdout(io.StringIO()) as logs,
             ):
                 sx.extract(self.events, [], self.ctx, settings)
@@ -327,6 +347,22 @@ class StockTests(unittest.TestCase):
                     reason, self.ctx.read_report("stock_extraction_audit.json")["skip_reason"]
                 )
         self.api.assert_not_called()
+
+    def test_grok_opt_out_does_not_disable_openai_stock_analysis(self):
+        self.api.side_effect = [response(row("a"))]
+
+        stats = sx.extract(
+            self.events,
+            self.links,
+            self.ctx,
+            sx.Settings(enabled=True),
+            use_grok=False,
+        )
+
+        self.assertEqual(stats["api_calls"], 1)
+        self.assertEqual(self.ctx.read_report("stock_extraction_audit.json")["provider"], "openai")
+        self.assertEqual(self.ctx.read_report("stock_extraction_audit.json")["model"], "gpt-6-luna")
+        self.assertTrue(self.ctx.read_report("stock_extraction_audit.json")["enabled"])
 
     def test_auth_error_stops_future_batches(self):
         self.events.extend({"event_id": key, "articles": []} for key in "bcd")
