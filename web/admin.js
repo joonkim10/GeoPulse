@@ -162,6 +162,9 @@
     const grokStatus = run.use_grok === true
       ? " · Grok 켬"
       : run.use_grok === false ? " · Grok 끔" : "";
+    const mapLocalizationStatus = run.map_localization_enabled === true
+      ? " · 지도 한국어 문구 켬"
+      : run.map_localization_enabled === false ? " · 지도 한국어 문구 끔" : "";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링부터",
       location: "위치 추출부터"
@@ -169,7 +172,7 @@
     const checkpointStatus = checkpointLabels[run.checkpoint]
       ? ` · ${checkpointLabels[run.checkpoint]} (${safeText(run.source_run_id)})`
       : "";
-    const runSettings = `${grokStatus}${checkpointStatus}`;
+    const runSettings = `${grokStatus}${mapLocalizationStatus}${checkpointStatus}`;
     $("#run-feed-label").textContent = checkpointLabels[run.checkpoint]
       ? "시작 단계"
       : "선택 피드";
@@ -483,6 +486,12 @@
     $("#grok-switch-status").textContent = $("#grok-search-enabled").checked ? "켜짐" : "꺼짐";
   }
 
+  function updateMapLocalizationToggleStatus() {
+    $("#map-localization-status").textContent = $("#map-localization-enabled").checked
+      ? "켜짐"
+      : "꺼짐";
+  }
+
   async function submitRun() {
     const feedIds = [...state.selected];
     const checkpoint = $("#pipeline-checkpoint").value;
@@ -490,6 +499,7 @@
     if ((fullRun && !feedIds.length) || state.runPending || isActiveRun(state.run)) return;
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
+    const mapLocalizationEnabled = $("#map-localization-enabled").checked;
     setRunPending(true);
     try {
       const result = await requestJson("/api/admin/runs", {
@@ -499,6 +509,7 @@
           confirmed: true,
           feed_ids: fullRun ? feedIds : [],
           use_grok: useGrok,
+          map_localization_enabled: mapLocalizationEnabled,
           checkpoint,
           source_run_id: fullRun ? null : state.latestPublishedRunId
         })
@@ -523,9 +534,13 @@
     if ((fullRun && (!state.selected.size || !state.feedLoaded)) || isActiveRun(state.run)) return;
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
+    const mapLocalizationEnabled = $("#map-localization-enabled").checked;
     $("#confirm-run-description").textContent = fullRun
       ? `선택한 RSS 피드 ${formatNumber(state.selected.size)}개부터 전체 분석을 실행합니다.`
       : `${checkpoint === "clustering" ? "이벤트 클러스터링" : "위치 추출"} 단계부터 다시 실행합니다. 원본 실행: ${state.latestPublishedRunId}`;
+    $("#confirm-map-localization-setting").textContent = mapLocalizationEnabled
+      ? "지도용 한국어 문구 생성: GPT-6 Luna를 사용합니다. 새 문구가 필요한 경우 API 요금이 발생할 수 있습니다."
+      : "지도용 한국어 문구 생성: 새 GPT 호출을 보내지 않고 캐시된 문구만 사용합니다.";
     $("#confirm-grok-setting").textContent = useGrok
       ? (fullRun
         ? "뉴스 검색·위치 보완·활성화된 관련주 추출에 Grok을 사용하며 API 요금이 발생할 수 있습니다."
@@ -749,6 +764,7 @@
   });
   $("#select-visible").addEventListener("click", selectVisible);
   $("#grok-search-enabled").addEventListener("change", updateGrokToggleStatus);
+  $("#map-localization-enabled").addEventListener("change", updateMapLocalizationToggleStatus);
   $("#pipeline-checkpoint").addEventListener("change", updateCheckpointOptions);
   $("#start-run").addEventListener("click", openConfirmation);
   $("#force-stop").addEventListener("click", openStopConfirmation);

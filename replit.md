@@ -10,8 +10,10 @@ The map uses local illustrative events and OpenStreetMap tiles; it does not read
 pipeline data or call admin APIs. Use `/admin` to open the existing operations
 dashboard in the development preview.
 Select one or more RSS feeds and choose whether to use Grok, then
-confirm to start a pipeline run. A run calls RSS sources, optionally Grok, and
-OpenAI. Each run writes to `data/runs/{run_id}/`. After cross-file validation
+choose whether to generate Korean map titles and descriptions before confirming
+the pipeline run. Disabling map localization prevents new GPT calls and allows
+cached copy only. A run calls RSS sources, optionally Grok, and OpenAI. Each run
+writes to `data/runs/{run_id}/`. After cross-file validation
 and SHA-256 checks, the pipeline publishes `manifest.json` and atomically
 updates `data/runs/latest.json`. The previous pointer survives a failed run.
 The admin download allowlist covers a subset of the files in the run manifest.
@@ -99,9 +101,11 @@ resolution and optional stock extraction use the final event IDs.
   with Korean titles and descriptions for events with one validated map venue.
   It uses OpenAI `gpt-6-luna`, reuses successful translations from the shared
   cache, and defaults to at most 40 API calls per run. Set
-  `GEOPULSE_MAP_LOCALIZATION=0` to skip generation or
+  `GEOPULSE_MAP_LOCALIZATION=0` to skip new generation or
   `GEOPULSE_MAP_LOCALIZATION_MAX_CALLS=0` to allow cache hits only. This artifact
   is downloadable in the admin JSON page; the public demo map remains separate.
+  The admin run controls expose a per-run toggle; turning it off still permits
+  cache hits but sends no new localization calls.
 
 ## Logs
 

@@ -189,6 +189,17 @@
                 <span id="grok-switch-status" class="grok-switch-status">켜짐</span>
               </span>
             </label>
+            <label class="grok-option">
+              <span class="grok-option-copy">
+                <strong>지도용 한국어 문구 생성</strong>
+                <span id="map-localization-help">위치가 검증된 사건의 제목과 설명을 GPT-6 Luna로 생성합니다. 끄면 새 호출 없이 캐시된 문구만 사용합니다.</span>
+              </span>
+              <span class="grok-switch">
+                <input id="map-localization-enabled" type="checkbox" checked aria-label="지도용 한국어 문구 생성" aria-describedby="map-localization-help">
+                <span class="grok-switch-track" aria-hidden="true"></span>
+                <span id="map-localization-status" class="grok-switch-status">켜짐</span>
+              </span>
+            </label>
             <div id="rss-picker">
               <div class="feed-toolbar">
                 <label class="search-wrap">
@@ -309,6 +320,7 @@
       <h2>새 파이프라인을 실행할까요?</h2>
       <p id="confirm-run-description">선택한 <strong id="confirm-feed-count">피드 0개</strong>에서 RSS 뉴스를 수집하고 분석합니다.</p>
       <p id="confirm-grok-setting" class="dialog-grok-setting"></p>
+      <p id="confirm-map-localization-setting" class="dialog-grok-setting"></p>
       <p id="confirm-run-note" class="dialog-note">새 실행 결과를 별도 폴더에 만들고, 검증에 성공한 경우에만 최신 결과로 게시합니다.</p>
       <div class="dialog-actions">
         <button class="secondary-button" value="cancel" type="submit">돌아가기</button>

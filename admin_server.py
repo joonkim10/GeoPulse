@@ -282,6 +282,7 @@ def _load_run_state():
         "finished_at": None,
         "selected_feed_count": 0,
         "use_grok": None,
+        "map_localization_enabled": None,
         "checkpoint": "collection",
         "source_run_id": None,
         "return_code": None,
@@ -293,6 +294,7 @@ def _load_run_state():
 RUN_LOCK = threading.Lock()
 RUN_STATE = _load_run_state()
 RUN_STATE.setdefault("stop_requested", False)
+RUN_STATE.setdefault("map_localization_enabled", None)
 RUN_PROCESS = None
 
 if RUN_STATE.get("status") in {"starting", "running", "stopping"}:
@@ -1110,6 +1112,7 @@ def _state_payload():
                 "return_code",
                 "selected_feed_count",
                 "use_grok",
+                "map_localization_enabled",
                 "checkpoint",
                 "source_run_id",
             )
@@ -1140,13 +1143,21 @@ def _state_payload():
 
 
 def _run_pipeline(
-    run_id, feed_ids, use_grok=True, checkpoint="collection", source_run_id=None
+    run_id,
+    feed_ids,
+    use_grok=True,
+    checkpoint="collection",
+    source_run_id=None,
+    map_localization_enabled=True,
 ):
     global RUN_PROCESS
 
     environment = os.environ.copy()
     environment["GEOPULSE_LOG_PATH"] = str(PIPELINE_LOG)
     environment["GEOPULSE_RUN_ID"] = str(run_id)
+    environment["GEOPULSE_MAP_LOCALIZATION"] = (
+        "1" if map_localization_enabled else "0"
+    )
     command = [
         sys.executable,
         str(ROOT_DIR / "main.py"),
@@ -1817,6 +1828,7 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         feed_ids = request.get("feed_ids")
         use_grok = request.get("use_grok", True)
+        map_localization_enabled = request.get("map_localization_enabled", True)
         checkpoint = request.get("checkpoint", "collection")
         if checkpoint not in {"collection", "clustering", "location"}:
             self._send_error_json("Choose a supported pipeline checkpoint", 400)
@@ -1851,6 +1863,12 @@ class AdminHandler(BaseHTTPRequestHandler):
         if not isinstance(use_grok, bool):
             self._send_error_json("Grok search setting must be true or false", 400)
             return
+        if not isinstance(map_localization_enabled, bool):
+            self._send_error_json(
+                "Map localization setting must be true or false",
+                400,
+            )
+            return
 
         if checkpoint == "collection":
             try:
@@ -1872,6 +1890,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "finished_at": None,
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
+                "map_localization_enabled": map_localization_enabled,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
                 "return_code": None,
@@ -1882,7 +1901,14 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         worker = threading.Thread(
             target=_run_pipeline,
-            args=(run_id, feed_ids, use_grok, checkpoint, source_run_id),
+            args=(
+                run_id,
+                feed_ids,
+                use_grok,
+                checkpoint,
+                source_run_id,
+                map_localization_enabled,
+            ),
             name=f"geopulse-run-{run_id}",
             daemon=True,
         )
@@ -1893,6 +1919,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "status": "starting",
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
+                "map_localization_enabled": map_localization_enabled,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
             }

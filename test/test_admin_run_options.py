@@ -34,7 +34,7 @@ class FakeAdminHandler(admin_server.AdminHandler):
 
 
 class AdminRunOptionTests(unittest.TestCase):
-    def test_state_payload_exposes_the_saved_grok_setting(self):
+    def test_state_payload_exposes_saved_run_settings(self):
         with (
             patch.object(
                 admin_server,
@@ -42,6 +42,7 @@ class AdminRunOptionTests(unittest.TestCase):
                 {
                     "status": "completed",
                     "use_grok": False,
+                    "map_localization_enabled": False,
                     "selected_feed_count": 2,
                 },
             ),
@@ -51,12 +52,14 @@ class AdminRunOptionTests(unittest.TestCase):
             payload = admin_server._state_payload()
 
         self.assertFalse(payload["run"]["use_grok"])
+        self.assertFalse(payload["run"]["map_localization_enabled"])
 
     def test_run_api_passes_grok_choice_to_pipeline_worker(self):
         handler = FakeAdminHandler({
             "confirmed": True,
             "feed_ids": ["BBC:world"],
             "use_grok": False,
+            "map_localization_enabled": False,
         })
         run_state = {"status": "completed"}
 
@@ -70,15 +73,35 @@ class AdminRunOptionTests(unittest.TestCase):
 
         self.assertEqual(handler.response[0], 202)
         self.assertFalse(handler.response[1]["run"]["use_grok"])
+        self.assertFalse(handler.response[1]["run"]["map_localization_enabled"])
         self.assertFalse(run_state["use_grok"])
+        self.assertFalse(run_state["map_localization_enabled"])
         worker_class.assert_called_once()
         self.assertEqual(worker_class.call_args.kwargs["args"][2], False)
+        self.assertFalse(worker_class.call_args.kwargs["args"][5])
 
     def test_run_api_rejects_non_boolean_grok_choice(self):
         handler = FakeAdminHandler({
             "confirmed": True,
             "feed_ids": ["BBC:world"],
             "use_grok": "false",
+        })
+        with (
+            patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 400)
+        worker_class.assert_not_called()
+
+    def test_run_api_rejects_non_boolean_map_localization_choice(self):
+        handler = FakeAdminHandler({
+            "confirmed": True,
+            "feed_ids": ["BBC:world"],
+            "use_grok": True,
+            "map_localization_enabled": "false",
         })
         with (
             patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
@@ -116,7 +139,10 @@ class AdminRunOptionTests(unittest.TestCase):
             handler.response[1]["run"]["source_run_id"], "published-source"
         )
         self.assertEqual(worker_class.call_args.kwargs["args"][1], [])
-        self.assertEqual(worker_class.call_args.kwargs["args"][3:], ("location", "published-source"))
+        self.assertEqual(
+            worker_class.call_args.kwargs["args"][3:],
+            ("location", "published-source", True),
+        )
 
     def test_run_api_rejects_checkpoint_if_published_source_changed(self):
         handler = FakeAdminHandler({
@@ -160,10 +186,15 @@ class AdminRunOptionTests(unittest.TestCase):
                     "test-run",
                     ["BBC:world"],
                     use_grok=False,
+                    map_localization_enabled=False,
                 )
 
         command = popen.call_args.args[0]
         self.assertIn("--no-grok", command)
+        self.assertEqual(
+            popen.call_args.kwargs["env"]["GEOPULSE_MAP_LOCALIZATION"],
+            "0",
+        )
         self.assertEqual(run_state["status"], "completed")
 
     def test_checkpoint_worker_passes_source_and_does_not_pass_feed_ids(self):
@@ -195,6 +226,10 @@ class AdminRunOptionTests(unittest.TestCase):
         self.assertIn("--source-run-id", command)
         self.assertIn("published-source", command)
         self.assertNotIn("--feed-id", command)
+        self.assertEqual(
+            popen.call_args.kwargs["env"]["GEOPULSE_MAP_LOCALIZATION"],
+            "1",
+        )
 
     def test_force_stop_requires_exact_confirmation_and_matching_active_run(self):
         run_state = {"id": "run-active-1", "status": "running", "stop_requested": False}
