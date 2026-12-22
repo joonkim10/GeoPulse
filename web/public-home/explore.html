@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="/styles.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="https://unpkg.com/protomaps-leaflet@5.0.0/dist/protomaps-leaflet.js" defer></script>
+  <script src="/map-config.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -61,7 +63,7 @@
 
     <!-- 오른쪽 전체 지도 영역 + 왼쪽 슬라이드 상세정보 패널 -->
     <main class="map-stage" id="main">
-      <div id="map" role="application" aria-label="OpenStreetMap 기반 예시 사건 세계 지도" tabindex="0"></div>
+      <div id="map" role="application" aria-label="Protomaps 기반 예시 사건 세계 지도" tabindex="0"></div>
 
       <!-- 왼쪽 상세정보 패널 (사이드바 바로 옆에서 슬라이드) -->
       <section class="detail-drawer" id="detail-drawer" aria-label="사건 상세 정보" aria-hidden="true">

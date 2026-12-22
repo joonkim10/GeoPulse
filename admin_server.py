@@ -1274,14 +1274,14 @@ class AdminHandler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path in {
             "/", "/home.css", "/home.js", "/explore", "/explore/",
-            "/styles.css", "/app.js",
+            "/styles.css", "/app.js", "/map-config.js",
         }:
             csp = (
                 "default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; "
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; "
                 "font-src 'self' https://fonts.gstatic.com data:; "
-                "connect-src 'self' https://*.tile.openstreetmap.org; "
-                "img-src 'self' data: https://*.tile.openstreetmap.org; "
+                "connect-src 'self' https://api.protomaps.com; "
+                "img-src 'self' data:; "
                 "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
             )
         else:
@@ -1431,6 +1431,16 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/app.js":
             self._serve_file("public-home/app.js", "text/javascript; charset=utf-8")
+            return
+
+        if path == "/map-config.js":
+            api_key = os.environ.get("VITE_PROTOMAPS_API_KEY", "").strip()
+            config = (
+                "window.GeoPulseMapConfig = Object.freeze({apiKey:"
+                + json.dumps(api_key)
+                + "});\n"
+            )
+            self._send_bytes(config.encode("utf-8"), "text/javascript; charset=utf-8")
             return
 
         if path in {"/files", "/files/"}:
