@@ -120,6 +120,12 @@ JSON_FILE_CATALOG = (
         "description": "클러스터링 사건에 spaCy 개체 정보를 추가한 결과입니다.",
     },
     {
+        "id": "map_display_events",
+        "filename": "map_display_events.json",
+        "label": "지도 표시용 한국어 사건",
+        "description": "유효한 지도 위치가 확인된 사건의 한국어 제목과 설명입니다.",
+    },
+    {
         "id": "location_extraction_audit",
         "filename": "location_extraction_audit.json",
         "label": "사건 위치 판정 감사 자료",
@@ -159,6 +165,7 @@ CODE_FILE_CATALOG = (
     {"id": "event_cluster", "path": "preprocessing/event_cluster.py", "label": "사건 클러스터링", "language": "python", "category": "분석"},
     {"id": "entity_extractor", "path": "analysis/entity_extractor.py", "label": "개체 추출", "language": "python", "category": "분석"},
     {"id": "location_resolution", "path": "analysis/location_resolution.py", "label": "사건 위치 판정", "language": "python", "category": "분석"},
+    {"id": "map_localization", "path": "analysis/map_localization.py", "label": "지도 사건 한국어 문구 생성", "language": "python", "category": "분석"},
     {"id": "location_fallback", "path": "analysis/location_fallback.py", "label": "위치 LLM 보완·검증", "language": "python", "category": "분석"},
     {"id": "location_api", "path": "analysis/location_api.py", "label": "위치 분석 API", "language": "python", "category": "분석"},
     {"id": "geocoder", "path": "analysis/geocoder.py", "label": "지오코딩·장소 색인", "language": "python", "category": "분석"},
@@ -170,6 +177,7 @@ CODE_FILE_CATALOG = (
     {"id": "prompt_relationship_verifier", "path": "prompts/event_relationship_verifier.txt", "label": "사건 관계 검증 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "prompt_cluster_reconciliation", "path": "prompts/cluster_reconciliation.txt", "label": "사건 재통합 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "prompt_location_extraction", "path": "prompts/location_extraction.txt", "label": "위치 추출 프롬프트", "language": "text", "category": "프롬프트"},
+    {"id": "prompt_map_localization", "path": "prompts/map_localization.txt", "label": "지도 사건 한국어 문구 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "prompt_stock_extraction", "path": "prompts/stock_extraction.txt", "label": "관련주 추출 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "admin_html", "path": "web/admin.html", "label": "관리 대시보드 HTML", "language": "html", "category": "웹 화면"},
     {"id": "admin_js", "path": "web/admin.js", "label": "관리 대시보드 동작", "language": "javascript", "category": "웹 화면"},
@@ -192,6 +200,7 @@ CODE_FILE_CATALOG = (
     {"id": "test_location_recovery", "path": "test/test_location_recovery.py", "label": "위치 재시도·복구 테스트", "language": "python", "category": "테스트"},
     {"id": "test_event_relationship_verifier", "path": "test/test_event_relationship_verifier.py", "label": "사건 관계 검증 테스트", "language": "python", "category": "테스트"},
     {"id": "test_stock_extractor", "path": "test/test_stock_extractor.py", "label": "관련주 추출 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_map_localization", "path": "test/test_map_localization.py", "label": "지도 사건 한국어 문구 테스트", "language": "python", "category": "테스트"},
     {"id": "test_rss_selection", "path": "test/test_rss_selection.py", "label": "RSS 선택 테스트", "language": "python", "category": "테스트"},
 )
 CODE_FILES_BY_ID = {entry["id"]: entry for entry in CODE_FILE_CATALOG}

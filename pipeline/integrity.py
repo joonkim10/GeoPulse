@@ -141,6 +141,77 @@ def _extract_event_ids(filename, events, errors):
     return seen
 
 
+def _validate_map_display_events(payload, records, errors):
+    filename = "map_display_events.json"
+    if not isinstance(records, list):
+        errors.append(f"{filename}: missing events list")
+        return
+
+    allowed_statuses = {
+        "generated",
+        "cached",
+        "failed",
+        "disabled",
+        "skipped_call_limit",
+    }
+    seen = set()
+    status_counts = {status: 0 for status in allowed_statuses}
+    for index, row in enumerate(records):
+        if not isinstance(row, dict):
+            errors.append(f"{filename}.events[{index}]: expected object")
+            continue
+        event_id = str(row.get("event_id") or "").strip()
+        if not event_id:
+            errors.append(f"{filename}.events[{index}]: missing event_id")
+        elif event_id in seen:
+            errors.append(f"{filename}: duplicate event_id {event_id!r}")
+        seen.add(event_id)
+
+        status = row.get("status")
+        if status not in allowed_statuses:
+            errors.append(f"{filename}.events[{index}]: invalid status")
+        else:
+            status_counts[status] += 1
+
+        location = row.get("location")
+        if not isinstance(location, dict):
+            errors.append(f"{filename}.events[{index}]: missing location")
+        else:
+            latitude = location.get("latitude")
+            longitude = location.get("longitude")
+            if (
+                type(latitude) not in (int, float)
+                or not -90 <= latitude <= 90
+                or type(longitude) not in (int, float)
+                or not -180 <= longitude <= 180
+            ):
+                errors.append(f"{filename}.events[{index}]: invalid map coordinates")
+
+        if status in {"generated", "cached"}:
+            for field in ("title_ko", "description_ko"):
+                value = row.get(field)
+                if (
+                    not isinstance(value, str)
+                    or not value.strip()
+                    or not any("\uac00" <= char <= "\ud7a3" for char in value)
+                ):
+                    errors.append(
+                        f"{filename}.events[{index}]: invalid Korean {field}"
+                    )
+
+    statistics = payload.get("statistics") if isinstance(payload, dict) else None
+    if not isinstance(statistics, dict):
+        errors.append(f"{filename}: missing statistics")
+        return
+    if statistics.get("map_eligible_events") != len(records):
+        errors.append(f"{filename}: map-eligible count does not match events")
+    if sum(status_counts.values()) != len(records):
+        errors.append(f"{filename}: event statuses do not cover every event")
+    for status, count in status_counts.items():
+        if statistics.get(status if status != "cached" else "cache_hits") != count:
+            errors.append(f"{filename}: statistics mismatch for {status}")
+
+
 def _validate_optional_downstream(run_dir, expected_run_id, valid_event_ids, errors):
     root = Path(run_dir).resolve()
     for entry in OPTIONAL_DOWNSTREAM_ARTIFACTS:
@@ -183,6 +254,8 @@ def _validate_optional_downstream(run_dir, expected_run_id, valid_event_ids, err
                     records = payload[key]
                     break
             if records is not None:
+                if filename == "map_display_events.json":
+                    _validate_map_display_events(payload, records, errors)
                 if filename in {"event_locations.json", "event_stocks.json"}:
                     ref_ids = {
                         str(item.get("event_id") or "").strip()

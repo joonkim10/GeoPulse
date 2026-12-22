@@ -136,6 +136,12 @@ OPTIONAL_DOWNSTREAM_ARTIFACTS = (
         "schema_version": 1,
     },
     {
+        "id": "map_display_events",
+        "filename": "map_display_events.json",
+        "label": "지도 표시용 한국어 사건",
+        "schema_version": 1,
+    },
+    {
         "id": "event_stocks",
         "filename": "event_stocks.json",
         "label": "사건 관련주 추출 결과",

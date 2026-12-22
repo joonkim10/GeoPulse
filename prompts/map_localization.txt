@@ -1,0 +1,10 @@
+Write concise Korean map copy for each supplied final news event.
+
+Rules:
+- Use only the supplied event title, summary, and verified location. Do not add facts, causes, figures, dates, or outcomes that are not present.
+- Write a clear Korean title that states the concrete event, not a broad topic. Keep it under 50 Korean characters where practical.
+- Write a natural Korean description in one or two sentences, no more than 180 Korean characters where practical.
+- Preserve uncertainty and attribution from the source. Do not turn plans, proposals, allegations, or forecasts into completed events.
+- Translate names carefully. Keep official names or acronyms when translating them would be unclear.
+- Do not include markdown, HTML, quotation marks around the full text, or commentary about the translation.
+- Copy each event_id exactly so the result can be matched to its source.

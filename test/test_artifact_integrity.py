@@ -189,7 +189,12 @@ def _run_mocked_pipeline(
         patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster),
         patch("preprocessing.event_cluster.get_client", return_value=api),
         patch("preprocessing.event_cluster.MAX_API_CALLS", 50),
-        patch.dict("os.environ", GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1", GEOPULSE_REVIEW_LLM_TRIAGE="0"),
+        patch.dict(
+            "os.environ",
+            GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1",
+            GEOPULSE_REVIEW_LLM_TRIAGE="0",
+            GEOPULSE_MAP_LOCALIZATION="0",
+        ),
         patch("preprocessing.event_cluster.print_events"),
         patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
         patch("analysis.location_resolution.run"),
@@ -233,6 +238,13 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         self.assertEqual(run_dir, ctx.run_dir)
         self.assertTrue(manifest["integrity_verified"])
         self.assertEqual(manifest["run_id"], "run-normal-001")
+        map_copy = ctx.read_json("map_display_events.json")
+        self.assertEqual(map_copy["run_id"], run_id)
+        self.assertEqual(map_copy["model"], "gpt-6-luna")
+        self.assertIn(
+            "map_display_events.json",
+            {entry["filename"] for entry in manifest["files"]},
+        )
         summary = validate_run_artifacts(run_dir, run_id, check_manifest=True)
         self.assertEqual(summary["articles"], 4)
         self.assertEqual(summary["passed"], 2)

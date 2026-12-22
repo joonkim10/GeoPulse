@@ -95,6 +95,13 @@ resolution and optional stock extraction use the final event IDs.
   KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.
   `stock_extraction_audit.json` distinguishes disabled or failed searches
   from completed searches with no matches.
+- After location resolution, the pipeline creates `map_display_events.json`
+  with Korean titles and descriptions for events with one validated map venue.
+  It uses OpenAI `gpt-6-luna`, reuses successful translations from the shared
+  cache, and defaults to at most 40 API calls per run. Set
+  `GEOPULSE_MAP_LOCALIZATION=0` to skip generation or
+  `GEOPULSE_MAP_LOCALIZATION_MAX_CALLS=0` to allow cache hits only. This artifact
+  is downloadable in the admin JSON page; the public demo map remains separate.
 
 ## Logs
 

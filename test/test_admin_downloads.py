@@ -36,6 +36,16 @@ class AdminDownloadTests(unittest.TestCase):
             '[{"title":"Test"}]',
             encoding="utf-8",
         )
+        map_payload = {
+            "run_id": "map-test",
+            "schema_version": 1,
+            "statistics": {"map_eligible_events": 0},
+            "events": [],
+        }
+        (self.raw_dir / "map_display_events.json").write_text(
+            json.dumps(map_payload),
+            encoding="utf-8",
+        )
 
         payload = admin_server._files_payload()
         records = {item["id"]: item for item in payload["files"]}
@@ -50,6 +60,7 @@ class AdminDownloadTests(unittest.TestCase):
         self.assertFalse(records["entity_enriched_events"]["available"])
         self.assertFalse(records["entity_enriched_events"]["downloadable"])
         self.assertFalse(records["entity_enriched_events"]["viewable"])
+        self.assertTrue(records["map_display_events"]["available"])
 
     def test_manifest_disables_downloads_while_pipeline_runs(self):
         (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
@@ -103,11 +114,19 @@ class AdminDownloadTests(unittest.TestCase):
             json.dumps(expected),
             encoding="utf-8",
         )
+        map_payload = {"run_id": "map-test", "events": []}
+        (self.raw_dir / "map_display_events.json").write_text(
+            json.dumps(map_payload),
+            encoding="utf-8",
+        )
 
         entry, content = admin_server._load_download_file("clustered_events")
 
         self.assertEqual(entry["filename"], "clustered_events.json")
         self.assertEqual(json.loads(content), expected)
+        map_entry, map_content = admin_server._load_download_file("map_display_events")
+        self.assertEqual(map_entry["filename"], "map_display_events.json")
+        self.assertEqual(json.loads(map_content), map_payload)
         with self.assertRaises(FileNotFoundError):
             admin_server._load_download_file("../outside")
 

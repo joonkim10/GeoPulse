@@ -51,6 +51,7 @@ class AnalysisPipelineTests(unittest.TestCase):
                 GEOPULSE_STOCK_BATCH_SIZE="4",
                 GEOPULSE_STOCK_MAX_CALLS="2",
                 GEOPULSE_STOCK_TTL_HOURS="24",
+                GEOPULSE_MAP_LOCALIZATION="0",
                 XAI_API_KEY="mock",
                 GEONAMES_USERNAME="",
                 LOCATION_LLM_LIMIT="0",

@@ -111,6 +111,7 @@ class AdminCodeViewerTests(unittest.TestCase):
             "analysis/cluster_reconciliation.py",
             "analysis/event_relationship_verifier.py",
             "analysis/stock_extractor.py",
+            "analysis/map_localization.py",
         }
         catalog_paths = {entry["path"] for entry in admin_server.CODE_FILE_CATALOG}
         self.assertTrue(expected_paths <= catalog_paths)

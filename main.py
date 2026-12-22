@@ -107,6 +107,7 @@ def _run_checkpoint_pipeline(
     from analysis.entity_extractor import extract_entities, save_entities
     from analysis.event_relationship_verifier import CallBudget, synchronize, verify
     from analysis.location_resolution import run as resolve_locations
+    from analysis.map_localization import generate_map_display_events
     from analysis.stock_extractor import run_stage as extract_stocks
     from collectors.news import fetch_public_article_bodies, save_news
     from preprocessing.event_cluster import cluster_events, print_events
@@ -172,6 +173,7 @@ def _run_checkpoint_pipeline(
         run_id=ctx.run_id,
         use_grok=use_grok,
     )
+    generate_map_display_events(enriched_events, ctx)
     save_entities(enriched_events, ctx.artifact_path("entity_enriched_events.json"))
     extract_stocks(enriched_events, ctx, use_grok=use_grok)
     return _publish_run(ctx, location_status)
@@ -202,6 +204,7 @@ def main(
     )
     from analysis.event_relationship_verifier import CallBudget, synchronize, verify
     from analysis.location_resolution import run as resolve_locations
+    from analysis.map_localization import generate_map_display_events
     from analysis.stock_extractor import run_stage as extract_stocks
     from collectors.news import (
         fetch_news,
@@ -347,6 +350,7 @@ def main(
         run_id=ctx.run_id,
         use_grok=use_grok,
     )
+    generate_map_display_events(enriched_events, ctx)
     enriched_output_path = ctx.artifact_path("entity_enriched_events.json")
     save_entities(enriched_events, enriched_output_path)
 
