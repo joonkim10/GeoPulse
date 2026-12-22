@@ -126,6 +126,18 @@ JSON_FILE_CATALOG = (
         "description": "유효한 지도 위치가 확인된 사건의 한국어 제목과 설명입니다.",
     },
     {
+        "id": "event_stock_relations",
+        "filename": "event_stock_relations.json",
+        "label": "사건별 관련주",
+        "description": "최종 사건별 관련 회사, 티커, 관계 유형, 근거와 검증 상태입니다.",
+    },
+    {
+        "id": "stock_extraction_audit",
+        "filename": "stock_extraction_audit.json",
+        "label": "관련주 추출 감사 자료",
+        "description": "사건별 분석 상태와 관련주 API 호출·캐시·비용 통계입니다.",
+    },
+    {
         "id": "location_extraction_audit",
         "filename": "location_extraction_audit.json",
         "label": "사건 위치 판정 감사 자료",

@@ -46,6 +46,26 @@ class AdminDownloadTests(unittest.TestCase):
             json.dumps(map_payload),
             encoding="utf-8",
         )
+        stock_payload = [{
+            "run_id": "stock-test",
+            "event_id": "event-1",
+            "related_stocks": [],
+        }]
+        (self.raw_dir / "event_stock_relations.json").write_text(
+            json.dumps(stock_payload),
+            encoding="utf-8",
+        )
+        stock_audit = {
+            "schema_version": 1,
+            "run_id": "stock-test",
+            "enabled": True,
+            "statistics": {"api_calls": 0},
+            "events": [],
+        }
+        (self.raw_dir / "stock_extraction_audit.json").write_text(
+            json.dumps(stock_audit),
+            encoding="utf-8",
+        )
 
         payload = admin_server._files_payload()
         records = {item["id"]: item for item in payload["files"]}
@@ -61,6 +81,8 @@ class AdminDownloadTests(unittest.TestCase):
         self.assertFalse(records["entity_enriched_events"]["downloadable"])
         self.assertFalse(records["entity_enriched_events"]["viewable"])
         self.assertTrue(records["map_display_events"]["available"])
+        self.assertTrue(records["event_stock_relations"]["downloadable"])
+        self.assertTrue(records["stock_extraction_audit"]["available"])
 
     def test_manifest_disables_downloads_while_pipeline_runs(self):
         (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
@@ -127,6 +149,20 @@ class AdminDownloadTests(unittest.TestCase):
         map_entry, map_content = admin_server._load_download_file("map_display_events")
         self.assertEqual(map_entry["filename"], "map_display_events.json")
         self.assertEqual(json.loads(map_content), map_payload)
+        stocks = [{
+            "run_id": "stock-test",
+            "event_id": "event-1",
+            "related_stocks": [],
+        }]
+        (self.raw_dir / "event_stock_relations.json").write_text(
+            json.dumps(stocks),
+            encoding="utf-8",
+        )
+        stock_entry, stock_content = admin_server._load_download_file(
+            "event_stock_relations"
+        )
+        self.assertEqual(stock_entry["filename"], "event_stock_relations.json")
+        self.assertEqual(json.loads(stock_content), stocks)
         with self.assertRaises(FileNotFoundError):
             admin_server._load_download_file("../outside")
 
@@ -144,12 +180,21 @@ class AdminDownloadTests(unittest.TestCase):
     def test_json_zip_contains_available_catalog_outputs_and_snapshot_manifest(self):
         expected_news = [{"title": "Current-run news"}]
         expected_events = [{"event_id": "event-1"}]
+        expected_stocks = [{
+            "run_id": "run-zip",
+            "event_id": "event-1",
+            "related_stocks": [],
+        }]
         (self.raw_dir / "news.json").write_text(
             json.dumps(expected_news),
             encoding="utf-8",
         )
         (self.raw_dir / "clustered_events.json").write_text(
             json.dumps(expected_events),
+            encoding="utf-8",
+        )
+        (self.raw_dir / "event_stock_relations.json").write_text(
+            json.dumps(expected_stocks),
             encoding="utf-8",
         )
         # Internal approval state is deliberately outside the export allowlist.
@@ -164,7 +209,12 @@ class AdminDownloadTests(unittest.TestCase):
             names = set(archive.namelist())
             self.assertEqual(
                 names,
-                {"news.json", "clustered_events.json", "manifest.json"},
+                {
+                    "news.json",
+                    "clustered_events.json",
+                    "event_stock_relations.json",
+                    "manifest.json",
+                },
             )
             self.assertEqual(
                 json.loads(archive.read("news.json")),
@@ -174,10 +224,14 @@ class AdminDownloadTests(unittest.TestCase):
                 json.loads(archive.read("clustered_events.json")),
                 expected_events,
             )
+            self.assertEqual(
+                json.loads(archive.read("event_stock_relations.json")),
+                expected_stocks,
+            )
             zipped_manifest = json.loads(archive.read("manifest.json"))
 
         self.assertEqual(manifest["snapshot_id"], "latest-available")
-        self.assertEqual(len(manifest["files"]), 2)
+        self.assertEqual(len(manifest["files"]), 3)
         self.assertEqual(zipped_manifest["files"], manifest["files"])
 
     def test_json_zip_rejects_active_runs_invalid_json_and_empty_catalog(self):

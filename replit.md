@@ -96,7 +96,8 @@ resolution and optional stock extraction use the final event IDs.
   rationale and sources by event. Supported exchanges are NASDAQ, NYSE,
   KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.
   `stock_extraction_audit.json` distinguishes disabled or failed searches
-  from completed searches with no matches.
+  from completed searches with no matches. Both files are available in the
+  admin JSON downloads.
 - After location resolution, the pipeline creates `map_display_events.json`
   with Korean titles and descriptions for events with one validated map venue.
   It uses OpenAI `gpt-6-luna`, reuses successful translations from the shared
