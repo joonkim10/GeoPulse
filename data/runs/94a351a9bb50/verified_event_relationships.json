@@ -1,0 +1,764 @@
+{
+  "schema_version": 2,
+  "run_id": "94a351a9bb50",
+  "verification_level": "event_level",
+  "relationship_count": 36,
+  "relationships": [
+    {
+      "event_a_id": "0001f72e46989fb3",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.85,
+      "reason": "A concerns an alleged Israeli attack on Iran amid the Iran war; B concerns the ongoing Iran war and U.S. assessments of its resolution as attacks continue. The occurrences are distinct, but both are concretely situated within the same war. This is a shared episode context, not evidence that either occurrence caused, affected, or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "a141d8b7-d214-5d10-9e99-f101e6453d53",
+          "quote": "he cancelled a planned attack on Iran"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "01bd9d8c9313ff3b",
+      "event_b_id": "f4f9d7239d67ed8f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.77,
+      "reason": "B explicitly describes backlash to Anthropic safeguards announced the prior week; A subsequently reports an update to Claude’s safeguards document. This supports a follow-up link from the backlash context in B to the update in A, though the articles do not establish that the update was specifically a response to that backlash.",
+      "evidence": [
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "Anthropic is facing backlash for new safeguards that it announced last week."
+        },
+        {
+          "article_id": "197d9102-8dd8-52e7-9fdb-81929e5127f6",
+          "quote": "Revised document sets out rules for Claude when working with other AI systems."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "0ab76539bb693a73",
+      "event_b_id": "9b73a6905cdeb0e3",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "A’s remarks were made in the context of US restrictions on advanced semiconductor exports to China; B reports Senate passage of legislation tightening those controls. These are distinct occurrences in the same specific policy process, not the same event. The prior claim’s context connection is supported, but it does not establish that one occurrence caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "a1d56aa7-86f8-5b0b-9e34-130684afe658",
+          "quote": "Speaking to reporters on Dec 18 about US restrictions on exports of advanced semiconductors to China"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Senate unanimously passed chip export controls overnight aimed at choking off China's ability to acquire the most advanced American artificial intelligence compute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "22a979c03b5b6d98",
+      "event_b_id": "498d18f31d314e8e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.97,
+      "reason": "A reports China’s threatened countermeasures against the US chip-export laws; B reports the House passage of those restrictions. China’s threat is a response to the legislation. Prior claims disagreed on direction, but the event-level evidence makes the legislation the trigger and China’s vow the response.",
+      "evidence": [
+        {
+          "article_id": "7850787b-a399-50fc-8c3e-9d9a22ff1788",
+          "quote": "China says it will take \"resolute measures\" as US Congress votes on new laws to restrict Beijing's access to advanced AI chips"
+        },
+        {
+          "article_id": "ec221cd5-73c3-5684-8bfb-b49b6e26c1b4",
+          "quote": "The United States House of Representatives has passed sweeping legislation to prevent advanced American artificial intelligence (AI) chips from being diverted to China"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "22a979c03b5b6d98",
+      "event_b_id": "51c63983ba76e2ac",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.78,
+      "reason": "The market report’s headline explicitly attributes the souring AI mood to the US chip curb, which is part of the export-control episode reported in A. The market movement is an impact of the restrictions, not the same occurrence. The prior claim’s symmetric specific-context label misses this directional influence; however, B’s article has no body or incipit here, so the basis is limited to its title.",
+      "evidence": [
+        {
+          "article_id": "7850787b-a399-50fc-8c3e-9d9a22ff1788",
+          "quote": "US Congress votes on new laws to restrict Beijing's access to advanced AI chips"
+        },
+        {
+          "article_id": "4133ba1d-8b8f-592f-bc0a-13ab18cf9941",
+          "quote": "Asian shares drift as US chip curb sours AI mood"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "22a979c03b5b6d98",
+      "event_b_id": "9b73a6905cdeb0e3",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.95,
+      "reason": "B reports the Senate’s passage of chip-export control bills; A reports China’s vow to take measures in response to US laws restricting AI chip exports. These are distinct occurrences in the same legislative-response episode, with China’s response in A directed at the legislation reported in B. The prior direction conflict arose from treating the articles’ ordering inconsistently; the event relationship is B to A.",
+      "evidence": [
+        {
+          "article_id": "7850787b-a399-50fc-8c3e-9d9a22ff1788",
+          "quote": "China says it will take \"resolute measures\" as US Congress votes on new laws to restrict Beijing's access to advanced AI chips"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Senate unanimously passed chip export controls overnight aimed at choking off China's ability to acquire the most advanced American artificial intelligence compute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "22a979c03b5b6d98",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "A reports China’s threatened measures amid US chip-export controls and alleged diversion involving Nvidia and Megaspeed. B reports possible Singapore action against Megaspeed following the US blacklisting of its Indonesian unit over chip-diversion risks. These are distinct developments, but both sit within the concrete episode of scrutiny and enforcement over alleged diversion of Nvidia chips to China. The prior claim’s rationale that they are consequences of the same concerns is consistent with the articles, though the link is contextual rather than a demonstrated direct response between A and B.",
+      "evidence": [
+        {
+          "article_id": "7850787b-a399-50fc-8c3e-9d9a22ff1788",
+          "quote": "China says it will take \"resolute measures\" as US Congress votes on new laws to restrict Beijing's access to advanced AI chips"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore, days after the U.S. blacklisted its Indonesian unit over chip diversion risks."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "27cb44a93dc53d24",
+      "event_b_id": "f5b14a5108b7b469",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "Both articles describe winter weather threatening US holiday travel, and the first locates the system moving east from Washington toward the Midwest and East Coast. The reports appear to concern stages or effects of the same broader winter-weather episode, rather than the identical occurrence: B additionally highlights power outages, but its supplied article has no details tying those outages to a distinct storm or event. This supports a shared concrete weather episode, not a verified follow-up or direct impact link. The prior characterization of distinct impacts and stages is plausible but not established by the sparse supplied text.",
+      "evidence": [
+        {
+          "article_id": "5b783b6f-0d6a-5d1d-b8ea-744d31fab659",
+          "quote": "After Washington state was hit by a snowstorm over the weekend, the winter weather is expected to move eastward hitting parts of the Midwest and East Coast of the United States."
+        },
+        {
+          "article_id": "a5bec97f-fc9c-5c1b-a6da-85d7c8290e86",
+          "quote": "More rain, snow, and powerful winds are on the horizon for the US this week as millions travel for Christmas."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2a91dafa4a7a52f0",
+      "event_b_id": "9b73a6905cdeb0e3",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "These are separate occurrences: Warren’s DOJ-scrutiny request concerning an acquisition and the Senate’s passage of export-control bills. The Senate article identifies Warren as a supporter of the export-control legislation, but does not link that legislative role to her distinct acquisition-scrutiny request. The prior assessments differ on whether shared Nvidia/policy context or Warren’s participation suffices; neither establishes a concrete connection between the two events.",
+      "evidence": [
+        {
+          "article_id": "42b77ca4-aa44-5bf0-adbd-ca89c934f71a",
+          "quote": "US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Senate unanimously passed chip export controls overnight aimed at choking off China's ability to acquire the most advanced American artificial intelligence compute"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2da98a7b9841e104",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.68,
+      "reason": "The Jeddah strike and Rubio’s statement about the unresolved Iran war are different occurrences. The evidence identifies the strike as an act by Iran-backed Houthis and describes ongoing attacks around Hormuz, but does not establish that the Jeddah incident was part of, caused, or directly connected to those attacks. The prior claim of a shared conflict context is plausible but not concrete enough to verify as a specific link.",
+      "evidence": [
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "quote": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "2f1251a63ecca9d5",
+      "event_b_id": "a1a6b76cf2295d51",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.87,
+      "reason": "The afternoon update anticipates the possibility of a fourth consecutive market gain; the later report documents that Wall Street did close higher for the fourth straight day. This is a documented same-day follow-up on the forecasted market outcome, not a claim that the update caused the market movement.",
+      "evidence": [
+        {
+          "article_id": "89ac8c1b-66d5-56c7-b1c4-34abd9204991",
+          "quote": "The market looks to make it four in a row"
+        },
+        {
+          "article_id": "f55177a0-7e95-5ef5-9464-f39bca1be7c7",
+          "quote": "Wall Street closes higher for fourth straight day as Alphabet, Meta climb"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "30284f98fcc43744",
+      "event_b_id": "a654a14290bb27b6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A reports the BOJ’s specific rate-hike outlook and political constraints; B presents central-bank challenges in 2027 and explicitly includes Japan’s policy dilemma. A is a concrete instance of the shared 2027 central-bank policy context. The prior claim is supported by the article text.",
+      "evidence": [
+        {
+          "article_id": "8f5bb470-9d76-5f56-9a5a-1688134b78b0",
+          "quote": "Bank of Japan's rate-hike push faces political test in 2027"
+        },
+        {
+          "article_id": "e2afa6d6-5912-5a6b-89e5-d752f5ffa870",
+          "quote": "Japan faces a similar dilemma."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "317dcd13e5d8d45b",
+      "event_b_id": "e23b84cd4adf2ea2",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.96,
+      "reason": "A is the aborted Starship launch attempt caused by a propellant leak; B is the successful launch and booster catch on the following day. B explicitly identifies itself as the launch after that aborted attempt, supporting a documented continuation. This resolves the prior disagreement: the booster catch is a distinct occurrence, but it belongs to the follow-up launch sequence, not an unrelated event.",
+      "evidence": [
+        {
+          "article_id": "a7a0a5a9-6ad0-504b-8407-ff4f41d18c95",
+          "quote": "SpaceX aborted the launch attempt after finding a leak in the rocket's ground-side propellant system"
+        },
+        {
+          "article_id": "45f4966a-f8cd-5078-ba48-dfb5f1177908",
+          "quote": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "369822dc012df375",
+      "event_b_id": "f0e1c04cf4b45b19",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Nadella’s criticism is specifically about AI labs creating and monetizing cybersecurity risks, while OpenAI’s release is a cybersecurity model intended to help defenders. The available text connects the reports in the same concrete cybersecurity debate, but does not establish that the release caused or responded to his criticism. This supports SPECIFIC_CONTEXT, rather than the prior claim of an unspecified direct link.",
+      "evidence": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "quote": "OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly."
+        },
+        {
+          "article_id": "17c5b6f2-c214-5633-8b1b-7829a2efdf05",
+          "quote": "Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "369822dc012df375",
+      "event_b_id": "f4f9d7239d67ed8f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.67,
+      "reason": "The reports concern distinct model announcements, but the cybersecurity release plausibly falls within the broader new-model and AI-safety debate described in B. The supplied text does not explicitly identify OpenAI’s cybersecurity model as one of B’s new models; the link is contextual, not a demonstrated continuation or response.",
+      "evidence": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "quote": "OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly."
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "The new models from the leading AI labs come as Anthropic is facing backlash for new safeguards"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "498d18f31d314e8e",
+      "event_b_id": "9b73a6905cdeb0e3",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.99,
+      "reason": "These are distinct legislative steps in the same documented process: the Senate approved the chip-control bills and sent them to the House, which subsequently passed the package. This supports a follow-up link, not SAME_EVENT. Prior claims that they were the same occurrence conflate the Senate and House votes; the claim that they were wholly distinct bills is contradicted by the articles documenting the same package advancing between chambers.",
+      "evidence": [
+        {
+          "article_id": "ec221cd5-73c3-5684-8bfb-b49b6e26c1b4",
+          "quote": "The United States House of Representatives has passed sweeping legislation"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Their passage in the Senate sends them to the House"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "498d18f31d314e8e",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "These are distinct occurrences, but the supplied reporting ties them concretely to the same chip-diversion episode: Megaspeed and its alleged diversion of Nvidia chips to China are part of the scrutiny that preceded and prompted the export-control push. This supports specific shared context, not a follow-up claim that Singapore's action was caused by the House vote; the prior follow-up rationale incorrectly referred to Senate passage.",
+      "evidence": [
+        {
+          "article_id": "ec221cd5-73c3-5684-8bfb-b49b6e26c1b4",
+          "quote": "Megaspeed acquired billions of dollars’ worth of Nvidia’s advanced AI chips, some of which were allegedly smuggled into China."
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "4a7469c3e6ae68db",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "The Israeli prime minister's planned Trump talks are expected to address Iran, while Rubio's remarks concern the ongoing Iran war and attempts to resolve it. These are distinct occurrences but share the concrete context of diplomacy around the same conflict. The prior assessments disagree on whether this makes the events unrelated or linked; the specific Iran-war agenda in A supports a contextual link, though no causal or response relationship is stated.",
+      "evidence": [
+        {
+          "article_id": "0bf6c730-3cb4-54d5-b44b-2b25240a8b28",
+          "quote": "Iran and the Gaza peace plan are expected to dominate talks"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "4a7469c3e6ae68db",
+      "event_b_id": "f6a0ffae49852134",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A concerns the new prime minister's diplomatic engagement and efforts to reset relations; B reports protests against the new government following Eisenkot's election. These are separate developments within the concrete episode of the new government taking office and facing opposition. Prior judgments disagree, but the protest article explicitly identifies Eisenkot as the newly elected leader and the protests as directed against the new government, establishing more than shared national topic or personnel.",
+      "evidence": [
+        {
+          "article_id": "0d175ce8-5e99-57ec-8956-d5b4002a85c3",
+          "quote": "the newly elected Gadi Eisenkot"
+        },
+        {
+          "article_id": "0bf6c730-3cb4-54d5-b44b-2b25240a8b28",
+          "quote": "Israel's new prime minister seeks to reset relations with Washington"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "65f3578c774b753d",
+      "event_b_id": "fcd99c37761e4665",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "Both articles concern the recent sharp increase in Russian strikes affecting Zaporizhzhia. A reports Zelenskyy’s assessment of the increased attacks; B describes residents’ experience of the same ongoing strike episode. They are distinct reports, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "7713d512-6811-51d9-85e4-90c8f63a96c9",
+          "quote": "Russian attacks on Zaporizhzhia up 'severalfold'"
+        },
+        {
+          "article_id": "625fa6d6-ae61-5291-8d2e-7455c35dc9f3",
+          "quote": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "6d7d1c5395f28e4d",
+      "event_b_id": "f6a0ffae49852134",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.72,
+      "reason": "A concerns the first week of Israel's new government, while B documents protests against that new government. Their articles establish a concrete shared episode of developments surrounding the same government, though not that the protest caused or was part of A's reported arrests, settlement approvals, or killings.",
+      "evidence": [
+        {
+          "article_id": "af666302-8efa-5a54-9b21-5cb30d7ed793",
+          "quote": "In its first full week, Israel's new government pledged restraint."
+        },
+        {
+          "article_id": "0d175ce8-5e99-57ec-8956-d5b4002a85c3",
+          "quote": "Supporters of former Prime Minister Benjamin Netanyahu have rallied against Israel's new government in the streets of Tel Aviv."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7043e195e60f63d4",
+      "event_b_id": "ce760038e85cfb86",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "B_TO_A",
+      "confidence": 0.99,
+      "reason": "B is Chavalit Yongchaiyudh's death; A reports Lawrence Wong's condolences over that death, making A a response to B. The prior claim had the response direction reversed; the event descriptions support B_TO_A.",
+      "evidence": [
+        {
+          "article_id": "3a7b5226-2e63-52d0-a124-b551e7c52e08",
+          "quote": "PM Wong offers condolences over death of former Thai PM Chavalit Yongchaiyudh"
+        },
+        {
+          "article_id": "47684e5b-a9f0-5426-b975-21660de18925",
+          "quote": "Former Thai PM, army chief Chavalit Yongchaiyudh dies"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7a6da0f4ecfa85ae",
+      "event_b_id": "f4f9d7239d67ed8f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "The later models-and-safety story explicitly says Anthropic faced backlash over safeguards announced the previous week, and the earlier article identifies a specific Claude-use restriction by Anthropic. This supports the restriction as concrete context for the later debate, though the articles describe distinct occurrences rather than the same event.",
+      "evidence": [
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "quote": "Anthropic to block Claude from being used to pretrain new AI models"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "Anthropic is facing backlash for new safeguards that it announced last week."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "85c749b76cd1e960",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "The retrospective identifies the Iran war as a defining geopolitical event, while B reports a specific deadly strike in Iraq and describes it within an Iran-war live report. The strike is a concrete episode in the broader war context, not the same occurrence as the retrospective.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran to electoral results around the world"
+        },
+        {
+          "article_id": "9d35019d-f2de-5473-8d52-bf3b3e998d0b",
+          "quote": "3 Iranians killed in Iraq strike"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "a654a14290bb27b6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "A_TO_B",
+      "confidence": 0.9,
+      "reason": "A’s Iran war is explicitly identified in B as the source of an inflationary and energy-price hangover that central bankers will face. The prior claim reversed the direction: the article supports the war affecting the later central-bank outlook, not the outlook affecting the retrospective.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran to electoral results around the world"
+        },
+        {
+          "article_id": "e2afa6d6-5912-5a6b-89e5-d752f5ffa870",
+          "quote": "the lingering inflationary fallout of the Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "Both articles refer to the Iran war: A identifies it as a defining geopolitical event of 2026, while B reports on the U.S. position regarding its resolution and ongoing attacks. The link is the specific shared war, not merely a shared country. The prior claim’s characterization is consistent with the article text.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "80487359cb189bab",
+      "event_b_id": "cae76bfe1b93ea06",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both reports concern rebel activity and conflict in eastern DR Congo involving Burundi: A reports the alleged seizure of a town near Uvira and civilians fleeing toward Burundi; B reports Burundi’s response to rebel claims about drone attacks there. The articles do not establish direct causation or continuation, but together they identify a concrete shared conflict and border context. This supports the prior link, while narrowing it to the shared context rather than asserting an identical episode.",
+      "evidence": [
+        {
+          "article_id": "793fb090-9f82-5b22-b1c3-4f9f728c1f87",
+          "quote": "renewed fighting sends civilians fleeing towards Burundi"
+        },
+        {
+          "article_id": "1fa88e36-3651-525e-9dab-3a50191373cb",
+          "quote": "drone attacks in eastern DR Congo"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9215a5a4b972379d",
+      "event_b_id": "f545515da621892f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "The Serbian explosion investigation is explicitly described as comparing the suspected sabotage with attacks elsewhere in Europe. Poland’s thwarted Russia-linked arson plot is a concrete related incident within that investigative comparison, rather than merely another event sharing a broad topic. The earlier different-event judgment overlooked this stated comparison.",
+      "evidence": [
+        {
+          "article_id": "292e224b-b736-52da-9365-23f752498e03",
+          "quote": "compare suspected sabotage and drone attacks from elsewhere in Europe"
+        },
+        {
+          "article_id": "39ffc34a-a12a-5b49-8140-7da796fd346f",
+          "quote": "Poland thwarts arson plot on a warehouse for Ukraine aid"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9b73a6905cdeb0e3",
+      "event_b_id": "ac2b5ffe2ccbb5d9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "These are distinct Senate actions, but the defense bill’s failure is explicitly identified as the reason the chip-export measures were not attached to it and instead passed separately. That direct legislative connection establishes a shared concrete process. The earlier judgments differ because one treated the bills as separate matters without considering the documented procedural link.",
+      "evidence": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "after the annual defense bill it was supposed to ride on failed to pass"
+        },
+        {
+          "article_id": "31efd8a8-c930-5ecc-a241-80e42e99b170",
+          "quote": "Senators voted 56-42 on advancing the National Defense Authorization Act"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "9b73a6905cdeb0e3",
+      "event_b_id": "d5d53068fbbd318e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "These are separate actions—the Senate passed export-control legislation, while Singapore considered further action against Megaspeed—but both are concretely situated in the same chip-diversion episode involving Megaspeed and Nvidia chips. The supplied CNBC article explicitly covers both the legislation and Singapore's potential action. The shared context supports a symmetric link, not a claim that one action caused the other.",
+      "evidence": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "The Senate unanimously passed chip export controls overnight"
+        },
+        {
+          "article_id": "6c0eb9c6-59c2-52ab-b2e0-b3f2bd79e393",
+          "quote": "Nvidia customer Megaspeed could face further action in Singapore"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "a1a6b76cf2295d51",
+      "event_b_id": "f3470958e508a3b1",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "Both articles concern Wall Street’s late-December rebound: A reports the market closing higher for a fourth straight day, while B discusses catalysts behind the recent turnaround. B is commentary on the same market episode, not a documented continuation of A; therefore the prior FOLLOW_UP classification is not supported.",
+      "evidence": [
+        {
+          "article_id": "f55177a0-7e95-5ef5-9464-f39bca1be7c7",
+          "quote": "Wall Street closes higher for fourth straight day as Alphabet, Meta climb"
+        },
+        {
+          "article_id": "0000a7cd-ae20-5041-bed1-83e2f372fb02",
+          "quote": "Wall Street’s recent rebound was driven by a combination of deeply oversold market conditions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "a654a14290bb27b6",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.94,
+      "reason": "A explicitly describes the Iran war’s effects on oil shipments and energy prices as a source of inflationary fallout; B reports on the unresolved Iran war and continuing attacks in Hormuz. They concern the same concrete war episode, though neither article establishes that one occurrence caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "e2afa6d6-5912-5a6b-89e5-d752f5ffa870",
+          "quote": "the lingering inflationary fallout of the Iran war"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "ac2b5ffe2ccbb5d9",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "The failed Senate defense-bill vote and Rubio’s remarks about prospects for resolving the Iran war are distinct events, but both are explicitly situated in the same Iran conflict and U.S. policy context. The prior claim is supported at this event level.",
+      "evidence": [
+        {
+          "article_id": "31efd8a8-c930-5ecc-a241-80e42e99b170",
+          "quote": "Senators voted 56-42 on advancing the National Defense Authorization Act"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "b38ed617dc403a68",
+      "event_b_id": "f4f9d7239d67ed8f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Both reports cover OpenAI announcing the GPT-Ada model on the same day: A describes making the model available through Voyager and seeking collaborators to test it, while B includes OpenAI among the labs announcing new models. The broader safety-debate framing in B does not establish a causal link, but the reports share the concrete model-announcement episode.",
+      "evidence": [
+        {
+          "article_id": "adfa65c2-c279-5819-a375-5556c161b834",
+          "quote": "OpenAI is making a new model called GPT-Ada"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "Anthropic and OpenAI announce new models"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "cf3cbc9bff35d308",
+      "event_b_id": "f4f9d7239d67ed8f",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "The later report explicitly refers to Anthropic’s safeguards announced the previous week, documenting a follow-up to event A. This is a link between the occurrences, not evidence that the two reports describe the same event.",
+      "evidence": [
+        {
+          "article_id": "3ddcfc7d-57bd-5e9a-a216-b43f5df8960f",
+          "quote": "Anthropic unveils new safeguards to curb AI autonomy, self-improvement"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "Anthropic is facing backlash for new safeguards that it announced last week"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    },
+    {
+      "event_a_id": "d0d009741829854b",
+      "event_b_id": "e8cef294f70bbcdc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.78,
+      "reason": "Event B is UMNO reaffirming its withdrawal from the unity government; event A describes the resulting reliance on Sabah and Sarawak lawmakers after BN’s exit. The withdrawal is a concrete weakening of government support consistent with the stated impact on Anwar’s reliance. The articles do not establish that these are the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "59a26f70-98d8-5290-8232-3b2e752a3204",
+          "quote": "reaffirms withdrawal from unity government"
+        },
+        {
+          "article_id": "7ecf098d-a520-5c2d-9893-807ce9464b22",
+          "quote": "now relies on support from Sabah’s and Sarawak’s lawmakers"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true
+    }
+  ]
+}

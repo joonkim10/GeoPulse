@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "event_id": "98",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "summary": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+      "article": {
+        "title": "Anthropic to block Claude from being used to pretrain new AI models",
+        "incipit": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T19:30:58+00:00",
+        "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Claude",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T19:30:58+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "99",
+      "title": "Anthropic expects self-improving AI to arrive by next summer, FT reports",
+      "summary": "",
+      "article": {
+        "title": "Anthropic expects self-improving AI to arrive by next summer, FT reports",
+        "publisher": "CNA",
+        "published_at": "2026-12-22T05:12:05+00:00",
+        "url": "https://www.channelnewsasia.com/business/anthropic-expects-self-improving-ai-arrive-next-summer-ft-reports-6731336"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-22T05:12:05+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "114",
+      "title": "Wall Street closes higher for fourth straight day as Alphabet, Meta climb",
+      "summary": "",
+      "article": {
+        "title": "Wall Street closes higher for fourth straight day as Alphabet, Meta climb",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T17:33:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/wall-street-stocks-megacaps-ai-chip-nvidia-huang-6730376"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Alphabet, Meta",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T17:33:00+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

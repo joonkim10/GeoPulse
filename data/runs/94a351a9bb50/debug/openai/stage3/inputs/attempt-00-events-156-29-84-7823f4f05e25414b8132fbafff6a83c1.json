@@ -1,0 +1,85 @@
+{
+  "events": [
+    {
+      "event_id": "156",
+      "title": "Myanmar sentences 18 Thais to 27 years in prison over scams",
+      "summary": "",
+      "article": {
+        "title": "Myanmar sentences 18 Thais to 27 years in prison over scams",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T12:00:27+00:00",
+        "url": "https://www.channelnewsasia.com/asia/myanmar-sentences-thais-prison-scams-6729821"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Myanmar",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Myanmar"
+      ],
+      "published_at": "2026-12-21T12:00:27+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Myanmar",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "29",
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "article": {
+        "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+        "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T13:07:07+00:00",
+        "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "The Department of Transportation",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T13:07:07+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "84",
+      "title": "Controversial park homes fee could be scrapped",
+      "summary": "It follows the government's review of the 10% sales fee arrangement in the park homes sector.",
+      "article": {
+        "title": "Controversial park homes fee could be scrapped",
+        "incipit": "It follows the government's review of the 10% sales fee arrangement in the park homes sector.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T05:59:06+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/c6lymmylrm8mo"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-21T05:59:06+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

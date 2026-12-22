@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "event_id": "155",
+      "title": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback",
+      "summary": "",
+      "article": {
+        "title": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T01:04:51+00:00",
+        "url": "https://www.channelnewsasia.com/business/activist-palliser-says-hirose-electric-shares-undervalued-proposes-124-billion-buyback-6728636"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Activist Palliser",
+          "label": "PERSON"
+        },
+        {
+          "name": "Hirose Electric",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T01:04:51+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "events": [
+    {
+      "event_id": "69",
+      "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+      "summary": "",
+      "article": {
+        "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+        "publisher": "CNA",
+        "published_at": "2026-12-20T14:15:20+00:00",
+        "url": "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Alphabet",
+          "label": "ORG"
+        },
+        {
+          "name": "European",
+          "label": "NORP"
+        },
+        {
+          "name": "European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "Ireland",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Ireland"
+      ],
+      "published_at": "2026-12-20T14:15:20+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Ireland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Ireland": {
+          "type": "country",
+          "country": "Ireland",
+          "country_code": "IE"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "77",
+      "title": "French FM urges Israel to withdraw troops from Lebanon, slams settlement expansion",
+      "summary": "At Sunday's (Dec 20) news conference, the French minister said the previous Israeli government made \"choices that were deeply at odds with the security of Israel\".",
+      "article": {
+        "title": "French FM urges Israel to withdraw troops from Lebanon, slams settlement expansion",
+        "incipit": "At Sunday's (Dec 20) news conference, the French minister said the previous Israeli government made \"choices that were deeply at odds with the security of Israel\".",
+        "publisher": "CNA",
+        "published_at": "2026-12-20T16:45:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/french-fm-israel-withdraw-troops-lebanon-6728151"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "French",
+          "label": "NORP"
+        },
+        {
+          "name": "Israel",
+          "label": "GPE"
+        },
+        {
+          "name": "Israeli",
+          "label": "NORP"
+        },
+        {
+          "name": "Lebanon",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Israel",
+        "Lebanon"
+      ],
+      "published_at": "2026-12-20T16:45:00+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Israel",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Lebanon",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "insufficient evidence"
+        }
+      ],
+      "gazetteer": {
+        "Israel": {
+          "type": "country",
+          "country": "Israel",
+          "country_code": "IL"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "84",
+      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+      "summary": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+      "article": {
+        "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+        "incipit": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T09:23:15+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "the Tarras Valley",
+          "label": "LOC"
+        }
+      ],
+      "location_candidates": [
+        "the Tarras Valley"
+      ],
+      "published_at": "2026-12-20T09:23:15+00:00",
+      "category": "environment",
+      "venue_clues": [
+        {
+          "original_name": "the Tarras Valley",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

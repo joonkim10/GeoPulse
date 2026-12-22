@@ -1,0 +1,214 @@
+{
+  "events": [
+    {
+      "event_id": "87",
+      "title": "Russian attacks on Zaporizhzhia up 'severalfold', Zelenskyy says",
+      "summary": "Ukrainian President Volodymyr Zelenskyy said \"the challenges the city is facing right now are extremely difficult\".",
+      "article": {
+        "title": "Russian attacks on Zaporizhzhia up 'severalfold', Zelenskyy says",
+        "incipit": "Ukrainian President Volodymyr Zelenskyy said \"the challenges the city is facing right now are extremely difficult\".",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T20:40:00+00:00",
+        "url": "https://www.channelnewsasia.com/world/ukraine-russia-zelenskyy-zaporizhzhia-strikes-6730606"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Volodymyr Zelenskyy",
+          "label": "PERSON"
+        },
+        {
+          "name": "Russian",
+          "label": "NORP"
+        },
+        {
+          "name": "Ukrainian",
+          "label": "NORP"
+        },
+        {
+          "name": "Zaporizhzhia",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T20:40:00+00:00",
+      "category": "conflict",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "131",
+      "title": "With BN’s exit, Malaysian PM Anwar hinges on support from crucial Borneo bloc",
+      "summary": "The survival of Prime Minister Anwar Ibrahim’s administration now relies on support from Sabah’s and Sarawak’s lawmakers, analysts say.",
+      "article": {
+        "title": "With BN’s exit, Malaysian PM Anwar hinges on support from crucial Borneo bloc",
+        "incipit": "The survival of Prime Minister Anwar Ibrahim’s administration now relies on support from Sabah’s and Sarawak’s lawmakers, analysts say.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T08:46:00+00:00",
+        "url": "https://www.channelnewsasia.com/asia/malaysia-anwar-bn-umno-zahid-government-election-6729256"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Anwar",
+          "label": "PERSON"
+        },
+        {
+          "name": "Anwar Ibrahim",
+          "label": "PERSON"
+        },
+        {
+          "name": "Borneo",
+          "label": "PERSON"
+        },
+        {
+          "name": "Malaysian",
+          "label": "NORP"
+        },
+        {
+          "name": "Sabah’s and",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T08:46:00+00:00",
+      "category": "politics",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "10",
+      "title": "Famine threatens South Sudan as millions face worsening hunger",
+      "summary": "A UN-backed panel warns famine could hit parts of South Sudan by March 2027, as millions face severe hunger.",
+      "article": {
+        "title": "Famine threatens South Sudan as millions face worsening hunger",
+        "incipit": "A UN-backed panel warns famine could hit parts of South Sudan by March 2027, as millions face severe hunger.",
+        "body": "Famine threatens South Sudan as millions face worsening hunger A UN-backed panel warns famine could hit parts of South Sudan by March 2027, as millions face severe hunger. Renewed fighting, displacement, and insecurity are worsening the crisis, leaving families surviving on wild fruits and struggling to feed their children.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T21:41:29+00:00",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger"
+      },
+      "other_articles": [
+        {
+          "title": "UN food agency scales up efforts to prevent famine in South Sudan",
+          "incipit": "UN-backed food security experts have warned that famine could strike parts of South Sudan by the end of March. Renewed fighting, access to aid restrictions and funding cuts have deepened the country’s hunger crisis.",
+          "body": "Famine is likely to strike parts of South Sudan by the end of March, UN-backed independent food security experts warned on Monday. The Famine Review Committee (FRC) identified three largely opposition-held counties in Jonglei State — Nyirol, Uror and Akobo West — as particularly vulnerable. Millions face severe hunger in South Sudan Around 7.3 million people, nearly half of South Sudan’s population, are expected to face severe hunger between December and March, according to a report published this month by the UN-backed Integrated Food Security Phase Classification (IPC). The report identified dry spells linked to the El Niño weather phenomenon, poor economic conditions and humanitarian funding cuts as additional factors driving the crisis. Renewed fighting between government and opposition forces following the breakdown of the country’s peace agreement last year has displaced around 465,000 people and killed more than 1,000 since January, according to the UN. Fighting and aid restrictions deepen hunger crisis The South Sudanese government launched a military offensive in Jonglei State in January. Subsequently, dozens of health facilities were looted or destroyed. The UN and humanitarian organizations have condemned restrictions on aid deliveries to affected communities. “It’s hardly surprising that we’re expecting a famine when we’ve seen clear signs of scorched earth tactics over multiple offensives and blockages of humanitarian and commercial traffic,” said Chris Newton, a",
+          "publisher": "DW",
+          "published_at": "2026-12-21T20:46:00+00:00",
+          "url": "https://www.dw.com/en/un-food-agency-scales-up-efforts-to-prevent-famine-in-south-sudan/a-80273094"
+        }
+      ],
+      "entities": [
+        {
+          "name": "South Sudan",
+          "label": "LOC"
+        },
+        {
+          "name": "United Nations",
+          "label": "ORG"
+        },
+        {
+          "name": "Sudan",
+          "label": "GPE"
+        },
+        {
+          "name": "Famine",
+          "label": "PERSON"
+        },
+        {
+          "name": "Action Against Hunger",
+          "label": "ORG"
+        },
+        {
+          "name": "Chris Newton",
+          "label": "PERSON"
+        },
+        {
+          "name": "El Niño",
+          "label": "ORG"
+        },
+        {
+          "name": "Integrated Food Security Phase Classification",
+          "label": "ORG"
+        },
+        {
+          "name": "IPC",
+          "label": "ORG"
+        },
+        {
+          "name": "Jonglei State",
+          "label": "GPE"
+        },
+        {
+          "name": "Jonglei State",
+          "label": "ORG"
+        },
+        {
+          "name": "Kiria Borak",
+          "label": "PERSON"
+        },
+        {
+          "name": "Nyirol",
+          "label": "ORG"
+        },
+        {
+          "name": "South Sudan",
+          "label": "GPE"
+        },
+        {
+          "name": "South Sudanese",
+          "label": "NORP"
+        },
+        {
+          "name": "the Centre for Information Resilience",
+          "label": "ORG"
+        },
+        {
+          "name": "The Famine Review Committee",
+          "label": "ORG"
+        },
+        {
+          "name": "the International Crisis Group",
+          "label": "ORG"
+        },
+        {
+          "name": "Uror",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "South Sudan",
+        "Sudan"
+      ],
+      "published_at": "2026-12-21T20:46:00+00:00",
+      "category": "society",
+      "venue_clues": [
+        {
+          "original_name": "South Sudan",
+          "location_role": "AFFECTED_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Sudan",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "South Sudan": {
+          "type": "country",
+          "country": "South Sudan",
+          "country_code": "SS"
+        },
+        "Sudan": {
+          "type": "country",
+          "country": "Sudan",
+          "country_code": "SD"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

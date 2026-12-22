@@ -1,0 +1,1393 @@
+{
+  "run_id": "5cfe1c4d3fb1",
+  "schema_version": 1,
+  "generated_at": "2026-12-22T04:40:30+00:00",
+  "model": "gpt-6-luna",
+  "prompt_sha256": "439a32157d3e333b6bf310c9e4c07815460bbad3f45229034591793fc72c57f8",
+  "statistics": {
+    "input_events": 156,
+    "map_eligible_events": 90,
+    "generated": 82,
+    "cache_hits": 0,
+    "failed": 8,
+    "disabled": 0,
+    "skipped_call_limit": 0,
+    "api_calls": 12,
+    "input_tokens": 9169,
+    "output_tokens": 10473,
+    "cache_write_failures": 0
+  },
+  "cache_error": null,
+  "configuration_error": null,
+  "errors": [
+    {
+      "kind": "ValueError",
+      "event_ids": [
+        "8c8a670e7696b6cb",
+        "8e62baa58f082a19",
+        "939e8b4ee1f3c72c",
+        "96159bb1914c9758",
+        "9a0f2388f357f9dd",
+        "9a2a4eb8626c479d",
+        "a2c8cfb508ecbf21",
+        "a34a7fc3b42d50a5"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "5edd1aab75184944",
+      "location": {
+        "name": "Beirut",
+        "country": "Lebanon",
+        "country_code": "LB",
+        "precision": "city",
+        "latitude": 33.89332,
+        "longitude": 35.50157
+      },
+      "title_ko": "헤즈볼라, 베이루트서 대규모 반정부 시위",
+      "description_ko": "헤즈볼라는 정부의 무장 해제 움직임에 반대하며 시위를 벌였다. 집회가 끝날 무렵 총격으로 1명이 숨지고 여러 명이 다친 것으로 전해졌다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "611a2f809ad52aa7",
+      "location": {
+        "name": "India",
+        "country": "India",
+        "country_code": "IN",
+        "precision": "country",
+        "latitude": 20.0,
+        "longitude": 77.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "인도군 잠수요원, 치나쿠리 탄광 구조 작업 합류",
+      "description_ko": "서벵골주 치나쿠리 탄광이 지난주 대형 폭발로 무너진 뒤, 군 잠수요원들이 구조 작업에 합류했다. 당국은 생존자를 찾을 가능성이 낮다고 보고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "88fefd873c7aa7e7",
+      "location": {
+        "name": "Tel Aviv",
+        "country": "Israel",
+        "country_code": "IL",
+        "precision": "city",
+        "latitude": 32.08088,
+        "longitude": 34.78057
+      },
+      "title_ko": "텔아비브서 네타냐후 지지자들 시위…아이젠코트 “굴복 안 해”",
+      "description_ko": "베냐민 네타냐후 전 총리 지지자 수천 명이 가디 아이젠코트 총리의 퇴진을 요구하며 거리로 나섰다. 아이젠코트 총리는 폭력에 굴복하지 않겠다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "f43a625e5b394738",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미 상원, 반도체 수출 통제 법안 통과",
+      "description_ko": "법안은 첨단 반도체 수출에 대한 의회의 권한을 강화하고, 기업이 반도체를 추적하도록 새 규정을 부과하는 내용을 담았다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "0b4177d752d678a4",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미국, 크리스마스 여행 차질 우려되는 폭풍 예보",
+      "description_ko": "이번 주 미국에 비와 눈, 강풍이 예상돼 크리스마스 여행에 차질이 생길 수 있다. 수백만 명이 연휴 여행에 나설 예정이다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "5812e59a74f1a924",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란, 폭력·노출 이유로 GTA 6 판매 금지",
+      "description_ko": "이란 게임 규제 당국은 폭력과 노출 장면, 어린이에게 부적절한 ‘비전통적 관계’를 이유로 게임 판매를 금지한다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "77c0da666cfc56b3",
+      "location": {
+        "name": "Chile",
+        "country": "Chile",
+        "country_code": "CL",
+        "precision": "country",
+        "latitude": -30.0,
+        "longitude": -71.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "칠레, 오염 유출 뒤 로스브론세스 구리 광산 가동 중단",
+      "description_ko": "오염 물질 유출로 산티아고 인근 강이 오염되자 칠레는 앵글로 아메리칸의 로스브론세스 광산 운영을 10일간 중단했다. 당국의 제재와 형사 수사도 이어지고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "9d9e571de4f7a0b8",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "마이크론 주가 급락에 미국 기술주 랠리 흔들릴 가능성",
+      "description_ko": "미국 주가지수의 목요일 대규모 기술주 주도 상승세가 시간 외 거래에서 마이크론 주가가 급락하면서 위협받고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "b65092a190ff1b66",
+      "location": {
+        "name": "Pakistan",
+        "country": "Pakistan",
+        "country_code": "PK",
+        "precision": "country",
+        "latitude": 30.0,
+        "longitude": 70.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "펀자브에 헤로인 운반 드론…과다복용으로 청년들 숨져",
+      "description_ko": "파키스탄 국경을 넘어 드론으로 헤로인이 운반되면서 인도 펀자브주에서 가족들이 약물 과다복용으로 자녀를 잃고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "b9325bb3a43b3218",
+      "location": {
+        "name": "Thailand",
+        "country": "Thailand",
+        "country_code": "TH",
+        "precision": "country",
+        "latitude": 15.0,
+        "longitude": 100.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "태국, 섬 수용소에서 이주민 240명 구출",
+      "description_ko": "끄라비주 마을로 헤엄쳐 온 방글라데시 남성 2명이 수 주간 감금됐다고 당국에 알린 뒤 구조 작전이 시작됐다. 당국은 인신매매 조직을 조사하고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "ca7c4e62cf2dda06",
+      "location": {
+        "name": "Texas",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "region",
+        "latitude": 30.909581,
+        "longitude": -97.328656,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "스페이스X, 연료 누출로 스타십 시험 비행 중단",
+      "description_ko": "회사 관계자에 따르면 발사대 측 추진제 시스템에서 누출이 발견돼 스페이스X가 발사 시도를 중단했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "eb66440f6ddc3d67",
+      "location": {
+        "name": "Berlin",
+        "country": "Germany",
+        "country_code": "DE",
+        "precision": "city",
+        "latitude": 52.52437,
+        "longitude": 13.41053
+      },
+      "title_ko": "베를린 크리스마스 시장 테러 이후 독일의 대응 변화",
+      "description_ko": "2016년 12월 19일 브라이트샤이트플라츠 크리스마스 시장 테러 이후 10년간 독일의 안보 상황이 어떻게 변했는지를 짚는다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "fe3bdc24d90eb903",
+      "location": {
+        "name": "Australia",
+        "country": "Australia",
+        "country_code": "AU",
+        "precision": "country",
+        "latitude": -27.0,
+        "longitude": 133.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "호주 내무부 온라인 서비스 사이버 공격받아",
+      "description_ko": "조사가 계속되는 가운데 국가안보 담당 부처는 예방 조치로 일부 온라인 양식과 포털을 오프라인으로 전환했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "027485a6eaeccf2e",
+      "location": {
+        "name": "Berlin",
+        "country": "Germany",
+        "country_code": "DE",
+        "precision": "city",
+        "latitude": 52.52437,
+        "longitude": 13.41053,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "독일, 우크라이나·이란 전쟁 속 안전한 해상 항로 촉구",
+      "description_ko": "요한 바데풀 독일 외무장관은 흑해와 호르무즈 해협, 바브엘만데브 해협의 항행 자유 차질을 논의하기 위해 8개국 정상회의를 열었다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "0630de7957ce4e32",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "총리실, 국왕 겨냥한 상원 계획 관련 발언 중단 촉구",
+      "description_ko": "보수당은 군주를 비판한 익명의 정부 소식통을 두고 조사를 요구했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "09f544da35429a0b",
+      "location": {
+        "name": "Hong Kong",
+        "country": "Hong Kong",
+        "country_code": "HK",
+        "precision": "country",
+        "latitude": 22.25,
+        "longitude": 114.16666666,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "중국 기술기업 4곳, 홍콩 IPO로 최대 2억7,500만 달러 조달 추진",
+      "description_ko": "중국 기술기업 4곳이 홍콩 기업공개를 통해 최대 2억7,500만 달러를 조달하려 한다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "0c62a285d88e09fe",
+      "location": {
+        "name": "Canada",
+        "country": "Canada",
+        "country_code": "CA",
+        "precision": "country",
+        "latitude": 60.0,
+        "longitude": -95.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "캐나다 에너지 장관, 태평양 송유관 사업의 의미 강조",
+      "description_ko": "팀 호지슨 에너지 장관은 BBC에 제안된 퍼시픽 링크 송유관이 완공되면 캐나다가 신뢰할 수 있는 파트너임을 보여줄 것이라고 말했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "0d2eef0ab5943a6b",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란 안보 기관, 배급 관리 맡아 지지 기반 축소 우려",
+      "description_ko": "미국의 봉쇄 속에 배급을 책임지면 이슬람 공화국의 지지 기반이 더 줄어들 수 있다는 분석이 나왔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "10ae1701e48526c4",
+      "location": {
+        "name": "Brazil",
+        "country": "Brazil",
+        "country_code": "BR",
+        "precision": "country",
+        "latitude": -10.0,
+        "longitude": -55.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "룰라, 아우두 팔레이루를 브라질 차기 외교장관으로 지명",
+      "description_ko": "재선에 성공한 브라질 대통령 룰라가 가까운 보좌관인 아우두 팔레이루를 차기 외교장관으로 지명했다. 현직 장관 3명도 내각에 추가로 임명했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "123071a0d9d50d82",
+      "location": {
+        "name": "Ukraine",
+        "country": "Ukraine",
+        "country_code": "UA",
+        "precision": "country",
+        "latitude": 49.0,
+        "longitude": 32.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "중동 공격에 따른 공급 우려에 유가 상승",
+      "description_ko": "중동 지역의 공격으로 공급 차질 우려가 커지면서 유가가 올랐다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "125e1e199485ae40",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "고대 삼림 매입으로 자연보호구역 확대",
+      "description_ko": "켄트 야생동물 보호재단은 이번 매입이 자연이 회복하고 번성할 공간을 넓히기 위한 것이라고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "1435ebb331d41091",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "GTA 6 수요와 블랙프라이데이 할인에 영국 소매 판매 증가",
+      "description_ko": "그랜드 테프트 오토 VI에 대한 큰 수요와 블랙프라이데이 할인이 판매를 끌어올렸다. 11월 판매량은 전월보다 0.3% 증가했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "156834671a0136d6",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "새 미국 반도체 규제 대상에 싱가포르 기반 기업들 포함",
+      "description_ko": "미 연방 관보 공고에 따르면 여러 기업이 싱가포르에서 비슷한 주소를 등록했다. 일부 기업은 앞서 클라우드 컴퓨팅 업체 메가스피드와 연계된 바 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "18968fccf51dc563",
+      "location": {
+        "name": "Colombia",
+        "country": "Colombia",
+        "country_code": "CO",
+        "precision": "country",
+        "latitude": 4.0,
+        "longitude": -72.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "콜롬비아 서부 총격으로 여러 명 사망, 7명 부상",
+      "description_ko": "무장 괴한들이 총을 쏴 여러 명이 숨지고 7명이 다쳤다. 아벨라르도 데라에스프리에야 대통령은 8월 취임 이후 폭력 사태가 잇따르고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "284c096c21e21c24",
+      "location": {
+        "name": "Romania",
+        "country": "Romania",
+        "country_code": "RO",
+        "precision": "country",
+        "latitude": 46.0,
+        "longitude": 25.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "오스트리아 구호단체, 루마니아 빈곤 아동 지원",
+      "description_ko": "루마니아는 악명 높았던 아동 시설보호 제도를 대부분 끝냈지만, 100만 명이 넘는 아동이 빈곤과 교육 부족 문제를 겪고 있다. 오스트리아 구호단체가 이들을 돕고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "335dcb6be8a4ad0f",
+      "location": {
+        "name": "Germany",
+        "country": "Germany",
+        "country_code": "DE",
+        "precision": "country",
+        "latitude": 51.0,
+        "longitude": 9.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "독일 의사·경찰, 새해 전야 불꽃놀이 금지 촉구",
+      "description_ko": "스위스에서 폭죽 금지 국민투표가 가결되자 독일에서도 개인 불꽃놀이를 금지하라는 요구가 나왔다. 일부 시민과 불꽃놀이 업계 단체는 이에 반대하고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3484920a55a37298",
+      "location": {
+        "name": "Tehran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "city",
+        "latitude": 35.69439,
+        "longitude": 51.42151,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "아라그치 “이란인은 무릎 꿇지 않을 것”",
+      "description_ko": "이란 외무장관의 발언은 미국의 제재 속에 나왔다. 이란군은 호르무즈 해협에서 유조선 두 척이 추가로 기뢰에 부딪혀 불이 났다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3726d840cf52ee48",
+      "location": {
+        "name": "West Virginia",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "region",
+        "latitude": 38.823276,
+        "longitude": -80.671314,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "FT “앤트로픽 데이터센터 일부 붕괴”",
+      "description_ko": "파이낸셜타임스(FT)는 웨스트버지니아주에 건설 중인 엔스케일의 앤트로픽 데이터센터가 공사 중단 며칠 전에 일부 붕괴했다고 보도했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "387296ae64ce2ee9",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란 남동부 공격으로 파키스탄인 4명 사망",
+      "description_ko": "파키스탄 외무부는 부상자에 대한 영사 접견을 요청하고, 치료와 희생자 시신 송환을 조율하고 있다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "38b3cda83b43f37b",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미 상무부, 메가스피드 인도네시아 등 제재 명단에 추가",
+      "description_ko": "미 상무부는 러트닉의 상원 청문회 이후 메가스피드 인도네시아를 비롯한 여러 기관을 블랙리스트에 올렸다. 첨단 엔비디아 칩의 중국 우회 수출 문제로 상무부는 비판을 받아왔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3da4fe820d78be00",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "멜라니아 트럼프, 엡스타인 문서 관련 의원 발언 비난",
+      "description_ko": "미국 영부인 멜라니아 트럼프는 제프리 엡스타인 관련 추가 문서 공개 법안에 대한 대통령의 거부권을 의회가 무효화한 지 며칠 만에 한 의원의 발언을 ‘거짓말’이라고 비난했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3db2a71b7f1ce2f3",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란, 연료 절약 위해 화요일 정부기관 휴무",
+      "description_ko": "이란 국영TV에 따르면 이란은 에너지 절약을 위해 12월 22일 전국 정부기관과 국영 시설을 닫는다. 일부 은행은 문을 열고 대학 수업은 온라인으로 전환된다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3e963e5a72118668",
+      "location": {
+        "name": "Gaza",
+        "country": "Palestinian Territory",
+        "country_code": "PS",
+        "precision": "city",
+        "latitude": 31.50161,
+        "longitude": 34.46672
+      },
+      "title_ko": "가자 드론 공습으로 3명 사망",
+      "description_ko": "민방위 당국과 병원은 이스라엘의 드론 공습으로 3명이 숨졌다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "3fc84fc2a338a676",
+      "location": {
+        "name": "Ecuador",
+        "country": "Ecuador",
+        "country_code": "EC",
+        "precision": "country",
+        "latitude": -2.0,
+        "longitude": -77.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "에콰도르 홍수 사망자 19명으로 늘어",
+      "description_ko": "엘니뇨와 관련된 집중호우로 산비센테에서 1명이 실종되고, 주택들이 진흙과 바위, 잔해에 묻혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "429d090b4b2f274c",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "웨일스 20년 만의 최장 가뭄 종료",
+      "description_ko": "웨일스 일부 지역은 총 148일간 가뭄 상태에 놓여 있었다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "42e6d80dfc104378",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란 과학자 암살에 이스라엘 연루 의혹",
+      "description_ko": "이란 당국은 테헤란 외곽에서 발생한 두 사람의 ‘표적 암살’을 조사하고 있다. 이스라엘이 연루됐다는 의혹이 제기됐다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "44a64491564a2810",
+      "location": {
+        "name": "Malaysia",
+        "country": "Malaysia",
+        "country_code": "MY",
+        "precision": "country",
+        "latitude": 2.5,
+        "longitude": 112.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "말레이시아 은행, 일부 디지털 결제에 임시 한도",
+      "description_ko": "사이버 위협이 커지는 가운데 은행과 금융기관들은 DuitNow Transfer, DuitNow QR, Shared ATM Network를 통한 Instant Transfer에 2,400달러의 임시 한도를 적용한다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "4c989643223c793f",
+      "location": {
+        "name": "Peru",
+        "country": "Peru",
+        "country_code": "PE",
+        "precision": "country",
+        "latitude": -10.0,
+        "longitude": -76.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "페루 안데스 산사태로 최소 21명 사망",
+      "description_ko": "엘니뇨로 악화된 폭우가 산사태를 일으켜 주택들이 진흙과 바위에 휩쓸렸다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "53a37f1b8397de39",
+      "location": {
+        "name": "Pakistan",
+        "country": "Pakistan",
+        "country_code": "PK",
+        "precision": "country",
+        "latitude": 30.0,
+        "longitude": 70.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "파키스탄 원격 노동자 권리 침해 논란",
+      "description_ko": "국제 기업들이 인건비를 낮추기 위해 파키스탄 IT 인력을 활용하며, 이 노동자들은 예고 없이 해고돼도 법적 구제를 받기 어렵다는 지적이 나왔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "546143221f0d09ef",
+      "location": {
+        "name": "South Korea",
+        "country": "South Korea",
+        "country_code": "KR",
+        "precision": "country",
+        "latitude": 37.0,
+        "longitude": 127.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "한국 주식시장 안정화기금 가동",
+      "description_ko": "시장감시기구 수장은 주식시장 안정화기금이 가동됐다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "570033b37568ed90",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미 의회, 핵심 정보 감시 프로그램 연장",
+      "description_ko": "이 프로그램은 해외에 있는 미국 외 국적자를 영장 없이 감시할 수 있으며, 정보기관의 지지를 받고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "588dc65565beca55",
+      "location": {
+        "name": "Syria",
+        "country": "Syria",
+        "country_code": "SY",
+        "precision": "country",
+        "latitude": 35.0,
+        "longitude": 38.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "시리아 하마 대학 기숙사 화재에 학생들 가까스로 대피",
+      "description_ko": "영상에는 시리아 하마의 대학 기숙사 단지에서 화재가 난 뒤 학생들이 대피하는 혼란스러운 상황이 담겼다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "5ae69433073265b4",
+      "location": {
+        "name": "Iraq",
+        "country": "Iraq",
+        "country_code": "IQ",
+        "precision": "country",
+        "latitude": 33.0,
+        "longitude": 44.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이라크·쿠르드 당국, 국경 공동사령부 설치 합의",
+      "description_ko": "양측은 국제 국경을 따라 안보 작전을 조율하기 위해 공동사령부를 설치하기로 했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "5b4bf837a913acd8",
+      "location": {
+        "name": "Hong Kong",
+        "country": "Hong Kong",
+        "country_code": "HK",
+        "precision": "country",
+        "latitude": 22.25,
+        "longitude": 114.16666666,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "홍콩 은행 규제당국, 양자컴퓨터 위험 대응 그룹 구성",
+      "description_ko": "홍콩은 양자컴퓨터가 고객의 자금과 개인정보를 보호하는 보안 체계를 뚫을 가능성에 대비해 은행들을 준비시키고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "5b9ea2bcbfe7f537",
+      "location": {
+        "name": "Seoul",
+        "country": "South Korea",
+        "country_code": "KR",
+        "precision": "city",
+        "latitude": 37.566,
+        "longitude": 126.9784,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "AI 부정행위 의혹 받은 이진우 씨, 숨진 채 발견",
+      "description_ko": "시험 코치 이진우 씨의 사망은 한국 청년의 미래를 결정하는 데 시험이 차지하는 큰 비중을 조명했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "64da28b3f864e48c",
+      "location": {
+        "name": "Serbia",
+        "country": "Serbia",
+        "country_code": "RS",
+        "precision": "country",
+        "latitude": 44.016521,
+        "longitude": 21.005859,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "유럽 수사팀, 세르비아 폭발 원인 규명 지원",
+      "description_ko": "유로저스트 팀은 현지 검찰이 사보타주 가능성과 유럽 다른 지역에서 발생한 드론 공격을 비교 조사하도록 도울 예정이다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "68fa560ae4a32091",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "건설사 담합, 학교·병원 공사비 과다 청구",
+      "description_ko": "영국 경쟁시장청은 건설업계의 불법 담합이 공공사업 입찰을 조작했다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "6b6bd8b9a91509e4",
+      "location": {
+        "name": "Jordan",
+        "country": "Jordan",
+        "country_code": "JO",
+        "precision": "country",
+        "latitude": 31.0,
+        "longitude": 36.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이스라엘의 물 전용과 불평등한 협정, 요르단 물 부족 악화",
+      "description_ko": "수십 년간 이어진 수자원 전용과 불평등한 협정이 요르단의 자연적 물 부족을 더욱 심화시켜 왔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "771d680aec8fe82e",
+      "location": {
+        "name": "India",
+        "country": "India",
+        "country_code": "IN",
+        "precision": "country",
+        "latitude": 20.0,
+        "longitude": 77.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "인도 야당, 의회서 SIR 논의 요구",
+      "description_ko": "겨울 회기는 일곱 차례 회의만 열릴 예정으로, 최근 몇 년간 가장 짧은 회기 중 하나가 될 전망이다. 야당은 짧은 회기 일정에 반발했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "7e274194c84439c6",
+      "location": {
+        "name": "Iran",
+        "country": "Iran",
+        "country_code": "IR",
+        "precision": "country",
+        "latitude": 32.0,
+        "longitude": 53.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "이란 전쟁·세계 선거 등 2026년 지정학적 사건",
+      "description_ko": "이란 전쟁부터 세계 각국의 선거 결과까지, 2026년에 벌어진 주요 사건을 돌아본다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "7e5128d5adad291d",
+      "location": {
+        "name": "Spain",
+        "country": "Spain",
+        "country_code": "ES",
+        "precision": "country",
+        "latitude": 40.0,
+        "longitude": -4.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "오드리 팽 사망 사건, 스페인 검찰 용의자에 징역 23년 구형",
+      "description_ko": "피해자 가족은 미첼 옹이 금전적 동기로 살해했다고 주장하며 징역 25년을 요구하고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "7fcf9f6d96f36df2",
+      "location": {
+        "name": "Tanzania",
+        "country": "Tanzania",
+        "country_code": "TZ",
+        "precision": "country",
+        "latitude": -6.0,
+        "longitude": 35.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "탄자니아 홍수로 8명 사망",
+      "description_ko": "탄자니아의 주요 도시를 덮친 홍수로 8명이 숨졌다. 기상 당국은 앞으로 며칠간 비가 더 내릴 것으로 예보했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "810fb9d4254d0220",
+      "location": {
+        "name": "South Korea",
+        "country": "South Korea",
+        "country_code": "KR",
+        "precision": "country",
+        "latitude": 37.0,
+        "longitude": 127.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "한국 대학생들, 대법관 탄핵 반대 행진 계획",
+      "description_ko": "30곳이 넘는 대학의 학생회가 시위에 참여할 것으로 예상된다. 이들은 사법부 독립과 삼권분립에 대한 우려를 제기하고 있다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "898eb5cccda93439",
+      "location": {
+        "name": "Japan",
+        "country": "Japan",
+        "country_code": "JP",
+        "precision": "country",
+        "latitude": 36.0,
+        "longitude": 138.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "전 일본은행 정책위원, 내년 금리 2% 인상 후 동결 전망",
+      "description_ko": "전 일본은행 정책위원은 일본은행이 내년에 금리를 2.0%까지 올린 뒤 인상을 멈출 것으로 내다봤다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "8b3485e3116a5bad",
+      "location": {
+        "name": "Hungary",
+        "country": "Hungary",
+        "country_code": "HU",
+        "precision": "country",
+        "latitude": 47.0,
+        "longitude": 20.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "헝가리 정보기관, 야당과 페테르 머저르 불법 감시 의혹",
+      "description_ko": "최근 기밀 해제된 국가안보 보고서에 따르면 헝가리 국내 정보기관은 야당과 총리가 된 페테르 머저르를 불법 감시했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "8b8f4e9863c02286",
+      "location": {
+        "name": "Serbia",
+        "country": "Serbia",
+        "country_code": "RS",
+        "precision": "country",
+        "latitude": 44.016521,
+        "longitude": 21.005859,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "세르비아, 폭발물 공장 폭발 조사 국제화 추진",
+      "description_ko": "세르비아 국가안보위원회는 사망자가 발생한 폭발 사고 조사를 국제화하기로 했다. 미 정보기관이 러시아의 사보타주를 의심한다는 보도가 나온 가운데서다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "8c8a670e7696b6cb",
+      "location": {
+        "name": "China",
+        "country": "China",
+        "country_code": "CN",
+        "precision": "country",
+        "latitude": 35.0,
+        "longitude": 105.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "8e62baa58f082a19",
+      "location": {
+        "name": "Lebanon",
+        "country": "Lebanon",
+        "country_code": "LB",
+        "precision": "country",
+        "latitude": 33.83333333,
+        "longitude": 35.83333333,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "939e8b4ee1f3c72c",
+      "location": {
+        "name": "Singapore",
+        "country": "Singapore",
+        "country_code": "SG",
+        "precision": "country",
+        "latitude": 1.36666666,
+        "longitude": 103.8,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "96159bb1914c9758",
+      "location": {
+        "name": "Vietnam",
+        "country": "Vietnam",
+        "country_code": "VN",
+        "precision": "country",
+        "latitude": 16.16666666,
+        "longitude": 107.83333333,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "9a0f2388f357f9dd",
+      "location": {
+        "name": "United Kingdom",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "country",
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "9a2a4eb8626c479d",
+      "location": {
+        "name": "Spain",
+        "country": "Spain",
+        "country_code": "ES",
+        "precision": "country",
+        "latitude": 40.0,
+        "longitude": -4.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "a2c8cfb508ecbf21",
+      "location": {
+        "name": "Clay",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "city",
+        "latitude": 43.1859,
+        "longitude": -76.17243,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "a34a7fc3b42d50a5",
+      "location": {
+        "name": "India",
+        "country": "India",
+        "country_code": "IN",
+        "precision": "country",
+        "latitude": 20.0,
+        "longitude": 77.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": null,
+      "description_ko": null,
+      "status": "failed",
+      "error": "ValueError"
+    },
+    {
+      "event_id": "a88841df813e4bd4",
+      "location": {
+        "name": "New York City",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "city",
+        "latitude": 40.71427,
+        "longitude": -74.00597,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "뉴욕시, 감시 가격 책정 금지 별도 법안 통과",
+      "description_ko": "뉴욕시는 12월 12일 감시 가격 책정을 금지하는 별도 법안을 통과시켰다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "adc99bc434d486e1",
+      "location": {
+        "name": "London",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "city",
+        "latitude": 51.50853,
+        "longitude": -0.12574,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "영국, 사우디 외교관에 법 준수 촉구",
+      "description_ko": "영국은 두 외교관이 영국을 떠났다는 보도 이후 사우디아라비아에 외교관도 법을 따라야 한다고 경고했다. 선데이 선은 두 사람이 런던에서 여성 두 명의 강간 혐의를 받은 뒤 떠났다고 보도했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "b545e7ee1e66ef14",
+      "location": {
+        "name": "Australia",
+        "country": "Australia",
+        "country_code": "AU",
+        "precision": "country",
+        "latitude": -27.0,
+        "longitude": 133.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "전 호주 지방의원, 계부 살해 혐의 무죄 판결",
+      "description_ko": "라이언 베일던럼스든은 살인 혐의 재판을 받는 동시에 재선에 출마해 국제적인 관심을 받았다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "b6e73619bb31c528",
+      "location": {
+        "name": "South Korea",
+        "country": "South Korea",
+        "country_code": "KR",
+        "precision": "country",
+        "latitude": 37.0,
+        "longitude": 127.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "카카오페이, 코인베이스와 원화 연동 스테이블코인 추진",
+      "description_ko": "양사는 원화에 연동된 스테이블코인 사업을 추진하기 위해 협력한다. 한국이 원화 연동 디지털 통화 발행 규칙 마련을 추진하는 가운데 나온 협력이다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "ba9c53119ebf995b",
+      "location": {
+        "name": "China",
+        "country": "China",
+        "country_code": "CN",
+        "precision": "country",
+        "latitude": 35.0,
+        "longitude": 105.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "중국, 메르스 확진 사례 3건 WHO에 통보",
+      "description_ko": "중국 국가질병통제예방국은 메르스 확진 사례 3건을 유엔 산하 세계보건기구(WHO)에 통보했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "bbda70bd0a5e2bb3",
+      "location": {
+        "name": "Phoenix",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "city",
+        "latitude": 33.44838,
+        "longitude": -112.07404,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "터닝포인트 행사서 JD 밴스 야유받아",
+      "description_ko": "미국 부통령 JD 밴스는 토요일 피닉스에서 열린 터닝포인트 USA 행사에서 젊은 보수층을 상대로 연설하던 중 야유와 항의를 받았다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "bce8d335c21f4283",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미 상원, 트럼프 지명자 100여 명 인준",
+      "description_ko": "공화당이 다수당인 상원은 민주당이 1월 의회를 장악하기 전에 공직 인선을 마무리하려 서둘렀다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "bd170eeb8d5687e8",
+      "location": {
+        "name": "Philippines",
+        "country": "Philippines",
+        "country_code": "PH",
+        "precision": "country",
+        "latitude": 13.0,
+        "longitude": 122.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "필리핀 중앙은행 총재, 2027년 경기 회복 전망",
+      "description_ko": "총재는 금리 동결 여부가 인플레이션에 달려 있다고 밝혔다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "bf153b2ff9380dea",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미국 노동자 절반 가까이, 실직 시 석 달치 지출 감당 어려워",
+      "description_ko": "전문가는 비상자금으로 3~6개월치 지출을 모으는 것이 생각만큼 큰 부담은 아닐 수 있다며, 실제 필요한 지출에 집중하라고 조언했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "d4c7b212beb63ac1",
+      "location": {
+        "name": "Jordan",
+        "country": "Jordan",
+        "country_code": "JO",
+        "precision": "country",
+        "latitude": 31.0,
+        "longitude": 36.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "요르단, 테러 혐의로 9명 사형 집행",
+      "description_ko": "사형 집행 대상에는 10명이 숨진 10월 교회 공격으로 유죄 판결을 받은 3명과 경찰·군인·보안요원 대상 공격에 연루된 이들이 포함됐다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "d5d53068fbbd318e",
+      "location": {
+        "name": "Singapore",
+        "country": "Singapore",
+        "country_code": "SG",
+        "precision": "country",
+        "latitude": 1.36666666,
+        "longitude": 103.8,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "싱가포르, 엔비디아 고객사 메가스피드에 추가 조치 가능성",
+      "description_ko": "미국이 칩 전용 위험을 이유로 메가스피드의 인도네시아 법인을 블랙리스트에 올린 지 며칠 만에, 싱가포르에서도 추가 조치 가능성이 제기됐다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "d6d1986929ada1d1",
+      "location": {
+        "name": "France",
+        "country": "France",
+        "country_code": "FR",
+        "precision": "country",
+        "latitude": 46.0,
+        "longitude": 2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "프랑스, 크리스마스 전 생계비 시위서 수백 명 체포",
+      "description_ko": "10월 생계비 시위 당시 폭력과 약탈이 재발할 수 있다는 우려에 프랑스 전역에 경찰 7만 명가량이 배치됐다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "d8d71b19d5ca4a38",
+      "location": {
+        "name": "Beirut",
+        "country": "Lebanon",
+        "country_code": "LB",
+        "precision": "city",
+        "latitude": 33.89332,
+        "longitude": 35.50157,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "베이루트 헤즈볼라 지지자 시위 중 총격 사망…레바논 총리 단결 촉구",
+      "description_ko": "헤즈볼라 지지자들을 향해 총격이 발생한 뒤 나와프 살람 레바논 총리는 국민 단결을 촉구했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "d9256db79ac6d66c",
+      "location": {
+        "name": "Ukraine",
+        "country": "Ukraine",
+        "country_code": "UA",
+        "precision": "country",
+        "latitude": 49.0,
+        "longitude": 32.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "홀로도모르 생존자, 102세에 기근으로 가족 잃은 기억 전해",
+      "description_ko": "우크라이나 기근 홀로도모르로 거의 400만 명이 숨진 지 90여 년이 지난 가운데, 미하일로 루덴코는 굶주림과 죽음, 가족이 간신히 살아남은 일을 기억했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "dfc7bdb29db1b5de",
+      "location": {
+        "name": "Harbin",
+        "country": "China",
+        "country_code": "CN",
+        "precision": "city",
+        "latitude": 45.75,
+        "longitude": 126.65,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "중국 하얼빈 병든 돼지고기 유통 사건으로 60명 구금",
+      "description_ko": "현지 신문은 병들거나 죽어가는 돼지가 할인된 가격에 도축장으로 팔려 갔다고 보도했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e3eefdb769f223fb",
+      "location": {
+        "name": "Nigeria",
+        "country": "Nigeria",
+        "country_code": "NG",
+        "precision": "country",
+        "latitude": 10.0,
+        "longitude": 8.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "마하미드 아랍 가족들, 니제르 떠나 나이지리아로 피신",
+      "description_ko": "나이지리아 북동부에 머무는 가족들은 집과 생계 기반을 어쩔 수 없이 버려야 했다고 말했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e4d4dfd0313b8f24",
+      "location": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "precision": "city",
+        "latitude": 55.86515,
+        "longitude": -4.25763,
+        "coordinate_is_approximate": false
+      },
+      "title_ko": "안전 경고 2년 뒤 글래스고 놀이기구 사고",
+      "description_ko": "금요일 점프인 프로그 놀이기구가 고장 나 어린이 1명과 여성 2명이 다쳤고, 이 중 한 명은 위중한 상태다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e4e613d7d9558e9c",
+      "location": {
+        "name": "Malaysia",
+        "country": "Malaysia",
+        "country_code": "MY",
+        "precision": "country",
+        "latitude": 2.5,
+        "longitude": 112.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "안와르 총리, 연임보다 임기 완수가 쉬울 것이란 분석",
+      "description_ko": "안와르 총리는 연립정부 붕괴를 피했지만, 16대 총선 전 확보한 시간을 잘 활용해야 한다고 아리엘 탄이 분석했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e61edc5dd267a40c",
+      "location": {
+        "name": "Philippines",
+        "country": "Philippines",
+        "country_code": "PH",
+        "precision": "country",
+        "latitude": 13.0,
+        "longitude": 122.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "마르코스, 두테르테 퇴임 뒤 소토를 부통령 후보로 지명",
+      "description_ko": "사라 두테르테가 지난주 직에서 물러난 뒤, 마르코스 대통령은 비센테 소토를 부통령 후보로 지명했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e7c815f67d2ddb2e",
+      "location": {
+        "name": "Australia",
+        "country": "Australia",
+        "country_code": "AU",
+        "precision": "country",
+        "latitude": -27.0,
+        "longitude": 133.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "투자자들, 주가 42% 급락 두고 넥스트DC 제소",
+      "description_ko": "호주 데이터센터 개발업체 넥스트DC의 주가가 42% 급락한 가운데 투자자들이 회사를 상대로 소송을 제기했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "e7f9aa4a8688fb9f",
+      "location": {
+        "name": "France",
+        "country": "France",
+        "country_code": "FR",
+        "precision": "country",
+        "latitude": 46.0,
+        "longitude": 2.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "프랑스, 테러 모의 혐의로 10대 2명 기소",
+      "description_ko": "검찰은 프랑스 불복당 파리 본부를 포함한 여러 장소를 겨냥한 것으로 의심되는 계획과 관련해 17세와 18세 두 명을 테러 범죄 혐의로 기소했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "ec8def0b51e88d38",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미국 국방수권법안, 60여 년 만에 상원 처리 불발",
+      "description_ko": "상원은 법안 처리 절차 개시를 56대 42로 의결했지만, 필리버스터를 넘는 데 필요한 60표를 얻지 못했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "f4b1c1e2842cf681",
+      "location": {
+        "name": "Malaysia",
+        "country": "Malaysia",
+        "country_code": "MY",
+        "precision": "country",
+        "latitude": 2.5,
+        "longitude": 112.5,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "말레이시아, 정부기관 공용 전화번호 체계 검토",
+      "description_ko": "말레이시아는 정부기관의 공식 전화번호나 접두어를 통일하는 방안을 검토 중이다. 싱가포르 등에서 쓰는 체계를 본떠 사칭 사기 전화와 실제 기관 전화를 구분하도록 돕는 것이 목적이다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "f8a45bce1aafe5c1",
+      "location": {
+        "name": "United States",
+        "country": "United States",
+        "country_code": "US",
+        "precision": "country",
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "미 국채 금리, 단축 거래 주간 앞두고 보합",
+      "description_ko": "월요일 오전 미 국채 금리는 거의 변동이 없었다. 투자자들은 단축 거래 주간과 주요 물가 지표 발표를 주시했다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "f9e5ef2d12806de2",
+      "location": {
+        "name": "Singapore",
+        "country": "Singapore",
+        "country_code": "SG",
+        "precision": "country",
+        "latitude": 1.36666666,
+        "longitude": 103.8,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "싱가포르 래플스 시티 M&S 매장 12월 31일 폐점",
+      "description_ko": "래플스 시티 쇼핑센터의 마크스앤스펜서 매장은 1986년 문을 열었습니다.",
+      "status": "generated"
+    },
+    {
+      "event_id": "fa484058c27e3254",
+      "location": {
+        "name": "Portugal",
+        "country": "Portugal",
+        "country_code": "PT",
+        "precision": "country",
+        "latitude": 39.5,
+        "longitude": -8.0,
+        "coordinate_is_approximate": true
+      },
+      "title_ko": "포르투갈 나자레 해안에 거대 겨울 파도",
+      "description_ko": "전 세계 서퍼들이 포르투갈 나자레 해안에서 거대한 파도에 맞서고 있습니다. 파도는 최대 20m까지 높아질 수 있습니다.",
+      "status": "generated"
+    }
+  ]
+}

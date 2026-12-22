@@ -1,0 +1,189 @@
+{
+  "events": [
+    {
+      "event_id": "90",
+      "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
+      "summary": "In its first full week, Israel's new government pledged restraint. But arrests, settlement approvals, killings carry on.",
+      "article": {
+        "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
+        "incipit": "In its first full week, Israel's new government pledged restraint. But arrests, settlement approvals, killings carry on.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-22T05:30:27+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Israel",
+          "label": "GPE"
+        },
+        {
+          "name": "Israeli",
+          "label": "NORP"
+        },
+        {
+          "name": "Palestine",
+          "label": "GPE"
+        },
+        {
+          "name": "Palestine Weekly",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Israel",
+        "Palestine"
+      ],
+      "published_at": "2026-12-22T05:30:27+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Israel",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Palestine",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        }
+      ],
+      "gazetteer": {
+        "Israel": {
+          "type": "country",
+          "country": "Israel",
+          "country_code": "IL"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "120",
+      "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+      "article": {
+        "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+        "incipit": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T16:02:38+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Fox News",
+          "label": "ORG"
+        },
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Rubio",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "United States",
+        "Iran"
+      ],
+      "published_at": "2026-12-21T16:02:38+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "128",
+      "title": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
+      "summary": "Army spokesman Brigadier General Gaspard Baratuza accused the rebels of making threats against Burundi.",
+      "article": {
+        "title": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
+        "incipit": "Army spokesman Brigadier General Gaspard Baratuza accused the rebels of making threats against Burundi.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T05:29:11+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/ckq66r00gny6o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Burundi",
+          "label": "GPE"
+        },
+        {
+          "name": "Brigadier General",
+          "label": "ORG"
+        },
+        {
+          "name": "DR Congo Army",
+          "label": "ORG"
+        },
+        {
+          "name": "Gaspard Baratuza",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "Burundi",
+        "DR Congo"
+      ],
+      "published_at": "2026-12-21T05:29:11+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Burundi",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "DR Congo",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Burundi": {
+          "type": "country",
+          "country": "Burundi",
+          "country_code": "BI"
+        },
+        "DR Congo": {
+          "type": "country",
+          "country": "Democratic Republic of the Congo",
+          "country_code": "CD"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "row": {
+    "event_id": "1a39c90bd57ee19c",
+    "candidates": [
+      {
+        "company_name": "Cisco Systems, Inc.",
+        "ticker": "CSCO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.9,
+        "reason": "The event is Jim Cramer’s CNBC commentary naming Cisco Systems, with Arista Networks, as a networking company that also sells integrated cybersecurity features and is in a campus-switch replacement cycle.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Cisco Systems, Inc. common stock, par value $0.001, trades as CSCO on The Nasdaq Stock Market LLC, as stated on the cover of its Form 10-K filed September 2, 2026.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/jim-cramer-says-these-2-networking-stocks-double-as-cyber-plays.html",
+          "https://www.tokenpost.com/news/insights/80047"
+        ]
+      },
+      {
+        "company_name": "Arista Networks, Inc.",
+        "ticker": "ANET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.9,
+        "reason": "The event is Jim Cramer’s CNBC commentary naming Arista Networks, with Cisco Systems, as a networking company embedding security in campus equipment and expecting campus networking sales growth.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Arista Networks Inc. common stock is quoted on the NYSE under ticker ANET as of December 21, 2026.",
+        "listing_url": "https://www.nyse.com/quote/XNYS:ANET",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/jim-cramer-says-these-2-networking-stocks-double-as-cyber-plays.html",
+          "https://www.tokenpost.com/news/insights/80047"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    "https://www.cnbc.com/2026/12/21/jim-cramer-says-these-2-networking-stocks-double-as-cyber-plays.html",
+    "https://www.nyse.com/quote/XNYS:ANET",
+    "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+    "https://www.tokenpost.com/news/insights/80047"
+  ],
+  "searched_at": "2026-12-22T06:40:02+00:00"
+}

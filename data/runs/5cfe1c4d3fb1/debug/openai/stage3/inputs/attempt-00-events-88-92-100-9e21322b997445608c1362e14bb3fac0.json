@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "event_id": "88",
+      "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+      "summary": "The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened encryption systems.",
+      "article": {
+        "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+        "incipit": "The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened encryption systems.",
+        "body": "Microsoft is pushing up its goal to secure products and services against encryption attacks to the end of 2027, as the rapid advancement of artificial intelligence models puts the foundations of online security at risk. \"As we advance the AI frontier, we must advance safety and security with equal urgency,\" Microsoft CEO Satya Nadella said in a Friday X post. In 2025, Microsoft said it aimed to ensure Windows, Office and other products were quantum-safe enabled by 2033. In June of this year, the company said it was accelerating the deadline to 2029. Anthropic and OpenAI have disclosed AI-enabled mathematics breakthroughs this year, and cyberattacks have become more frequent as attackers embrace AI to rapidly exploit new vulnerabilities. The next frontier could be breaking foundational cryptographic systems. \"Our view is at least enough to know what's possible and to know how we can defend against these and how we can switch to more secure codes,\" Anthropic CEO Dario Amodei told \"60 Minutes\" in an episode that aired on Sunday. He said the lab reached out to the National Security Agency, which earlier this month urged vendors to speed up the transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement saying they supported the government guidance. Cryptocurrencies sold off as investors panicked. In a blog post on Friday, Mark Russinovich, technology chief for Microsoft's Azure cloud, recommended that companies migrate workloads from on-premises data centers, quickly install software patches, make an inventory of protocols and algorithms in place and isolate vulnerable systems. \"The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced,\" Russinovich wrote. \"The process to accelerate our timeline is underway, and we will provide additional details on our plan and roadmap in late January 2027.\" The world's largest software maker has been working on post-quantum cryptography since 2014, and is among the companies developing quantum computers, which might be able to defeat encryption algorithms that underlie legacy identity and authentication systems. While classical computers work with bits in values of one or zero, quantum computers deal in qubits that can have values of one, zero or a combination of both. Scientists believe machines that adhere to quantum mechanics might carry out certain tasks much more quickly than today's computers. WATCH: Google tells Android app developers to upgrade encryption",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T19:58:58+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Microsoft",
+          "label": "ORG"
+        },
+        {
+          "name": "The National Security Agency",
+          "label": "ORG"
+        },
+        {
+          "name": "Mark Russinovich",
+          "label": "PERSON"
+        },
+        {
+          "name": "NSA",
+          "label": "ORG"
+        },
+        {
+          "name": "OpenAI",
+          "label": "ORG"
+        },
+        {
+          "name": "Amazon",
+          "label": "ORG"
+        },
+        {
+          "name": "Android",
+          "label": "ORG"
+        },
+        {
+          "name": "Apple",
+          "label": "ORG"
+        },
+        {
+          "name": "Cloudflare",
+          "label": "ORG"
+        },
+        {
+          "name": "Dario Amodei",
+          "label": "PERSON"
+        },
+        {
+          "name": "Google",
+          "label": "ORG"
+        },
+        {
+          "name": "Oracle",
+          "label": "ORG"
+        },
+        {
+          "name": "Satya Nadella",
+          "label": "PERSON"
+        },
+        {
+          "name": "Windows, Office",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T19:58:58+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "92",
+      "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+      "article": {
+        "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+        "incipit": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T13:49:13+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        },
+        {
+          "name": "CNBC",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T13:49:13+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "100",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "article": {
+        "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+        "incipit": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+        "publisher": "TechCrunch",
+        "published_at": "2026-12-20T16:10:00+00:00",
+        "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Grokbot",
+          "label": "PERSON"
+        },
+        {
+          "name": "Westworld Martin Casado",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T16:10:00+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

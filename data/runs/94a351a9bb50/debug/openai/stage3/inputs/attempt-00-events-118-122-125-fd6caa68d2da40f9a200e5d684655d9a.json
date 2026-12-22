@@ -1,0 +1,83 @@
+{
+  "events": [
+    {
+      "event_id": "118",
+      "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+      "summary": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
+      "article": {
+        "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+        "incipit": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T13:15:01+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Nasdaq-100",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T13:15:01+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "122",
+      "title": "Duke signs jersey patch deal with AI startup Serval",
+      "summary": "The Duke men's basketball team has signed its first jersey patch sponsorship deal with artificial intelligence company Serval.",
+      "article": {
+        "title": "Duke signs jersey patch deal with AI startup Serval",
+        "incipit": "The Duke men's basketball team has signed its first jersey patch sponsorship deal with artificial intelligence company Serval.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T14:00:02+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/duke-signs-jersey-patch-deal-with-ai-startup-serval-.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Serval",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T14:00:02+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "125",
+      "title": "Nvidia’s troubles spur shareholder push for boardroom changes",
+      "summary": "A proposal, seen by Reuters, seeks changes to the company’s charter and by-laws to make it easier to remove directors.",
+      "article": {
+        "title": "Nvidia’s troubles spur shareholder push for boardroom changes",
+        "incipit": "A proposal, seen by Reuters, seeks changes to the company’s charter and by-laws to make it easier to remove directors.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T12:10:36+00:00",
+        "url": "https://www.channelnewsasia.com/asia/nvidias-troubles-spur-shareholder-push-boardroom-changes-6729851"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        },
+        {
+          "name": "Reuters",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T12:10:36+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "events": [
+    {
+      "event_id": "24",
+      "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+      "summary": "San Vicente has been hit by flash floods as torrential rains associated with El Niño cause rivers to overflow.",
+      "article": {
+        "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+        "incipit": "San Vicente has been hit by flash floods as torrential rains associated with El Niño cause rivers to overflow.",
+        "body": "- Published The number of people killed in Friday's flash flood in San Vicente, a fishing town on Ecuador's Pacific coast, has risen to 19, officials say. Five of those who died were children, Col William Calle from the national police force said. More than 250 families had to be evacuated after torrential rains caused rivers to overflow, covering part of the village in mud and debris. Earlier this month, the government declared a nationwide state of emergency due to the extreme rains and weather associated with this year's El Niño climate phenomenon, which is the strongest since records began. Friday's flash flood was the second to hit San Vicente, located north of the city of Manta, in the space of 15 days. Six people were killed in the first on 5 December. Firefighters said they were still searching for one resident who is presumed to have died in the most recent flooding. Emergency workers have been using helicopters, drones, sniffer dogs and thermal cameras to try and locate the missing. Among the areas of San Vicente hit by the flash floods was the cemetery. \"One man in his coffin was carried all the way to the beach,\" the local grave digger told AFP news agency. According to Ecuador's national risk management agency, a total of 85 deaths associated with El Niño have been recorded across the country since 29 August, when officials declared a state of alert. President Daniel Noboa visited some of the most affected areas in several provinces on Sunday. Earlier this month, he warned the worst was yet to come, pointing to figures which suggested that the effects of the El Niño climate phenomenon would hit Ecuador hardest in January and February.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T12:47:35+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o"
+      },
+      "other_articles": [
+        {
+          "title": "Death toll rises to 19 as search for Ecuador flood victims continues",
+          "incipit": "The death toll from flash floods in Ecuador has more than doubled to 19.",
+          "body": "Death toll rises to 19 as search for Ecuador flood victims continues The death toll from flash floods in Ecuador has more than doubled to 19 as rescue workers continue to search through mud and rubble in Manabi Province. The floods were powerful enough to sweep away homes and tear bodies from graves.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-22T05:05:02+00:00",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/death-toll-rises-to-19-as-search-for-ecuador-flood-victims-continues"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Ecuador",
+          "label": "GPE"
+        },
+        {
+          "name": "El Niño",
+          "label": "ORG"
+        },
+        {
+          "name": "San Vicente",
+          "label": "GPE"
+        },
+        {
+          "name": "Ecuadorean",
+          "label": "NORP"
+        },
+        {
+          "name": "AFP news agency",
+          "label": "ORG"
+        },
+        {
+          "name": "Col William Calle",
+          "label": "PERSON"
+        },
+        {
+          "name": "Daniel Noboa",
+          "label": "PERSON"
+        },
+        {
+          "name": "Manabi Province",
+          "label": "GPE"
+        },
+        {
+          "name": "Manta",
+          "label": "GPE"
+        },
+        {
+          "name": "Pacific coast",
+          "label": "LOC"
+        }
+      ],
+      "location_candidates": [
+        "Ecuador",
+        "San Vicente",
+        "Manabi Province",
+        "Manta",
+        "Pacific coast"
+      ],
+      "published_at": "2026-12-21T12:47:35+00:00",
+      "category": "disaster",
+      "venue_clues": [
+        {
+          "original_name": "Ecuador",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "San Vicente",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        },
+        {
+          "original_name": "Manabi Province",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Manta",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Pacific coast",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "Ecuador": {
+          "type": "country",
+          "country": "Ecuador",
+          "country_code": "EC"
+        },
+        "Manta": {
+          "type": "city",
+          "country": "Ecuador",
+          "country_code": "EC"
+        }
+      },
+      "verified_venues": [
+        "Ecuador"
+      ]
+    },
+    {
+      "event_id": "101",
+      "title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+      "summary": "South Kivu authorities dispute the reported capture as renewed fighting sends civilians fleeing towards Burundi.",
+      "article": {
+        "title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+        "incipit": "South Kivu authorities dispute the reported capture as renewed fighting sends civilians fleeing towards Burundi.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-22T02:17:27+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Burundi",
+          "label": "GPE"
+        },
+        {
+          "name": "DR Congo",
+          "label": "ORG"
+        },
+        {
+          "name": "Kabila",
+          "label": "PERSON"
+        },
+        {
+          "name": "South Kivu",
+          "label": "LOC"
+        },
+        {
+          "name": "Uvira",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Burundi",
+        "South Kivu",
+        "Uvira"
+      ],
+      "published_at": "2026-12-22T02:17:27+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Burundi",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "South Kivu",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Uvira",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Burundi": {
+          "type": "country",
+          "country": "Burundi",
+          "country_code": "BI"
+        },
+        "Uvira": {
+          "type": "city",
+          "country": "Democratic Republic of the Congo",
+          "country_code": "CD"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "119",
+      "title": "Britain’s Andrew Mountbatten-Windsor says he feared ‘hostile threat’ from man",
+      "summary": "The former prince was giving evidence to an English court at the trial of a man charged with using threatening or abusive behaviour against him.",
+      "article": {
+        "title": "Britain’s Andrew Mountbatten-Windsor says he feared ‘hostile threat’ from man",
+        "incipit": "The former prince was giving evidence to an English court at the trial of a man charged with using threatening or abusive behaviour against him.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T13:33:41+00:00",
+        "url": "https://www.channelnewsasia.com/world/britains-andrew-mountbatten-windsor-says-he-feared-hostile-threat-man-6729991"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Andrew Mountbatten-Windsor",
+          "label": "PERSON"
+        },
+        {
+          "name": "Britain",
+          "label": "GPE"
+        },
+        {
+          "name": "English",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [
+        "Britain"
+      ],
+      "published_at": "2026-12-21T13:33:41+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Britain",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Britain": {
+          "type": "country",
+          "country": "United Kingdom",
+          "country_code": "GB"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}
