@@ -100,7 +100,7 @@ class Result(Strict):
 
 @dataclass(frozen=True)
 class Settings:
-    enabled: bool = False
+    enabled: bool = True
     batch_size: int = 3
     workers: int = 2
     limit: int = 80
@@ -113,7 +113,7 @@ class Settings:
             return min(maximum, max(minimum, int(os.getenv("GEOPULSE_STOCK_" + key, default))))
 
         return cls(
-            os.getenv("GEOPULSE_STOCK_EXTRACTION", "").strip().lower()
+            os.getenv("GEOPULSE_STOCK_EXTRACTION", "1").strip().lower()
             in ("1", "true", "yes", "on"),
             number("BATCH_SIZE", 3, 1, 8),
             number("WORKERS", 2, 1, 4),
@@ -532,11 +532,11 @@ def extract(events, links, ctx: RunContext, settings=None, *, use_grok=True):
         settings = settings or Settings.load()
     except ValueError:
         skip_reason = "invalid GEOPULSE_STOCK_* numeric configuration"
-        settings = Settings()
+        settings = Settings(enabled=False)
     if not use_grok:
         skip_reason = "Grok disabled for this run (--no-grok)"
     elif not settings.enabled:
-        skip_reason = skip_reason or "GEOPULSE_STOCK_EXTRACTION is disabled (set to 1 to enable)"
+        skip_reason = skip_reason or "GEOPULSE_STOCK_EXTRACTION is disabled (set to 0 to disable)"
     elif not events:
         skip_reason = "no final events"
     elif not PROMPT.strip():

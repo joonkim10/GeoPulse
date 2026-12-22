@@ -241,10 +241,34 @@ class StockTests(unittest.TestCase):
 
     def test_disabled_and_budget(self):
         self.assertEqual(self.execute(limit=0)["api_calls"], 0)
-        sx.extract(self.events, [], self.ctx, sx.Settings())
+        sx.extract(self.events, [], self.ctx, sx.Settings(enabled=False))
         self.assertEqual(
             self.ctx.read_report("stock_extraction_audit.json")["events"][0]["status"],
             "disabled",
+        )
+        self.api.assert_not_called()
+
+    def test_settings_default_enabled_and_opt_out(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(sx.Settings.load().enabled)
+            self.assertTrue(sx.Settings().enabled)
+        with patch.dict(os.environ, {"GEOPULSE_STOCK_EXTRACTION": "0"}, clear=True):
+            self.assertFalse(sx.Settings.load().enabled)
+
+    def test_invalid_configuration_does_not_call_grok(self):
+        with patch.dict(
+            os.environ,
+            {
+                "XAI_API_KEY": "unit-key",
+                "GEOPULSE_STOCK_EXTRACTION": "1",
+                "GEOPULSE_STOCK_BATCH_SIZE": "invalid",
+            },
+        ):
+            stats = sx.extract(self.events, self.links, self.ctx)
+        self.assertEqual(stats["api_calls"], 0)
+        self.assertIn(
+            "invalid GEOPULSE_STOCK_*",
+            self.ctx.read_report("stock_extraction_audit.json")["skip_reason"],
         )
         self.api.assert_not_called()
 
@@ -288,7 +312,7 @@ class StockTests(unittest.TestCase):
 
     def test_inactive_api_is_explained_in_audit_and_log(self):
         for settings, reason in (
-            (sx.Settings(), "GEOPULSE_STOCK_EXTRACTION"),
+            (sx.Settings(enabled=False), "GEOPULSE_STOCK_EXTRACTION"),
             (sx.Settings(enabled=True, limit=0), "GEOPULSE_STOCK_MAX_CALLS=0"),
             (sx.Settings(enabled=True), "XAI_API_KEY"),
         ):

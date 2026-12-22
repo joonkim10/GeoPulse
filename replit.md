@@ -84,11 +84,12 @@ resolution and optional stock extraction use the final event IDs.
 - Location inference calls the xAI Responses API with `XAI_API_KEY` and no search tools.
   Set `LOCATION_LLM_LIMIT=0` to disable new location requests independently
   of news and stock searches. OpenAI location caches cannot supply Grok results.
-- Stock extraction defaults to off. Set `GEOPULSE_STOCK_EXTRACTION=1` and
-  `XAI_API_KEY` to enable paid Grok search for final events. It uses
-  `GEOPULSE_GROK_MODEL`. `GEOPULSE_STOCK_MAX_CALLS` defaults to 80 including
+- Stock extraction runs by default after final event clustering. Set
+  `GEOPULSE_STOCK_EXTRACTION=0` to disable paid Grok search. It uses
+  `XAI_API_KEY` and `GEOPULSE_GROK_MODEL`. `GEOPULSE_STOCK_MAX_CALLS` defaults to 80 including
   retries. A limit of 0 permits only cache hits. `GEOPULSE_STOCK_TTL_HOURS`
-  defaults to 24.
+  defaults to 24. The stage extracts company and listing evidence only; it does
+  not request price history from yfinance.
 - `event_stock_relations.json` lists company, ticker, exchange, relevance,
   rationale and sources by event. Supported exchanges are NASDAQ, NYSE,
   KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.
