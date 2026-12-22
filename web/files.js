@@ -222,9 +222,8 @@
 
   function visibleFiles() {
     const query = state.query.trim().toLocaleLowerCase();
-    const availableFiles = state.files.filter((file) => Boolean(file.available));
-    if (!query) return availableFiles;
-    return availableFiles.filter((file) => {
+    if (!query) return state.files;
+    return state.files.filter((file) => {
       const text = [file.filename, file.label, file.description].filter(Boolean).join(" ").toLocaleLowerCase();
       return text.includes(query);
     });
@@ -238,6 +237,7 @@
     const files = visibleFiles();
     const availableCount = state.files.filter((file) => Boolean(file.available)).length;
     $("#file-count").textContent = formatNumber(availableCount);
+    $("#file-total").textContent = formatNumber(state.files.length);
     const archiveButton = $("#download-all");
     archiveButton.disabled = !state.loaded || isArchiveUnavailable() || availableCount === 0;
     archiveButton.querySelector(".bulk-download-count").textContent = `${formatNumber(availableCount)}개`;
@@ -249,10 +249,10 @@
         ? `${formatNumber(availableCount)}개 JSON 산출물을 한 번에 다운로드합니다.`
         : "다운로드할 JSON 파일이 없습니다.";
     list.replaceChildren();
-    list.hidden = !state.loaded || availableCount === 0 || !files.length;
-    empty.hidden = !state.loaded || availableCount > 0;
+    list.hidden = !state.loaded || !files.length;
+    empty.hidden = !state.loaded || state.files.length > 0;
     error.hidden = true;
-    noResults.hidden = !state.loaded || availableCount === 0 || files.length > 0;
+    noResults.hidden = !state.loaded || state.files.length === 0 || files.length > 0;
     files.forEach((file) => list.append(makeFileCard(file)));
     renderRun();
   }
@@ -281,6 +281,7 @@
       $("#files-empty").hidden = true;
       $("#no-results").hidden = true;
       $("#file-count").textContent = "—";
+      $("#file-total").textContent = "—";
     } finally {
       setLoading(false);
     }

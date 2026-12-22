@@ -1842,7 +1842,13 @@ class AdminHandler(BaseHTTPRequestHandler):
         use_grok = request.get("use_grok", True)
         map_localization_enabled = request.get("map_localization_enabled", True)
         checkpoint = request.get("checkpoint", "collection")
-        if checkpoint not in {"collection", "clustering", "location"}:
+        if checkpoint not in {
+            "collection",
+            "clustering",
+            "location",
+            "stock_extraction",
+            "map_localization",
+        }:
             self._send_error_json("Choose a supported pipeline checkpoint", 400)
             return
         source_run_id = None

@@ -144,6 +144,35 @@ class AdminRunOptionTests(unittest.TestCase):
             ("location", "published-source", True),
         )
 
+    def test_run_api_accepts_stock_and_map_checkpoints(self):
+        for checkpoint in ("stock_extraction", "map_localization"):
+            with self.subTest(checkpoint=checkpoint):
+                handler = FakeAdminHandler({
+                    "confirmed": True,
+                    "feed_ids": [],
+                    "use_grok": False,
+                    "checkpoint": checkpoint,
+                    "source_run_id": "published-source",
+                })
+                with (
+                    patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+                    patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+                    patch.object(admin_server, "_save_run_state"),
+                    patch(
+                        "admin_server.resolve_published_run",
+                        return_value=("published-source", Path("/published-source"), {}),
+                    ),
+                    patch("admin_server.threading.Thread") as worker_class,
+                ):
+                    handler.do_POST()
+
+                self.assertEqual(handler.response[0], 202)
+                self.assertEqual(handler.response[1]["run"]["checkpoint"], checkpoint)
+                self.assertEqual(
+                    worker_class.call_args.kwargs["args"][3:],
+                    (checkpoint, "published-source", True),
+                )
+
     def test_run_api_rejects_checkpoint_if_published_source_changed(self):
         handler = FakeAdminHandler({
             "confirmed": True,

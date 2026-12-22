@@ -167,7 +167,9 @@
       : run.map_localization_enabled === false ? " · 지도 한국어 문구 끔" : "";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링부터",
-      location: "위치 추출부터"
+      location: "위치 추출부터",
+      stock_extraction: "관련주 추출부터",
+      map_localization: "제목·설명 생성부터"
     };
     const checkpointStatus = checkpointLabels[run.checkpoint]
       ? ` · ${checkpointLabels[run.checkpoint]} (${safeText(run.source_run_id)})`
@@ -535,13 +537,22 @@
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
+    const checkpointLabels = {
+      clustering: "이벤트 클러스터링",
+      location: "위치 추출",
+      stock_extraction: "관련주 추출",
+      map_localization: "제목·설명 생성"
+    };
+    const checkpointUsesGrok = fullRun || ["clustering", "location"].includes(checkpoint);
     $("#confirm-run-description").textContent = fullRun
       ? `선택한 RSS 피드 ${formatNumber(state.selected.size)}개부터 전체 분석을 실행합니다.`
-      : `${checkpoint === "clustering" ? "이벤트 클러스터링" : "위치 추출"} 단계부터 다시 실행합니다. 원본 실행: ${state.latestPublishedRunId}`;
+      : `${checkpointLabels[checkpoint] || "분석"} 단계부터 다시 실행합니다. 원본 실행: ${state.latestPublishedRunId}`;
     $("#confirm-map-localization-setting").textContent = mapLocalizationEnabled
       ? "지도용 한국어 문구 생성: GPT-6 Luna를 사용합니다. 새 문구가 필요한 경우 API 요금이 발생할 수 있습니다."
       : "지도용 한국어 문구 생성: 새 GPT 호출을 보내지 않고 캐시된 문구만 사용합니다.";
-    $("#confirm-grok-setting").textContent = useGrok
+    $("#confirm-grok-setting").textContent = !checkpointUsesGrok
+      ? "선택한 시작 단계에서는 Grok을 호출하지 않습니다. 관련주 분석과 지도 문구 생성은 GPT-6 Luna를 사용합니다."
+      : useGrok
       ? (fullRun
         ? "뉴스 검색과 위치 보완에 Grok을 사용합니다. API 요금이 발생할 수 있습니다."
         : "RSS 수집에는 Grok을 사용하지 않습니다. 위치 보완 단계에서는 Grok을 사용할 수 있습니다.")

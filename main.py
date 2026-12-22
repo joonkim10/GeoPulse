@@ -166,16 +166,29 @@ def _run_checkpoint_pipeline(
     else:
         enriched_events = ctx.read_json("entity_enriched_events.json")
 
-    location_status = resolve_locations(
-        enriched_events,
-        audit_path=ctx.artifact_path("location_extraction_audit.json"),
-        cache=ctx.cache_dir / "geocoding.sqlite3",
-        run_id=ctx.run_id,
-        use_grok=use_grok,
-    )
+    if start_from in {"clustering", "location"}:
+        location_status = resolve_locations(
+            enriched_events,
+            audit_path=ctx.artifact_path("location_extraction_audit.json"),
+            cache=ctx.cache_dir / "geocoding.sqlite3",
+            run_id=ctx.run_id,
+            use_grok=use_grok,
+        )
+        save_entities(enriched_events, ctx.artifact_path("entity_enriched_events.json"))
+    else:
+        source_summary = manifest.get("summary", {})
+        if not isinstance(source_summary, dict):
+            source_summary = {}
+        location_status = source_summary.get("location_status")
+        if location_status not in {"success", "partial_failure", "failed"}:
+            location_status = {
+                "completed_with_warnings": "partial_failure",
+                "partial_failure": "failed",
+            }.get(source_summary.get("status"), "success")
+
+    if start_from != "map_localization":
+        extract_stocks(enriched_events, ctx)
     generate_map_display_events(enriched_events, ctx)
-    save_entities(enriched_events, ctx.artifact_path("entity_enriched_events.json"))
-    extract_stocks(enriched_events, ctx)
     return _publish_run(ctx, location_status)
 
 
@@ -188,7 +201,13 @@ def main(
     start_from="collection",
     source_run_id=None,
 ):
-    if start_from not in {"collection", "clustering", "location"}:
+    if start_from not in {
+        "collection",
+        "clustering",
+        "location",
+        "stock_extraction",
+        "map_localization",
+    }:
         raise ValueError(f"Unsupported pipeline checkpoint: {start_from}")
     configured_run_id = run_id or os.getenv("GEOPULSE_RUN_ID") or None
     if start_from != "collection":
@@ -373,6 +392,9 @@ def main(
     # 10. 최종 사건의 관련주 추출
     extract_stocks(enriched_events, ctx)
 
+    # 11. 지도용 한국어 제목과 설명 생성
+    generate_map_display_events(enriched_events, ctx)
+
     return _publish_run(ctx, location_status)
 
 
@@ -437,9 +459,18 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--start-from",
-        choices=("collection", "clustering", "location"),
+        choices=(
+            "collection",
+            "clustering",
+            "location",
+            "stock_extraction",
+            "map_localization",
+        ),
         default="collection",
-        help="Start at news collection, event clustering, or location extraction.",
+        help=(
+            "Start at news collection, event clustering, location extraction, "
+            "stock extraction, or map title/description generation."
+        ),
     )
     parser.add_argument(
         "--source-run-id",

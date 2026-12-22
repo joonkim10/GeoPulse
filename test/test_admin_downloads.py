@@ -185,6 +185,15 @@ class AdminDownloadTests(unittest.TestCase):
             "event_id": "event-1",
             "related_stocks": [],
         }]
+        expected_map = {
+            "run_id": "run-zip",
+            "schema_version": 1,
+            "events": [{
+                "event_id": "event-1",
+                "title_ko": "사건 제목",
+                "description_ko": "한국어 사건 설명입니다.",
+            }],
+        }
         (self.raw_dir / "news.json").write_text(
             json.dumps(expected_news),
             encoding="utf-8",
@@ -195,6 +204,10 @@ class AdminDownloadTests(unittest.TestCase):
         )
         (self.raw_dir / "event_stock_relations.json").write_text(
             json.dumps(expected_stocks),
+            encoding="utf-8",
+        )
+        (self.raw_dir / "map_display_events.json").write_text(
+            json.dumps(expected_map, ensure_ascii=False),
             encoding="utf-8",
         )
         # Internal approval state is deliberately outside the export allowlist.
@@ -213,6 +226,7 @@ class AdminDownloadTests(unittest.TestCase):
                     "news.json",
                     "clustered_events.json",
                     "event_stock_relations.json",
+                    "map_display_events.json",
                     "manifest.json",
                 },
             )
@@ -228,10 +242,14 @@ class AdminDownloadTests(unittest.TestCase):
                 json.loads(archive.read("event_stock_relations.json")),
                 expected_stocks,
             )
+            self.assertEqual(
+                json.loads(archive.read("map_display_events.json")),
+                expected_map,
+            )
             zipped_manifest = json.loads(archive.read("manifest.json"))
 
         self.assertEqual(manifest["snapshot_id"], "latest-available")
-        self.assertEqual(len(manifest["files"]), 3)
+        self.assertEqual(len(manifest["files"]), 4)
         self.assertEqual(zipped_manifest["files"], manifest["files"])
 
     def test_json_zip_rejects_active_runs_invalid_json_and_empty_catalog(self):

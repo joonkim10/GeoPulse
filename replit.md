@@ -46,15 +46,20 @@ You can restart analysis from a checkpoint using the latest published run as inp
 ```bash
 python main.py --start-from clustering --source-run-id <latest_run_id>
 python main.py --start-from location --source-run-id <latest_run_id>
+python main.py --start-from stock_extraction --source-run-id <latest_run_id>
+python main.py --start-from map_localization --source-run-id <latest_run_id>
 ```
 
 `clustering` reuses that run's collected and filtered articles, then reruns
 clustering and every downstream stage. `location` reuses its final enriched
-events and reruns location and stock extraction. Checkpoint inputs must be the
-latest published run and pass manifest and artifact-integrity checks. Each
-checkpoint creates a new run directory; the source run stays unchanged, and the
-latest pointer changes only after the new run passes validation. The admin page
-offers the same two checkpoints and displays the source run ID before execution.
+events and reruns location, stock extraction, and Korean map-copy generation.
+`stock_extraction` reuses location-enriched events and reruns stock extraction
+and map-copy generation. `map_localization` reruns only Korean map-copy
+generation. Checkpoint inputs must be the latest published run and pass manifest
+and artifact-integrity checks. Each checkpoint creates a new run directory; the
+source run stays unchanged, and the latest pointer changes only after the new
+run passes validation. The admin page offers all four checkpoints and displays
+the source run ID before execution.
 
 The admin server serves both the public demo and the operations dashboard.
 Cloud Run runs `python admin_server.py`; the server reads the deployment port

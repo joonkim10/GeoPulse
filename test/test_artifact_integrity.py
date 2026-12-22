@@ -55,6 +55,7 @@ def _run_mocked_pipeline(
     dropped_slice=None,
     fail_stage=None,
     cluster_delay=0.0,
+    location_runner=None,
 ):
     passed = list(passed_slice if passed_slice is not None else articles[:2])
     review = list(review_slice if review_slice is not None else articles[2:3])
@@ -73,8 +74,8 @@ def _run_mocked_pipeline(
         return {"passed": list(passed), "review": list(review), "dropped": list(dropped)}
 
     def fake_cluster(candidates, **kwargs):
-        if start_from == "location":
-            raise AssertionError("location checkpoint must not recluster events")
+        if start_from not in {"collection", "clustering"}:
+            raise AssertionError("downstream checkpoint must not recluster events")
         if cluster_delay:
             time.sleep(cluster_delay)
         if fail_stage == "cluster":
@@ -198,7 +199,7 @@ def _run_mocked_pipeline(
         ),
         patch("preprocessing.event_cluster.print_events"),
         patch("analysis.entity_extractor.extract_entities", side_effect=fake_extract_entities),
-        patch("analysis.location_resolution.run"),
+        patch("analysis.location_resolution.run", new=location_runner or Mock()),
         redirect_stdout(io.StringIO()),
     ):
         return pipeline_main.main(
@@ -324,6 +325,86 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
             check_manifest=True,
             require_analysis=True,
         )
+
+    def test_stock_checkpoint_skips_location_and_runs_map_copy(self):
+        from analysis.map_localization import generate_map_display_events
+        from analysis.stock_extractor import run_stage as extract_stocks
+
+        articles = [
+            _article("stock-checkpoint-a", "A central bank announced a rate cut"),
+            _article("stock-checkpoint-b", "Markets reacted to the rate cut"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "stock-checkpoint-source", articles)
+        location_runner = Mock()
+        stock_runner = Mock(wraps=extract_stocks)
+        map_runner = Mock(wraps=generate_map_display_events)
+        with (
+            patch.dict(
+                "os.environ",
+                OPENAI_API_KEY="",
+                GEOPULSE_STOCK_EXTRACTION="1",
+                GEOPULSE_MAP_LOCALIZATION="0",
+            ),
+            patch("analysis.location_resolution.run", new=location_runner),
+            patch("analysis.stock_extractor.run_stage", new=stock_runner),
+            patch("analysis.map_localization.generate_map_display_events", new=map_runner),
+        ):
+            resumed = pipeline_main.main(
+                run_id="stock-checkpoint-resumed",
+                data_dir=self.data_dir,
+                start_from="stock_extraction",
+                source_run_id=source.run_id,
+            )
+
+        location_runner.assert_not_called()
+        stock_runner.assert_called_once()
+        map_runner.assert_called_once()
+        self.assertTrue(resumed.artifact_path("map_display_events.json").is_file())
+        self.assertEqual(
+            resumed.read_json("manifest.json")["summary"]["start_from"],
+            "stock_extraction",
+        )
+        validate_run_artifacts(resumed.run_dir, resumed.run_id, check_manifest=True)
+
+    def test_map_localization_checkpoint_runs_only_map_copy(self):
+        from analysis.map_localization import generate_map_display_events
+        from analysis.stock_extractor import run_stage as extract_stocks
+
+        articles = [
+            _article("map-checkpoint-a", "A parliament approved a budget"),
+            _article("map-checkpoint-b", "The new budget changes energy spending"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "map-checkpoint-source", articles)
+        location_runner = Mock()
+        stock_runner = Mock(wraps=extract_stocks)
+        map_runner = Mock(wraps=generate_map_display_events)
+        with (
+            patch.dict(
+                "os.environ",
+                OPENAI_API_KEY="",
+                GEOPULSE_STOCK_EXTRACTION="1",
+                GEOPULSE_MAP_LOCALIZATION="0",
+            ),
+            patch("analysis.location_resolution.run", new=location_runner),
+            patch("analysis.stock_extractor.run_stage", new=stock_runner),
+            patch("analysis.map_localization.generate_map_display_events", new=map_runner),
+        ):
+            resumed = pipeline_main.main(
+                run_id="map-checkpoint-resumed",
+                data_dir=self.data_dir,
+                start_from="map_localization",
+                source_run_id=source.run_id,
+            )
+
+        location_runner.assert_not_called()
+        stock_runner.assert_not_called()
+        map_runner.assert_called_once()
+        self.assertTrue(resumed.artifact_path("map_display_events.json").is_file())
+        self.assertEqual(
+            resumed.read_json("manifest.json")["summary"]["start_from"],
+            "map_localization",
+        )
+        validate_run_artifacts(resumed.run_dir, resumed.run_id, check_manifest=True)
 
     def test_checkpoint_rejects_non_latest_source_before_creating_output(self):
         articles = [
@@ -600,6 +681,8 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
                 allowed = {item["filename"] for item in admin_server.JSON_FILE_CATALOG}
                 published = {item["filename"] for item in zipped_manifest["files"]}
                 self.assertEqual(names, (allowed & published) | {"manifest.json"})
+                self.assertIn("event_stock_relations.json", names)
+                self.assertIn("map_display_events.json", names)
                 self.assertEqual(zipped_manifest, ctx.read_json("manifest.json"))
                 for entry in zipped_manifest["files"]:
                     self.assertEqual(entry["run_id"], "run-zip-001")
