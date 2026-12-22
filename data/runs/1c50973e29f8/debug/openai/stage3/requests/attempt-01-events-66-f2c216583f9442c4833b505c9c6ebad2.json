@@ -1,0 +1,39 @@
+{
+  "run_id": "1c50973e29f8",
+  "stage": {
+    "stage": 3,
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "medium",
+    "web_search": true
+  },
+  "timeout_seconds": 180,
+  "batch_size": 1,
+  "attempt": 1,
+  "event_ids": [
+    "66"
+  ],
+  "endpoint": "https://api.openai.com/v1/responses",
+  "prompt_file": "prompt.txt",
+  "schema_file": "schema.json",
+  "input_file": "inputs/attempt-01-events-66-f2c216583f9442c4833b505c9c6ebad2.json",
+  "request_input_sha256": "9f85a229252c13ebf47ae738b7f53be105d68fae8527a715fb118e5faa00b6d0",
+  "request": {
+    "model": "gpt-6.1-terra",
+    "store": false,
+    "max_output_tokens": 6144,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "tools": [
+      {
+        "type": "web_search"
+      }
+    ]
+  },
+  "text_format": {
+    "type": "json_schema",
+    "name": "location_stage_3",
+    "strict": true
+  }
+}

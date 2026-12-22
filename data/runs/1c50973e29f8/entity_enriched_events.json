@@ -5567,17 +5567,18 @@
         "country": "Thailand",
         "country_code": "TH",
         "admin_region": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": 15.0,
+        "longitude": 100.0,
         "precision": "country",
         "geocoding_source": "countryinfo",
         "original_name": "Thailand",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.6,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.83,
         "evidence_article_ids": [
           "c7f1c785-eda3-5ec3-a693-70824d8c3beb"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       },
       {
         "label": "GPE",
@@ -5602,8 +5603,29 @@
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Thailand",
+      "country": "Thailand",
+      "country_code": "TH",
+      "admin_region": null,
+      "latitude": 15.0,
+      "longitude": 100.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Thailand",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.83,
+      "evidence_article_ids": [
+        "c7f1c785-eda3-5ec3-a693-70824d8c3beb"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "ca7c4e62cf2dda06",
@@ -5746,10 +5768,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "Texas",
+        "original_name": "Texas",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371"
+        ],
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": "Texas",
+        "latitude": 30.909581,
+        "longitude": -97.328656,
+        "precision": "region",
+        "geocoding_source": "us_census_2020",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.95,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Texas",
+      "original_name": "Texas",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371"
+      ],
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": "Texas",
+      "latitude": 30.909581,
+      "longitude": -97.328656,
+      "precision": "region",
+      "geocoding_source": "us_census_2020",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.95,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "dc0f8641c7d2f4b8",
@@ -7195,11 +7265,58 @@
           "29c70655-2267-5840-a8cd-9f49c8764f04"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Berlin",
+        "original_name": "Berlin",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.theguardian.com/world/2026/dec/18/miliband-warns-us-against-renewing-hostilities-against-iran"
+        ],
+        "country": "Germany",
+        "country_code": "DE",
+        "admin_region": "16",
+        "latitude": 52.52437,
+        "longitude": 13.41053,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Berlin",
+      "original_name": "Berlin",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.theguardian.com/world/2026/dec/18/miliband-warns-us-against-renewing-hostilities-against-iran"
+      ],
+      "country": "Germany",
+      "country_code": "DE",
+      "admin_region": "16",
+      "latitude": 52.52437,
+      "longitude": 13.41053,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "PARTIALLY_RESOLVED"
   },
   {
     "event_id": "0401f9a8cde35f92",
@@ -7913,10 +8030,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United Kingdom",
+        "original_name": "United Kingdom",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.theguardian.com/politics/2026/dec/19/burnham-demands-anonymous-briefings-against-king-charles-stop-immediately"
+        ],
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.85,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United Kingdom",
+      "original_name": "United Kingdom",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.theguardian.com/politics/2026/dec/19/burnham-demands-anonymous-briefings-against-king-charles-stop-immediately"
+      ],
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.85,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "0719af60d69eaeaa",
@@ -8397,22 +8562,44 @@
         "country": "Hong Kong",
         "country_code": "HK",
         "admin_region": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": 22.25,
+        "longitude": 114.16666666,
         "precision": "country",
         "geocoding_source": "countryinfo",
         "original_name": "Hong Kong",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.6,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.85,
         "evidence_article_ids": [
           "df620154-f40e-5e96-a961-68da81e01e45"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "medium",
+      "name": "Hong Kong",
+      "country": "Hong Kong",
+      "country_code": "HK",
+      "admin_region": null,
+      "latitude": 22.25,
+      "longitude": 114.16666666,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Hong Kong",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.85,
+      "evidence_article_ids": [
+        "df620154-f40e-5e96-a961-68da81e01e45"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "0c62a285d88e09fe",
@@ -9847,10 +10034,56 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United Kingdom",
+        "original_name": "United Kingdom",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 1,
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.88,
+        "evidence_article_ids": [
+          "14ee5987-345d-5f96-b61c-629edab1b301"
+        ],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United Kingdom",
+      "original_name": "United Kingdom",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 1,
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.88,
+      "evidence_article_ids": [
+        "14ee5987-345d-5f96-b61c-629edab1b301"
+      ],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "13946225f33d64de",
@@ -10081,10 +10314,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United Kingdom",
+        "original_name": "United Kingdom",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.theguardian.com/business/2026/dec/18/retail-sales-expected-rise-november-great-britain-grand-theft-auto-vi"
+        ],
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.95,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United Kingdom",
+      "original_name": "United Kingdom",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.theguardian.com/business/2026/dec/18/retail-sales-expected-rise-november-great-britain-grand-theft-auto-vi"
+      ],
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.95,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "156834671a0136d6",
@@ -10757,17 +11038,19 @@
         "country": "United States",
         "country_code": "US",
         "admin_region": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": 38.0,
+        "longitude": -97.0,
         "precision": "country",
         "geocoding_source": "countryinfo",
         "original_name": "United States",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.6,
-        "evidence_article_ids": [
-          "f17fca34-a926-5223-821c-49d28245b452"
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.9,
+        "evidence_article_ids": [],
+        "is_map_venue": true,
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841"
         ],
-        "is_map_venue": false
+        "coordinate_is_approximate": true
       },
       {
         "label": "GPE",
@@ -11022,11 +11305,11 @@
         "is_map_venue": false
       },
       {
-        "name": "Marina",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "Marina",
         "country": "United States",
         "country_code": "US",
         "admin_region": "California",
@@ -11044,8 +11327,30 @@
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 11,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "United States",
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": null,
+      "latitude": 38.0,
+      "longitude": -97.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "United States",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.9,
+      "evidence_article_ids": [],
+      "is_map_venue": true,
+      "evidence_urls": [
+        "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841"
+      ],
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "18968fccf51dc563",
@@ -13135,11 +13440,58 @@
           "6d1899a0-01bc-5eb5-a677-62d87fac9f4f"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Tehran",
+        "original_name": "Tehran",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes"
+        ],
+        "country": "Iran",
+        "country_code": "IR",
+        "admin_region": "26",
+        "latitude": 35.69439,
+        "longitude": 51.42151,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Tehran",
+      "original_name": "Tehran",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes"
+      ],
+      "country": "Iran",
+      "country_code": "IR",
+      "admin_region": "26",
+      "latitude": 35.69439,
+      "longitude": 51.42151,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "PARTIALLY_RESOLVED"
   },
   {
     "event_id": "364efe2a0195bef8",
@@ -13337,10 +13689,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "West Virginia",
+        "original_name": "West Virginia",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ],
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": "West Virginia",
+        "latitude": 38.823276,
+        "longitude": -80.671314,
+        "precision": "region",
+        "geocoding_source": "us_census_2020",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "West Virginia",
+      "original_name": "West Virginia",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+      ],
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": "West Virginia",
+      "latitude": 38.823276,
+      "longitude": -80.671314,
+      "precision": "region",
+      "geocoding_source": "us_census_2020",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "387296ae64ce2ee9",
@@ -13747,11 +14147,58 @@
           "b5efb586-0b59-56d9-8706-4ce70adeb927"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "United States",
+        "original_name": "United States",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/economy/2026/12/18/us-adds-47-entities-to-trade-blacklist-including-megaspeed-subsidiary"
+        ],
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": null,
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United States",
+      "original_name": "United States",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/economy/2026/12/18/us-adds-47-entities-to-trade-blacklist-including-megaspeed-subsidiary"
+      ],
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": null,
+      "latitude": 38.0,
+      "longitude": -97.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "3da4fe820d78be00",
@@ -14483,6 +14930,29 @@
         "evidence_article_ids": [
           "ebde5113-12f7-596c-9449-505e30c76931"
         ],
+        "is_map_venue": false
+      },
+      {
+        "name": "Palestinian Territory",
+        "original_name": "Palestinian Territory",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 1,
+        "country": "Palestinian Territory",
+        "country_code": "PS",
+        "admin_region": null,
+        "latitude": null,
+        "longitude": null,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.95,
+        "evidence_article_ids": [
+          "ebde5113-12f7-596c-9449-505e30c76931"
+        ],
+        "coordinate_is_approximate": true,
         "is_map_venue": false
       }
     ],
@@ -17147,22 +17617,44 @@
         "country": "Hong Kong",
         "country_code": "HK",
         "admin_region": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": 22.25,
+        "longitude": 114.16666666,
         "precision": "country",
         "geocoding_source": "countryinfo",
         "original_name": "Hong Kong",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.6,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.9,
         "evidence_article_ids": [
           "7930c520-ff9a-5e3f-9126-48faf0040ed9"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 4,
+      "article_count": 1,
+      "reliability": "medium",
+      "name": "Hong Kong",
+      "country": "Hong Kong",
+      "country_code": "HK",
+      "admin_region": null,
+      "latitude": 22.25,
+      "longitude": 114.16666666,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Hong Kong",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.9,
+      "evidence_article_ids": [
+        "7930c520-ff9a-5e3f-9126-48faf0040ed9"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "5b9ea2bcbfe7f537",
@@ -17266,10 +17758,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "Seoul",
+        "original_name": "Seoul",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cwgklldrp8lko"
+        ],
+        "country": "South Korea",
+        "country_code": "KR",
+        "admin_region": "11",
+        "latitude": 37.566,
+        "longitude": 126.9784,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.85,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Seoul",
+      "original_name": "Seoul",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.bbc.co.uk/news/articles/cwgklldrp8lko"
+      ],
+      "country": "South Korea",
+      "country_code": "KR",
+      "admin_region": "11",
+      "latitude": 37.566,
+      "longitude": 126.9784,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.85,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "5bd6921904a9c866",
@@ -17996,22 +18536,44 @@
         "country": "Serbia",
         "country_code": "RS",
         "admin_region": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": 44.016521,
+        "longitude": 21.005859,
         "precision": "country",
         "geocoding_source": "countryinfo",
         "original_name": "Serbia",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.6,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.82,
         "evidence_article_ids": [
           "292e224b-b736-52da-9365-23f752498e03"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Serbia",
+      "country": "Serbia",
+      "country_code": "RS",
+      "admin_region": null,
+      "latitude": 44.016521,
+      "longitude": 21.005859,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "original_name": "Serbia",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.82,
+      "evidence_article_ids": [
+        "292e224b-b736-52da-9365-23f752498e03"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "PARTIALLY_RESOLVED"
   },
   {
     "event_id": "65d2a9f85ff622e5",
@@ -18650,20 +19212,21 @@
         "article_count": 1,
         "reliability": "high",
         "name": "Jordan",
-        "country": null,
-        "country_code": null,
-        "latitude": null,
-        "longitude": null,
-        "precision": "unknown",
+        "country": "Jordan",
+        "country_code": "JO",
+        "latitude": 31.0,
+        "longitude": 36.0,
+        "precision": "country",
         "admin_region": null,
-        "geocoding_source": "UNRESOLVED",
+        "geocoding_source": "countryinfo",
         "original_name": "Jordan",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.25,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.88,
         "evidence_article_ids": [
           "690676ca-4eb5-5ed4-8fb0-6bc087c8d41b"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       },
       {
         "label": "GPE",
@@ -18688,8 +19251,29 @@
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 4,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Jordan",
+      "country": "Jordan",
+      "country_code": "JO",
+      "latitude": 31.0,
+      "longitude": 36.0,
+      "precision": "country",
+      "admin_region": null,
+      "geocoding_source": "countryinfo",
+      "original_name": "Jordan",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.88,
+      "evidence_article_ids": [
+        "690676ca-4eb5-5ed4-8fb0-6bc087c8d41b"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "6f5bcf0a93dd054d",
@@ -21120,11 +21704,58 @@
           "7590fefc-e916-57fe-b536-dcd16d1cda2d"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Lebanon",
+        "original_name": "Lebanon",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/video/newsfeed/2026/12/21/hezbollah-chief-naim-qassem-says-10000-killed-by-israel"
+        ],
+        "country": "Lebanon",
+        "country_code": "LB",
+        "admin_region": null,
+        "latitude": 33.83333333,
+        "longitude": 35.83333333,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.9,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Lebanon",
+      "original_name": "Lebanon",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/video/newsfeed/2026/12/21/hezbollah-chief-naim-qassem-says-10000-killed-by-israel"
+      ],
+      "country": "Lebanon",
+      "country_code": "LB",
+      "admin_region": null,
+      "latitude": 33.83333333,
+      "longitude": 35.83333333,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.9,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "91ec24187afaacdc",
@@ -22032,10 +22663,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United Kingdom",
+        "original_name": "United Kingdom",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/facebook-meta-legal-challenge-fails-6725426"
+        ],
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.95,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United Kingdom",
+      "original_name": "United Kingdom",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.channelnewsasia.com/business/facebook-meta-legal-challenge-fails-6725426"
+      ],
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.95,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "9a2a4eb8626c479d",
@@ -22804,11 +23483,11 @@
         "is_map_venue": false
       },
       {
-        "name": "Boise",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "Boise",
         "country": "United States",
         "country_code": "US",
         "admin_region": "Idaho",
@@ -22825,11 +23504,11 @@
         "is_map_venue": false
       },
       {
-        "name": "China",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "China",
         "country": "China",
         "country_code": "CN",
         "admin_region": null,
@@ -22846,11 +23525,11 @@
         "is_map_venue": false
       },
       {
-        "name": "South Korea",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "South Korea",
         "country": "South Korea",
         "country_code": "KR",
         "admin_region": null,
@@ -22867,11 +23546,11 @@
         "is_map_venue": false
       },
       {
-        "name": "Oswego",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "Oswego",
         "country": "United States",
         "country_code": "US",
         "admin_region": "New York",
@@ -22888,11 +23567,11 @@
         "is_map_venue": false
       },
       {
-        "name": "Howard",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "Howard",
         "country": "United States",
         "country_code": "US",
         "admin_region": "Wisconsin",
@@ -25283,11 +25962,54 @@
           "0dd6fc14-4373-5995-bef2-29a2b7a3cd94"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Phoenix",
+        "original_name": "Phoenix",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [],
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": "Arizona",
+        "latitude": 33.44838,
+        "longitude": -112.07404,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Phoenix",
+      "original_name": "Phoenix",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [],
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": "Arizona",
+      "latitude": 33.44838,
+      "longitude": -112.07404,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "bce8d335c21f4283",
@@ -25462,11 +26184,11 @@
     ],
     "map_locations": [
       {
-        "name": "United States",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "United States",
         "country": "United States",
         "country_code": "US",
         "admin_region": null,
@@ -25486,11 +26208,11 @@
     ],
     "location_schema_version": 2,
     "primary_location": {
-      "name": "United States",
       "label": "GPE",
-      "reliability": "medium",
       "mentions": 1,
       "article_count": 1,
+      "reliability": "medium",
+      "name": "United States",
       "country": "United States",
       "country_code": "US",
       "admin_region": null,
@@ -26426,25 +27148,47 @@
         "article_count": 1,
         "reliability": "high",
         "name": "Jordan",
-        "country": null,
-        "country_code": null,
-        "latitude": null,
-        "longitude": null,
-        "precision": "unknown",
+        "country": "Jordan",
+        "country_code": "JO",
+        "latitude": 31.0,
+        "longitude": 36.0,
+        "precision": "country",
         "admin_region": null,
-        "geocoding_source": "UNRESOLVED",
+        "geocoding_source": "countryinfo",
         "original_name": "Jordan",
-        "location_role": "CONTEXT_LOCATION",
-        "confidence": 0.25,
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.86,
         "evidence_article_ids": [
           "5a76b884-0147-5457-a64c-89cbafc08993"
         ],
-        "is_map_venue": false
+        "is_map_venue": true,
+        "coordinate_is_approximate": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "label": "GPE",
+      "mentions": 2,
+      "article_count": 1,
+      "reliability": "high",
+      "name": "Jordan",
+      "country": "Jordan",
+      "country_code": "JO",
+      "latitude": 31.0,
+      "longitude": 36.0,
+      "precision": "country",
+      "admin_region": null,
+      "geocoding_source": "countryinfo",
+      "original_name": "Jordan",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.86,
+      "evidence_article_ids": [
+        "5a76b884-0147-5457-a64c-89cbafc08993"
+      ],
+      "is_map_venue": true,
+      "coordinate_is_approximate": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "d5d53068fbbd318e",
@@ -28232,10 +28976,56 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "Malaysia",
+        "original_name": "Malaysia",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 1,
+        "country": "Malaysia",
+        "country_code": "MY",
+        "admin_region": null,
+        "latitude": 2.5,
+        "longitude": 112.5,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.82,
+        "evidence_article_ids": [
+          "7b21adc9-5540-58c9-878c-aa8bd03485ce"
+        ],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Malaysia",
+      "original_name": "Malaysia",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 1,
+      "country": "Malaysia",
+      "country_code": "MY",
+      "admin_region": null,
+      "latitude": 2.5,
+      "longitude": 112.5,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.82,
+      "evidence_article_ids": [
+        "7b21adc9-5540-58c9-878c-aa8bd03485ce"
+      ],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "e61edc5dd267a40c",
@@ -29096,10 +29886,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United States",
+        "original_name": "United States",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/news/2026/12/20/us-senate-fails-to-pass-defence-policy-budget-maybe-breaking-65-year-streak"
+        ],
+        "country": "United States",
+        "country_code": "US",
+        "admin_region": null,
+        "latitude": 38.0,
+        "longitude": -97.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.99,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United States",
+      "original_name": "United States",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/news/2026/12/20/us-senate-fails-to-pass-defence-policy-budget-maybe-breaking-65-year-streak"
+      ],
+      "country": "United States",
+      "country_code": "US",
+      "admin_region": null,
+      "latitude": 38.0,
+      "longitude": -97.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.99,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "efe8a05db3aa8732",
@@ -29648,11 +30486,11 @@
     ],
     "map_locations": [
       {
-        "name": "United States",
         "label": "GPE",
-        "reliability": "medium",
         "mentions": 1,
         "article_count": 1,
+        "reliability": "medium",
+        "name": "United States",
         "country": "United States",
         "country_code": "US",
         "admin_region": null,
@@ -29672,11 +30510,11 @@
     ],
     "location_schema_version": 2,
     "primary_location": {
-      "name": "United States",
       "label": "GPE",
-      "reliability": "medium",
       "mentions": 1,
       "article_count": 1,
+      "reliability": "medium",
+      "name": "United States",
       "country": "United States",
       "country_code": "US",
       "admin_region": null,
@@ -29831,11 +30669,58 @@
           "23a3dae7-9bf7-57ce-9a1f-b0dc9616282a"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Singapore",
+        "original_name": "Singapore",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/lifestyle/living/marks-spencer-raffles-city-closure-6729271"
+        ],
+        "country": "Singapore",
+        "country_code": "SG",
+        "admin_region": null,
+        "latitude": 1.36666666,
+        "longitude": 103.8,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.95,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Singapore",
+      "original_name": "Singapore",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.channelnewsasia.com/lifestyle/living/marks-spencer-raffles-city-closure-6729271"
+      ],
+      "country": "Singapore",
+      "country_code": "SG",
+      "admin_region": null,
+      "latitude": 1.36666666,
+      "longitude": 103.8,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.95,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "fa484058c27e3254",

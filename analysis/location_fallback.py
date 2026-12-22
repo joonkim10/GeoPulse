@@ -5,7 +5,8 @@ LOCATION_PIPELINE=staged (default) or legacy (original Grok transport, no search
    LOCATION_GPT_EFFORT=none (use omit for models without reasoning controls).
 3: OPENAI_API_KEY, LOCATION_SEARCH_MODEL (default gpt-6.1-terra),
    LOCATION_SEARCH_EFFORT=medium with web search.
-4: XAI_API_KEY, grok-4.7 medium with web search. Stage 4 is always a singleton.
+4: Optional Grok web search (config.LOCATION_STAGE4_GROK_SEARCH_ENABLED, default False).
+   XAI_API_KEY, grok-4.7 medium. Stage 4 is always a singleton.
 LOCATION_LLM_LIMIT=40 covers all requests including retries. 0 and use_grok=False
 mean cache-only for this module, including no GPT or publisher HTTP requests.
 LOCATION_GPT_BATCH_SIZE=8, LOCATION_SEARCH_BATCH_SIZE=3, LOCATION_LLM_RETRIES=1.
@@ -926,6 +927,9 @@ def _stages(limit):
         (3, "SEARCH", 3, 2, 180),
         (4, "VERIFY", 1, 2, 180),
     ):
+        # 실행과 캐시 조회가 같은 단계 목록을 사용하므로 이전 Grok 결과도 제외된다.
+        if n == 4 and not config.LOCATION_STAGE4_GROK_SEARCH_ENABLED:
+            continue
         prefix = "LOCATION_" + name + "_"  # 환경변수 접두사
         if n == 2:
             provider = "openai"
@@ -2656,7 +2660,11 @@ def _dispatch(stage, items, geo, pages, calls, remaining, debug_dir=None):
     # [해석] 첫 프로브는 직렬로 실행하고, 제출 전에 전체/단계 예산을 강제하며,
     # 모든 변경은 지오코더의 SQLite 연결을 소유한 스레드(현재 스레드)에서 적용한다.
     allowance = min(remaining, stage.limit)  # 이 단계에서 허용된 호출 수
-    if stage.number == 3 and _integer("LOCATION_VERIFY_LIMIT", remaining) > 0:
+    if (
+        stage.number == 3
+        and config.LOCATION_STAGE4_GROK_SEARCH_ENABLED
+        and _integer("LOCATION_VERIFY_LIMIT", remaining) > 0
+    ):
         # Keep up to one fifth available for single-event verification.
         # [해석] 4단계(단일 이벤트 검증)를 위해 최대 1/5 예산을 남겨둔다.
         allowance = min(allowance, remaining - remaining // 5)

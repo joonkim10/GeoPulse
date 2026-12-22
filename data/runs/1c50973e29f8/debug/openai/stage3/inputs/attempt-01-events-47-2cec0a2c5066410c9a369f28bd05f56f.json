@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "event_id": "47",
+      "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+      "summary": "",
+      "article": {
+        "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T05:36:48+00:00",
+        "url": "https://www.channelnewsasia.com/business/microsofts-nadella-warns-ai-making-cyberattacks-easier-urges-cheaper-defences-6729046"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Microsoft",
+          "label": "ORG"
+        },
+        {
+          "name": "Nadella",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T05:36:48+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

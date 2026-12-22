@@ -89,6 +89,10 @@ def answer(*rows, search=True, citations=(ONE, TWO)):
 
 class StagedTests(unittest.TestCase):
     def setUp(self):
+        # 기존 4단계 검증 테스트는 Grok 검색을 명시적으로 켠 상태에서 실행한다.
+        self.enterContext(
+            patch.object(config, "LOCATION_STAGE4_GROK_SEARCH_ENABLED", True)
+        )
         self.enterContext(
             patch.dict(
                 os.environ,
@@ -733,6 +737,37 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.send.call_count, 1)
         self.process(event(), previous=prior, use_grok=False)
         self.assertIsNone(self.events[0]["primary_location"])
+
+    def test_disabled_grok_skips_cached_result_and_stops_after_openai(self):
+        self.send.side_effect = [
+            answer(result(2)),
+            answer(result(3)),
+            answer(result(4, located=True)),
+        ]
+        self.process()
+        self.assertEqual(self.audit[0]["resolved_stage"], 4)
+        self.client.reset_mock()
+        self.send.side_effect = [answer(result(2)), answer(result(3))]
+        with patch.object(config, "LOCATION_STAGE4_GROK_SEARCH_ENABLED", False):
+            calls = self.process()
+        self.assertEqual([c["stage"] for c in calls], [2, 3])
+        self.assertEqual(
+            [c.args[0].provider for c in self.client.call_args_list],
+            ["openai", "openai"],
+        )
+        self.assertNotIn("4", self.audit[0]["location_stages"])
+        self.assertEqual(self.events[0]["location_status"], "UNRESOLVED")
+
+    @patch.object(config, "LOCATION_STAGE4_GROK_SEARCH_ENABLED", False)
+    @patch.dict(os.environ, LOCATION_LLM_LIMIT="6", LOCATION_SEARCH_BATCH_SIZE="1")
+    def test_disabled_grok_leaves_remaining_budget_for_openai(self):
+        self.send.side_effect = [
+            answer(*(result(2, str(i)) for i in range(5))),
+            *(answer(result(3, str(i))) for i in range(5)),
+        ]
+        calls = self.process(*(event(i) for i in range(5)))
+        self.assertEqual([c["stage"] for c in calls], [2, 3, 3, 3, 3, 3])
+        self.assertEqual(self.geo.stats["llm_api_calls"], 6)
 
     def test_large_inference_budget_reserves_verification(self):
         def reply(**kwargs):

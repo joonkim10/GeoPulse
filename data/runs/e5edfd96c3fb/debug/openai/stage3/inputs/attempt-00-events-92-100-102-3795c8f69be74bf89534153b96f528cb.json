@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "event_id": "92",
+      "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "summary": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+      "article": {
+        "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+        "incipit": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T13:49:13+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        },
+        {
+          "name": "CNBC",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T13:49:13+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "100",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "article": {
+        "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+        "incipit": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+        "publisher": "TechCrunch",
+        "published_at": "2026-12-20T16:10:00+00:00",
+        "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Grokbot",
+          "label": "PERSON"
+        },
+        {
+          "name": "Westworld Martin Casado",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T16:10:00+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "102",
+      "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "summary": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+      "article": {
+        "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+        "incipit": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T21:27:34+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Micron",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T21:27:34+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

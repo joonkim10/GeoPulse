@@ -1,0 +1,73 @@
+{
+  "events": [
+    {
+      "event_id": "36",
+      "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+      "summary": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+      "article": {
+        "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+        "incipit": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T15:30:19+00:00",
+        "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Schwab",
+          "label": "PERSON"
+        },
+        {
+          "name": "Thinkorswim",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T15:30:19+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "41",
+      "title": "We have never seen this many cyber-attacks. This is why they're happening",
+      "summary": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
+      "article": {
+        "title": "We have never seen this many cyber-attacks. This is why they're happening",
+        "incipit": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
+        "publisher": "BBC",
+        "published_at": "2026-12-18T16:25:48+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-18T16:25:48+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "42",
+      "title": "We have a fire station - but there's usually nobody in it to tackle a blaze in our village",
+      "summary": "Many communities rely on stations with on-call staff but often they cannot respond to emergencies.",
+      "article": {
+        "title": "We have a fire station - but there's usually nobody in it to tackle a blaze in our village",
+        "incipit": "Many communities rely on stations with on-call staff but often they cannot respond to emergencies.",
+        "publisher": "BBC",
+        "published_at": "2026-12-21T06:27:33+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/c3y0xxxq5jd4o"
+      },
+      "other_articles": [],
+      "entities": [],
+      "location_candidates": [],
+      "published_at": "2026-12-21T06:27:33+00:00",
+      "category": "disaster",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "events": [
+    {
+      "event_id": "84",
+      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+      "summary": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+      "article": {
+        "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+        "incipit": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T09:23:15+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "the Tarras Valley",
+          "label": "LOC"
+        }
+      ],
+      "location_candidates": [
+        "the Tarras Valley"
+      ],
+      "published_at": "2026-12-20T09:23:15+00:00",
+      "category": "environment",
+      "venue_clues": [
+        {
+          "original_name": "the Tarras Valley",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "115",
+      "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+      "article": {
+        "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+        "incipit": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T05:04:04+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "Fox News",
+          "label": "ORG"
+        },
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Rubio",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "United States",
+        "Iran"
+      ],
+      "published_at": "2026-12-21T05:04:04+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "116",
+      "title": "Shares climb in Asia, traders wary on Nvidia, inflation",
+      "summary": "",
+      "article": {
+        "title": "Shares climb in Asia, traders wary on Nvidia, inflation",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T00:51:07+00:00",
+        "url": "https://www.channelnewsasia.com/business/shares-climb-in-asia-traders-wary-nvidia-inflation-6728621"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Asia",
+          "label": "LOC"
+        },
+        {
+          "name": "Nvidia",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Asia"
+      ],
+      "published_at": "2026-12-21T00:51:07+00:00",
+      "category": "economy",
+      "venue_clues": [
+        {
+          "original_name": "Asia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Asia": {
+          "type": "city",
+          "country": "Philippines",
+          "country_code": "PH"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

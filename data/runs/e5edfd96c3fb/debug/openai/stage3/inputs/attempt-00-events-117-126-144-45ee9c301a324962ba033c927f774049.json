@@ -1,0 +1,90 @@
+{
+  "events": [
+    {
+      "event_id": "117",
+      "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+      "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+      "article": {
+        "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+        "incipit": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T22:13:40+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "IPO",
+          "label": "ORG"
+        },
+        {
+          "name": "Nasdaq",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T22:13:40+00:00",
+      "category": "economy",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "126",
+      "title": "Google launches Gemini Helium AI model that can cut coding costs",
+      "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+      "article": {
+        "title": "Google launches Gemini Helium AI model that can cut coding costs",
+        "incipit": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T19:20:57+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Gemini Helium",
+          "label": "ORG"
+        },
+        {
+          "name": "Gemini Helium AI",
+          "label": "PERSON"
+        },
+        {
+          "name": "Google",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-18T19:20:57+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "144",
+      "title": "Investors sue Australian data centre developer NextDC over 42% share price crash",
+      "summary": "",
+      "article": {
+        "title": "Investors sue Australian data centre developer NextDC over 42% share price crash",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T07:23:32+00:00",
+        "url": "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Australian",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T07:23:32+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

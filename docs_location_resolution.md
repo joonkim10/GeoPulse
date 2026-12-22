@@ -9,6 +9,10 @@
 5. 사건 ID, 필드, 국가명과 코드, 신뢰도를 검사한다. 근거 문구와 지오코딩 후보가 뒷받침하는 도시, 행정구역, 국가 순으로 선택한다. 국가 코드만으로 동명 도시를 확정하지 않는다. 이전 응답을 사용해도 위치 역할과 지오코딩을 다시 검증한다.
 6. `location_schema_version=2`를 유지한다. `map_locations`에서 `is_map_venue=true`인 항목만 지도에 표시한다. 나머지 후보는 좌표를 비운다. 국가 좌표에는 `coordinate_is_approximate=true`를 붙인다. 발생지가 한 곳이면 `primary_location`을 채우며 여러 곳이면 `MULTI_LOCATION`으로 표시하고 대표 위치를 비운다. 기존 확정 지점과 미확인 발생지가 함께 있으면 `PARTIALLY_RESOLVED`로 기록한다.
 
+## 4단계 Grok 검색
+
+`config.py`의 `LOCATION_STAGE4_GROK_SEARCH_ENABLED` 기본값은 `False`다. 위치 추출은 3단계 OpenAI 웹 검색까지 진행하며 4단계 캐시를 조회하거나 Grok용 호출 예산을 따로 남기지 않는다. `True`로 바꾸면 미해결 사건에 대해 4단계를 다시 사용한다.
+
 ## 웹 검색 출처 검증
 
 `config.py`의 `LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED`는 3단계 OpenAI와 4단계 Grok의 웹 검색 결과에만 적용한다. 두 모드 모두 실제 웹 검색 실행 여부를 확인하며, 2단계의 입력 기사 원문 대조는 그대로 유지한다.
