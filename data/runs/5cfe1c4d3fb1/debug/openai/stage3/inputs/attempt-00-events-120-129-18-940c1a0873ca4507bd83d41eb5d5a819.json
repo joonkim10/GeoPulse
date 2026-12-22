@@ -1,0 +1,174 @@
+{
+  "events": [
+    {
+      "event_id": "120",
+      "title": "South Korea says central bank move will not undermine BOK's creditworthiness or independence",
+      "summary": "South Korea's central bank could face the first strike in its 76-year history over a possible move out of Seoul.",
+      "article": {
+        "title": "South Korea says central bank move will not undermine BOK's creditworthiness or independence",
+        "incipit": "South Korea's central bank could face the first strike in its 76-year history over a possible move out of Seoul.",
+        "body": "South Korea says central bank move will not undermine BOK's creditworthiness or independence South Korea's central bank could face the first strike in its 76-year history over a possible move out of Seoul. SEOUL: South Korea's presidential office said on Monday (Dec 21) it saw no connection between a potential relocation of the Bank of Korea (BOK) and the country's creditworthiness, after the central bank raised concerns about a possible move out of Seoul. \"I would like them to explain what connection there is between relocating the Bank of Korea and the country's creditworthiness,\" a presidential office official told reporters, adding that relocating the central bank would not undermine its independence. BOK Governor Shin Hyun Song has warned that moving the central bank would undermine its independence and damage South Korea's international credibility. Lee's government plans to move 44 government agencies to Sejong, about 120km south of Seoul, by 2031, as part of efforts to decentralise economic and political power and ease congestion in the capital. The government is scheduled to announce the next round of public institution relocations on Wednesday, with around 350 agencies under consideration. The presidential official declined to say whether the BOK would be included. The presidential official said the BOK, as a state institution, had an obligation to comply with national policies. The bank's labour union has threatened to hold a strike ballot if the BOK is included in the government's relocation plans, potentially paving the way for the first walkout in its 76-year history.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T03:51:00+00:00",
+        "url": "https://www.channelnewsasia.com/business/south-korea-central-bank-relocation-creditworthiness-independence-6728931"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "BOK",
+          "label": "ORG"
+        },
+        {
+          "name": "South Korea",
+          "label": "GPE"
+        },
+        {
+          "name": "Seoul",
+          "label": "GPE"
+        },
+        {
+          "name": "the Bank of Korea",
+          "label": "ORG"
+        },
+        {
+          "name": "Lee",
+          "label": "PERSON"
+        },
+        {
+          "name": "Sejong",
+          "label": "PERSON"
+        },
+        {
+          "name": "Shin Hyun Song",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "South Korea",
+        "Seoul"
+      ],
+      "published_at": "2026-12-21T03:51:00+00:00",
+      "category": "economy",
+      "venue_clues": [
+        {
+          "original_name": "South Korea",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Seoul",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "South Korea": {
+          "type": "country",
+          "country": "South Korea",
+          "country_code": "KR"
+        },
+        "Seoul": {
+          "type": "city",
+          "country": "South Korea",
+          "country_code": "KR"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "129",
+      "title": "Are Serbia and the EU turning a new page?",
+      "summary": "The European Union has pledged support and financial assistance to Serbia and urged a push for reforms. Amid a power change in Belgrade, is there a genuine shift in EU-Serbia relations?",
+      "article": {
+        "title": "Are Serbia and the EU turning a new page?",
+        "incipit": "The European Union has pledged support and financial assistance to Serbia and urged a push for reforms. Amid a power change in Belgrade, is there a genuine shift in EU-Serbia relations?",
+        "publisher": "DW",
+        "published_at": "2026-12-18T11:03:00+00:00",
+        "url": "https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Belgrade",
+          "label": "GPE"
+        },
+        {
+          "name": "EU-Serbia",
+          "label": "ORG"
+        },
+        {
+          "name": "European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "Serbia",
+          "label": "GPE"
+        },
+        {
+          "name": "The European Union",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Belgrade",
+        "Serbia"
+      ],
+      "published_at": "2026-12-18T11:03:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Belgrade",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Serbia",
+          "location_role": "AFFECTED_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Belgrade": {
+          "type": "city",
+          "country": "Serbia",
+          "country_code": "RS"
+        },
+        "Serbia": {
+          "type": "country",
+          "country": "Serbia",
+          "country_code": "RS"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "18",
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "article": {
+        "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+        "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T13:07:07+00:00",
+        "url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "The Department of Transportation",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-20T13:07:07+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

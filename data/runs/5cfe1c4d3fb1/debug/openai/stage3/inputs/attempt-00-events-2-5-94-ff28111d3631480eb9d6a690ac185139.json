@@ -1,0 +1,249 @@
+{
+  "events": [
+    {
+      "event_id": "2",
+      "title": "India news: Army divers join rescue efforts at coal mine",
+      "summary": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week.",
+      "article": {
+        "title": "India news: Army divers join rescue efforts at coal mine",
+        "incipit": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week.",
+        "publisher": "DW",
+        "published_at": "2026-12-20T06:45:00+00:00",
+        "url": "https://www.dw.com/en/india-news-army-divers-join-rescue-efforts-at-coal-mine/live-80265506"
+      },
+      "other_articles": [
+        {
+          "title": "Indian mine blast death toll rises to 50 as rescue enters final phase",
+          "incipit": "Authorities urged families of missing miners to prepare for the worst, a week after coal mine explosion in West Bengal.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-20T22:28:58+00:00",
+          "url": "https://www.aljazeera.com/news/2026/12/20/indian-mine-blast-death-toll-rises-to-50-as-rescue-enters-final-phase"
+        },
+        {
+          "title": "Flooding stalls recovery of missing miners after India coal mine blast",
+          "incipit": "Rescuers are using underwater cameras to search flooded sections of the coal mine, with authorities warning families that the missing workers may not have survived.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T05:42:43+00:00",
+          "url": "https://www.channelnewsasia.com/asia/india-coal-mine-ninth-day-death-toll-50-rescue-flooding-6728961"
+        },
+        {
+          "title": "Army divers join India coal mine rescue operations, 42 dead",
+          "incipit": "Severe waterlogging and toxic gases have hampered operations, with authorities saying chances of finding survivors are minimal.",
+          "publisher": "CNA",
+          "published_at": "2026-12-20T05:32:00+00:00",
+          "url": "https://www.channelnewsasia.com/asia/army-divers-india-coal-mine-rescue-operations-6727756"
+        }
+      ],
+      "entities": [
+        {
+          "name": "India",
+          "label": "GPE"
+        },
+        {
+          "name": "Army",
+          "label": "ORG"
+        },
+        {
+          "name": "West Bengal",
+          "label": "GPE"
+        },
+        {
+          "name": "Chinakuri",
+          "label": "GPE"
+        },
+        {
+          "name": "Indian",
+          "label": "NORP"
+        }
+      ],
+      "location_candidates": [
+        "India",
+        "West Bengal",
+        "Chinakuri"
+      ],
+      "published_at": "2026-12-20T05:32:00+00:00",
+      "category": "disaster",
+      "venue_clues": [
+        {
+          "original_name": "India",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "West Bengal",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Chinakuri",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "India": {
+          "type": "country",
+          "country": "India",
+          "country_code": "IN"
+        }
+      },
+      "verified_venues": [
+        "India"
+      ]
+    },
+    {
+      "event_id": "5",
+      "title": "Key political coalition pulls support for Malaysia PM Anwar Ibrahim",
+      "summary": "The Barisan Nasional coalition's leader says all its ministers will resign, a move that may trigger an early election.",
+      "article": {
+        "title": "Key political coalition pulls support for Malaysia PM Anwar Ibrahim",
+        "incipit": "The Barisan Nasional coalition's leader says all its ministers will resign, a move that may trigger an early election.",
+        "body": "Malaysia’s Barisan Nasional (BN), or National Front, coalition has said it will withdraw all its ministers from the government after losing confidence in Prime Minister Anwar Ibrahim, a move that could trigger an early election. Ahmad Zahid Hamidi, the bloc’s chairperson, announced the move Monday. The coalition, which includes the once-dominant United ‌Malays National Organisation (UMNO), no longer supports Anwar’s unity government, he said in a statement. “Concurrently, all Ministers and Deputy Ministers from Barisan Nasional – in agreement with the UMNO President and the BN Chairman – have decided to resign from their posts,” the statement said. Ahmad Zahid said he had learned that Anwar would soon be replacing him as deputy prime minister, citing a call from Anwar to a top UMNO official. He said the alleged plan was “highly irresponsible” and a violation of the agreement his bloc and Anwar’s had struck in 2022 to form the current unity government. Ahmad Zahid also called it “an attempt to sow division” within the UMNO, following a series of state elections in which the UMNO outperformed Anwar’s bloc. Anwar’s office did not immediately respond to the Reuters news agency’s request for comment. Anwar’s coalition won the most seats in the 2022 general elections but not enough to form a government, prompting him to form a coalition with former political rival Barisan Nasional. The bloc’s withdrawal would leave Anwar with a slim majority in parliament, though he also retains support from 13 opposition and independent lawmakers who signed an agreement earlier this year pledging to back him to the end of the current parliamentary term. But Barisan Nasional’s absence would leave ‌Anwar without the two-thirds majority needed to pass constitutional amendments, including some of the reforms promised under the agreement, such as capping the prime minister’s tenure at two terms. Malaysia’s next general elections must be held by February 2028, though Anwar could call a snap poll before then. Barisan Nasional’s ‌announcement follows days of uncertainty and simmering tension since Thursday, when Anwar claimed that Malaysia had been shaken by attempts to “topple the government”. In his statement, Ahmad Zahid said Anwar’s allegations were ‌aimed at “diverting public attention from UMNO’s consistent stance: that parliament should be dissolved immediately to seek a fresh mandate from the people”.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T04:34:18+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim"
+      },
+      "other_articles": [
+        {
+          "title": "Malaysia’s BN pulls support for PM Anwar, citing loss of confidence in his leadership",
+          "incipit": "Barisan Nasional chairman Ahmad Zahid Hamidi said that all of the coalition’s ministers and deputy ministers will resign from their respective posts.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T01:57:00+00:00",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-barisan-nasional-umno-quits-pm-anwar-unity-government-6728701"
+        },
+        {
+          "title": "Malaysia’s PM under pressure after coalition partner quits",
+          "incipit": "Malaysia’s Barisan Nasional coalition says it’s withdrawing all its ministers from the government of PM Anwar Ibrahim.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-21T06:39:41+00:00",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/malaysias-pm-under-pressure-after-coalition-partner-quits"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        },
+        {
+          "name": "Anwar Ibrahim",
+          "label": "PERSON"
+        },
+        {
+          "name": "Ahmad Zahid Hamidi",
+          "label": "PERSON"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "ORG"
+        },
+        {
+          "name": "Anwar",
+          "label": "PERSON"
+        },
+        {
+          "name": "UMNO",
+          "label": "ORG"
+        },
+        {
+          "name": "Ahmad Zahid",
+          "label": "PERSON"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "PERSON"
+        },
+        {
+          "name": "Anwar’s bloc",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "FAC"
+        },
+        {
+          "name": "Barisan Nasional (BN",
+          "label": "ORG"
+        },
+        {
+          "name": "BN",
+          "label": "ORG"
+        },
+        {
+          "name": "National Front",
+          "label": "ORG"
+        },
+        {
+          "name": "Reuters",
+          "label": "ORG"
+        },
+        {
+          "name": "United ‌Malays National Organisation (UMNO",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Malaysia"
+      ],
+      "published_at": "2026-12-21T01:57:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Malaysia",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "94",
+      "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
+      "summary": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
+      "article": {
+        "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
+        "incipit": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-19T14:30:01+00:00",
+        "url": "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Congress",
+          "label": "ORG"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "United States"
+      ],
+      "published_at": "2026-12-19T14:30:01+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}
