@@ -53,12 +53,17 @@ class PublicHomeRouteTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     self.assertIn('id="map"', explorer)
                     self.assertIn("leaflet.css", explorer)
+                    self.assertIn("인과로 연결된 사건", explorer)
                     self.assertIn('href="/styles.css"', explorer)
                     self.assertIn('src="/app.js"', explorer)
 
                 with urlopen(f"{base}/app.js", timeout=3) as response:
                     explorer_script = response.read().decode("utf-8")
                     self.assertIn("tile.openstreetmap.org", explorer_script)
+                    self.assertIn("event_level_verified === true", explorer_script)
+                    self.assertIn("relationship.evidence.length >= 2", explorer_script)
+                    self.assertIn('relationship_type: "RESPONSE"', explorer_script)
+                    self.assertNotIn("event.related", explorer_script)
                     self.assertNotIn("fetch(", explorer_script)
                     self.assertNotIn("XMLHttpRequest", explorer_script)
 

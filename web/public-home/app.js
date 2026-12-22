@@ -11,15 +11,14 @@
       location: "서울, 대한민국",
       coords: [37.5665, 126.9780],
       title: "도심 미세기후 센서망이 대중교통과 연동되다",
-      summary: "정류장과 지하철 출입구의 온습도 데이터를 실시간 안내판에 연결해 쾌적한 환승 경로를 제시하는 가상의 스마트시티 시범사업입니다.",
+      summary: "마닐라 항만 폭염 알림망이 공개한 운영 기준을 적용해 서울 환승역 센서 정보를 대중교통 안내에 연결한 가상의 후속 시범사업입니다.",
       impact: "스마트 교통 연동",
       scale: "수도권 42개 환승 거점",
       highlights: [
-        "주요 환승역 42곳에 저전력 기상·대기 센서 설치 완료",
+        "마닐라 파일럿이 공개한 폭염 알림 기준을 환승역 센서 안내에 적용",
         "여름철 폭염 시 그늘 우선 보행 경로 자동 안내 기능 시범 적용",
         "공개 API 형태로 시민 앱에 시간대별 체감온도 지도 제공"
       ],
-      related: ["manila", "oslo"]
     },
     {
       id: "oslo",
@@ -38,7 +37,6 @@
         "야간 풍력 잉여 전력을 저장해 주간 운항에 우선 공급",
         "항만 인근 상업지구의 비상 전력 백업 역할 병행"
       ],
-      related: ["lisbon", "seoul"]
     },
     {
       id: "manila",
@@ -49,15 +47,14 @@
       location: "마닐라, 필리핀",
       coords: [14.5995, 120.9842],
       title: "항만 지역에서 폭염 알림망을 시험하다",
-      summary: "더운 날 그늘 쉼터 위치와 주민 안부 확인 체계를 하나의 지도 알림망으로 묶어 운영하는 가상의 도시 기후 대응 프로젝트입니다.",
+      summary: "폭염 알림망 운영 기준을 공개해 서울의 환승 센서 시범사업 설계에 제공한 가상의 도시 기후 대응 프로젝트입니다.",
       impact: "폭염 조기 경보",
       scale: "항만 인근 6개 지구",
       highlights: [
-        "체감온도 임계치 초과 시 인근 냉방 쉼터 위치 자동 발송",
+        "폭염 경보 운영 기준을 공개해 서울 환승 센서 시범사업에 제공",
         "지역 보건 자원봉사자와 취약계층 안부 체크리스트 연동",
         "야외 작업자를 위한 시간대별 휴식 권고 지표 시각화"
       ],
-      related: ["dhaka", "seoul"]
     },
     {
       id: "nairobi",
@@ -76,7 +73,6 @@
         "청년 기술 멘토링 프로그램과 소규모 제작 장비 대여 운영",
         "지역 학교와 연계한 기초 전자·목공 실습 공간으로 확장"
       ],
-      related: ["accra", "lisbon"]
     },
     {
       id: "dhaka",
@@ -95,7 +91,6 @@
         "단절됐던 두 주거지 사이 도보 이동 시간 평균 18분 단축",
         "야간 보행 안전을 위한 태양광 가로등 140기 설치"
       ],
-      related: ["manila", "accra"]
     },
     {
       id: "accra",
@@ -114,7 +109,6 @@
         "모바일 재고 기록과 공동 배송 예약 시스템 시범 도입",
         "주 2회 상인 대상 실무 금융·포장 교육 세션 운영"
       ],
-      related: ["nairobi", "dhaka"]
     },
     {
       id: "lisbon",
@@ -133,7 +127,6 @@
         "열화상 측정 데이터를 기반으로 식재 우선 구간 선정",
         "어린이 통학로와 노인 복지시설 진입로에 음수대 확충"
       ],
-      related: ["oslo", "vancouver"]
     },
     {
       id: "vancouver",
@@ -152,7 +145,29 @@
         "만조 시 해안 도로 침수 위험 예측 모델의 기초 자료로 활용",
         "지역 대학과 시민 과학자가 참여하는 공개 관측 대시보드 운영"
       ],
-      related: ["lisbon", "oslo"]
+    }
+  ];
+
+  const causalRelationships = [
+    {
+      event_a_id: "manila",
+      event_b_id: "seoul",
+      relation: "RELATED_EVENT",
+      relationship_type: "RESPONSE",
+      direction: "A_TO_B",
+      event_level_verified: true,
+      verification_level: "event_level",
+      reason: "서울 시범사업은 마닐라 폭염 알림망이 공개한 운영 기준을 적용해 설계됐습니다.",
+      evidence: [
+        {
+          article_id: "demo-manila-01",
+          quote: "폭염 경보 운영 기준을 공개해 서울 환승 센서 시범사업에 제공"
+        },
+        {
+          article_id: "demo-seoul-01",
+          quote: "마닐라 파일럿이 공개한 폭염 알림 기준을 환승역 센서 안내에 적용"
+        }
+      ]
     }
   ];
 
@@ -161,6 +176,61 @@
     infrastructure: { label: "인프라", color: "#2563eb" },
     community: { label: "지역사회", color: "#1d4ed8" }
   };
+
+  const causalTypes = new Set(["CAUSAL", "IMPACT", "RESPONSE", "COMMON_CAUSE"]);
+  const relationshipLabels = {
+    CAUSAL: "직접 인과",
+    IMPACT: "영향",
+    RESPONSE: "원인에 대한 대응",
+    COMMON_CAUSE: "공통 원인"
+  };
+  const isCausalRelationship = (relationship) => {
+    const directed = ["CAUSAL", "IMPACT", "RESPONSE"].includes(relationship.relationship_type);
+    const validDirection = directed
+      ? ["A_TO_B", "B_TO_A", "UNKNOWN"].includes(relationship.direction)
+      : relationship.direction === "SYMMETRIC";
+    return relationship.relation === "RELATED_EVENT"
+      && relationship.event_level_verified === true
+      && relationship.verification_level === "event_level"
+      && causalTypes.has(relationship.relationship_type)
+      && validDirection
+      && typeof relationship.reason === "string"
+      && relationship.reason.trim().length > 0
+      && Array.isArray(relationship.evidence)
+      && relationship.evidence.length >= 2
+      && relationship.evidence.every((item) =>
+        item && typeof item.article_id === "string" && typeof item.quote === "string" && item.quote.trim()
+      );
+  };
+
+  function relationshipsFor(eventId) {
+    return causalRelationships.filter((relationship) =>
+      isCausalRelationship(relationship)
+      && (relationship.event_a_id === eventId || relationship.event_b_id === eventId)
+      && events.some((event) => event.id === relationship.event_a_id)
+      && events.some((event) => event.id === relationship.event_b_id)
+    );
+  }
+
+  function relationshipEndpoints(relationship) {
+    const sourceId = relationship.direction === "B_TO_A"
+      ? relationship.event_b_id
+      : relationship.event_a_id;
+    const targetId = relationship.direction === "B_TO_A"
+      ? relationship.event_a_id
+      : relationship.event_b_id;
+    return {
+      source: events.find((event) => event.id === sourceId),
+      target: events.find((event) => event.id === targetId)
+    };
+  }
+
+  function otherEventFor(relationship, eventId) {
+    const otherId = relationship.event_a_id === eventId
+      ? relationship.event_b_id
+      : relationship.event_a_id;
+    return events.find((event) => event.id === otherId);
+  }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mapElement = document.getElementById("map");
@@ -235,12 +305,12 @@
   function drawConnectionArcs(event) {
     if (!map || !arcLayer) return;
     arcLayer.clearLayers();
-    if (!event || !Array.isArray(event.related)) return;
+    if (!event) return;
 
-    event.related.forEach((relId) => {
-      const target = events.find((item) => item.id === relId);
-      if (!target) return;
-      const curve = buildCurvePoints(event.coords, target.coords);
+    relationshipsFor(event.id).forEach((relationship) => {
+      const { source, target } = relationshipEndpoints(relationship);
+      if (!source || !target) return;
+      const curve = buildCurvePoints(source.coords, target.coords);
       L.polyline(curve, {
         color: "#60a5fa",
         weight: 4,
@@ -255,6 +325,23 @@
         interactive: false,
         className: "connection-arc"
       }).addTo(arcLayer);
+
+      if (["A_TO_B", "B_TO_A"].includes(relationship.direction)) {
+        const arrowIndex = Math.floor(curve.length * 0.76);
+        const before = map.latLngToLayerPoint(curve[Math.max(0, arrowIndex - 1)]);
+        const after = map.latLngToLayerPoint(curve[Math.min(curve.length - 1, arrowIndex + 1)]);
+        const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+        L.marker(curve[arrowIndex], {
+          icon: L.divIcon({
+            className: "causal-arrow-icon",
+            html: `<span class="causal-arrow" style="--arrow-angle:${angle}deg" aria-hidden="true"></span>`,
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          }),
+          interactive: false,
+          keyboard: false
+        }).addTo(arcLayer);
+      }
     });
   }
 
@@ -353,19 +440,40 @@
 
     const relatedEl = document.getElementById("detail-related");
     relatedEl.replaceChildren();
-    event.related.forEach((relId) => {
-      const target = events.find((item) => item.id === relId);
+    const relationships = relationshipsFor(event.id);
+    relationships.forEach((relationship) => {
+      const target = otherEventFor(relationship, event.id);
+      const { source, target: outcome } = relationshipEndpoints(relationship);
       if (!target) return;
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "related-chip";
-      chip.innerHTML = `
-        <div>
-          <strong>${target.title}</strong>
-          <span>${target.location} · ${categoryMeta[target.category].label}</span>
-        </div>
-        <span class="related-arrow" aria-hidden="true">→</span>
-      `;
+      const copy = document.createElement("span");
+      copy.className = "relationship-copy";
+      const kind = document.createElement("span");
+      kind.className = "relationship-kind";
+      kind.textContent = `${relationshipLabels[relationship.relationship_type]} · 데모 관계`;
+      const title = document.createElement("strong");
+      title.textContent = target.title;
+      const direction = document.createElement("span");
+      direction.className = "relationship-direction";
+      direction.textContent = relationship.direction === "SYMMETRIC"
+        ? `${source.location} ↔ ${outcome.location}`
+        : relationship.direction === "UNKNOWN"
+          ? `방향 미확정 · ${source.location} / ${outcome.location}`
+          : `${source.location} → ${outcome.location}`;
+      const reason = document.createElement("p");
+      reason.className = "relationship-reason";
+      reason.textContent = relationship.reason;
+      const evidence = document.createElement("span");
+      evidence.className = "relationship-evidence";
+      evidence.textContent = `양쪽 사건의 근거 ${relationship.evidence.length}건`;
+      copy.append(kind, title, direction, reason, evidence);
+      const arrow = document.createElement("span");
+      arrow.className = "related-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      chip.append(copy, arrow);
       chip.addEventListener("click", () => {
         stopTour();
         if (activeFilter !== "all" && target.category !== activeFilter) {
@@ -375,6 +483,12 @@
       });
       relatedEl.append(chip);
     });
+    if (!relationships.length) {
+      const empty = document.createElement("p");
+      empty.className = "relationship-empty";
+      empty.textContent = "확인된 인과 관계가 없습니다.";
+      relatedEl.append(empty);
+    }
 
     drawerElement.classList.add("is-open");
     drawerElement.setAttribute("aria-hidden", "false");
@@ -388,7 +502,9 @@
 
   function updateMarkerStates() {
     const selected = events.find((item) => item.id === selectedId);
-    const relatedSet = new Set(selected ? selected.related : []);
+    const relatedSet = new Set(selected
+      ? relationshipsFor(selected.id).map((relationship) => otherEventFor(relationship, selected.id)?.id).filter(Boolean)
+      : []);
     markers.forEach((marker, id) => {
       const event = events.find((item) => item.id === id);
       const mode = id === selectedId

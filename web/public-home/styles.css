@@ -671,7 +671,7 @@ a:focus-visible,
 
 .related-chip {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
@@ -695,6 +695,7 @@ a:focus-visible,
   font-size: 12.5px;
   color: var(--ink);
   margin-bottom: 2px;
+  line-height: 1.45;
 }
 
 .related-chip span {
@@ -703,10 +704,52 @@ a:focus-visible,
 }
 
 .related-arrow {
+  align-self: center;
   color: var(--blue);
   font-weight: 700;
   font-size: 14px;
   flex-shrink: 0;
+}
+
+.relationship-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.related-chip .relationship-kind {
+  color: var(--blue-deep);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.related-chip .relationship-direction {
+  color: var(--ink-secondary);
+  font: 500 10px/1.4 var(--font-mono);
+}
+
+.relationship-reason {
+  margin: 2px 0 0;
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.related-chip .relationship-evidence {
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.relationship-empty {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  text-align: center;
 }
 
 .drawer-footer {
@@ -842,6 +885,44 @@ a:focus-visible,
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--ink-muted);
+}
+
+.causal-line-swatch {
+  width: 19px;
+  height: 0;
+  border-top: 2px dashed var(--blue);
+  position: relative;
+}
+
+.causal-line-swatch::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border: 3px solid transparent;
+  border-left-color: var(--blue);
+}
+
+.causal-arrow-icon {
+  background: transparent;
+  border: 0;
+}
+
+.causal-arrow {
+  display: block;
+  width: 20px;
+  height: 20px;
+  transform: rotate(var(--arrow-angle));
+  color: var(--blue-deep);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.95));
+  text-align: center;
+  line-height: 20px;
+}
+
+.causal-arrow::before {
+  content: "➤";
+  font-size: 15px;
+  font-weight: 800;
 }
 
 /* 커스텀 레이더 펄스 마커 & 애니메이션 */
