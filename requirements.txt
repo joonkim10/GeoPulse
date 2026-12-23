@@ -16,4 +16,3 @@ yfinance>=0.2.66,<2
 mcp==2.4.0
 PyJWT[crypto]==2.15.1
 uvicorn
-gliner>=0.2.30,<0.3
