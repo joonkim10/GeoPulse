@@ -384,7 +384,7 @@
   }
 
   async function loadLogs() {
-    const request = requestJson("/api/admin/logs?limit=200");
+    const request = requestJson("/api/admin/logs?limit=500");
     state.logRequest = request;
     try {
       const response = await request;
