@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "0fb4f5e3289e6fb2",
+    "candidates": [
+      {
+        "company_name": "Target Corporation",
+        "ticker": "TGT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.87,
+        "reason": "Target was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+        ]
+      },
+      {
+        "company_name": "Walmart Inc.",
+        "ticker": "WMT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.87,
+        "reason": "Walmart was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:28:52+00:00"
+}

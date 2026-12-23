@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "5b4bf837a913acd8",
+    "candidates": [
+      {
+        "company_name": "HSBC Holdings plc",
+        "ticker": "HSBC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "HSBC’s Hong Kong banking subsidiary is a member of the HKMA’s Quantum Finance Expert Group formed to prepare the financial sector for quantum-computing risks.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:12:40+00:00"
+}

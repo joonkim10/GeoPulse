@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "e7c815f67d2ddb2e",
+    "candidates": [
+      {
+        "company_name": "Digital Realty Trust, Inc.",
+        "ticker": "DLR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "Digital Realty partnered with Goodman Group to buy a stake in NEXTDC after the share-price plunge at the center of the investors’ lawsuit.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:41+00:00"
+}

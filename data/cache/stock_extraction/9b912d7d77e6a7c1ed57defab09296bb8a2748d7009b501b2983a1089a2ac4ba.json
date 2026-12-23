@@ -1,0 +1,22 @@
+{
+  "row": {
+    "event_id": "ec8def0b51e88d38",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.84,
+        "reason": "Lawmakers had planned to attach chip-export controls to the defense bill; after it failed to advance, they pursued those controls separately. The measures specifically address exports and tracking of advanced chips, including Nvidia chips.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
+          "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:14:54+00:00"
+}

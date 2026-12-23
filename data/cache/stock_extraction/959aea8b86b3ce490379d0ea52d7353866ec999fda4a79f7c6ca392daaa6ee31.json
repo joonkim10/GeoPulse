@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "bf153b2ff9380dea",
+    "candidates": [
+      {
+        "company_name": "Morningstar, Inc.",
+        "ticker": "MORN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "The article’s emergency-savings advice comes from Christine Benz, Morningstar’s director of personal finance and retirement planning.",
+        "event_urls": [
+          "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:07+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "8b8f4e9863c02286",
+    "candidates": [
+      {
+        "company_name": "General Dynamics Corporation",
+        "ticker": "GD",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.82,
+        "reason": "Its Canadian subsidiary, General Dynamics Ordnance and Tactical Systems, was identified as a recipient of explosives from Prva Iskra, the factory at the center of the blast. The factory’s destruction therefore affects a documented supplier in its supply chain.",
+        "event_urls": [
+          "https://www.dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491?maca=en-rss-en-all-1573-xml-mrss"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:06+00:00"
+}

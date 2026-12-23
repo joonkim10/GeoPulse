@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "MORN",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 218.070007,
+        "daily_change_percent": -5.125081
+      },
+      {
+        "date": "2026-12-16",
+        "close": 222.479996,
+        "daily_change_percent": 2.022281
+      },
+      {
+        "date": "2026-12-17",
+        "close": 221.699997,
+        "daily_change_percent": -0.350593
+      },
+      {
+        "date": "2026-12-18",
+        "close": 222.710007,
+        "daily_change_percent": 0.455575
+      },
+      {
+        "date": "2026-12-21",
+        "close": 220.380005,
+        "daily_change_percent": -1.046204
+      }
+    ],
+    "first_close": 218.070007,
+    "latest_close": 220.380005,
+    "absolute_change": 2.309998,
+    "percent_change": 1.059292,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 222.07,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

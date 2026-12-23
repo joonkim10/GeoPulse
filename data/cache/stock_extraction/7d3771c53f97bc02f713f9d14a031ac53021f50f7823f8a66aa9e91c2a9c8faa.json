@@ -1,0 +1,34 @@
+{
+  "row": {
+    "event_id": "925695ecbee24927",
+    "candidates": [
+      {
+        "company_name": "Equifax Inc.",
+        "ticker": "EFX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.86,
+        "reason": "Alberta says affected residents will be offered Equifax credit monitoring and identity-protection services after the breach.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821",
+          "https://www.alberta.ca/cybersecurity-incident"
+        ]
+      },
+      {
+        "company_name": "TransUnion",
+        "ticker": "TRU",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.72,
+        "reason": "Alberta’s announced credit-monitoring offer for breach victims also includes TransUnion monitoring services.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:06+00:00"
+}

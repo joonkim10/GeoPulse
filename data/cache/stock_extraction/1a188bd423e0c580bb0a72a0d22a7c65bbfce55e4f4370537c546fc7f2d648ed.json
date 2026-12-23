@@ -1,0 +1,45 @@
+{
+  "row": {
+    "event_id": "3726d840cf52ee48",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "Nscale’s Monarch campus is being developed in collaboration with NVIDIA, whose AI computing technology is part of the project; the reported partial collapse occurred at that campus.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ]
+      },
+      {
+        "company_name": "Caterpillar Inc.",
+        "ticker": "CAT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.72,
+        "reason": "Caterpillar is collaborating on the Monarch campus by supplying on-site power-generation equipment, tying it directly to the project where the collapse occurred.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ]
+      },
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Microsoft is collaborating with Nscale on the West Virginia campus, which is intended to host a large AI-computing deployment; the reported collapse occurred at that site.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:59+00:00"
+}

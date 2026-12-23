@@ -1,0 +1,22 @@
+{
+  "row": {
+    "event_id": "10ae1701e48526c4",
+    "candidates": [
+      {
+        "company_name": "Banco Bradesco S.A.",
+        "ticker": "BBD",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.88,
+        "reason": "Bradesco’s chairman, Luiz Carlos Trabuco, was selected as Brazil’s finance minister; the company disclosed his resignation from its board following that selection.",
+        "event_urls": [
+          "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister",
+          "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2026/material-fact-changes-in-the-composition-of-bradescos-board-of-directors.pdf"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:12:01+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "156834671a0136d6",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.88,
+        "reason": "The restrictions concern advanced US-origin computing chips, and the article identifies Nvidia as a provider of chips and AI-computing infrastructure connected to the named firms. Licence requirements on exports to those firms therefore directly affect access to Nvidia technology.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:05+00:00"
+}

@@ -1,7 +1,10 @@
 import argparse
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 
+from pipeline.analysis_progress import AnalysisProgress
 from pipeline.integrity import (
     ArtifactIntegrityError,
     build_run_manifest,
@@ -101,15 +104,56 @@ def _checkpoint_candidates(ctx):
     return candidates
 
 
-def _run_checkpoint_pipeline(
-    ctx, start_from, source_run_id, use_grok
-):
-    from analysis.entity_extractor import extract_entities, save_entities
-    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
+def _run_final_analysis(events, ctx, *, use_grok, start_from="collection", location_status=None):
+    """Run location → map and Luna → prices, then join before validation."""
+    from analysis.entity_extractor import save_entities
     from analysis.location_resolution import run as resolve_locations
     from analysis.map_localization import generate_map_display_events
     from analysis.stock_extractor import run_stage as extract_stocks
     from analysis.yfinance_prices import run_stage as extract_stock_prices
+
+    progress = AnalysisProgress(ctx, start_from)
+
+    def stock_branch(stock_events):
+        progress.run("stock_extraction", extract_stocks, stock_events, ctx)
+        progress.run("prices", extract_stock_prices, ctx)
+
+    def location_branch():
+        status = resolve_locations(
+            events,
+            audit_path=ctx.artifact_path("location_extraction_audit.json"),
+            cache=ctx.cache_dir / "geocoding.sqlite3",
+            run_id=ctx.run_id,
+            use_grok=use_grok,
+        )
+        save_entities(events, ctx.artifact_path("entity_enriched_events.json"))
+        return status
+
+    if start_from in {"stock_extraction", "map_localization"}:
+        if start_from == "stock_extraction":
+            stock_branch(events)
+        progress.run("map_localization", generate_map_display_events, events, ctx)
+        return location_status
+
+    # Location resolution mutates nested records. Never send a partially updated
+    # event or the previous checkpoint's resolved location to Luna.
+    stock_events = deepcopy(events)
+    for event in stock_events:
+        event.pop("primary_location", None)
+    print("\n===== PARALLEL LOCATION AND STOCK ANALYSIS =====")
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="luna") as executor:
+        stocks = executor.submit(stock_branch, stock_events)
+        location_status = progress.run("location", location_branch)
+        progress.run("map_localization", generate_map_display_events, events, ctx)
+        stocks.result()
+    return location_status
+
+
+def _run_checkpoint_pipeline(
+    ctx, start_from, source_run_id, use_grok
+):
+    from analysis.entity_extractor import extract_entities
+    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
     from collectors.news import fetch_public_article_bodies, save_news
     from preprocessing.event_cluster import cluster_events, print_events
 
@@ -167,16 +211,8 @@ def _run_checkpoint_pipeline(
     else:
         enriched_events = ctx.read_json("entity_enriched_events.json")
 
-    if start_from in {"clustering", "location"}:
-        location_status = resolve_locations(
-            enriched_events,
-            audit_path=ctx.artifact_path("location_extraction_audit.json"),
-            cache=ctx.cache_dir / "geocoding.sqlite3",
-            run_id=ctx.run_id,
-            use_grok=use_grok,
-        )
-        save_entities(enriched_events, ctx.artifact_path("entity_enriched_events.json"))
-    else:
+    location_status = None
+    if start_from in {"stock_extraction", "map_localization"}:
         source_summary = manifest.get("summary", {})
         if not isinstance(source_summary, dict):
             source_summary = {}
@@ -187,10 +223,10 @@ def _run_checkpoint_pipeline(
                 "partial_failure": "failed",
             }.get(source_summary.get("status"), "success")
 
-    if start_from != "map_localization":
-        extract_stocks(enriched_events, ctx)
-        extract_stock_prices(ctx)
-    generate_map_display_events(enriched_events, ctx)
+    location_status = _run_final_analysis(
+        enriched_events, ctx, use_grok=use_grok, start_from=start_from,
+        location_status=location_status,
+    )
     return _publish_run(ctx, location_status)
 
 
@@ -219,15 +255,8 @@ def main(
         raise ValueError("source_run_id is only valid for checkpoint execution")
 
     from analysis.cluster_reconciliation import reconcile
-    from analysis.entity_extractor import (
-        extract_entities,
-        save_entities,
-    )
+    from analysis.entity_extractor import extract_entities
     from analysis.event_relationship_verifier import CallBudget, synchronize, verify
-    from analysis.location_resolution import run as resolve_locations
-    from analysis.map_localization import generate_map_display_events
-    from analysis.stock_extractor import run_stage as extract_stocks
-    from analysis.yfinance_prices import run_stage as extract_stock_prices
     from collectors.news import (
         fetch_news,
         fetch_public_article_bodies,
@@ -364,17 +393,8 @@ def main(
     save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
     print(f"[FINAL EVENTS] {len(events)}개")
 
-    # 9. 사건 위치 추출 및 LLM 보완
-    location_status = resolve_locations(
-        enriched_events,
-        audit_path=ctx.artifact_path("location_extraction_audit.json"),
-        cache=ctx.cache_dir / "geocoding.sqlite3",
-        run_id=ctx.run_id,
-        use_grok=use_grok,
-    )
-    generate_map_display_events(enriched_events, ctx)
-    enriched_output_path = ctx.artifact_path("entity_enriched_events.json")
-    save_entities(enriched_events, enriched_output_path)
+    # 9. 위치 추출과 관련주 분석을 병렬 실행하고 각 후속 작업을 마친다.
+    location_status = _run_final_analysis(enriched_events, ctx, use_grok=use_grok)
 
     total_entities = sum(
         len(event.get("entities", []))
@@ -390,16 +410,7 @@ def main(
         f"[NER] Events with entities: "
         f"{events_with_entities}/{len(enriched_events)}"
     )
-    print(f"[NER] Saved: {enriched_output_path}")
-
-    # 10. 최종 사건의 관련주 추출
-    extract_stocks(enriched_events, ctx)
-
-    # 11. 최근 주가 이력 추출
-    extract_stock_prices(ctx)
-
-    # 12. 지도용 한국어 제목과 설명 생성
-    generate_map_display_events(enriched_events, ctx)
+    print(f"[NER] Saved: {ctx.artifact_path('entity_enriched_events.json')}")
 
     return _publish_run(ctx, location_status)
 

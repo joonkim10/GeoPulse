@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "STLA",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 3.02,
+        "daily_change_percent": -1.628663
+      },
+      {
+        "date": "2026-12-16",
+        "close": 2.73,
+        "daily_change_percent": -9.602648
+      },
+      {
+        "date": "2026-12-17",
+        "close": 2.82,
+        "daily_change_percent": 3.2967
+      },
+      {
+        "date": "2026-12-18",
+        "close": 2.87,
+        "daily_change_percent": 1.773048
+      },
+      {
+        "date": "2026-12-21",
+        "close": 3.09,
+        "daily_change_percent": 7.665507
+      }
+    ],
+    "first_close": 3.02,
+    "latest_close": 3.09,
+    "absolute_change": 0.07,
+    "percent_change": 2.317879,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 3.05,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

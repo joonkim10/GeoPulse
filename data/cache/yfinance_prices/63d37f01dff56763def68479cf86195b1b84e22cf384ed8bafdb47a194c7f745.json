@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "CSCO",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 118.440002,
+        "daily_change_percent": -0.478951
+      },
+      {
+        "date": "2026-12-16",
+        "close": 120.150002,
+        "daily_change_percent": 1.443768
+      },
+      {
+        "date": "2026-12-17",
+        "close": 125.220001,
+        "daily_change_percent": 4.219725
+      },
+      {
+        "date": "2026-12-18",
+        "close": 130.970001,
+        "daily_change_percent": 4.591918
+      },
+      {
+        "date": "2026-12-21",
+        "close": 131.5,
+        "daily_change_percent": 0.404672
+      }
+    ],
+    "first_close": 118.440002,
+    "latest_close": 131.5,
+    "absolute_change": 13.059998,
+    "percent_change": 11.026678,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 130.62,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

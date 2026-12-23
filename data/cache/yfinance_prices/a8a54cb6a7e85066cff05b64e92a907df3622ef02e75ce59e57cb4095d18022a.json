@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "GOOGL",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 262.570007,
+        "daily_change_percent": -1.507929
+      },
+      {
+        "date": "2026-12-16",
+        "close": 266.0,
+        "daily_change_percent": 1.306315
+      },
+      {
+        "date": "2026-12-17",
+        "close": 279.920013,
+        "daily_change_percent": 5.233088
+      },
+      {
+        "date": "2026-12-18",
+        "close": 282.48999,
+        "daily_change_percent": 0.918111
+      },
+      {
+        "date": "2026-12-21",
+        "close": 290.160004,
+        "daily_change_percent": 2.715145
+      }
+    ],
+    "first_close": 262.570007,
+    "latest_close": 290.160004,
+    "absolute_change": 27.589996,
+    "percent_change": 10.507672,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 289.92,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

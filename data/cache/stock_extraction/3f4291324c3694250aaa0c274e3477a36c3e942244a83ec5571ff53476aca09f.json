@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "af89e7ff5f3a082f",
+    "candidates": [
+      {
+        "company_name": "Anthropic, PBC",
+        "ticker": "ANT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event reports Anthropic’s own shares rising 12% and its market capitalization passing $2 trillion.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:47+00:00"
+}

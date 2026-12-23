@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "DGX",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 262.820007,
+        "daily_change_percent": 0.125726
+      },
+      {
+        "date": "2026-12-16",
+        "close": 268.559998,
+        "daily_change_percent": 2.184
+      },
+      {
+        "date": "2026-12-17",
+        "close": 271.329987,
+        "daily_change_percent": 1.031423
+      },
+      {
+        "date": "2026-12-18",
+        "close": 271.809998,
+        "daily_change_percent": 0.17691
+      },
+      {
+        "date": "2026-12-21",
+        "close": 268.339996,
+        "daily_change_percent": -1.276628
+      }
+    ],
+    "first_close": 262.820007,
+    "latest_close": 268.339996,
+    "absolute_change": 5.519989,
+    "percent_change": 2.100293,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 269.47,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

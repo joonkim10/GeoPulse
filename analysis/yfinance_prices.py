@@ -1,22 +1,24 @@
 """Fetch and cache five-session price history for extracted listed companies."""
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+from datetime import UTC, date, datetime, timedelta
+from functools import lru_cache
+from itertools import pairwise
+from pathlib import Path
 
+from analysis.stock_extractor import MARKETS
 from pipeline.run_context import atomic_write_json, utc_now
-
 
 TICKER_PATTERN = re.compile(r"^[A-Z0-9^][A-Z0-9.^-]{0,19}$")
 SCHEMA_VERSION = 1
-PRICE_CACHE_VERSION = 1
+PRICE_CACHE_VERSION = 3
 
 
 @dataclass(frozen=True)
@@ -58,8 +60,23 @@ def _is_number(value):
     return type(value) in (int, float) and math.isfinite(float(value))
 
 
+def _can_quote(ticker, exchange, status):
+    # A price lookup does not verify that Luna identified the right issuer.
+    if status == "VERIFIED":
+        return True
+    market = MARKETS.get(exchange)
+    if status != "UNVERIFIED" or market is None:
+        return False
+    if market.suffix:
+        return ticker.endswith(market.suffix) and bool(
+            re.fullmatch(r"[0-9A-Z]{6}", ticker.removesuffix(market.suffix))
+        )
+    return bool(re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)?", ticker))
+
+
 def _ticker_groups(stock_results):
     groups = {}
+    skipped = {}
     for event_row in stock_results if isinstance(stock_results, list) else []:
         if not isinstance(event_row, dict):
             continue
@@ -70,12 +87,17 @@ def _ticker_groups(stock_results):
             ticker = str(stock.get("yahoo_ticker") or "").strip().upper()
             if not ticker:
                 continue
-            item = groups.setdefault(
+            exchange = str(stock.get("exchange") or "").strip().upper()
+            status = str(stock.get("verification_status") or "").strip().upper()
+            can_quote = _can_quote(ticker, exchange, status)
+            target = groups if can_quote else skipped
+            item = target.setdefault(
                 ticker,
                 {
                     "ticker": ticker,
                     "company_name": stock.get("company_name"),
-                    "exchange": stock.get("exchange"),
+                    "exchange": exchange,
+                    "can_quote": can_quote,
                     "currency": stock.get("currency"),
                     "event_ids": set(),
                     "verification_statuses": set(),
@@ -83,57 +105,60 @@ def _ticker_groups(stock_results):
             )
             if event_id:
                 item["event_ids"].add(event_id)
-            status = str(stock.get("verification_status") or "UNVERIFIED").upper()
-            item["verification_statuses"].add(status)
+            item["verification_statuses"].add(status or "UNVERIFIED")
             if not item["company_name"] and stock.get("company_name"):
                 item["company_name"] = stock["company_name"]
-    return groups
+    # A bare symbol on an unmapped exchange can collide with a US listing.
+    # Only associate prices with events for the eligible listing.
+    return skipped | groups
 
 
-def _date_text(value):
-    if hasattr(value, "to_pydatetime"):
-        value = value.to_pydatetime()
-    if hasattr(value, "date") and not isinstance(value, str):
-        value = value.date()
-    if hasattr(value, "isoformat"):
-        return value.isoformat()
-    return str(value)[:10]
+@lru_cache(maxsize=8)
+def _completed_sessions(calendar_name, now):
+    """Six exchange dates, including the prior close for the first daily change."""
+    import exchange_calendars as xcals
+
+    today = now.astimezone(UTC).date()
+    calendar = xcals.get_calendar(
+        calendar_name, start=today - timedelta(days=40), end=today + timedelta(days=1)
+    )
+    # Calendar closes are UTC instants, including DST and shortened sessions.
+    schedule = calendar.schedule
+    dates = schedule.index[schedule["close"] <= now][-6:]
+    return calendar.tz, tuple(day.date().isoformat() for day in dates)
 
 
-def _history_rows(frame):
+def _adjusted_closes(frame, tz):
     if frame is None or getattr(frame, "empty", True):
-        return []
-    try:
-        close = frame["Close"]
-    except (KeyError, TypeError, IndexError):
-        return []
-    if hasattr(close, "dropna"):
-        close = close.dropna()
-    try:
-        values = list(close.items())
-    except (AttributeError, TypeError):
-        return []
-
-    normalized = []
-    for date_value, price in values:
+        return {}
+    # Ticker.history(auto_adjust=True) exposes adjusted prices as Close.
+    close = frame.get("Adj Close", frame.get("Close"))
+    if close is None:
+        return {}
+    normalized = {}
+    for day, price in close.items():
         try:
             close_value = float(price)
         except (TypeError, ValueError):
             continue
         if math.isfinite(close_value) and close_value > 0:
-            normalized.append((_date_text(date_value), close_value))
-    if not normalized:
-        return []
+            if isinstance(day, datetime) and day.tzinfo is not None:
+                day = day.astimezone(tz)
+            normalized[str(day)[:10]] = round(close_value, 6)
+    return normalized
 
-    recent = normalized[-5:]
-    prior_close = normalized[-6][1] if len(normalized) >= 6 else None
+
+def _history_rows(closes, sessions):
     rows = []
-    for index, (date_value, close_value) in enumerate(recent):
-        previous = prior_close if index == 0 else recent[index - 1][1]
+    for prior, day in pairwise(sessions):
+        if day not in closes:
+            continue
+        previous = closes.get(prior)
+        close_value = closes[day]
         rows.append(
             {
-                "date": date_value,
-                "close": round(close_value, 6),
+                "date": day,
+                "close": close_value,
                 "daily_change_percent": round(
                     ((close_value - previous) / previous) * 100, 6
                 )
@@ -141,41 +166,77 @@ def _history_rows(frame):
                 else None,
             }
         )
-    first_close = recent[0][1]
-    last_close = recent[-1][1]
+    if not rows:
+        return {"status": "no_data", "prices": []}
+    first_close = rows[0]["close"]
+    last_close = rows[-1]["close"]
     return {
+        "status": "success" if len(rows) == 5 else "insufficient_history",
         "prices": rows,
-        "first_close": round(first_close, 6),
-        "latest_close": round(last_close, 6),
+        "first_close": first_close,
+        "latest_close": last_close,
         "absolute_change": round(last_close - first_close, 6),
         "percent_change": round((last_close - first_close) / first_close * 100, 6),
-        "as_of": recent[-1][0],
+        "as_of": rows[-1]["date"],
     }
 
 
-def _fetch(ticker, ticker_factory, timeout_seconds):
-    frame = ticker_factory(ticker).history(
-        period="1mo",
-        interval="1d",
-        auto_adjust=True,
-        actions=False,
-        timeout=timeout_seconds,
-    )
-    data = _history_rows(frame)
-    if not data:
-        return {"status": "no_data", "prices": []}
-    data["status"] = "success" if len(data["prices"]) == 5 else "insufficient_history"
-    return data
+def _regular_market_quote(instrument, tz, now, latest_session):
+    """Keep the timestamped market price separate from adjusted daily closes."""
+    try:
+        metadata = instrument.history_metadata
+        price = metadata.get("regularMarketPrice")
+        timestamp = metadata.get("regularMarketTime")
+        if not _is_number(price) or price <= 0:
+            return None
+        if _is_number(timestamp):
+            timestamp = datetime.fromtimestamp(timestamp, tz=tz)
+        if not isinstance(timestamp, datetime) or timestamp.tzinfo is None:
+            return None
+        timestamp = timestamp.astimezone(tz)
+        if timestamp > now or timestamp.date().isoformat() < latest_session:
+            return None
+        return {"price": round(price, 6), "as_of": timestamp.isoformat()}
+    except Exception:  # noqa: BLE001 - optional provider metadata must not discard valid history
+        return None
+
+
+def _fetch(ticker, ticker_factory, timeout_seconds, tz, sessions, now):
+    instrument = ticker_factory(ticker)
+    options = {"interval": "1d", "auto_adjust": True, "actions": False, "timeout": timeout_seconds}
+    frame = instrument.history(period="1mo", **options)
+    closes = _adjusted_closes(frame, tz)
+    latest = sessions[-1]
+    quote = _regular_market_quote(instrument, tz, now, latest)
+    calls = 1
+    missing = [day for day in sessions[-5:] if day not in closes]
+    if latest in missing or len(missing) == 1:
+        # Yahoo can return a NaN final close for a month but a valid adjusted
+        # close for that same day in isolation. The end date is exclusive.
+        target = missing[-1]
+        end = (date.fromisoformat(target) + timedelta(days=1)).isoformat()
+        calls += 1
+        try:
+            single = instrument.history(start=target, end=end, **options)
+            recovered = _adjusted_closes(single, tz)
+        except Exception:  # noqa: BLE001 - preserve partial history if the retry fails
+            recovered = {}
+        if target in recovered:
+            closes[target] = recovered[target]
+    data = _history_rows(closes, sessions)
+    if quote:
+        data["regular_market_quote"] = quote
+    return data, calls
 
 
 def _cache_path(cache_dir, ticker):
     digest = hashlib.sha256(
-        f"yfinance:{PRICE_CACHE_VERSION}:{ticker}".encode("utf-8")
+        f"yfinance:{PRICE_CACHE_VERSION}:{ticker}".encode()
     ).hexdigest()
     return Path(cache_dir) / "yfinance_prices" / f"{digest}.json"
 
 
-def _cached(path, ticker, now, ttl_hours):
+def _cached(path, ticker, now, ttl_hours, sessions):
     if not ttl_hours or not path.is_file():
         return None
     try:
@@ -193,7 +254,9 @@ def _cached(path, ticker, now, ttl_hours):
         ):
             return None
         data = payload["data"]
-        if data.get("status") not in {"success", "insufficient_history", "no_data"}:
+        if data.get("status") != "success" or data.get("as_of") != sessions[-1]:
+            return None
+        if tuple(row["date"] for row in data["prices"]) != sessions[-5:]:
             return None
         return data
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
@@ -215,6 +278,7 @@ def _stock_record(group, *, status, data=None, error=None):
             "prices",
             "first_close",
             "latest_close",
+            "regular_market_quote",
             "absolute_change",
             "percent_change",
             "as_of",
@@ -265,7 +329,7 @@ def run_stage(
             output[ticker] = _stock_record(
                 group, status="invalid_ticker", error="ticker_format_rejected"
             )
-        elif "VERIFIED" not in group["verification_statuses"]:
+        elif not group["can_quote"]:
             output[ticker] = _stock_record(group, status="unverified_listing")
         else:
             eligible.append((ticker, group))
@@ -278,28 +342,36 @@ def run_stage(
         if not settings.enabled:
             output[ticker] = _stock_record(group, status="disabled")
             continue
+        market = MARKETS.get(group["exchange"])
+        korean = market.country == "KR" if market else ticker.endswith((".KS", ".KQ"))
+        try:
+            tz, sessions = _completed_sessions("XKRX" if korean else "XNYS", current_time)
+        except (ImportError, ValueError, KeyError) as error:
+            config_error = type(error).__name__
+            output[ticker] = _stock_record(group, status="failed", error="calendar_unavailable")
+            continue
         path = _cache_path(cache_root, ticker)
-        cached = _cached(path, ticker, current_time, settings.cache_ttl_hours)
+        cached = _cached(path, ticker, current_time, settings.cache_ttl_hours, sessions)
         if cached:
             output[ticker] = _stock_record(
                 group, status="cached", data=cached
             )
             cache_hits += 1
         else:
-            pending.append((ticker, group, path))
+            pending.append((ticker, group, path, tz, sessions))
 
     limited = pending[settings.max_tickers :]
     pending = pending[: settings.max_tickers]
-    for ticker, group, _ in limited:
+    for ticker, group, *_ in limited:
         output[ticker] = _stock_record(group, status="skipped_limit")
 
     def fetch_one(item):
-        ticker, group, path = item
+        ticker, group, path, tz, sessions = item
         try:
-            data = _fetch(ticker, factory, settings.timeout_seconds)
+            data, calls = _fetch(ticker, factory, settings.timeout_seconds, tz, sessions, current_time)
         except Exception as error:  # noqa: BLE001 - third-party boundary; details can contain request data
-            return ticker, group, path, None, type(error).__name__
-        return ticker, group, path, data, None
+            return ticker, group, path, None, type(error).__name__, 1
+        return ticker, group, path, data, None, calls
 
     if pending and settings.enabled:
         factory = ticker_factory
@@ -310,16 +382,16 @@ def run_stage(
                 config_error = config_error or type(error).__name__
 
         if factory is None:
-            for ticker, group, _ in pending:
+            for ticker, group, *_ in pending:
                 output[ticker] = _stock_record(
                     group, status="failed", error="yfinance_unavailable"
                 )
         else:
-            api_calls = len(pending)
             with ThreadPoolExecutor(max_workers=settings.workers) as executor:
                 futures = [executor.submit(fetch_one, item) for item in pending]
                 for future in as_completed(futures):
-                    ticker, group, path, data, error = future.result()
+                    ticker, group, path, data, error, calls = future.result()
+                    api_calls += calls
                     if error:
                         output[ticker] = _stock_record(
                             group, status="failed", error=error
@@ -328,7 +400,7 @@ def run_stage(
                     output[ticker] = _stock_record(
                         group, status=data["status"], data=data
                     )
-                    if settings.cache_ttl_hours:
+                    if settings.cache_ttl_hours and data["status"] == "success":
                         try:
                             atomic_write_json(
                                 path,
@@ -373,7 +445,7 @@ def run_stage(
     ctx.write_json("stock_price_history.json", artifact)
     print(
         "[YFINANCE] "
-        f"tickers={len(records)} calls={statistics['api_calls']} "
+        f"tickers={len(records)} eligible={len(eligible)} calls={statistics['api_calls']} "
         f"cached={cache_hits} failed={status_counts.get('failed', 0)}"
     )
     return artifact

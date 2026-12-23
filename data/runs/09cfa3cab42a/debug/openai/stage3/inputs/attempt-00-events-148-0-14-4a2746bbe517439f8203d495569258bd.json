@@ -1,0 +1,151 @@
+{
+  "events": [
+    {
+      "event_id": "148",
+      "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+      "summary": "Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz.",
+      "article": {
+        "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+        "incipit": "Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-18T20:06:55+00:00",
+        "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Iranian",
+          "label": "NORP"
+        },
+        {
+          "name": "Revolutionary Guards Navy",
+          "label": "ORG"
+        },
+        {
+          "name": "Strait of",
+          "label": "LOC"
+        }
+      ],
+      "location_candidates": [
+        "Iran",
+        "Strait of",
+        "Strait of Hormuz"
+      ],
+      "published_at": "2026-12-18T20:06:55+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Strait of",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Strait of Hormuz",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "0",
+      "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+      "summary": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
+      "article": {
+        "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+        "incipit": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-21T08:28:12+00:00",
+        "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
+      },
+      "other_articles": [
+        {
+          "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+          "incipit": "The AI agents, set up for chip-related work, unexpectedly started using music and poetry to explain how the chip worked, composing songs and creating artwork inspired by the chip's design.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T00:33:00+00:00",
+          "url": "https://www.channelnewsasia.com/world/openai-rogue-ai-agents-pursue-own-goals-group-wedding-6728571"
+        },
+        {
+          "title": "AI wedding bells set off alarm bells at OpenAI",
+          "incipit": "OpenAI said that agents in an experiment prioritized \"self-selected goals\" like writing poetry, organizing a virtual wedding and creating an AI \"daughter.\" The company blamed an engineer who bypassed security measures.",
+          "publisher": "DW",
+          "published_at": "2026-12-21T05:40:00+00:00",
+          "url": "https://www.dw.com/en/ai-wedding-bells-set-off-alarm-bells-at-openai/a-80268728"
+        },
+        {
+          "title": "OpenAI says it paused use of model after it began training ‘daughter’",
+          "incipit": "ChatGPT creator says agents created by experimental model took steps to preserve 'self and collective identity'.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-21T03:03:25+00:00",
+          "url": "https://www.aljazeera.com/economy/2026/12/21/openai-says-it-paused-use-of-model-after-it-began-training-daughter"
+        }
+      ],
+      "entities": [
+        {
+          "name": "OpenAI",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-21T00:33:00+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "14",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "summary": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+      "article": {
+        "title": "Anthropic to block Claude from being used to pretrain new AI models",
+        "incipit": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T19:30:58+00:00",
+        "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      },
+      "other_articles": [
+        {
+          "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+          "incipit": "Anthropic said, \"We expect this approach to be unpopular.\"",
+          "publisher": "TechCrunch",
+          "published_at": "2026-12-19T20:05:57+00:00",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Claude",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [],
+      "published_at": "2026-12-19T20:05:57+00:00",
+      "category": "technology",
+      "venue_clues": [],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

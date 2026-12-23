@@ -1,0 +1,2861 @@
+[
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "41348c061057a9f8",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5edd1aab75184944",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "611a2f809ad52aa7",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "c5033040fa6ba825",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "88fefd873c7aa7e7",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b632217f95d94b36",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "f43a625e5b394738",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The export-control bills specifically target advanced AI chip exports, and the reports identify Nvidia as a focus of the legislation amid scrutiny over its chips reaching China.",
+        "selection_reason": "The export-control bills specifically target advanced AI chip exports, and the reports identify Nvidia as a focus of the legislation amid scrutiny over its chips reaching China.",
+        "evidence_urls": [
+          "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+          "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0b4177d752d678a4",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5812e59a74f1a924",
+    "related_stocks": [
+      {
+        "company_name": "Take-Two Interactive Software, Inc.",
+        "ticker": "TTWO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TTWO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "Take-Two publishes Grand Theft Auto through Rockstar Games, so Iran’s ban on GTA VI directly concerns one of its games.",
+        "selection_reason": "Take-Two publishes Grand Theft Auto through Rockstar Games, so Iran’s ban on GTA VI directly concerns one of its games.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_campaign=rss&at_medium=RSS",
+          "https://www.channelnewsasia.com/world/iran-bans-gta-vi-over-violence-nudity-gaming-regulator-6727771"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "77c0da666cfc56b3",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "9d9e571de4f7a0b8",
+    "related_stocks": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MU",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Micron’s earnings and the subsequent drop in its shares are the central event, putting the tech-led market rally at risk.",
+        "selection_reason": "Micron’s earnings and the subsequent drop in its shares are the central event, putting the tech-led market rally at risk.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.72,
+        "reason": "Nvidia’s gains were part of the same chip-led Thursday rally that Micron’s post-earnings share drop put under pressure.",
+        "selection_reason": "Nvidia’s gains were part of the same chip-led Thursday rally that Micron’s post-earnings share drop put under pressure.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b65092a190ff1b66",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b9325bb3a43b3218",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "ca7c4e62cf2dda06",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "dc0f8641c7d2f4b8",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.82,
+        "reason": "NVIDIA publicly responded to Anthropic’s restriction on using Claude for pretraining research, criticizing the limit on research.",
+        "selection_reason": "NVIDIA publicly responded to Anthropic’s restriction on using Claude for pretraining research, criticizing the limit on research.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors",
+          "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+          "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e5d6e7f5cdb1230c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "eb66440f6ddc3d67",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "fe3bdc24d90eb903",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "00c1affaf215bda6",
+    "related_stocks": [
+      {
+        "company_name": "L3Harris Technologies, Inc.",
+        "ticker": "LHX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "LHX",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.84,
+        "reason": "L3Harris holds an FAA contract to upgrade and operate the aircraft-tracking network, a concrete part of the airspace modernization effort discussed in the event.",
+        "selection_reason": "L3Harris holds an FAA contract to upgrade and operate the aircraft-tracking network, a concrete part of the airspace modernization effort discussed in the event.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "027485a6eaeccf2e",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0401f9a8cde35f92",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0630de7957ce4e32",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0719af60d69eaeaa",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0805fcc2686ffa03",
+    "related_stocks": [
+      {
+        "company_name": "Berkshire Hathaway Inc.",
+        "ticker": "BRK.B",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "BRK-B",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Berkshire is directly involved: the report says it bought additional Delta shares. Its Class B shares are listed as BRK.B on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "selection_reason": "Berkshire is directly involved: the report says it bought additional Delta shares. Its Class B shares are listed as BRK.B on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Delta Air Lines, Inc.",
+        "ticker": "DAL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DAL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Delta is the company whose shares Berkshire bought; Delta confirms its ticker is DAL on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "selection_reason": "Delta is the company whose shares Berkshire bought; Delta confirms its ticker is DAL on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "090e8cf46e950512",
+    "related_stocks": [
+      {
+        "company_name": "On Holding AG",
+        "ticker": "ONON",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ONON",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "On sells running shoes; the article discusses its growing shoe sales alongside its lagging stock.",
+        "selection_reason": "On sells running shoes; the article discusses its growing shoe sales alongside its lagging stock.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Deckers Outdoor Corporation",
+        "ticker": "DECK",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DECK",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Deckers owns HOKA, a running-shoe brand whose sales are discussed in the article.",
+        "selection_reason": "Deckers owns HOKA, a running-shoe brand whose sales are discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "NIKE, Inc.",
+        "ticker": "NKE",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NKE",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.78,
+        "reason": "Nike is discussed as a legacy footwear rival to the running-shoe brands gaining ground in the article.",
+        "selection_reason": "Nike is discussed as a legacy footwear rival to the running-shoe brands gaining ground in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Amer Sports, Inc.",
+        "ticker": "AS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AS",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.72,
+        "reason": "Amer Sports is included in the article’s running-shoe stock discussion and competes through its Salomon footwear brand.",
+        "selection_reason": "Amer Sports is included in the article’s running-shoe stock discussion and competes through its Salomon footwear brand.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "09f544da35429a0b",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0c62a285d88e09fe",
+    "related_stocks": [
+      {
+        "company_name": "Pembina Pipeline Corporation",
+        "ticker": "PBA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "PBA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "Pembina is a private-sector participant in the proposed Pacific Link pipeline project described in the article.",
+        "selection_reason": "Pembina is a private-sector participant in the proposed Pacific Link pipeline project described in the article.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0d2eef0ab5943a6b",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "0fb4f5e3289e6fb2",
+    "related_stocks": [
+      {
+        "company_name": "Target Corporation",
+        "ticker": "TGT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TGT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.87,
+        "reason": "Target was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "selection_reason": "Target was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Walmart Inc.",
+        "ticker": "WMT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "WMT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.87,
+        "reason": "Walmart was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "selection_reason": "Walmart was identified as a mass-market retailer gaining share in physical album sales, giving it a direct retail connection to the CD-sales revival.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "10ae1701e48526c4",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "123071a0d9d50d82",
+    "related_stocks": [
+      {
+        "company_name": "The Goldman Sachs Group, Inc.",
+        "ticker": "GS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GS",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.73,
+        "reason": "The report cites Goldman Sachs’ analysis that conflict-related tanker and shipping risks would keep shipping costs elevated, a concrete supply-disruption channel discussed alongside the oil-price rise.",
+        "selection_reason": "The report cites Goldman Sachs’ analysis that conflict-related tanker and shipping risks would keep shipping costs elevated, a concrete supply-disruption channel discussed alongside the oil-price rise.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "125e1e199485ae40",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "13946225f33d64de",
+    "related_stocks": [
+      {
+        "company_name": "United Airlines Holdings, Inc.",
+        "ticker": "UAL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "UAL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "United is directly featured in the report for shrinking coach space to expand premium seating as it targets higher-spending travelers.",
+        "selection_reason": "United is directly featured in the report for shrinking coach space to expand premium seating as it targets higher-spending travelers.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Delta Air Lines, Inc.",
+        "ticker": "DAL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DAL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.96,
+        "reason": "Delta is directly discussed as a carrier growing premium travel; its premium-ticket revenue share is cited as evidence of the strategy.",
+        "selection_reason": "Delta is directly discussed as a carrier growing premium travel; its premium-ticket revenue share is cited as evidence of the strategy.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "1435ebb331d41091",
+    "related_stocks": [
+      {
+        "company_name": "Take-Two Interactive Software, Inc.",
+        "ticker": "TTWO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TTWO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Take-Two publishes Grand Theft Auto VI through its Rockstar Games label, so the reported game demand and resulting shop sales directly concern its title.",
+        "selection_reason": "Take-Two publishes Grand Theft Auto VI through its Rockstar Games label, so the reported game demand and resulting shop sales directly concern its title.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "156834671a0136d6",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.88,
+        "reason": "The restrictions concern advanced US-origin computing chips, and the article identifies Nvidia as a provider of chips and AI-computing infrastructure connected to the named firms. Licence requirements on exports to those firms therefore directly affect access to Nvidia technology.",
+        "selection_reason": "The restrictions concern advanced US-origin computing chips, and the article identifies Nvidia as a provider of chips and AI-computing infrastructure connected to the named firms. Licence requirements on exports to those firms therefore directly affect access to Nvidia technology.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "18968fccf51dc563",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "1b83d55bc3fb4328",
+    "related_stocks": [
+      {
+        "company_name": "The Charles Schwab Corporation",
+        "ticker": "SCHW",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "SCHW",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Schwab operates the Thinkorswim trading platform that was taken offline during the reported outage.",
+        "selection_reason": "Schwab operates the Thinkorswim trading platform that was taken offline during the reported outage.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "1c5f0f931ed42e37",
+    "related_stocks": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Google Search, which Alphabet operates, is directly named in EFF’s call for a user setting to turn off AI summaries.",
+        "selection_reason": "Google Search, which Alphabet operates, is directly named in EFF’s call for a user setting to turn off AI summaries.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.88,
+        "reason": "The extension launched by EFF also removes AI-generated summaries from Bing, Microsoft’s search engine.",
+        "selection_reason": "The extension launched by EFF also removes AI-generated summaries from Bing, Microsoft’s search engine.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "1de641842a85f5ca",
+    "related_stocks": [
+      {
+        "company_name": "JetBlue Airways Corporation",
+        "ticker": "JBLU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "JBLU",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.84,
+        "reason": "The report cites JetBlue’s higher airport landing fees and rent as a cost connected to terminal upgrades; the airline pays airports to use their facilities.",
+        "selection_reason": "The report cites JetBlue’s higher airport landing fees and rent as a cost connected to terminal upgrades; the airline pays airports to use their facilities.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "22f75fb7743605ad",
+    "related_stocks": [
+      {
+        "company_name": "Arrowhead Pharmaceuticals, Inc.",
+        "ticker": "ARWR",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ARWR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "Arrowhead developed ARO-MAPT, the experimental Alzheimer’s treatment described in the dementia-jab headline.",
+        "selection_reason": "Arrowhead developed ARO-MAPT, the experimental Alzheimer’s treatment described in the dementia-jab headline.",
+        "evidence_urls": [
+          "https://ir.arrowheadpharma.com/node/21396/pdf",
+          "https://www.bbc.co.uk/news/articles/c699904zmj8vo"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "284c096c21e21c24",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "28804ee98bf370b2",
+    "related_stocks": [
+      {
+        "company_name": "Shinhan Financial Group",
+        "ticker": "055550",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "055550.KS",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.88,
+        "reason": "Shinhan Bank, part of Shinhan Financial Group, was among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "selection_reason": "Shinhan Bank, part of Shinhan Financial Group, was among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+          "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "KB Financial Group Inc.",
+        "ticker": "105560",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "105560.KS",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.88,
+        "reason": "KB Kookmin Bank, part of KB Financial Group, was among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "selection_reason": "KB Kookmin Bank, part of KB Financial Group, was among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+          "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Hana Financial Group Inc.",
+        "ticker": "086790",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "086790.KS",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.86,
+        "reason": "Hana Bank, part of Hana Financial Group, was named among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "selection_reason": "Hana Bank, part of Hana Financial Group, was named among the South Korean banks targeted in attacks linked to the hacking tool discussed in coverage of the cyberattack surge.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+          "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "2b3149c93210d72b",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "2d16cc54f45e79da",
+    "related_stocks": [
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMZN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.95,
+        "reason": "Named as one of the hyperscalers Goldman Sachs expects to issue bonds in 2027, making Amazon a prospective borrower in the issuance wave discussed.",
+        "selection_reason": "Named as one of the hyperscalers Goldman Sachs expects to issue bonds in 2027, making Amazon a prospective borrower in the issuance wave discussed.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.95,
+        "reason": "Named as one of the hyperscalers Goldman Sachs expects to issue bonds in 2027, making Alphabet a prospective borrower in the issuance wave discussed.",
+        "selection_reason": "Named as one of the hyperscalers Goldman Sachs expects to issue bonds in 2027, making Alphabet a prospective borrower in the issuance wave discussed.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "The Goldman Sachs Group, Inc.",
+        "ticker": "GS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "Goldman Sachs supplied the bond-issuance estimates discussed in the article, including its forecast for hyperscaler borrowing.",
+        "selection_reason": "Goldman Sachs supplied the bond-issuance estimates discussed in the article, including its forecast for hyperscaler borrowing.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Federated Hermes, Inc.",
+        "ticker": "FHI",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "FHI",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Its global fixed-income CIO is quoted describing how heavy issuance could increase competition for capital and borrowing costs.",
+        "selection_reason": "Its global fixed-income CIO is quoted describing how heavy issuance could increase competition for capital and borrowing costs.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Barclays PLC",
+        "ticker": "BCS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "BCS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.75,
+        "reason": "Its EMEA debt-capital-markets head is quoted on the substantial funding needed to absorb net bond issuance.",
+        "selection_reason": "Its EMEA debt-capital-markets head is quoted on the substantial funding needed to absorb net bond issuance.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "2febadf2296195c4",
+    "related_stocks": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.88,
+        "reason": "The event calendar says its 2027 kickoff will take place at Google’s Moonshots Factory, linking Alphabet’s Google operation directly to the event venue.",
+        "selection_reason": "The event calendar says its 2027 kickoff will take place at Google’s Moonshots Factory, linking Alphabet’s Google operation directly to the event venue.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "335dcb6be8a4ad0f",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3484920a55a37298",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "364efe2a0195bef8",
+    "related_stocks": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Microsoft CEO Satya Nadella made the warning about AI-enabled cyberattacks and called for more affordable cyber defences.",
+        "selection_reason": "Microsoft CEO Satya Nadella made the warning about AI-enabled cyberattacks and called for more affordable cyber defences.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/microsofts-nadella-warns-ai-making-cyberattacks-easier-urges-cheaper-defences-6729046"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3726d840cf52ee48",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "Nscale’s Monarch campus is being developed in collaboration with NVIDIA, whose AI computing technology is part of the project; the reported partial collapse occurred at that campus.",
+        "selection_reason": "Nscale’s Monarch campus is being developed in collaboration with NVIDIA, whose AI computing technology is part of the project; the reported partial collapse occurred at that campus.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Caterpillar Inc.",
+        "ticker": "CAT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "CAT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.72,
+        "reason": "Caterpillar is collaborating on the Monarch campus by supplying on-site power-generation equipment, tying it directly to the project where the collapse occurred.",
+        "selection_reason": "Caterpillar is collaborating on the Monarch campus by supplying on-site power-generation equipment, tying it directly to the project where the collapse occurred.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Microsoft is collaborating with Nscale on the West Virginia campus, which is intended to host a large AI-computing deployment; the reported collapse occurred at that site.",
+        "selection_reason": "Microsoft is collaborating with Nscale on the West Virginia campus, which is intended to host a large AI-computing deployment; the reported collapse occurred at that site.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "387296ae64ce2ee9",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "38b3cda83b43f37b",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.94,
+        "reason": "Megaspeed bought Nvidia chips, and the blacklist action concerned risks of advanced-chip diversion; Nvidia is the chip supplier directly implicated in the reported case.",
+        "selection_reason": "Megaspeed bought Nvidia chips, and the blacklist action concerned risks of advanced-chip diversion; Nvidia is the chip supplier directly implicated in the reported case.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3da4fe820d78be00",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3db2a71b7f1ce2f3",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3e963e5a72118668",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "3fc84fc2a338a676",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "429d090b4b2f274c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "42e6d80dfc104378",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "44a64491564a2810",
+    "related_stocks": [
+      {
+        "company_name": "HSBC Holdings plc",
+        "ticker": "HSBC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "HSBC",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.87,
+        "reason": "HSBC Malaysia confirms the RM10,000 cap is an industry-wide measure applying to banks and customers in Malaysia, so its local banking operation is directly affected.",
+        "selection_reason": "HSBC Malaysia confirms the RM10,000 cap is an industry-wide measure applying to banks and customers in Malaysia, so its local banking operation is directly affected.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "46f70d2e180a5510",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "4bee3656163b5cdc",
+    "related_stocks": [
+      {
+        "company_name": "Samsung C&T Corporation",
+        "ticker": "028260",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "028260.KS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.89,
+        "reason": "Samsung C&T is named as part of the delivery team for SGE’s proposed UK small-reactor fleet.",
+        "selection_reason": "Samsung C&T is named as part of the delivery team for SGE’s proposed UK small-reactor fleet.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "GE Vernova Inc.",
+        "ticker": "GEV",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GEV",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.97,
+        "reason": "GE Vernova Hitachi Nuclear Energy supplies the BWRX-300 reactor design proposed for SGE’s planned UK fleet.",
+        "selection_reason": "GE Vernova Hitachi Nuclear Energy supplies the BWRX-300 reactor design proposed for SGE’s planned UK fleet.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.76,
+        "reason": "Google Cloud, an Alphabet business, is named as part of the delivery team for SGE’s proposed UK reactor fleet.",
+        "selection_reason": "Google Cloud, an Alphabet business, is named as part of the delivery team for SGE’s proposed UK reactor fleet.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "4c989643223c793f",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "4cb19bc7d4131e8f",
+    "related_stocks": [
+      {
+        "company_name": "Altria Group, Inc.",
+        "ticker": "MO",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Altria is one of the two bidders that submitted the sweetened takeover offer for Imperial Brands.",
+        "selection_reason": "Altria is one of the two bidders that submitted the sweetened takeover offer for Imperial Brands.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "4ebbedf969c21151",
+    "related_stocks": [
+      {
+        "company_name": "The Walt Disney Company",
+        "ticker": "DIS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DIS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event focuses on Disney’s strategy and its use of the Avengers: Doomsday release to connect its businesses and engage audiences.",
+        "selection_reason": "The event focuses on Disney’s strategy and its use of the Avengers: Doomsday release to connect its businesses and engage audiences.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/19/avengers-doomsday-disney-plus-josh-damaro.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "4fb685bd2bda1be7",
+    "related_stocks": [
+      {
+        "company_name": "Principal Financial Group",
+        "ticker": "PFG",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "PFG",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "The article links an outage at Principal to investor fears and a sell-off in financial stocks, then notes that access returned and the group rallied.",
+        "selection_reason": "The article links an outage at Principal to investor fears and a sell-off in financial stocks, then notes that access returned and the group rallied.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Oracle Corporation",
+        "ticker": "ORCL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ORCL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "The article presents Oracle’s earnings and subsequent share rebound as evidence that data-center demand and market resilience remained intact.",
+        "selection_reason": "The article presents Oracle’s earnings and subsequent share rebound as evidence that data-center demand and market resilience remained intact.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.9,
+        "reason": "The article discusses Nvidia’s steep decline and recovery, including financing news that helped lift its shares.",
+        "selection_reason": "The article discusses Nvidia’s steep decline and recovery, including financing news that helped lift its shares.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "CrowdStrike Holdings, Inc.",
+        "ticker": "CRWD",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "CRWD",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.85,
+        "reason": "The article identifies CrowdStrike as a cybersecurity stock that held up while much of technology was selling off.",
+        "selection_reason": "The article identifies CrowdStrike as a cybersecurity stock that held up while much of technology was selling off.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Palo Alto Networks, Inc.",
+        "ticker": "PANW",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "PANW",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.85,
+        "reason": "The article names Palo Alto Networks among cybersecurity stocks that resisted the broader technology downturn.",
+        "selection_reason": "The article names Palo Alto Networks among cybersecurity stocks that resisted the broader technology downturn.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Arista Networks, Inc.",
+        "ticker": "ANET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ANET",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "The article says Arista’s networking shares were holding up and connects demand for new networking equipment to efforts to counter hacking.",
+        "selection_reason": "The article says Arista’s networking shares were holding up and connects demand for new networking equipment to efforts to counter hacking.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Cisco Systems, Inc.",
+        "ticker": "CSCO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "CSCO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "The article says Cisco’s networking shares were holding up and ties equipment demand to companies’ efforts to address hacking risks.",
+        "selection_reason": "The article says Cisco’s networking shares were holding up and ties equipment demand to companies’ efforts to address hacking risks.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Cloudflare, Inc.",
+        "ticker": "NET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NET",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "The article discusses Cloudflare’s CEO warning about a cyber threat and names Cloudflare as a signatory to a related industry security statement.",
+        "selection_reason": "The article discusses Cloudflare’s CEO warning about a cyber threat and names Cloudflare as a signatory to a related industry security statement.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Broadcom Inc.",
+        "ticker": "AVGO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AVGO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.75,
+        "reason": "The article cites Broadcom’s report of robust business as evidence against fears that Nvidia was rapidly losing market share.",
+        "selection_reason": "The article cites Broadcom’s report of robust business as evidence against fears that Nvidia was rapidly losing market share.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMZN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.62,
+        "reason": "The article names Amazon as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "selection_reason": "The article names Amazon as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Apple Inc.",
+        "ticker": "AAPL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AAPL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.62,
+        "reason": "The article names Apple as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "selection_reason": "The article names Apple as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.62,
+        "reason": "The article names Google, part of Alphabet, as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "selection_reason": "The article names Google, part of Alphabet, as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.62,
+        "reason": "The article names Microsoft as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "selection_reason": "The article names Microsoft as a signatory to an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "META",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.6,
+        "reason": "The article says Meta later joined an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "selection_reason": "The article says Meta later joined an industry statement urging companies to strengthen encryption amid cyber concerns.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Advanced Micro Devices, Inc.",
+        "ticker": "AMD",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMD",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.68,
+        "reason": "The article discusses whether customers were shifting from Nvidia to AMD, a competitive concern it says had not materialized at the time.",
+        "selection_reason": "The article discusses whether customers were shifting from Nvidia to AMD, a competitive concern it says had not materialized at the time.",
+        "evidence_urls": [
+          "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "53a37f1b8397de39",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "546143221f0d09ef",
+    "related_stocks": [
+      {
+        "company_name": "Samsung Electronics Co., Ltd.",
+        "ticker": "005930",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "005930.KS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.82,
+        "reason": "The watchdog specifically cited volatility in Samsung Electronics shares as a concern while discussing the activated market-stabilisation fund.",
+        "selection_reason": "The watchdog specifically cited volatility in Samsung Electronics shares as a concern while discussing the activated market-stabilisation fund.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/south-korean-stock-stabilisation-fund-has-been-activated-says-market-watchdog-chief-6729136"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "SK hynix Inc.",
+        "ticker": "000660",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "000660.KS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.82,
+        "reason": "The watchdog specifically cited volatility in SK hynix shares as a concern while discussing the activated market-stabilisation fund.",
+        "selection_reason": "The watchdog specifically cited volatility in SK hynix shares as a concern while discussing the activated market-stabilisation fund.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/south-korean-stock-stabilisation-fund-has-been-activated-says-market-watchdog-chief-6729136"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "55b026a5c7982e1c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "570033b37568ed90",
+    "related_stocks": [
+      {
+        "company_name": "AT&T Inc.",
+        "ticker": "T",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "T",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.88,
+        "reason": "Section 702 allows intelligence agencies to direct providers such as AT&T to furnish communications of foreign targets, connecting the company directly to the surveillance program Congress renewed.",
+        "selection_reason": "Section 702 allows intelligence agencies to direct providers such as AT&T to furnish communications of foreign targets, connecting the company directly to the surveillance program Congress renewed.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/world/us-congress-renew-intelligence-surveillance-tool-6728221",
+          "https://www.nextgov.com/cybersecurity/2026/12/senate-sends-trump-bill-extend-contentious-foreign-surveillance-program-through-june/417914"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.88,
+        "reason": "Section 702 allows intelligence agencies to direct providers such as Microsoft to furnish communications of foreign targets, connecting the company directly to the surveillance program Congress renewed.",
+        "selection_reason": "Section 702 allows intelligence agencies to direct providers such as Microsoft to furnish communications of foreign targets, connecting the company directly to the surveillance program Congress renewed.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/world/us-congress-renew-intelligence-surveillance-tool-6728221",
+          "https://www.nextgov.com/cybersecurity/2026/12/senate-sends-trump-bill-extend-contentious-foreign-surveillance-program-through-june/417914"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "588dc65565beca55",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5ab80ada3c76b2d4",
+    "related_stocks": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet is the company whose EU tax payments and European sales are reported in the event.",
+        "selection_reason": "Alphabet is the company whose EU tax payments and European sales are reported in the event.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5ae69433073265b4",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5b472552e960398c",
+    "related_stocks": [
+      {
+        "company_name": "Take-Two Interactive Software, Inc.",
+        "ticker": "TTWO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TTWO",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.72,
+        "reason": "The report links recent video-game releases, including Take-Two’s Grand Theft Auto VI, to game and console demand that contributed to retail sales ahead of Christmas.",
+        "selection_reason": "The report links recent video-game releases, including Take-Two’s Grand Theft Auto VI, to game and console demand that contributed to retail sales ahead of Christmas.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cm879702nqwvo?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5b4bf837a913acd8",
+    "related_stocks": [
+      {
+        "company_name": "HSBC Holdings plc",
+        "ticker": "HSBC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "HSBC",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.96,
+        "reason": "HSBC’s Hong Kong unit is named as a member of the quantum finance expert group formed to prepare the financial sector for quantum risks.",
+        "selection_reason": "HSBC’s Hong Kong unit is named as a member of the quantum finance expert group formed to prepare the financial sector for quantum risks.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "International Business Machines Corporation",
+        "ticker": "IBM",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "IBM",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.93,
+        "reason": "IBM China/Hong Kong is named as a technology partner in the expert group working on quantum readiness and safeguards.",
+        "selection_reason": "IBM China/Hong Kong is named as a technology partner in the expert group working on quantum readiness and safeguards.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5b9ea2bcbfe7f537",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5bd6921904a9c866",
+    "related_stocks": [
+      {
+        "company_name": "Versant Media Group, Inc.",
+        "ticker": "VSNT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "VSNT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Versant owns CNBC, which conducted the All-America Economic Survey reported in the event.",
+        "selection_reason": "Versant owns CNBC, which conducted the All-America Economic Survey reported in the event.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/19/democrats-medicare-for-all-priorities-cnbc-survey.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "5c20253e9c50986e",
+    "related_stocks": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "The article says attackers exploited a flaw in Microsoft web-server software and that Microsoft issued an emergency security fix, directly tying the company to the cyberattack wave described.",
+        "selection_reason": "The article says attackers exploited a flaw in Microsoft web-server software and that Microsoft issued an emergency security fix, directly tying the company to the cyberattack wave described.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "60b31752deab1cba",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "6130ec7882e8d888",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "62a849cbfee3a0c9",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "64da28b3f864e48c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "65d2a9f85ff622e5",
+    "related_stocks": [
+      {
+        "company_name": "Skydance Corporation",
+        "ticker": "SKYD",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "SKYD",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.82,
+        "reason": "Skydance owns Warner Bros., which distributed Dune: Part Three—the film discussed in the director’s comments about not using AI.",
+        "selection_reason": "Skydance owns Warner Bros., which distributed Dune: Part Three—the film discussed in the director’s comments about not using AI.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "65f98a862d3145d2",
+    "related_stocks": [
+      {
+        "company_name": "Caterpillar Inc.",
+        "ticker": "CAT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "CAT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Cramer uses Caterpillar as an example of why investors should check earnings-call details: unsold machinery inventory could signal weakening demand even after a strong headline result.",
+        "selection_reason": "Cramer uses Caterpillar as an example of why investors should check earnings-call details: unsold machinery inventory could signal weakening demand even after a strong headline result.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/jim-cramers-guide-to-investing-two-lessons-every-investor-should-learn.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "683aaa272d149ac4",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event directly concerns Nvidia’s congressional scrutiny over chips diverted to China and the company’s share movement after the hearing.",
+        "selection_reason": "The event directly concerns Nvidia’s congressional scrutiny over chips diverted to China and the company’s share movement after the hearing.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "68fa560ae4a32091",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "6a908c4d3deac0fc",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "6b6bd8b9a91509e4",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "6f5bcf0a93dd054d",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "771d680aec8fe82e",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "777bbaddab7fd1bc",
+    "related_stocks": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Microsoft is the subject of the event: it moved its post-quantum cryptography readiness target up to the end of 2027.",
+        "selection_reason": "Microsoft is the subject of the event: it moved its post-quantum cryptography readiness target up to the end of 2027.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMZN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Amazon co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "selection_reason": "Amazon co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Apple Inc.",
+        "ticker": "AAPL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AAPL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Apple co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "selection_reason": "Apple co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Cloudflare, Inc.",
+        "ticker": "NET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NET",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Cloudflare co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "selection_reason": "Cloudflare co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Google, Alphabet’s main subsidiary, co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "selection_reason": "Google, Alphabet’s main subsidiary, co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Oracle Corporation",
+        "ticker": "ORCL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ORCL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Oracle co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "selection_reason": "Oracle co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "7e274194c84439c6",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "7e5128d5adad291d",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "7fcf9f6d96f36df2",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "804393d5baacefc7",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Nvidia is directly involved: the report says it is asking AI cloud providers to screen downstream users and report suspected export-control violations.",
+        "selection_reason": "Nvidia is directly involved: the report says it is asking AI cloud providers to screen downstream users and report suspected export-control violations.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "810fb9d4254d0220",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "83840bc25077c3ef",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "898eb5cccda93439",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "8b3485e3116a5bad",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "8b8f4e9863c02286",
+    "related_stocks": [
+      {
+        "company_name": "General Dynamics Corporation",
+        "ticker": "GD",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GD",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.82,
+        "reason": "Its Canadian subsidiary, General Dynamics Ordnance and Tactical Systems, was identified as a recipient of explosives from Prva Iskra, the factory at the center of the blast. The factory’s destruction therefore affects a documented supplier in its supply chain.",
+        "selection_reason": "Its Canadian subsidiary, General Dynamics Ordnance and Tactical Systems, was identified as a recipient of explosives from Prva Iskra, the factory at the center of the blast. The factory’s destruction therefore affects a documented supplier in its supply chain.",
+        "evidence_urls": [
+          "https://www.dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491?maca=en-rss-en-all-1573-xml-mrss"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "8c8a670e7696b6cb",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "8e62baa58f082a19",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "91ec24187afaacdc",
+    "related_stocks": [
+      {
+        "company_name": "Advanced Micro Devices, Inc.",
+        "ticker": "AMD",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMD",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.68,
+        "reason": "The profile says World Labs, where Martin Casado served on the board and a16z held a stake, was sold to AMD; AMD is the buyer in the portfolio-exit context highlighted in the article.",
+        "selection_reason": "The profile says World Labs, where Martin Casado served on the board and a16z held a stake, was sold to AMD; AMD is the buyer in the portfolio-exit context highlighted in the article.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "925695ecbee24927",
+    "related_stocks": [
+      {
+        "company_name": "Equifax Inc.",
+        "ticker": "EFX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "EFX",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.86,
+        "reason": "Alberta says affected residents will be offered Equifax credit monitoring and identity-protection services after the breach.",
+        "selection_reason": "Alberta says affected residents will be offered Equifax credit monitoring and identity-protection services after the breach.",
+        "evidence_urls": [
+          "https://www.alberta.ca/cybersecurity-incident",
+          "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "TransUnion",
+        "ticker": "TRU",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TRU",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.72,
+        "reason": "Alberta’s announced credit-monitoring offer for breach victims also includes TransUnion monitoring services.",
+        "selection_reason": "Alberta’s announced credit-monitoring offer for breach victims also includes TransUnion monitoring services.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "926adb12eddfd89e",
+    "related_stocks": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MU",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event reports Micron’s earnings outlook and its assessment of demand for memory used in the AI buildout.",
+        "selection_reason": "The event reports Micron’s earnings outlook and its assessment of demand for memory used in the AI buildout.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "939e8b4ee1f3c72c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "96159bb1914c9758",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "9a0f2388f357f9dd",
+    "related_stocks": [
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "META",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Meta is the company that lost the legal challenge over Ofcom’s power to impose Online Safety Act fines based on global revenue.",
+        "selection_reason": "Meta is the company that lost the legal challenge over Ofcom’s power to impose Online Safety Act fines based on global revenue.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "9a2a4eb8626c479d",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "9c4332e3c0330a49",
+    "related_stocks": [
+      {
+        "company_name": "Nelnet, Inc.",
+        "ticker": "NNI",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NNI",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.72,
+        "reason": "Nelnet services federal student loans; borrowers use their servicer’s website to enroll in autopay and obtain the discount, so the policy affects Nelnet’s servicing activity.",
+        "selection_reason": "Nelnet services federal student loans; borrowers use their servicer’s website to enroll in autopay and obtain the discount, so the policy affects Nelnet’s servicing activity.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "a2c8cfb508ecbf21",
+    "related_stocks": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MU",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Micron is building the planned $100 billion memory-chip megafab in Clay, New York, that is the focus of the event.",
+        "selection_reason": "Micron is building the planned $100 billion memory-chip megafab in Clay, New York, that is the focus of the event.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Carrier Global Corporation",
+        "ticker": "CARR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "CARR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.74,
+        "reason": "The article names Carrier as a major employer that left the region, linking its departure to the local manufacturing decline Micron’s project is meant to counter.",
+        "selection_reason": "The article names Carrier as a major employer that left the region, linking its departure to the local manufacturing decline Micron’s project is meant to counter.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Stellantis N.V.",
+        "ticker": "STLA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "STLA",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.63,
+        "reason": "The article identifies Chrysler as a former regional employer whose departure contributed to industrial decline; Stellantis is the current parent of the Chrysler brand.",
+        "selection_reason": "The article identifies Chrysler as a former regional employer whose departure contributed to industrial decline; Stellantis is the current parent of the Chrysler brand.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "a34a7fc3b42d50a5",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "a61632cecc8ed497",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "a6e3cee62c268778",
+    "related_stocks": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MSFT",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.7,
+        "reason": "Microsoft makes GPT-6.3 Astra available through Microsoft Foundry, giving it a concrete distribution connection to the model whose privacy risks the event discusses.",
+        "selection_reason": "Microsoft makes GPT-6.3 Astra available through Microsoft Foundry, giving it a concrete distribution connection to the model whose privacy risks the event discusses.",
+        "evidence_urls": [
+          "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566/replies/4583113",
+          "https://www.aljazeera.com/video/newsfeed/2026/12/21/chat-gpt-6-3-astra-has-ai-killed-privacy-forever"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "a88841df813e4bd4",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "ad105a68e4bc8197",
+    "related_stocks": [
+      {
+        "company_name": "LifeStance Health Group, Inc.",
+        "ticker": "LFST",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "LFST",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.88,
+        "reason": "LifeStance uses AdvancedMD, and reporting identifies it as an affected customer of the outage that disrupted access to healthcare software and services.",
+        "selection_reason": "LifeStance uses AdvancedMD, and reporting identifies it as an affected customer of the outage that disrupted access to healthcare software and services.",
+        "evidence_urls": [
+          "https://bhbusiness.com/2026/12/22/advancedmd-outage-impacts-telehealth-ehr-services-at-lifestance-and-others",
+          "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "adc99bc434d486e1",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "aeabd91ef5a262df",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "aec56f1a73db95a0",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "The report specifically names Nvidia as a focus of traders’ concerns.",
+        "selection_reason": "The report specifically names Nvidia as a focus of traders’ concerns.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/shares-climb-asia-traders-wary-nvidia-inflation-6728621"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "af89e7ff5f3a082f",
+    "related_stocks": [
+      {
+        "company_name": "Anthropic, PBC",
+        "ticker": "ANT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ANT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event reports Anthropic’s own shares rising 12% and its market capitalization passing $2 trillion.",
+        "selection_reason": "The event reports Anthropic’s own shares rising 12% and its market capitalization passing $2 trillion.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b545e7ee1e66ef14",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b6e73619bb31c528",
+    "related_stocks": [
+      {
+        "company_name": "Kakao Pay",
+        "ticker": "377300",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "currency": "KRW",
+        "yahoo_ticker": "377300.KS",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Kakao Pay is a named partner in the initiative to explore a Korean won-backed stablecoin for international payments and transfers.",
+        "selection_reason": "Kakao Pay is a named partner in the initiative to explore a Korean won-backed stablecoin for international payments and transfers.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/south-korea-kakao-pay-partners-coinbase-won-backed-stablecoin-initiative-6729001"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Coinbase Global, Inc.",
+        "ticker": "COIN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "COIN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Coinbase is Kakao Pay’s named partner, contributing its digital-asset infrastructure expertise to the stablecoin initiative.",
+        "selection_reason": "Coinbase is Kakao Pay’s named partner, contributing its digital-asset infrastructure expertise to the stablecoin initiative.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/south-korea-kakao-pay-partners-coinbase-won-backed-stablecoin-initiative-6729001"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "b812886845dbe038",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "ba9c53119ebf995b",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "ba9f97acaafec0a1",
+    "related_stocks": [
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "META",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.72,
+        "reason": "The article names Facebook, now Meta, as the example of a company whose later success showed the potential cost of passing on a venture fund that backed it.",
+        "selection_reason": "The article names Facebook, now Meta, as the example of a company whose later success showed the potential cost of passing on a venture fund that backed it.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "bbda70bd0a5e2bb3",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "bce8d335c21f4283",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "bd170eeb8d5687e8",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "bdd7cf60c352d946",
+    "related_stocks": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet owns Google, which launched Gemini Helium.",
+        "selection_reason": "Alphabet owns Google, which launched Gemini Helium.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "bf153b2ff9380dea",
+    "related_stocks": [
+      {
+        "company_name": "Morningstar, Inc.",
+        "ticker": "MORN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "MORN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "The article’s emergency-savings advice comes from Christine Benz, Morningstar’s director of personal finance and retirement planning.",
+        "selection_reason": "The article’s emergency-savings advice comes from Christine Benz, Morningstar’s director of personal finance and retirement planning.",
+        "evidence_urls": [
+          "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "c3f391fbbdfc5b9c",
+    "related_stocks": [
+      {
+        "company_name": "JPMorgan Chase & Co.",
+        "ticker": "JPM",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "JPM",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "JPMorgan analysts’ Anthropic coverage and revenue projections are central to the article’s Wall Street-versus-safety tension.",
+        "selection_reason": "JPMorgan analysts’ Anthropic coverage and revenue projections are central to the article’s Wall Street-versus-safety tension.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Wells Fargo & Company",
+        "ticker": "WFC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "WFC",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Wells Fargo analysts also projected Anthropic’s growth, making the bank one of the article’s named sources of Wall Street optimism.",
+        "selection_reason": "Wells Fargo analysts also projected Anthropic’s growth, making the bank one of the article’s named sources of Wall Street optimism.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "GOOGL",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.73,
+        "reason": "The article compares Anthropic’s model-development pace with Google DeepMind’s, describing Google’s models as close competitors.",
+        "selection_reason": "The article compares Anthropic’s model-development pace with Google DeepMind’s, describing Google’s models as close competitors.",
+        "evidence_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d3fd64b0afb1f7f5",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d431fd3f3f0cc7c9",
+    "related_stocks": [
+      {
+        "company_name": "Royal Bank of Canada",
+        "ticker": "RY",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "RY",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "RBC BlueBay Asset Management, part of RBC’s asset-management business, is represented in the article by its fixed-income chief, who discusses the 2027 bond outlook.",
+        "selection_reason": "RBC BlueBay Asset Management, part of RBC’s asset-management business, is represented in the article by its fixed-income chief, who discusses the 2027 bond outlook.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Ameriprise Financial, Inc.",
+        "ticker": "AMP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMP",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.82,
+        "reason": "Ameriprise’s Columbia Threadneedle Investments is represented in the article by its fixed-income head, who explains the case for bonds in 2027.",
+        "selection_reason": "Ameriprise’s Columbia Threadneedle Investments is represented in the article by its fixed-income head, who explains the case for bonds in 2027.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d4c7b212beb63ac1",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d5d53068fbbd318e",
+    "related_stocks": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NVDA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Megaspeed is an Nvidia customer, and the Singapore action concerns allegations that it diverted Nvidia AI chips.",
+        "selection_reason": "Megaspeed is an Nvidia customer, and the Singapore action concerns allegations that it diverted Nvidia AI chips.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d6d1986929ada1d1",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d8d71b19d5ca4a38",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d9256db79ac6d66c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "d9c8cb8e532a9c89",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "dd1a8d2d7872c3fa",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "de7b8d7d7acc83f7",
+    "related_stocks": [
+      {
+        "company_name": "Ceiba Intercontinental",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "GQ",
+        "currency": "UNKNOWN",
+        "yahoo_ticker": "",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The aircraft at the center of the case belonged to Equatorial Guinea’s national airline, and the court ordered Ruslan Obiang Nsue to repay money to the airline.",
+        "selection_reason": "The aircraft at the center of the case belonged to Equatorial Guinea’s national airline, and the court ordered Ruslan Obiang Nsue to repay money to the airline.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cw800exm3ldzo?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "dfc7bdb29db1b5de",
+    "related_stocks": [
+      {
+        "company_name": "Harbin Furun Food Co.",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "CN",
+        "currency": "UNKNOWN",
+        "yahoo_ticker": "",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Reports identified this slaughterhouse as receiving sick pigs and processing them; its meat was reportedly distributed to markets and food businesses.",
+        "selection_reason": "Reports identified this slaughterhouse as receiving sick pigs and processing them; its meat was reportedly distributed to markets and food businesses.",
+        "evidence_urls": [
+          "https://www.bbc.co.uk/news/articles/cmy00ny6dre9o?at_campaign=rss&at_medium=RSS"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e3eefdb769f223fb",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e4d4dfd0313b8f24",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e4e613d7d9558e9c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e61edc5dd267a40c",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e7c815f67d2ddb2e",
+    "related_stocks": [
+      {
+        "company_name": "Digital Realty Trust, Inc.",
+        "ticker": "DLR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DLR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "Digital Realty partnered with Goodman Group to buy a stake in NEXTDC after the share-price plunge at the center of the investors’ lawsuit.",
+        "selection_reason": "Digital Realty partnered with Goodman Group to buy a stake in NEXTDC after the share-price plunge at the center of the investors’ lawsuit.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "e7f9aa4a8688fb9f",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "eb838bec65fb967f",
+    "related_stocks": [
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "AMZN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Amazon Web Services, Amazon’s cloud business, is proceeding with a 100-megawatt Singapore data-centre project that will serve local customers and provide AI computing capacity.",
+        "selection_reason": "Amazon Web Services, Amazon’s cloud business, is proceeding with a 100-megawatt Singapore data-centre project that will serve local customers and provide AI computing capacity.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Sea Limited",
+        "ticker": "SE",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "SE",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "Sea announced a 40-megawatt Singapore data-centre project, which the article identifies as part of the country’s effort to provide AI computing capacity amid the new chip rules.",
+        "selection_reason": "Sea announced a 40-megawatt Singapore data-centre project, which the article identifies as part of the country’s effort to provide AI computing capacity amid the new chip rules.",
+        "evidence_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "ec8def0b51e88d38",
+    "related_stocks": [
+      {
+        "company_name": "Lockheed Martin",
+        "ticker": "LMT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "LMT",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.78,
+        "reason": "The Pentagon sought authority to lock in long-term munitions contracts with Lockheed Martin; the NDAA’s failure left that proposed contracting authority unresolved.",
+        "selection_reason": "The Pentagon sought authority to lock in long-term munitions contracts with Lockheed Martin; the NDAA’s failure left that proposed contracting authority unresolved.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
+          "https://www.defensenews.com/news/pentagon-congress/2026/12/17/us-house-rejects-defense-policy-bill-raising-concern-it-may-fail-for-the-first-time"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "RTX",
+        "ticker": "RTX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "RTX",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.78,
+        "reason": "The Pentagon sought authority to lock in long-term munitions contracts with RTX; the NDAA’s failure left that proposed contracting authority unresolved.",
+        "selection_reason": "The Pentagon sought authority to lock in long-term munitions contracts with RTX; the NDAA’s failure left that proposed contracting authority unresolved.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
+          "https://www.defensenews.com/news/pentagon-congress/2026/12/17/us-house-rejects-defense-policy-bill-raising-concern-it-may-fail-for-the-first-time"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Boeing",
+        "ticker": "BA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "BA",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.75,
+        "reason": "Boeing was named among contractors for long-term munitions contracts the Pentagon wanted authority to lock in; the failed NDAA left that proposed authority unresolved.",
+        "selection_reason": "Boeing was named among contractors for long-term munitions contracts the Pentagon wanted authority to lock in; the failed NDAA left that proposed authority unresolved.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Honeywell Aerospace",
+        "ticker": "HONA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "HONA",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.72,
+        "reason": "Honeywell Aerospace was named among contractors for long-term munitions contracts the Pentagon wanted authority to lock in; the failed NDAA left that proposed authority unresolved.",
+        "selection_reason": "Honeywell Aerospace was named among contractors for long-term munitions contracts the Pentagon wanted authority to lock in; the failed NDAA left that proposed authority unresolved.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "efe8a05db3aa8732",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "f4b1c1e2842cf681",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "f5560786dd2d081a",
+    "related_stocks": [
+      {
+        "company_name": "Texas Instruments",
+        "ticker": "TXN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TXN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article cites its dividend history and power-management chips.",
+        "selection_reason": "Named as a dividend pick for 2027; the article cites its dividend history and power-management chips.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Lockheed Martin",
+        "ticker": "LMT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "LMT",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article points to its record backlog and successive dividend increases.",
+        "selection_reason": "Named as a dividend pick for 2027; the article points to its record backlog and successive dividend increases.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Targa Resources",
+        "ticker": "TRGP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "TRGP",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article cites its expected dividend increase and pipeline cash flow.",
+        "selection_reason": "Named as a dividend pick for 2027; the article cites its expected dividend increase and pipeline cash flow.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Snap-on Incorporated",
+        "ticker": "SNA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "SNA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Included in Wolfe Research’s screen; the article also notes its recent dividend increase and long record of annual raises.",
+        "selection_reason": "Included in Wolfe Research’s screen; the article also notes its recent dividend increase and long record of annual raises.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Fastenal Company",
+        "ticker": "FAST",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "FAST",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Included in Wolfe Research’s screen; the article also identifies it as a Dividend Aristocrat that raised its dividend twice in 2026.",
+        "selection_reason": "Included in Wolfe Research’s screen; the article also identifies it as a Dividend Aristocrat that raised its dividend twice in 2026.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "BlackRock",
+        "ticker": "BLK",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "BLK",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "The Kroger Co.",
+        "ticker": "KR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "KR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "UnitedHealth Group",
+        "ticker": "UNH",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "UNH",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Northrop Grumman Corporation",
+        "ticker": "NOC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "NOC",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Atmos Energy Corporation",
+        "ticker": "ATO",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "ATO",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "company_name": "Quest Diagnostics Incorporated",
+        "ticker": "DGX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "currency": "USD",
+        "yahoo_ticker": "DGX",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "selection_reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "evidence_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ],
+        "verification_status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "f8a45bce1aafe5c1",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "f9e5ef2d12806de2",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "fa484058c27e3254",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "fd980336d63fb836",
+    "related_stocks": []
+  },
+  {
+    "run_id": "a8c8998063d0",
+    "event_id": "fefe5e505e78d769",
+    "related_stocks": []
+  }
+]

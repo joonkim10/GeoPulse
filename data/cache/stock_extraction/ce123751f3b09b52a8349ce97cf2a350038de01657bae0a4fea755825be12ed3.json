@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "1de641842a85f5ca",
+    "candidates": [
+      {
+        "company_name": "JetBlue Airways Corporation",
+        "ticker": "JBLU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.84,
+        "reason": "The report cites JetBlue’s higher airport landing fees and rent as a cost connected to terminal upgrades; the airline pays airports to use their facilities.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:18+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "UAL",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 108.029999,
+        "daily_change_percent": -0.744209
+      },
+      {
+        "date": "2026-12-16",
+        "close": 104.75,
+        "daily_change_percent": -3.036193
+      },
+      {
+        "date": "2026-12-17",
+        "close": 105.199997,
+        "daily_change_percent": 0.429591
+      },
+      {
+        "date": "2026-12-18",
+        "close": 106.82,
+        "daily_change_percent": 1.539927
+      },
+      {
+        "date": "2026-12-21",
+        "close": 106.510002,
+        "daily_change_percent": -0.290206
+      }
+    ],
+    "first_close": 108.029999,
+    "latest_close": 106.510002,
+    "absolute_change": -1.519997,
+    "percent_change": -1.407013,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 105.01,
+      "as_of": "2026-12-22T16:00:00-05:00"
+    }
+  }
+}

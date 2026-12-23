@@ -8,14 +8,18 @@ import tempfile
 import unittest
 from collections import Counter
 from contextlib import ExitStack, redirect_stdout
+from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import numpy as np
+import pandas as pd
 
 import main
 from analysis import location_fallback
+from analysis.yfinance_prices import run_stage as fetch_prices
 from pipeline.integrity import ArtifactIntegrityError, validate_run_artifacts
 from preprocessing import event_cluster as ec
 
@@ -51,6 +55,9 @@ class AnalysisPipelineTests(unittest.TestCase):
                 GEOPULSE_STOCK_BATCH_SIZE="4",
                 GEOPULSE_STOCK_MAX_CALLS="2",
                 GEOPULSE_STOCK_TTL_HOURS="24",
+                GEOPULSE_YFINANCE_ENABLED="1",
+                GEOPULSE_YFINANCE_MAX_TICKERS="10",
+                GEOPULSE_YFINANCE_CACHE_TTL_HOURS="6",
                 GEOPULSE_MAP_LOCALIZATION="0",
                 OPENAI_API_KEY="unit-test-key",
                 XAI_API_KEY="mock",
@@ -109,6 +116,20 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.stock_api.responses.create.side_effect = self.search
         stack.enter_context(
             patch("analysis.stock_extractor.OpenAI", return_value=self.stock_api)
+        )
+        self.ticker = Mock()
+        stack.enter_context(
+            patch(
+                "analysis.yfinance_prices.run_stage",
+                partial(fetch_prices, now=datetime(2026, 12, 21, 22, tzinfo=UTC)),
+            )
+        )
+        self.ticker.return_value.history.return_value = pd.DataFrame(
+            {"Close": [100, 101, 102, 103, 104, 105]},
+            index=pd.date_range("2026-12-14", periods=6, freq="B"),
+        )
+        stack.enter_context(
+            patch("analysis.yfinance_prices._ticker_factory", return_value=self.ticker)
         )
         self.grok = stack.enter_context(
             patch("collectors.news.grok_search", side_effect=self.search)
@@ -237,8 +258,7 @@ class AnalysisPipelineTests(unittest.TestCase):
             "EVENT RELATIONSHIP VERIFICATION",
             "CLUSTER RECONCILIATION",
             "EVENT RELATIONSHIP VERIFICATION",
-            "EVENT LOCATION RESOLUTION",
-            "EVENT STOCK EXTRACTION",
+            "PARALLEL LOCATION AND STOCK ANALYSIS",
             "INTEGRITY VALIDATION",
             "ATOMIC PUBLICATION",
         ]
@@ -246,6 +266,11 @@ class AnalysisPipelineTests(unittest.TestCase):
         offset = 0
         for stage in stages:
             offset = log.index(f"===== {stage} =====", offset) + 1
+        for stage in ("EVENT LOCATION RESOLUTION", "EVENT STOCK EXTRACTION"):
+            position = log.index(f"===== {stage} =====")
+            self.assertLess(log.index("===== PARALLEL LOCATION AND STOCK ANALYSIS"), position)
+            self.assertLess(position, log.index("===== INTEGRITY VALIDATION"))
+        self.assertEqual(log.count("[MAP LOCALIZATION]"), 1)
         self.fallback.assert_called_once()
         self.assertEqual(self.merge_requests, ["ab"])
         self.assertEqual(self.checked, Counter(["ab", "ac", "ad", "bc", "bd", "cd", "abc", "abd"]))
@@ -272,7 +297,7 @@ class AnalysisPipelineTests(unittest.TestCase):
                 self.assertEqual(row[f"event_{side}_id"], merged if key in "ab" else event_id(key))
         self.assertEqual({e["event_id"] for e in self.stock_inputs}, ids)
         self.assertTrue(all(e["verified_related_events"] for e in self.stock_inputs))
-        self.assertEqual(self.stock_inputs[0]["primary_location"], events[0]["primary_location"])
+        self.assertTrue(all(item["primary_location"] is None for item in self.stock_inputs))
         self.assertEqual(
             ctx.read_json("event_stock_relations.json")[0]["related_stocks"][0]["ticker"], "XAMP"
         )
@@ -282,6 +307,15 @@ class AnalysisPipelineTests(unittest.TestCase):
             ],
             "The company operates the affected port.",
         )
+        self.ticker.assert_called_once_with("XAMP")
+        prices = ctx.read_report("stock_price_history.json")
+        self.assertEqual(prices["statistics"]["api_calls"], 1)
+        (quote,) = prices["stocks"]
+        self.assertEqual(quote["event_ids"], [events[0]["event_id"]])
+        self.assertEqual(quote["status"], "success")
+        self.assertEqual(quote["verification_status"], ["UNVERIFIED"])
+        self.assertEqual(len(quote["prices"]), 5)
+        self.assertEqual(quote["latest_close"], 105)
         self.assertEqual(self.legacy.read_text(), "deliberately invalid legacy file")
         self.assertEqual(list(self.legacy.parent.iterdir()), [self.legacy])
 
@@ -312,6 +346,10 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.assertEqual(
             second.read_report("stock_extraction_audit.json")["statistics"]["cache_hits"], 3
         )
+        self.assertEqual(
+            second.read_report("stock_price_history.json")["statistics"]["cache_hits"], 1
+        )
+        self.ticker.assert_called_once_with("XAMP")
         self.assertEqual(second.read_json("entity_enriched_events.json"), events)
         self.assertEqual(json.loads(ctx.latest_pointer_path.read_text())["run_id"], "cached")
 

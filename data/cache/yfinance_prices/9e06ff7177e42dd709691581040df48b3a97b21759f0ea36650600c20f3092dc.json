@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "WMT",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 120.360001,
+        "daily_change_percent": -1.827078
+      },
+      {
+        "date": "2026-12-16",
+        "close": 119.43,
+        "daily_change_percent": -0.772682
+      },
+      {
+        "date": "2026-12-17",
+        "close": 120.120003,
+        "daily_change_percent": 0.577746
+      },
+      {
+        "date": "2026-12-18",
+        "close": 121.779999,
+        "daily_change_percent": 1.381948
+      },
+      {
+        "date": "2026-12-21",
+        "close": 121.660004,
+        "daily_change_percent": -0.098534
+      }
+    ],
+    "first_close": 120.360001,
+    "latest_close": 121.660004,
+    "absolute_change": 1.300003,
+    "percent_change": 1.080096,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 122.94,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

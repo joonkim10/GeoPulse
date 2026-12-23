@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "5c20253e9c50986e",
+    "candidates": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.86,
+        "reason": "The article says attackers exploited a flaw in Microsoft web-server software and that Microsoft issued an emergency security fix, directly tying the company to the cyberattack wave described.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:31:09+00:00"
+}

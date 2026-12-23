@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "ba9f97acaafec0a1",
+    "candidates": [
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.72,
+        "reason": "The article names Facebook, now Meta, as the example of a company whose later success showed the potential cost of passing on a venture fund that backed it.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:55+00:00"
+}

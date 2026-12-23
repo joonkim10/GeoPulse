@@ -126,8 +126,72 @@
     }).format(new Date());
   }
 
+  const analysisLabels = {
+    pending: "대기", running: "진행 중", completed: "완료", warning: "일부 미완료",
+    failed: "실패", disabled: "비활성", reused: "기존 결과 사용",
+    interrupted: "중단", skipped: "미실행", planned: "실행 대상"
+  };
+  const parallelCheckpoints = new Set(["collection", "clustering", "location"]);
+  const parallelDescription = "최종 사건이 확정되면 위치 추출과 Luna 관련주 추출을 동시에 시작합니다.";
+
+  // The pipeline can be upgraded while the admin process is still running.
+  function loggedAnalysis(run) {
+    if (!run?.id || run.id !== state.logRunId || "analysis" in run) return null;
+    const marker = `[ANALYSIS] ${run.id} `;
+    const line = state.logs.findLast(item => typeof item === "string" && item.includes(marker));
+    if (!line) return null;
+    try {
+      const stages = JSON.parse(line.slice(line.indexOf(marker) + marker.length));
+      for (const row of Object.values(stages)) {
+        if (row.status === "running") {
+          if (isActiveRun(run)) row.seconds = Math.max(0, Date.now() / 1000 - row.started_at);
+          else row.status = "interrupted";
+        } else if (row.status === "pending" && !isActiveRun(run)) row.status = "skipped";
+      }
+      return stages;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderAnalysis() {
+    const run = state.run;
+    const stages = run?.analysis || loggedAnalysis(run);
+    const active = isActiveRun(run);
+    const preview = !stages && !active;
+    const checkpoint = preview ? $("#pipeline-checkpoint").value : run?.checkpoint || "collection";
+    const parallel = parallelCheckpoints.has(checkpoint);
+    $("#analysis-heading").textContent = preview ? "분석 순서 미리보기" : "분석 진행 상황";
+    const running = Object.values(stages || {}).filter(row => row.status === "running").length;
+    let summary = parallel ? "위치와 관련주를 동시에 분석합니다." : "이전 실행 결과를 활용합니다.";
+    if (!state.stateOnline) summary = "상태 연결 대기 중";
+    else if (run?.status === "stopping") summary = "종료 요청 처리 중";
+    else if (running === 2) summary = "두 작업 병렬 진행 중";
+    else if (running === 1) summary = "한 작업 진행 중";
+    else if (active && !stages) summary = "분석 준비 중";
+    else if (active) summary = "분석 결과 취합 중";
+    else if (stages) summary = "최근 실행 기준 · 단계별 소요 시간";
+    $("#analysis-summary").textContent = summary;
+
+    for (const step of document.querySelectorAll(".analysis-step")) {
+      const name = step.dataset.stage;
+      const row = stages?.[name];
+      const reused = (name === "location" && !parallel)
+        || (checkpoint === "map_localization" && name !== "map_localization");
+      const status = row?.status || (reused ? "reused" : preview ? "planned" : "pending");
+      const seconds = Math.floor(row?.seconds ?? 0);
+      const duration = seconds >= 60
+        ? `${Math.floor(seconds / 60)}분 ${seconds % 60}초`
+        : seconds ? `${seconds}초` : "1초 미만";
+      step.dataset.status = status;
+      step.querySelector("span").textContent = (analysisLabels[status] || "확인 중")
+        + (Number.isFinite(row?.seconds) ? ` · ${duration}` : "");
+    }
+  }
+
   function renderRun() {
     const run = state.run;
+    renderAnalysis();
     renderStopControl();
     const statusNode = $("#run-status");
     const orbit = $("#run-orbit");
@@ -168,7 +232,7 @@
       : run.map_localization_enabled === false ? " · 지도 한국어 문구 끔" : "";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링부터",
-      location: "위치 추출부터",
+      location: "위치 · 관련주 병렬 분석부터",
       stock_extraction: "관련주 추출부터",
       map_localization: "제목·설명 생성부터"
     };
@@ -368,13 +432,24 @@
     const lines = state.logs;
     $("#log-line-count").textContent = `${formatNumber(lines.length)}줄`;
     output.replaceChildren();
+    let inPythonWarning = false;
     lines.forEach((line) => {
       const span = document.createElement("span");
       span.className = "log-line";
       const content = String(line);
-      if (/\b(ERROR|FAILED|EXCEPTION)\b/i.test(content)) span.classList.add("error-line");
+      const warningHeader = /\b(?:User|Future|Deprecation|PendingDeprecation|Runtime|Syntax|Import|Resource)Warning:/i.test(content);
+      const warningContinuation = inPythonWarning && (!content.trim() || /^\s/.test(content));
+      const isWarning = warningHeader || warningContinuation || /\bWARNING\b/i.test(content);
+      if (warningHeader) inPythonWarning = true;
+      else if (warningContinuation) {
+        if (!content.trim()) inPythonWarning = false;
+      } else inPythonWarning = false;
+      if (isWarning) span.classList.add("warning-line");
+      else if (/\b(ERROR|FAILED|EXCEPTION)\b/i.test(content)) span.classList.add("error-line");
       else if (/\b(COMPLETED|SUCCESS)\b/i.test(content)) span.classList.add("success-line");
-      span.textContent = content;
+      span.textContent = isWarning
+        ? content.replace(/^(\S+\s+)?ERROR\b/i, (prefix) => prefix.replace(/ERROR/i, "WARNING"))
+        : content;
       output.append(span);
     });
     output.hidden = lines.length === 0;
@@ -395,6 +470,7 @@
       $("#logs-error").hidden = true;
       $("#logs-state").hidden = true;
       renderLogs();
+      if (state.run && !("analysis" in state.run)) renderAnalysis();
     } catch (error) {
       if (state.logRequest !== request) return;
       state.logsOnline = false;
@@ -462,15 +538,13 @@
       if (option.value !== "collection") option.disabled = !available;
     }
     const help = $("#checkpoint-help");
-    if (select.value === "collection") {
-      help.textContent = available
-        ? `체크포인트 원본: 최신 완료 실행 ${state.latestPublishedRunId}`
-        : "체크포인트 실행은 완료된 실행이 있어야 사용할 수 있습니다.";
-    } else {
-      help.textContent = available
-        ? `원본 실행 ${state.latestPublishedRunId}의 검증된 산출물을 새 실행에 복사합니다.`
-        : "완료된 원본 실행이 없어 체크포인트를 사용할 수 없습니다.";
-    }
+    const plan = parallelCheckpoints.has(select.value) ? parallelDescription
+      : select.value === "stock_extraction"
+        ? "저장된 위치를 사용해 관련주 추출, 주가 조회, 지도 문구 생성을 차례로 실행합니다."
+        : "저장된 위치와 관련주, 주가를 유지하고 지도 문구만 다시 생성합니다.";
+    help.textContent = plan + (select.value === "collection" ? ""
+      : available ? ` 원본 실행 ${state.latestPublishedRunId}` : " 완료된 원본 실행이 필요합니다.");
+    if (!state.run?.analysis && !isActiveRun(state.run)) renderAnalysis();
     updateSelection();
   }
 
@@ -558,14 +632,15 @@
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
     const checkpointLabels = {
       clustering: "이벤트 클러스터링",
-      location: "위치 추출",
+      location: "위치 · 관련주 병렬 분석",
       stock_extraction: "관련주 추출",
       map_localization: "제목·설명 생성"
     };
     const checkpointUsesGrok = fullRun || ["clustering", "location"].includes(checkpoint);
-    $("#confirm-run-description").textContent = fullRun
+    $("#confirm-run-description").textContent = (fullRun
       ? `선택한 RSS 피드 ${formatNumber(state.selected.size)}개부터 전체 분석을 실행합니다.`
-      : `${checkpointLabels[checkpoint] || "분석"} 단계부터 다시 실행합니다. 원본 실행: ${state.latestPublishedRunId}`;
+      : `${checkpointLabels[checkpoint] || "분석"} 단계부터 다시 실행합니다. 원본 실행 ID는 ${state.latestPublishedRunId}입니다.`)
+      + (parallelCheckpoints.has(checkpoint) ? ` ${parallelDescription}` : "");
     $("#confirm-map-localization-setting").textContent = mapLocalizationEnabled
       ? "지도용 한국어 문구 생성: GPT-6 Luna를 사용합니다. 새 문구가 필요한 경우 API 요금이 발생할 수 있습니다."
       : "지도용 한국어 문구 생성: 새 GPT 호출을 보내지 않고 캐시된 문구만 사용합니다.";

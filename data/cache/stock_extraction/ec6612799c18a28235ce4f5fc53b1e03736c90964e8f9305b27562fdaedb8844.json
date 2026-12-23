@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "3e963e5a72118668",
+    "candidates": [
+      {
+        "company_name": "Elbit Systems Ltd.",
+        "ticker": "ESLT",
+        "exchange": "NASDAQ",
+        "country_code": "IL",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.76,
+        "reason": "Elbit makes Hermes drones that Israeli forces have used for attack and surveillance missions in Gaza, providing a concrete supplier connection; the report does not identify the drone model used in these strikes.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/world/israel-drone-strike-kill-three-gaza-6728231"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:12:25+00:00"
+}

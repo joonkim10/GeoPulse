@@ -1,0 +1,22 @@
+{
+  "row": {
+    "event_id": "a6e3cee62c268778",
+    "candidates": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.7,
+        "reason": "Microsoft makes GPT-6.3 Astra available through Microsoft Foundry, giving it a concrete distribution connection to the model whose privacy risks the event discusses.",
+        "event_urls": [
+          "https://www.aljazeera.com/video/newsfeed/2026/12/21/chat-gpt-6-3-astra-has-ai-killed-privacy-forever",
+          "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566/replies/4583113"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:39+00:00"
+}

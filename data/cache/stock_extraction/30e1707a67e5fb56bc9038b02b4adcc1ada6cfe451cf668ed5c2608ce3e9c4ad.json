@@ -1,0 +1,22 @@
+{
+  "row": {
+    "event_id": "22f75fb7743605ad",
+    "candidates": [
+      {
+        "company_name": "Arrowhead Pharmaceuticals, Inc.",
+        "ticker": "ARWR",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "Arrowhead developed ARO-MAPT, the experimental Alzheimer’s treatment described in the dementia-jab headline.",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/c699904zmj8vo",
+          "https://ir.arrowheadpharma.com/node/21396/pdf"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:27+00:00"
+}

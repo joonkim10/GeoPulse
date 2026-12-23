@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "bdd7cf60c352d946",
+    "candidates": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet owns Google, which launched Gemini Helium.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:07+00:00"
+}

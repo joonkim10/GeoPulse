@@ -1,0 +1,181 @@
+{
+  "events": [
+    {
+      "event_id": "46",
+      "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+      "summary": "Top diplomat's comments come as Iranian forces said two more tankers had hit mines and caught fire in Hormuz Strait.",
+      "article": {
+        "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+        "incipit": "Top diplomat's comments come as Iranian forces said two more tankers had hit mines and caught fire in Hormuz Strait.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T00:00:00+00:00",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Araghchi",
+          "label": "GPE"
+        },
+        {
+          "name": "Hormuz Strait",
+          "label": "LOC"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Iranian",
+          "label": "NORP"
+        },
+        {
+          "name": "Iranians",
+          "label": "NORP"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Araghchi",
+        "Hormuz Strait",
+        "Iran",
+        "United States"
+      ],
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Araghchi",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Hormuz Strait",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        },
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "58",
+      "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+      "summary": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
+      "article": {
+        "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+        "incipit": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T02:44:52+00:00",
+        "url": "https://www.channelnewsasia.com/asia/malaysia-cybersecurity-military-armed-forces-ai-threats-6728806"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Malaysia"
+      ],
+      "published_at": "2026-12-21T02:44:52+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Malaysia",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "61",
+      "title": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+      "summary": "",
+      "article": {
+        "title": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T07:11:21+00:00",
+        "url": "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Altria",
+          "label": "GPE"
+        },
+        {
+          "name": "Imperial Brands",
+          "label": "ORG"
+        },
+        {
+          "name": "Japan",
+          "label": "GPE"
+        },
+        {
+          "name": "Japan Tobacco",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Altria",
+        "Japan"
+      ],
+      "published_at": "2026-12-21T07:11:21+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Altria",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Japan",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Japan": {
+          "type": "country",
+          "country": "Japan",
+          "country_code": "JP"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "e7c815f67d2ddb2e",
+    "candidates": [
+      {
+        "company_name": "Digital Realty Trust, Inc.",
+        "ticker": "DLR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.82,
+        "reason": "Digital Realty is NextDC’s New York-listed partner and bought a 9.9% stake after the share-price drop at the center of the investor lawsuit.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:14:48+00:00"
+}

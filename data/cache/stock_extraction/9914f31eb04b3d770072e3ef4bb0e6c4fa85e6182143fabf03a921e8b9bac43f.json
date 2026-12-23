@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "d431fd3f3f0cc7c9",
+    "candidates": [
+      {
+        "company_name": "Royal Bank of Canada",
+        "ticker": "RY",
+        "exchange": "NYSE",
+        "country_code": "CA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.84,
+        "reason": "RBC BlueBay Asset Management, part of RBC’s asset-management business, is represented in the article by its fixed-income chief, who discusses the 2027 bond outlook.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+        ]
+      },
+      {
+        "company_name": "Ameriprise Financial, Inc.",
+        "ticker": "AMP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.82,
+        "reason": "Ameriprise’s Columbia Threadneedle Investments is represented in the article by its fixed-income head, who explains the case for bonds in 2027.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:10+00:00"
+}

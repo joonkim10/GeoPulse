@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "MO",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 73.629997,
+        "daily_change_percent": -2.990783
+      },
+      {
+        "date": "2026-12-16",
+        "close": 74.720001,
+        "daily_change_percent": 1.48038
+      },
+      {
+        "date": "2026-12-17",
+        "close": 75.760002,
+        "daily_change_percent": 1.391864
+      },
+      {
+        "date": "2026-12-18",
+        "close": 76.389999,
+        "daily_change_percent": 0.83157
+      },
+      {
+        "date": "2026-12-21",
+        "close": 75.800003,
+        "daily_change_percent": -0.772348
+      }
+    ],
+    "first_close": 73.629997,
+    "latest_close": 75.800003,
+    "absolute_change": 2.170006,
+    "percent_change": 2.947176,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 76.4,
+      "as_of": "2026-12-22T16:02:50-05:00"
+    }
+  }
+}

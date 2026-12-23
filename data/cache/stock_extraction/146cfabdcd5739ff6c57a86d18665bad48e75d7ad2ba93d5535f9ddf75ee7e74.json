@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "65f98a862d3145d2",
+    "candidates": [
+      {
+        "company_name": "Caterpillar Inc.",
+        "ticker": "CAT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Cramer uses Caterpillar as an example of why investors should check earnings-call details: unsold machinery inventory could signal weakening demand even after a strong headline result.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/jim-cramers-guide-to-investing-two-lessons-every-investor-should-learn.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:31:22+00:00"
+}

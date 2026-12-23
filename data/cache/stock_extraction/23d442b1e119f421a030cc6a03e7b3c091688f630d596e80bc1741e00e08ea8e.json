@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "9a0f2388f357f9dd",
+    "candidates": [
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Meta is the company that lost the legal challenge over Ofcom’s power to impose Online Safety Act fines based on global revenue.",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_campaign=rss&at_medium=RSS"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:21+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "09f544da35429a0b",
+    "candidates": [
+      {
+        "company_name": "UP Fintech Holding Limited",
+        "ticker": "TIGR",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Its wholly owned subsidiary Tiger Brokers (HK) Global Limited participated in the Hefei Youibot Robotics IPO underwriting syndicate, directly connecting UP Fintech to one of the four IPOs in the event.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/four-chinese-tech-firms-seek-up-275-million-in-hong-kong-ipos-6728781"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:11:42+00:00"
+}

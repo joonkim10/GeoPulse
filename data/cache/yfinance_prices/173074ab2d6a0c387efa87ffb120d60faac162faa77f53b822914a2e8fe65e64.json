@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "003490.KS",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-17",
+        "close": 29650.0,
+        "daily_change_percent": -3.104575
+      },
+      {
+        "date": "2026-12-18",
+        "close": 29500.0,
+        "daily_change_percent": -0.505902
+      },
+      {
+        "date": "2026-12-21",
+        "close": 29650.0,
+        "daily_change_percent": 0.508475
+      },
+      {
+        "date": "2026-12-22",
+        "close": 29800.0,
+        "daily_change_percent": 0.505902
+      },
+      {
+        "date": "2026-12-23",
+        "close": 29800.0,
+        "daily_change_percent": 0.0
+      }
+    ],
+    "first_close": 29650.0,
+    "latest_close": 29800.0,
+    "absolute_change": 150.0,
+    "percent_change": 0.505902,
+    "as_of": "2026-12-23",
+    "regular_market_quote": {
+      "price": 29800.0,
+      "as_of": "2026-12-23T15:30:04+09:00"
+    }
+  }
+}

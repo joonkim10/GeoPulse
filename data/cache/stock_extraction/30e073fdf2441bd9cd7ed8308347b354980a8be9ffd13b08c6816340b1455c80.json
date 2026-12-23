@@ -1,0 +1,22 @@
+{
+  "row": {
+    "event_id": "f43a625e5b394738",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The export-control bills specifically target advanced AI chip exports, and the reports identify Nvidia as a focus of the legislation amid scrutiny over its chips reaching China.",
+        "event_urls": [
+          "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+          "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:27:47+00:00"
+}

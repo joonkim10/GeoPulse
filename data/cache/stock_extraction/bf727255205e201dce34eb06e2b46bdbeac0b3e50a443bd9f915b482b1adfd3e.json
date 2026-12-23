@@ -1,0 +1,35 @@
+{
+  "row": {
+    "event_id": "0805fcc2686ffa03",
+    "candidates": [
+      {
+        "company_name": "Berkshire Hathaway Inc.",
+        "ticker": "BRK.B",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Berkshire is directly involved: the report says it bought additional Delta shares. Its Class B shares are listed as BRK.B on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+        ]
+      },
+      {
+        "company_name": "Delta Air Lines, Inc.",
+        "ticker": "DAL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Delta is the company whose shares Berkshire bought; Delta confirms its ticker is DAL on the NYSE. ([link.cnbc.com](https://link.cnbc.com/public/48545371?utm_source=openai))",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    "https://link.cnbc.com/public/48545371"
+  ],
+  "searched_at": "2026-12-23T11:28:28+00:00"
+}

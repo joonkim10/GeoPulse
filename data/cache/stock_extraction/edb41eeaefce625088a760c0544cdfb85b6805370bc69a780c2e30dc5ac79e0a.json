@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "bf153b2ff9380dea",
+    "candidates": [
+      {
+        "company_name": "Indeed",
+        "ticker": "N/A",
+        "exchange": "N/A",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.88,
+        "reason": "Indeed Hiring Lab’s Workforce Insights Survey supplied the worker-savings figures reported in the story.",
+        "event_urls": [
+          "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+        ]
+      },
+      {
+        "company_name": "Morningstar, Inc.",
+        "ticker": "MORN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Morningstar’s Christine Benz is quoted in the story advising how workers can set an emergency-fund target.",
+        "event_urls": [
+          "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:14:31+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "00c1affaf215bda6",
+    "candidates": [
+      {
+        "company_name": "L3Harris Technologies, Inc.",
+        "ticker": "LHX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.84,
+        "reason": "L3Harris holds an FAA contract to upgrade and operate the aircraft-tracking network, a concrete part of the airspace modernization effort discussed in the event.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:28:28+00:00"
+}

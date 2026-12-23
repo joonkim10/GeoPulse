@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "683aaa272d149ac4",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event directly concerns Nvidia’s congressional scrutiny over chips diverted to China and the company’s share movement after the hearing.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:31:22+00:00"
+}

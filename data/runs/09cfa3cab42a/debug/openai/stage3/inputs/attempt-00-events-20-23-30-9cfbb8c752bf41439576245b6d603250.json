@@ -1,0 +1,489 @@
+{
+  "events": [
+    {
+      "event_id": "20",
+      "title": "Cyberattack targets Libya’s government websites, disrupts services",
+      "summary": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
+      "article": {
+        "title": "Cyberattack targets Libya’s government websites, disrupts services",
+        "incipit": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
+        "body": "A cyberattack targeting servers operated by the state-owned Libya Telecommunications and Technology Company has partially disrupted access to several government websites, according to Libyan authorities. In a joint statement published on Sunday, Libya’s General Authority for Communications and Informatics, the ‌National Information Security and Safety Authority (NISSA) and the telecommunications company said Saturday’s attack triggered an emergency response plan to contain the impact. The statement said that after the attack was detected, the Libyan authorities “began joint coordination to contain the attack and analyse its source and nature”. The perpetrators of the attack and the full extent of the disruption remain unknown. Technical teams are still working to fully restore affected services, according to NISSA. Growing attacks The attack is the latest in a growing number of cyber-related incidents in countries across the world. Also on Sunday, Australia’s Department of Home Affairs said it was investigating a “cyber incident affecting a limited number of non-core online services”. Australia has seen a heightened frequency of artificial intelligence-led attacks on the country’s major companies, including top supermarkets. Europe has also been hit by cyberattacks that have disrupted refrigeration systems and spoiled millions of dollars’ worth of food in at least six countries, including France, Italy, Ireland, Sweden and the Netherlands. On Monday, the European Union sanctioned three Iranian individuals and one entity, alleging they were responsible for “significant cyberattacks carried out on EU territory”. Those sanctioned are subject to “an asset freeze, and EU citizens and companies are forbidden from making funds, financial assets or economic resources available to them”, the EU said. “Natural persons also face a travel ban that prohibits them from entering or transiting through EU territories.” European officials have also accused Russia of being behind the attacks that have plagued the continent. The United Kingdom imposed sanctions against Russia’s Federal Security Service last week, saying the intelligence agency “almost certainly carried out an offensive cyberattack against a target in Britain’s energy sector” in June.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T00:37:47+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/21/cyberattack-targets-libyas-government-websites-disrupts-services"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Libya",
+          "label": "GPE"
+        },
+        {
+          "name": "European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "Australia",
+          "label": "GPE"
+        },
+        {
+          "name": "Cyberattack",
+          "label": "PERSON"
+        },
+        {
+          "name": "Libyan",
+          "label": "NORP"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "Britain",
+          "label": "GPE"
+        },
+        {
+          "name": "Department of Home Affairs",
+          "label": "ORG"
+        },
+        {
+          "name": "Europe",
+          "label": "LOC"
+        },
+        {
+          "name": "European",
+          "label": "NORP"
+        },
+        {
+          "name": "Federal Security Service",
+          "label": "ORG"
+        },
+        {
+          "name": "France",
+          "label": "GPE"
+        },
+        {
+          "name": "General Authority for Communications and Informatics",
+          "label": "ORG"
+        },
+        {
+          "name": "Iranian",
+          "label": "NORP"
+        },
+        {
+          "name": "Ireland",
+          "label": "GPE"
+        },
+        {
+          "name": "Italy",
+          "label": "GPE"
+        },
+        {
+          "name": "Libya Telecommunications and Technology Company",
+          "label": "ORG"
+        },
+        {
+          "name": "Netherlands",
+          "label": "GPE"
+        },
+        {
+          "name": "NISSA",
+          "label": "ORG"
+        },
+        {
+          "name": "Sweden",
+          "label": "GPE"
+        },
+        {
+          "name": "the European Union",
+          "label": "ORG"
+        },
+        {
+          "name": "The United Kingdom",
+          "label": "GPE"
+        },
+        {
+          "name": "the ‌National Information Security and Safety Authority",
+          "label": "ORG"
+        },
+        {
+          "name": "United Kingdom",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Libya",
+        "Australia",
+        "Russia",
+        "Britain",
+        "Europe",
+        "France",
+        "Ireland",
+        "Italy",
+        "Netherlands",
+        "Sweden"
+      ],
+      "published_at": "2026-12-21T00:37:47+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Libya",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Australia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "AFFECTED_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Britain",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Europe",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "France",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Ireland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Italy",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Netherlands",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Sweden",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Libya": {
+          "type": "country",
+          "country": "Libya",
+          "country_code": "LY"
+        },
+        "Australia": {
+          "type": "country",
+          "country": "Australia",
+          "country_code": "AU"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        },
+        "Britain": {
+          "type": "country",
+          "country": "United Kingdom",
+          "country_code": "GB"
+        },
+        "France": {
+          "type": "country",
+          "country": "France",
+          "country_code": "FR"
+        },
+        "Ireland": {
+          "type": "country",
+          "country": "Ireland",
+          "country_code": "IE"
+        },
+        "Italy": {
+          "type": "country",
+          "country": "Italy",
+          "country_code": "IT"
+        },
+        "Netherlands": {
+          "type": "country",
+          "country": "The Netherlands",
+          "country_code": "NL"
+        },
+        "Sweden": {
+          "type": "country",
+          "country": "Sweden",
+          "country_code": "SE"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "23",
+      "title": "New Berkshire buys push its Delta stake above 10%",
+      "summary": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+      "article": {
+        "title": "New Berkshire buys push its Delta stake above 10%",
+        "incipit": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T12:30:21+00:00",
+        "url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Berkshire Hathaway",
+          "label": "PERSON"
+        },
+        {
+          "name": "Delta",
+          "label": "ORG"
+        },
+        {
+          "name": "Delta Air Lines",
+          "label": "ORG"
+        },
+        {
+          "name": "New Berkshire",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "New Berkshire"
+      ],
+      "published_at": "2026-12-20T12:30:21+00:00",
+      "category": "economy",
+      "venue_clues": [
+        {
+          "original_name": "New Berkshire",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "30",
+      "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "summary": "",
+      "article": {
+        "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+        "body": "PERTH, Dec 21 : Oil prices rose in early trade on Monday on persistent concerns about attacks on oil and gas facilities and tankers by Iran and Yemen’s Iran-aligned Houthis. Brent futures rose 48 cents, or 0.53 per cent, to $90.50 a barrel by 0116 GMT. US West Texas Intermediate February futures rose 50 cents, or 0.62 per cent, to $81.19. The January WTI contract, which was barely traded, expires on Monday. Brent jumped 6 per cent last week, its first weekly gain in three weeks, while WTI rose more than 5 per cent, as an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions. Prices had earlier hit a four-month low on growing expectations the market is heading towards oversupply. “The Hormuz departures continue to be volatile and below the good levels observed in October and November,” said Mukesh Sahdev, chief oil analyst at XAnalysts. “The attacks in the Red Sea by the Houthis, Hormuz and in Ukraine-Russia are escalating. US crude stocks in draw mode further add to the bullish sentiment return.\" Fighting between Saudi Arabia and the Houthis has intensified since the group captured strategic areas along Yemen's Red Sea coast in September, advancing towards the Bab el-Mandeb Strait, a key global shipping route for Gulf oil producers on the other side of the Arabian Peninsula from the Strait of Hormuz. Southern Saudi Arabia, which borders Yemen, has come under repeated missile and drone attacks by the Houthis on military installations and energy infrastructure, including the Jazan refinery, which has a capacity of 400,000 barrels of crude oil per day. Goldman Sachs said on Friday that elevated shipping costs would likely persist until the Middle East conflict is resolved, citing ship-to-ship transfers, a blockade of Iran's tanker fleet and continued risks to vessels crossing the Strait of Hormuz.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T01:25:20+00:00",
+        "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Houthis",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Yemen",
+          "label": "GPE"
+        },
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Middle East",
+          "label": "LOC"
+        },
+        {
+          "name": "Saudi Arabia",
+          "label": "GPE"
+        },
+        {
+          "name": "the Middle East",
+          "label": "LOC"
+        },
+        {
+          "name": "the Strait of Hormuz",
+          "label": "LOC"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "0116 GMT",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Brent",
+          "label": "ORG"
+        },
+        {
+          "name": "Goldman Sachs",
+          "label": "ORG"
+        },
+        {
+          "name": "Gulf",
+          "label": "LOC"
+        },
+        {
+          "name": "Jazan",
+          "label": "PERSON"
+        },
+        {
+          "name": "Mukesh Sahdev",
+          "label": "PERSON"
+        },
+        {
+          "name": "PERTH",
+          "label": "ORG"
+        },
+        {
+          "name": "Red Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "the Arabian Peninsula",
+          "label": "LOC"
+        },
+        {
+          "name": "the Bab el-Mandeb Strait",
+          "label": "ORG"
+        },
+        {
+          "name": "the Red Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "Ukraine",
+          "label": "GPE"
+        },
+        {
+          "name": "XAnalysts",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Iran",
+        "Yemen",
+        "Middle East",
+        "Saudi Arabia",
+        "the Strait of Hormuz",
+        "United States",
+        "Gulf",
+        "Red Sea",
+        "Russia",
+        "the Arabian Peninsula",
+        "Ukraine"
+      ],
+      "published_at": "2026-12-21T01:25:20+00:00",
+      "category": "energy",
+      "venue_clues": [
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Yemen",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Middle East",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Saudi Arabia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Strait of Hormuz",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Gulf",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Red Sea",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Arabian Peninsula",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Ukraine",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        },
+        "Yemen": {
+          "type": "country",
+          "country": "Yemen",
+          "country_code": "YE"
+        },
+        "Saudi Arabia": {
+          "type": "country",
+          "country": "Saudi Arabia",
+          "country_code": "SA"
+        },
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        },
+        "Ukraine": {
+          "type": "country",
+          "country": "Ukraine",
+          "country_code": "UA"
+        }
+      },
+      "verified_venues": [
+        "Ukraine"
+      ]
+    }
+  ]
+}

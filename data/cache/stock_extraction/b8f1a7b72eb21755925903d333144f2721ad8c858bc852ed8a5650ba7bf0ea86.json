@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "4cb19bc7d4131e8f",
+    "candidates": [
+      {
+        "company_name": "Altria Group, Inc.",
+        "ticker": "MO",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Altria is one of the two bidders that submitted the sweetened takeover offer for Imperial Brands.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:30:23+00:00"
+}

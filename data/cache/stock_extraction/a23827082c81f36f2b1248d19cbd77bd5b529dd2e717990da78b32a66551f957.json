@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "1b83d55bc3fb4328",
+    "candidates": [
+      {
+        "company_name": "The Charles Schwab Corporation",
+        "ticker": "SCHW",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Schwab operates the Thinkorswim trading platform that was taken offline during the reported outage.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:18+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "BRK-B",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 554.25,
+        "daily_change_percent": -1.270085
+      },
+      {
+        "date": "2026-12-16",
+        "close": 558.169983,
+        "daily_change_percent": 0.707259
+      },
+      {
+        "date": "2026-12-17",
+        "close": 566.619995,
+        "daily_change_percent": 1.513878
+      },
+      {
+        "date": "2026-12-18",
+        "close": 576.169983,
+        "daily_change_percent": 1.685431
+      },
+      {
+        "date": "2026-12-21",
+        "close": 577.73999,
+        "daily_change_percent": 0.27249
+      }
+    ],
+    "first_close": 554.25,
+    "latest_close": 577.73999,
+    "absolute_change": 23.48999,
+    "percent_change": 4.238158,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 584.17,
+      "as_of": "2026-12-22T16:02:34-05:00"
+    }
+  }
+}

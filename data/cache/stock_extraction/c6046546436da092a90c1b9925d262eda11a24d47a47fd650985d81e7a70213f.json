@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "3726d840cf52ee48",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.86,
+        "reason": "NVIDIA GPUs are planned for the Nscale data center being built for Anthropic, and NVIDIA was reported as a potential source of financing support for the project.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:12:14+00:00"
+}

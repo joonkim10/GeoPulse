@@ -13,6 +13,7 @@ en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_
 geonamescache==3.0.2
 countryinfo==1.1.0
 yfinance>=0.2.66,<2
+exchange-calendars>=4.11,<5
 mcp==2.4.0
 PyJWT[crypto]==2.15.1
 uvicorn

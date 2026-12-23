@@ -95,6 +95,40 @@
           </div>
         </section>
 
+        <section class="analysis-flow" aria-labelledby="analysis-heading">
+          <div class="analysis-heading">
+            <h2 id="analysis-heading">분석 진행 상황</h2>
+            <span id="analysis-summary" role="status">실행 기록 확인 중</span>
+          </div>
+          <div class="analysis-lanes">
+            <div class="analysis-lane">
+              <svg class="lane-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.8"/>
+              </svg>
+              <div class="analysis-step" data-stage="location">
+                <strong>위치 추출</strong><span>대기</span>
+              </div>
+              <span class="lane-arrow" aria-hidden="true">→</span>
+              <div class="analysis-step" data-stage="map_localization">
+                <strong>지도 문구 생성</strong><span>대기</span>
+              </div>
+            </div>
+            <div class="analysis-lane">
+              <svg class="lane-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/>
+              </svg>
+              <div class="analysis-step" data-stage="stock_extraction">
+                <strong>Luna 관련주 추출</strong><span>대기</span>
+              </div>
+              <span class="lane-arrow" aria-hidden="true">→</span>
+              <div class="analysis-step" data-stage="prices">
+                <strong>주가 조회</strong><span>대기</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="metrics-section" aria-labelledby="metrics-heading">
           <div class="section-heading">
             <div>
@@ -174,8 +208,8 @@
               <select id="pipeline-checkpoint" aria-describedby="checkpoint-help">
                 <option value="collection">처음부터 · 뉴스 수집</option>
                 <option value="clustering" disabled>이벤트 클러스터링부터</option>
-                <option value="location" disabled>위치 추출부터</option>
-                <option value="stock_extraction" disabled>관련주 추출부터</option>
+                <option value="location" disabled>위치 · 관련주 병렬 분석부터</option>
+                <option value="stock_extraction" disabled>관련주 추출부터 · 위치 재사용</option>
                 <option value="map_localization" disabled>제목·설명 생성부터</option>
               </select>
               <small id="checkpoint-help">체크포인트 실행은 완료된 실행이 있어야 사용할 수 있습니다.</small>

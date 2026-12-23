@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "aec56f1a73db95a0",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "The report specifically names Nvidia as a focus of traders’ concerns.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/shares-climb-asia-traders-wary-nvidia-inflation-6728621"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:44+00:00"
+}

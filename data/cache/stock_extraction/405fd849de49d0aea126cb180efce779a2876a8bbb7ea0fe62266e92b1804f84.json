@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "0c62a285d88e09fe",
+    "candidates": [
+      {
+        "company_name": "Pembina Pipeline Corporation",
+        "ticker": "PBA",
+        "exchange": "NYSE",
+        "country_code": "CA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "Pembina is a private-sector participant in the proposed Pacific Link pipeline project described in the article.",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_campaign=rss&at_medium=RSS"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:28:52+00:00"
+}

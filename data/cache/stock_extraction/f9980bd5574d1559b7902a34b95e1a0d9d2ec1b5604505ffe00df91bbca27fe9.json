@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "364efe2a0195bef8",
+    "candidates": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Microsoft CEO Satya Nadella made the warning about AI-enabled cyberattacks and called for more affordable cyber defences.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/microsofts-nadella-warns-ai-making-cyberattacks-easier-urges-cheaper-defences-6729046"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:44+00:00"
+}

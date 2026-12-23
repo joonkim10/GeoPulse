@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "d5d53068fbbd318e",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Megaspeed is an Nvidia customer, and the Singapore action concerns allegations that it diverted Nvidia AI chips.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:19+00:00"
+}

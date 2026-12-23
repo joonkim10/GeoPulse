@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "13946225f33d64de",
+    "candidates": [
+      {
+        "company_name": "United Airlines Holdings, Inc.",
+        "ticker": "UAL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.98,
+        "reason": "United is directly featured in the report for shrinking coach space to expand premium seating as it targets higher-spending travelers.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+        ]
+      },
+      {
+        "company_name": "Delta Air Lines, Inc.",
+        "ticker": "DAL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.96,
+        "reason": "Delta is directly discussed as a carrier growing premium travel; its premium-ticket revenue share is cited as evidence of the strategy.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:29:05+00:00"
+}

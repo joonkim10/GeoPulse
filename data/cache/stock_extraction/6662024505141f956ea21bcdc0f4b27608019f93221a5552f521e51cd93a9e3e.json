@@ -1,0 +1,48 @@
+{
+  "row": {
+    "event_id": "a88841df813e4bd4",
+    "candidates": [
+      {
+        "company_name": "Uber Technologies, Inc.",
+        "ticker": "UBER",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.92,
+        "reason": "Reporting identifies Uber as using differential pricing and says a super PAC funded by Uber supported amendments that would have exempted ride-hailing from the state ban; Hochul’s veto instead left New York City’s separate pricing ban in place.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+          "https://prospect.org/2026/12/19/hochul-vetoes-surveillance-pricing-bill-new-york-lobbyists/"
+        ]
+      },
+      {
+        "company_name": "Maplebear Inc. (Instacart)",
+        "ticker": "CART",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "Reporting says Instacart was caught offering different prices for the same products and helped fund a coalition opposing the state bill; the veto left New York City’s separate surveillance-pricing ban in place.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+          "https://prospect.org/2026/12/19/hochul-vetoes-surveillance-pricing-bill-new-york-lobbyists/"
+        ]
+      },
+      {
+        "company_name": "DoorDash, Inc.",
+        "ticker": "DASH",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.79,
+        "reason": "Reporting identifies DoorDash as a primary funder of a coalition opposing the state surveillance-pricing bill; Hochul’s veto ended that bill while allowing New York City’s separate ban to stand.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+          "https://prospect.org/2026/12/19/hochul-vetoes-surveillance-pricing-bill-new-york-lobbyists/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:13:54+00:00"
+}

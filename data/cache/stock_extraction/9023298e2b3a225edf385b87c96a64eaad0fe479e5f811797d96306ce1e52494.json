@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "4ebbedf969c21151",
+    "candidates": [
+      {
+        "company_name": "The Walt Disney Company",
+        "ticker": "DIS",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event focuses on Disney’s strategy and its use of the Avengers: Doomsday release to connect its businesses and engage audiences.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/19/avengers-doomsday-disney-plus-josh-damaro.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:30:23+00:00"
+}

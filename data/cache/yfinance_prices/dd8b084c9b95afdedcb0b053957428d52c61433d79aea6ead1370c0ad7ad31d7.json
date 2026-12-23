@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "CAT",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 528.5,
+        "daily_change_percent": -0.69523
+      },
+      {
+        "date": "2026-12-16",
+        "close": 544.630005,
+        "daily_change_percent": 3.052035
+      },
+      {
+        "date": "2026-12-17",
+        "close": 569.640015,
+        "daily_change_percent": 4.59211
+      },
+      {
+        "date": "2026-12-18",
+        "close": 571.109985,
+        "daily_change_percent": 0.258053
+      },
+      {
+        "date": "2026-12-21",
+        "close": 581.440002,
+        "daily_change_percent": 1.808761
+      }
+    ],
+    "first_close": 528.5,
+    "latest_close": 581.440002,
+    "absolute_change": 52.940002,
+    "percent_change": 10.01703,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 574.32,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

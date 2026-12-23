@@ -3,15 +3,15 @@
 # ── 표준 라이브러리 임포트 ──────────────────────────────────────────────
 import logging  # 로깅 프레임워크
 import os  # 환경변수 읽기용
-import sys  # (현재 미사용이지만 표준 스트림 참조용)
+import re
+import threading
+import time  # UTC 타임스탬프 변환용
 from contextlib import (
     redirect_stderr,
     redirect_stdout,
 )  # stdout/stderr 리다이렉션 컨텍스트 매니저
 from logging.handlers import RotatingFileHandler  # 크기 기반 로그 로테이션 핸들러
 from pathlib import Path  # 파일 경로 조작용
-import time  # UTC 타임스탬프 변환용
-
 
 # ── 모듈 상수 ───────────────────────────────────────────────────────────
 # 이 파일이 위치한 디렉토리를 기준으로 프로젝트 루트 결정
@@ -23,6 +23,15 @@ MAX_LOG_BYTES = 5 * 1024 * 1024
 # 로테이션 시 보관할 백업 파일 수 (geopulse.log.1 ~ .5)
 LOG_BACKUP_COUNT = 5
 
+_WARNING_CATEGORY = re.compile(
+    r"\b(?:User|Future|Deprecation|PendingDeprecation|Runtime|Syntax|"
+    r"Import|Resource)Warning:"
+)
+_EXPLICIT_WARNING = re.compile(r"^\s*\[?WARNING(?:\]|\b)(?:\s|:|$)", re.IGNORECASE)
+_EXPLICIT_ERROR = re.compile(
+    r"^\s*\[?(?:ERROR|CRITICAL)(?:\]|\b)(?:\s|:|$)", re.IGNORECASE
+)
+
 
 class _LoggerStream:
     """Write print output one line at a time through the Python logger."""
@@ -32,8 +41,10 @@ class _LoggerStream:
         self.logger = logger
         # 이 스트림이 사용할 로그 레벨 (INFO 또는 ERROR)
         self.level = level
-        # 줄 단위 버퍼 (개행 전까지 누적)
-        self.buffer = ""
+        # print() can send the text and newline in separate writes.
+        self.buffers = {}
+        self.warning_continuations = set()
+        self.lock = threading.Lock()
         # 파일 객체처럼 동작하기 위한 인코딩 속성 (일부 라이브러리가 참조)
         self.encoding = "utf-8"
 
@@ -43,27 +54,54 @@ class _LoggerStream:
         if not message:
             return 0
 
-        # 버퍼에 문자열로 변환해 누적
-        self.buffer += str(message)
-
-        # 버퍼에 개행이 있는 동안 반복 (한 줄씩 처리)
-        while "\n" in self.buffer:
-            # 첫 번째 개행까지 분리
-            line, self.buffer = self.buffer.split("\n", 1)
-            # 캐리지 리턴 제거 후 로거에 기록
-            self.logger.log(self.level, line.rstrip("\r"))
+        thread = threading.get_ident()
+        with self.lock:
+            buffer = self.buffers.get(thread, "") + str(message)
+            lines = buffer.split("\n")
+            self.buffers[thread] = lines.pop()
+        for line in lines:
+            self._log_line(thread, line)
 
         # write()는 쓴 문자 수를 반환해야 함 (파일 객체 규약)
         return len(message)
 
     def flush(self):
         """버퍼에 남은 내용(개행 없는 마지막 줄)을 로거에 기록한다."""
-        # 버퍼가 비어있지 않으면
-        if self.buffer:
-            # 캐리지 리턴 제거 후 로거에 기록
-            self.logger.log(self.level, self.buffer.rstrip("\r"))
-            # 버퍼 초기화
-            self.buffer = ""
+        with self.lock:
+            buffer = self.buffers.pop(threading.get_ident(), "")
+        if buffer:
+            self._log_line(threading.get_ident(), buffer)
+
+    def flush_all(self):
+        with self.lock:
+            buffers, self.buffers = self.buffers, {}
+        for thread, buffer in buffers.items():
+            if buffer:
+                self._log_line(thread, buffer)
+
+    def _log_line(self, thread, line):
+        """Keep warning text on stderr at WARNING instead of promoting it."""
+        normalized = line.rstrip("\r")
+        if _WARNING_CATEGORY.search(normalized):
+            level = logging.WARNING
+            self.warning_continuations.add(thread)
+        elif thread in self.warning_continuations and (
+            not normalized.strip() or normalized[:1].isspace()
+        ):
+            # Python's warnings module writes the source line on the next
+            # indented line; keep that continuation at the warning level too.
+            level = logging.WARNING
+            if not normalized.strip():
+                self.warning_continuations.discard(thread)
+        else:
+            self.warning_continuations.discard(thread)
+            if _EXPLICIT_WARNING.match(normalized):
+                level = logging.WARNING
+            elif _EXPLICIT_ERROR.match(normalized):
+                level = logging.ERROR
+            else:
+                level = self.level
+        self.logger.log(level, normalized)
 
     def isatty(self):
         """TTY 여부를 항상 False로 반환 (파일 스트림처럼 동작)."""
@@ -148,8 +186,8 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
             logger.info("Run completed")
     finally:
         # 남은 버퍼 내용 flush
-        stdout_stream.flush()
-        stderr_stream.flush()
+        stdout_stream.flush_all()
+        stderr_stream.flush_all()
         # 핸들러 버퍼 flush
         handler.flush()
         # 핸들러 정리 (리소스 누수 방지)

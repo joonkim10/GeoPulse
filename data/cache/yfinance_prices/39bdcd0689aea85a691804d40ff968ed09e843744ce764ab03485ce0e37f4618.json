@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "KR",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 66.18,
+        "daily_change_percent": -3.160662
+      },
+      {
+        "date": "2026-12-16",
+        "close": 67.349998,
+        "daily_change_percent": 1.767903
+      },
+      {
+        "date": "2026-12-17",
+        "close": 67.379997,
+        "daily_change_percent": 0.044542
+      },
+      {
+        "date": "2026-12-18",
+        "close": 68.760002,
+        "daily_change_percent": 2.048093
+      },
+      {
+        "date": "2026-12-21",
+        "close": 67.389999,
+        "daily_change_percent": -1.992441
+      }
+    ],
+    "first_close": 66.18,
+    "latest_close": 67.389999,
+    "absolute_change": 1.209999,
+    "percent_change": 1.828346,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 68.23,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

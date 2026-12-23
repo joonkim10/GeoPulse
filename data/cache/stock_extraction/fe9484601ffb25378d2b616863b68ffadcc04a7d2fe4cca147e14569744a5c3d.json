@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "eb838bec65fb967f",
+    "candidates": [
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Amazon Web Services, Amazon’s cloud business, is proceeding with a 100-megawatt Singapore data-centre project that will serve local customers and provide AI computing capacity.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        ]
+      },
+      {
+        "company_name": "Sea Limited",
+        "ticker": "SE",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "Sea announced a 40-megawatt Singapore data-centre project, which the article identifies as part of the country’s effort to provide AI computing capacity amid the new chip rules.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:41+00:00"
+}

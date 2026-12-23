@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "T",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 22.299999,
+        "daily_change_percent": -1.108647
+      },
+      {
+        "date": "2026-12-16",
+        "close": 22.43,
+        "daily_change_percent": 0.582964
+      },
+      {
+        "date": "2026-12-17",
+        "close": 22.76,
+        "daily_change_percent": 1.471244
+      },
+      {
+        "date": "2026-12-18",
+        "close": 23.620001,
+        "daily_change_percent": 3.778562
+      },
+      {
+        "date": "2026-12-21",
+        "close": 23.57,
+        "daily_change_percent": -0.21169
+      }
+    ],
+    "first_close": 22.299999,
+    "latest_close": 23.57,
+    "absolute_change": 1.27,
+    "percent_change": 5.69507,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 23.95,
+      "as_of": "2026-12-22T16:02:55-05:00"
+    }
+  }
+}

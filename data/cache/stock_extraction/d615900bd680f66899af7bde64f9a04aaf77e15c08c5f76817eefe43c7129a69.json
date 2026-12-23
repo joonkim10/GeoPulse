@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "5ab80ada3c76b2d4",
+    "candidates": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet is the company whose EU tax payments and European sales are reported in the event.",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:30:55+00:00"
+}

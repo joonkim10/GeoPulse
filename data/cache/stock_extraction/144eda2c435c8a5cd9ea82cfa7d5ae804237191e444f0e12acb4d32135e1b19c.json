@@ -1,0 +1,45 @@
+{
+  "row": {
+    "event_id": "4bee3656163b5cdc",
+    "candidates": [
+      {
+        "company_name": "GE Vernova Inc.",
+        "ticker": "GEV",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.97,
+        "reason": "GE Vernova Hitachi Nuclear Energy supplies the BWRX-300 reactor design proposed for SGE’s planned UK fleet.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ]
+      },
+      {
+        "company_name": "Samsung C&T Corporation",
+        "ticker": "028260",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.89,
+        "reason": "Samsung C&T is named as part of the delivery team for SGE’s proposed UK small-reactor fleet.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.76,
+        "reason": "Google Cloud, an Alphabet business, is named as part of the delivery team for SGE’s proposed UK reactor fleet.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:30:15+00:00"
+}

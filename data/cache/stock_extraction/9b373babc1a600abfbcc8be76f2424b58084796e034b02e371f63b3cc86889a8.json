@@ -1,0 +1,21 @@
+{
+  "row": {
+    "event_id": "5812e59a74f1a924",
+    "candidates": [
+      {
+        "company_name": "Take-Two Interactive Software, Inc.",
+        "ticker": "TTWO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Take-Two publishes Grand Theft Auto VI through Rockstar Games, so Iran’s ban on the game’s sale and distribution directly concerns its product.",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_campaign=rss&at_medium=RSS"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T14:10:57+00:00"
+}

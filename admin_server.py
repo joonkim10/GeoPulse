@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from collectors.news import RSS_SOURCES, select_rss_sources
+from pipeline.analysis_progress import read_analysis_progress
 from pipeline.integrity import (
     ArtifactIntegrityError,
     count_records,
@@ -161,6 +162,7 @@ JSON_FILES_BY_ID = {entry["id"]: entry for entry in JSON_FILE_CATALOG}
 CODE_FILE_CATALOG = (
     {"id": "main", "path": "main.py", "label": "메인 파이프라인", "language": "python", "category": "파이프라인"},
     {"id": "run_context", "path": "pipeline/run_context.py", "label": "실행 컨텍스트·원자적 배포", "language": "python", "category": "파이프라인"},
+    {"id": "analysis_progress", "path": "pipeline/analysis_progress.py", "label": "병렬 분석 진행 상태", "language": "python", "category": "파이프라인"},
     {"id": "integrity", "path": "pipeline/integrity.py", "label": "산출물 무결성 검증", "language": "python", "category": "파이프라인"},
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
     {"id": "admin_auth", "path": "geopulse_mcp/admin_auth.py", "label": "관리자 Auth0 권한 검증", "language": "python", "category": "보안"},
@@ -1172,6 +1174,9 @@ def _state_payload():
             )
         }
 
+    run["analysis"] = read_analysis_progress(
+        LOG_DIR, run["id"], run["status"] in ACTIVE_RUN_STATUSES
+    )
     published = resolve_published_run(RUNS_DIR)
     metrics, updated_at = _read_metrics()
     metrics_scope = "latest_saved_results"

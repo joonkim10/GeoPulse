@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "GEV",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 706.159973,
+        "daily_change_percent": 0.36669
+      },
+      {
+        "date": "2026-12-16",
+        "close": 767.070007,
+        "daily_change_percent": 8.625529
+      },
+      {
+        "date": "2026-12-17",
+        "close": 805.200012,
+        "daily_change_percent": 4.970864
+      },
+      {
+        "date": "2026-12-18",
+        "close": 817.659973,
+        "daily_change_percent": 1.547437
+      },
+      {
+        "date": "2026-12-21",
+        "close": 822.169983,
+        "daily_change_percent": 0.551575
+      }
+    ],
+    "first_close": 706.159973,
+    "latest_close": 822.169983,
+    "absolute_change": 116.01001,
+    "percent_change": 16.42829,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 799.2,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "row": {
+    "event_id": "777bbaddab7fd1bc",
+    "candidates": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Microsoft is the subject of the event: it moved its post-quantum cryptography readiness target up to the end of 2027.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      },
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Amazon co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      },
+      {
+        "company_name": "Apple Inc.",
+        "ticker": "AAPL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Apple co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      },
+      {
+        "company_name": "Cloudflare, Inc.",
+        "ticker": "NET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Cloudflare co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Google, Alphabet’s main subsidiary, co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      },
+      {
+        "company_name": "Oracle Corporation",
+        "ticker": "ORCL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.78,
+        "reason": "Oracle co-signed the joint statement supporting the government’s guidance to accelerate adoption of post-quantum cryptography, a development covered in the event report.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:31:39+00:00"
+}

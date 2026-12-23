@@ -74,7 +74,18 @@ for Auth0 setup and callback/origin configuration.
 
 After clustering and entity extraction, the pipeline verifies candidate links,
 reviews duplicate events, and rechecks links affected by each merge. Location
-resolution and optional stock extraction use the final event IDs.
+resolution and optional stock extraction use the final event IDs. For full,
+clustering and location runs, location resolution and GPT-6 Luna stock
+extraction start together. Luna receives an isolated copy of the final events
+and verified links without a resolved `primary_location`. A stock-only
+checkpoint still uses the saved location. Map copy runs once after location
+resolution. Price history starts as soon as stock extraction finishes.
+Both branches must finish before validation and publication.
+
+The admin dashboard reads per-stage status and elapsed time from the current
+run via `/api/admin/state`. Progress snapshots in `data/logs/analysis/` are
+separate from the published artifacts. Runs without a snapshot show a preview
+of the selected checkpoint's stages when idle.
 
 - `event_relationships.json` contains confirmed links with evidence from both
   events. `verified_event_relationships.json` contains the corresponding model
@@ -103,22 +114,33 @@ resolution and optional stock extraction use the final event IDs.
   `GEOPULSE_STOCK_TTL_HOURS` defaults to 24. GPT returns each selected company's
   rationale in both `reason` (compatibility) and `selection_reason` fields.
   GeoPulse no longer independently verifies listing or citation evidence, so
-  these new results remain `UNVERIFIED`; it does not request price history here.
+  these new results remain `UNVERIFIED` even when a price lookup succeeds.
 - Immediately after related-stock extraction, `stock_price_history.json` records
-  the latest five available daily closes and the period change for verified
-  Yahoo Finance tickers. It uses adjusted close data, deduplicates tickers across
-  events, and leaves unverified listings out of external lookups. Successful
-  results are cached for six hours. Set `GEOPULSE_YFINANCE_ENABLED=0` to disable
-  lookups, `GEOPULSE_YFINANCE_MAX_TICKERS` to cap per-run requests (default 100),
+  adjusted closes for the five most recently completed sessions and the
+  change from the first to the last chart point. `exchange-calendars` supplies
+  XNYS (NASDAQ/NYSE) and XKRX (KOSPI/KOSDAQ) session dates and close times.
+  The sixth session supplies the prior close for the first daily change.
+  When the last close or an isolated close is missing, the stage makes
+  one additional adjusted daily request for that exchange date. Missing
+  sessions remain gaps, and incomplete results are not cached.
+  When Yahoo supplies a timestamped regular-session price for the latest
+  session, `regular_market_quote` stores its `price` and `as_of` separately.
+  This price can be newer than the last available adjusted close and is
+  excluded from all daily and period change calculations.
+  It deduplicates Yahoo symbols across events. Luna selections
+  qualify when the symbol matches a supported exchange (NASDAQ, NYSE, KOSPI
+  `.KS` or KOSDAQ `.KQ`). Legacy `VERIFIED` symbols remain eligible. Successful
+  results are cached for six hours or until the next exchange close, whichever
+  comes first. Set `GEOPULSE_YFINANCE_ENABLED=0` to disable lookups,
+  `GEOPULSE_YFINANCE_MAX_TICKERS` to cap distinct uncached tickers (default 100),
   `GEOPULSE_YFINANCE_WORKERS` to control parallel requests (default 3), or
   `GEOPULSE_YFINANCE_CACHE_TTL_HOURS` to change the cache lifetime (default 6).
   `GEOPULSE_YFINANCE_TIMEOUT_SECONDS` defaults to 15. The JSON is available from
   the admin download catalog. Quotes come from Yahoo Finance via yfinance and may
   be missing for delisted, unsupported, or recently listed symbols.
 - `event_stock_relations.json` lists company, ticker, exchange, relevance,
-  rationale and sources by event. Supported exchange mappings are NASDAQ, NYSE,
-  KOSPI and KOSDAQ. Since listing verification is disabled, newly selected
-  tickers remain `UNVERIFIED` and are excluded from yfinance lookups.
+  rationale and sources by event. A price match does not confirm that the
+  symbol belongs to the company selected by Luna.
   `stock_extraction_audit.json` distinguishes disabled or failed searches
   from completed searches with no matches. Both files are available in the
   admin JSON downloads.

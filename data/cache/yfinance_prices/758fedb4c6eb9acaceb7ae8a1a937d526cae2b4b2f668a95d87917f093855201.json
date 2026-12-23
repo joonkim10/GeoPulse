@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "SKYD",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 7.76,
+        "daily_change_percent": 0.258404
+      },
+      {
+        "date": "2026-12-16",
+        "close": 7.64,
+        "daily_change_percent": -1.546396
+      },
+      {
+        "date": "2026-12-17",
+        "close": 8.45,
+        "daily_change_percent": 10.602094
+      },
+      {
+        "date": "2026-12-18",
+        "close": 8.35,
+        "daily_change_percent": -1.183425
+      },
+      {
+        "date": "2026-12-21",
+        "close": 8.44,
+        "daily_change_percent": 1.077835
+      }
+    ],
+    "first_close": 7.76,
+    "latest_close": 8.44,
+    "absolute_change": 0.679999,
+    "percent_change": 8.762878,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 8.64,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

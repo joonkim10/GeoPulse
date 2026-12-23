@@ -1,0 +1,57 @@
+{
+  "row": {
+    "event_id": "090e8cf46e950512",
+    "candidates": [
+      {
+        "company_name": "On Holding AG",
+        "ticker": "ONON",
+        "exchange": "NYSE",
+        "country_code": "CH",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "On sells running shoes; the article discusses its growing shoe sales alongside its lagging stock.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ]
+      },
+      {
+        "company_name": "Deckers Outdoor Corporation",
+        "ticker": "DECK",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Deckers owns HOKA, a running-shoe brand whose sales are discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ]
+      },
+      {
+        "company_name": "NIKE, Inc.",
+        "ticker": "NKE",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.78,
+        "reason": "Nike is discussed as a legacy footwear rival to the running-shoe brands gaining ground in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ]
+      },
+      {
+        "company_name": "Amer Sports, Inc.",
+        "ticker": "AS",
+        "exchange": "NYSE",
+        "country_code": "FI",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.72,
+        "reason": "Amer Sports is included in the article’s running-shoe stock discussion and competes through its Salomon footwear brand.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:28:52+00:00"
+}

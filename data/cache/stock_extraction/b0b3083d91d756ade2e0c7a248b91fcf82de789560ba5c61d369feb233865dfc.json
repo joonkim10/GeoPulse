@@ -1,0 +1,33 @@
+{
+  "row": {
+    "event_id": "9d9e571de4f7a0b8",
+    "candidates": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Micron’s earnings and the subsequent drop in its shares are the central event, putting the tech-led market rally at risk.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        ]
+      },
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.72,
+        "reason": "Nvidia’s gains were part of the same chip-led Thursday rally that Micron’s post-earnings share drop put under pressure.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:28:04+00:00"
+}

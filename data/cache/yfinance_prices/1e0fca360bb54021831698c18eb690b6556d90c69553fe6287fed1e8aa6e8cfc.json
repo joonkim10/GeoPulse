@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "RTX",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 199.649994,
+        "daily_change_percent": -2.671482
+      },
+      {
+        "date": "2026-12-16",
+        "close": 196.610001,
+        "daily_change_percent": -1.522661
+      },
+      {
+        "date": "2026-12-17",
+        "close": 196.589996,
+        "daily_change_percent": -0.010175
+      },
+      {
+        "date": "2026-12-18",
+        "close": 201.699997,
+        "daily_change_percent": 2.599319
+      },
+      {
+        "date": "2026-12-21",
+        "close": 205.410004,
+        "daily_change_percent": 1.839369
+      }
+    ],
+    "first_close": 199.649994,
+    "latest_close": 205.410004,
+    "absolute_change": 5.76001,
+    "percent_change": 2.885054,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 206.84,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

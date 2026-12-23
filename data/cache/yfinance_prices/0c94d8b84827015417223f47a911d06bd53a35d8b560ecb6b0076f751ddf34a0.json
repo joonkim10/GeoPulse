@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "HSBC",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 75.389999,
+        "daily_change_percent": -2.735134
+      },
+      {
+        "date": "2026-12-16",
+        "close": 74.279999,
+        "daily_change_percent": -1.472345
+      },
+      {
+        "date": "2026-12-17",
+        "close": 75.720001,
+        "daily_change_percent": 1.938614
+      },
+      {
+        "date": "2026-12-18",
+        "close": 75.989998,
+        "daily_change_percent": 0.356572
+      },
+      {
+        "date": "2026-12-21",
+        "close": 76.970001,
+        "daily_change_percent": 1.289648
+      }
+    ],
+    "first_close": 75.389999,
+    "latest_close": 76.970001,
+    "absolute_change": 1.580002,
+    "percent_change": 2.095771,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 77.32,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

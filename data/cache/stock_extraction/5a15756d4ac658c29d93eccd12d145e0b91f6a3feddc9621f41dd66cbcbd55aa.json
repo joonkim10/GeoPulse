@@ -1,0 +1,45 @@
+{
+  "row": {
+    "event_id": "a2c8cfb508ecbf21",
+    "candidates": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Micron is building the planned $100 billion memory-chip megafab in Clay, New York, that is the focus of the event.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ]
+      },
+      {
+        "company_name": "Carrier Global Corporation",
+        "ticker": "CARR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.74,
+        "reason": "The article names Carrier as a major employer that left the region, linking its departure to the local manufacturing decline Micron’s project is meant to counter.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ]
+      },
+      {
+        "company_name": "Stellantis N.V.",
+        "ticker": "STLA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.63,
+        "reason": "The article identifies Chrysler as a former regional employer whose departure contributed to industrial decline; Stellantis is the current parent of the Chrysler brand.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:32:39+00:00"
+}

@@ -1,0 +1,141 @@
+{
+  "row": {
+    "event_id": "f5560786dd2d081a",
+    "candidates": [
+      {
+        "company_name": "Texas Instruments",
+        "ticker": "TXN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article cites its dividend history and power-management chips.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Lockheed Martin",
+        "ticker": "LMT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article points to its record backlog and successive dividend increases.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Targa Resources",
+        "ticker": "TRGP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as a dividend pick for 2027; the article cites its expected dividend increase and pipeline cash flow.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "BlackRock",
+        "ticker": "BLK",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "The Kroger Co.",
+        "ticker": "KR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "UnitedHealth Group",
+        "ticker": "UNH",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Snap-on Incorporated",
+        "ticker": "SNA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Included in Wolfe Research’s screen; the article also notes its recent dividend increase and long record of annual raises.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Fastenal Company",
+        "ticker": "FAST",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Included in Wolfe Research’s screen; the article also identifies it as a Dividend Aristocrat that raised its dividend twice in 2026.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Northrop Grumman Corporation",
+        "ticker": "NOC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Atmos Energy Corporation",
+        "ticker": "ATO",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Quest Diagnostics Incorporated",
+        "ticker": "DGX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Included in Wolfe Research’s dividend-idea screen discussed in the article.",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:34:06+00:00"
+}

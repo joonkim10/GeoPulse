@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "ticker": "TTWO",
+  "saved_at": "2026-12-23T11:34:40.684848+00:00",
+  "data": {
+    "prices": [
+      {
+        "date": "2026-12-15",
+        "close": 207.679993,
+        "daily_change_percent": -1.175352
+      },
+      {
+        "date": "2026-12-16",
+        "close": 201.580002,
+        "daily_change_percent": -2.937207
+      },
+      {
+        "date": "2026-12-17",
+        "close": 205.490005,
+        "daily_change_percent": 1.939678
+      },
+      {
+        "date": "2026-12-18",
+        "close": 210.009995,
+        "daily_change_percent": 2.199615
+      },
+      {
+        "date": "2026-12-21",
+        "close": 209.970001,
+        "daily_change_percent": -0.019044
+      }
+    ],
+    "first_close": 207.679993,
+    "latest_close": 209.970001,
+    "absolute_change": 2.290009,
+    "percent_change": 1.102662,
+    "as_of": "2026-12-21",
+    "status": "success",
+    "regular_market_quote": {
+      "price": 212.19,
+      "as_of": "2026-12-22T16:00:00-05:00"
+    }
+  }
+}

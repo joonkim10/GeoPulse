@@ -1,0 +1,45 @@
+{
+  "row": {
+    "event_id": "c3f391fbbdfc5b9c",
+    "candidates": [
+      {
+        "company_name": "JPMorgan Chase & Co.",
+        "ticker": "JPM",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "JPMorgan analysts’ Anthropic coverage and revenue projections are central to the article’s Wall Street-versus-safety tension.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ]
+      },
+      {
+        "company_name": "Wells Fargo & Company",
+        "ticker": "WFC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Wells Fargo analysts also projected Anthropic’s growth, making the bank one of the article’s named sources of Wall Street optimism.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.73,
+        "reason": "The article compares Anthropic’s model-development pace with Google DeepMind’s, describing Google’s models as close competitors.",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T11:33:07+00:00"
+}
