@@ -8,7 +8,7 @@ from functools import lru_cache
 
 MODEL_ID = "EmergentMethods/gliner_medium_news-v2.1"
 LABELS = ("location",)
-CHUNK_CHARS = 1500
+CHUNK_CHARS = 1200
 TEXT_FIELDS = ("title", "summary", "incipit", "lead", "body", "content")
 
 

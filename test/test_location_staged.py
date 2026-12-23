@@ -87,6 +87,35 @@ def answer(*rows, search=True, citations=(ONE, TWO)):
     )
 
 
+def answer_with_intermediate_search_messages(*final_rows, citations=(ONE, TWO)):
+    """Simulate Grok's JSON-bearing messages emitted before and after tool calls."""
+    intermediate = json.dumps({"results": [result(4, located=False)]})
+    final = json.dumps({"results": final_rows})
+
+    def message(text):
+        return {
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [{"type": "output_text", "text": text}],
+        }
+
+    output = [
+        message(intermediate),
+        {"type": "web_search_call", "status": "completed"},
+        message(intermediate),
+        {"type": "web_search_call", "status": "completed"},
+        message(final),
+    ]
+    return SimpleNamespace(
+        output_text=final,
+        status="completed",
+        output=output,
+        citations=citations,
+        usage=SimpleNamespace(input_tokens=200, output_tokens=100),
+    )
+
+
 class StagedTests(unittest.TestCase):
     def setUp(self):
         # 기존 4단계 검증 테스트는 Grok 검색을 명시적으로 켠 상태에서 실행한다.
@@ -248,6 +277,21 @@ class StagedTests(unittest.TestCase):
         )
         self.assertEqual(self.geo.stats["llm_success_events"], 1)
         self.assertEqual(self.geo.stats["llm_api_calls"], 3)
+
+    @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
+    def test_stage4_uses_only_final_message_after_last_search(self):
+        self.send.side_effect = [
+            answer(result(2), search=False),
+            answer(result(3)),
+            answer_with_intermediate_search_messages(result(4, located=True)),
+        ]
+
+        calls = self.process()
+
+        self.assertEqual([call["stage"] for call in calls], [2, 3, 4])
+        self.assertEqual(self.events[0]["location_status"], "RESOLVED")
+        self.assertEqual(self.audit[0]["resolved_stage"], 4)
+        self.assertEqual(self.geo.stats["llm_api_errors"], 0)
 
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_one_publisher_twice(self):

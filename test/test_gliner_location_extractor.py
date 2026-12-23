@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from analysis import gliner_location_extractor as gliner
 from analysis.geocoder import Geocoder
 from analysis.gliner_location_extractor import MODEL_ID, extract_candidates
 from analysis.location_resolution import resolve
@@ -27,6 +28,21 @@ class FakeModel:
 
 
 class GLiNERLocationTests(unittest.TestCase):
+    def test_long_news_text_is_split_into_bounded_chunks(self):
+        event = {
+            "event_id": "event-long",
+            "title": "Long report",
+            "articles": [{"uuid": "article-long", "body": "A " * 1500}],
+        }
+
+        chunks = gliner._chunks(event)
+
+        self.assertGreater(len(chunks), 1)
+        self.assertTrue(all(len(text) <= gliner.CHUNK_CHARS for text, _ in chunks))
+        self.assertEqual(
+            {article_id for _, article_id in chunks}, {"article-long", None}
+        )
+
     def test_extracts_and_deduplicates_local_location_candidates(self):
         model = FakeModel()
         event = {

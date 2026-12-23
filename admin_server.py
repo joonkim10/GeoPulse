@@ -1306,37 +1306,41 @@ class AdminHandler(BaseHTTPRequestHandler):
         LOGGER.info("%s - %s", self.address_string(), message_format % args)
 
     def _send_bytes(self, body, content_type, status=200):
-        self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        path = urlsplit(self.path).path
-        if path in {
-            "/", "/home.css", "/home.js", "/explore", "/explore/",
-            "/styles.css", "/app.js",
-        }:
-            csp = (
-                "default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; "
-                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; "
-                "font-src 'self' https://fonts.gstatic.com data:; "
-                "connect-src 'self' https://*.tile.openstreetmap.org; "
-                "img-src 'self' data: https://*.tile.openstreetmap.org; "
-                "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
-            )
-        else:
-            csp = (
-                "default-src 'self'; script-src 'self' https://cdn.auth0.com; "
-                "style-src 'self' https://fonts.googleapis.com; "
-                "font-src 'self' https://fonts.gstatic.com data:; "
-                "connect-src 'self' https://*.auth0.com; "
-                "frame-src https://*.auth0.com; "
-                "img-src 'self' data:; object-src 'none'; "
-                "base-uri 'none'; frame-ancestors 'self'"
-            )
-        self.send_header("Content-Security-Policy", csp)
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            path = urlsplit(self.path).path
+            if path in {
+                "/", "/home.css", "/home.js", "/explore", "/explore/",
+                "/styles.css", "/app.js",
+            }:
+                csp = (
+                    "default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; "
+                    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; "
+                    "font-src 'self' https://fonts.gstatic.com data:; "
+                    "connect-src 'self' https://*.tile.openstreetmap.org; "
+                    "img-src 'self' data: https://*.tile.openstreetmap.org; "
+                    "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+                )
+            else:
+                csp = (
+                    "default-src 'self'; script-src 'self' https://cdn.auth0.com; "
+                    "style-src 'self' https://fonts.googleapis.com; "
+                    "font-src 'self' https://fonts.gstatic.com data:; "
+                    "connect-src 'self' https://*.auth0.com; "
+                    "frame-src https://*.auth0.com; "
+                    "img-src 'self' data:; object-src 'none'; "
+                    "base-uri 'none'; frame-ancestors 'self'"
+                )
+            self.send_header("Content-Security-Policy", csp)
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # The browser can leave a page while a polling response is in flight.
+            return
 
     def _send_json(self, payload, status=200):
         body = json.dumps(

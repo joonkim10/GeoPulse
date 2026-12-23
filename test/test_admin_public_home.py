@@ -6,12 +6,23 @@ import json
 import threading
 import unittest
 from urllib.request import urlopen
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import admin_server
 
 
 class PublicHomeRouteTests(unittest.TestCase):
+    def test_client_disconnect_during_response_does_not_raise_server_traceback(self):
+        handler = object.__new__(admin_server.AdminHandler)
+        handler.path = "/api/admin/state"
+        handler.send_response = Mock()
+        handler.send_header = Mock()
+        handler.end_headers = Mock()
+        handler.wfile = Mock()
+        handler.wfile.write.side_effect = BrokenPipeError()
+
+        handler._send_bytes(b"{}", "application/json; charset=utf-8")
+
     @contextmanager
     def server(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), admin_server.AdminHandler)

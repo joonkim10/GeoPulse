@@ -2079,9 +2079,7 @@ def _request(client, stage, batch, attempt, debug_dir=None):
             log[field] = _get(usage, field, 0) or 0
 
         # 상태 실패/미완료/검색 미실행 이전에도 원문과 블록 메타데이터를 먼저 확보한다.
-        extracted = _extract_text_blocks(
-            response, terminal_after_search=(stage.number == 3)
-        )
+        extracted = _extract_text_blocks(response, terminal_after_search=stage.web)
         extracted_blocks = extracted["blocks"]
         segmentation = extracted["segmentation"]
         log.update(
@@ -2165,10 +2163,7 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 )
             citations = found_citations
 
-        if (
-            stage.number == 3
-            and segmentation["last_search_output_index"] is not None
-        ):
+        if stage.web and segmentation["last_search_output_index"] is not None:
             candidates = segmentation["candidate_messages"]
             if len(candidates) != 1:
                 if len(candidates) > 1:
@@ -2235,7 +2230,7 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 expected_ids,
                 allow_fence=allow_fence,
                 allow_prose=allow_prose,
-                require_exact_ids=(stage.number == 3),
+                require_exact_ids=stage.web,
             )
             if val_diag:
                 log.update(val_diag)
@@ -2342,7 +2337,7 @@ def _request(client, stage, batch, attempt, debug_dir=None):
                 expected_ids,
                 allow_fence=allow_fence,
                 allow_prose=allow_prose,
-                require_exact_ids=(stage.number == 3),
+                require_exact_ids=stage.web,
             )
             if val_diag:
                 log.update(val_diag)
