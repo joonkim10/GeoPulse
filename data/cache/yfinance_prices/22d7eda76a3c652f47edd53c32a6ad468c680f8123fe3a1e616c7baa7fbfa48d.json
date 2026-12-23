@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "ARWR",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 46.330002,
+        "daily_change_percent": 2.386745
+      },
+      {
+        "date": "2026-12-17",
+        "close": 46.450001,
+        "daily_change_percent": 0.259009
+      },
+      {
+        "date": "2026-12-18",
+        "close": 44.77,
+        "daily_change_percent": -3.616794
+      },
+      {
+        "date": "2026-12-21",
+        "close": 45.029999,
+        "daily_change_percent": 0.580744
+      },
+      {
+        "date": "2026-12-22",
+        "close": 43.68,
+        "daily_change_percent": -2.997999
+      }
+    ],
+    "first_close": 46.330002,
+    "latest_close": 43.68,
+    "absolute_change": -2.650002,
+    "percent_change": -5.71984,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 43.68,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

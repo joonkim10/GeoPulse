@@ -151,8 +151,11 @@ def bearer_token(header):
 
 
 def auth_required(env=None):
-    """Enable Auth0 by default on Cloud Run and whenever explicitly requested."""
+    """Require Auth0 for backend-only deployments and when explicitly requested."""
     env = os.environ if env is None else env
+    backend_only = env.get("GEOPULSE_BACKEND_API_ONLY", "").strip().lower()
+    if backend_only in {"1", "true", "yes", "on"}:
+        return True
     explicit = env.get("GEOPULSE_ADMIN_AUTH_REQUIRED")
     if explicit is not None:
         return explicit.strip().lower() in {"1", "true", "yes", "on"}

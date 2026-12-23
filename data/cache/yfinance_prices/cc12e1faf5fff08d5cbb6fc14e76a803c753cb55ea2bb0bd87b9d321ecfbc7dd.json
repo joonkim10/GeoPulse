@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "DECK",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 73.809998,
+        "daily_change_percent": 1.109586
+      },
+      {
+        "date": "2026-12-17",
+        "close": 74.419998,
+        "daily_change_percent": 0.826446
+      },
+      {
+        "date": "2026-12-18",
+        "close": 75.699997,
+        "daily_change_percent": 1.719966
+      },
+      {
+        "date": "2026-12-21",
+        "close": 75.68,
+        "daily_change_percent": -0.026416
+      },
+      {
+        "date": "2026-12-22",
+        "close": 75.239998,
+        "daily_change_percent": -0.581398
+      }
+    ],
+    "first_close": 73.809998,
+    "latest_close": 75.239998,
+    "absolute_change": 1.43,
+    "percent_change": 1.937407,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 75.24,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

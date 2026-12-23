@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "DLR",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 167.770004,
+        "daily_change_percent": 1.808369
+      },
+      {
+        "date": "2026-12-17",
+        "close": 172.139999,
+        "daily_change_percent": 2.604753
+      },
+      {
+        "date": "2026-12-18",
+        "close": 172.850006,
+        "daily_change_percent": 0.412459
+      },
+      {
+        "date": "2026-12-21",
+        "close": 172.419998,
+        "daily_change_percent": -0.248775
+      },
+      {
+        "date": "2026-12-22",
+        "close": 171.110001,
+        "daily_change_percent": -0.759771
+      }
+    ],
+    "first_close": 167.770004,
+    "latest_close": 171.110001,
+    "absolute_change": 3.339997,
+    "percent_change": 1.990819,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 171.11,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "UNH",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 338.880005,
+        "daily_change_percent": 0.331595
+      },
+      {
+        "date": "2026-12-17",
+        "close": 349.160004,
+        "daily_change_percent": 3.033522
+      },
+      {
+        "date": "2026-12-18",
+        "close": 347.279999,
+        "daily_change_percent": -0.538437
+      },
+      {
+        "date": "2026-12-21",
+        "close": 348.730011,
+        "daily_change_percent": 0.417534
+      },
+      {
+        "date": "2026-12-22",
+        "close": 344.109985,
+        "daily_change_percent": -1.324815
+      }
+    ],
+    "first_close": 338.880005,
+    "latest_close": 344.109985,
+    "absolute_change": 5.22998,
+    "percent_change": 1.543313,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 344.11,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

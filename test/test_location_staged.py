@@ -56,10 +56,11 @@ def result(n, token="0", located=False, **changes):
         "confidence": 0.9,
         "evidence": QUOTE if located else "",
         "reason": "test",
-        "searchable": True,
     }
-    if n >= 3:
-        r["source_url"] = ONE if located else ""
+    if n == 2:
+        r["stage3_required"] = not located
+    else:
+        r.update(searchable=True, source_url=ONE if located else "")
     if n >= 4:
         r.update(
             second_url=TWO if located else "", second_evidence=OTHER if located else ""
@@ -221,10 +222,12 @@ class StagedTests(unittest.TestCase):
         self.assertEqual([c["stage"] for c in calls], [2])
         self.assertNotIn("tools", self.send.call_args.kwargs)
         self.assertEqual(self.events[0]["primary_location"]["country_code"], "FR")
+        self.assertIs(self.audit[0]["stage3_required"], False)
         e2 = event()
         e2["articles"][0]["body"] = QUOTE
         self.assertEqual(self.process(e2, use_grok=False), [])
         self.assertEqual(self.audit[0]["llm_status"], "cached")
+        self.assertIs(self.audit[0]["stage3_required"], False)
         self.assertEqual(self.send.call_count, 1)
 
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
@@ -241,9 +244,11 @@ class StagedTests(unittest.TestCase):
         self.assertEqual(self.process(), [])
         self.assertEqual(self.http.call_count, 1)
         self.assertEqual(self.audit[0]["resolved_stage"], 3)
+        self.assertIs(self.audit[0]["stage3_required"], True)
 
     def test_stage3_uses_openai_and_stage4_remains_xai(self):
         stage2, stage3, stage4 = tuple(f._stages(40))
+        self.assertEqual((stage2.provider, stage2.model), ("openai", "gpt-6-luna"))
         self.assertEqual(
             (stage3.provider, stage3.model, stage3.effort, stage3.batch),
             ("openai", "gpt-6.1-terra", "medium", 3),
@@ -307,7 +312,7 @@ class StagedTests(unittest.TestCase):
         self.assertIsNone(self.events[0]["primary_location"])
 
     def test_unknown_not_cached(self):
-        self.send.return_value = answer(result(2, searchable=False))
+        self.send.return_value = answer(result(2, stage3_required=False))
         self.process()
         self.process()
         self.assertEqual(self.send.call_count, 2)
@@ -318,16 +323,44 @@ class StagedTests(unittest.TestCase):
             0,
         )
 
-    def test_only_unresolved_continue(self):
+    def test_only_approved_unresolved_events_get_stage3_coordinates(self):
         e = event()
         e["articles"][0]["body"] = QUOTE
+        denied = event(2)
+        denied["articles"][0]["body"] = QUOTE
         self.send.side_effect = [
-            answer(result(2, located=True), result(2, "1")),
+            answer(
+                result(2, located=True, stage3_required=True),
+                result(2, "1"),
+                result(2, "2", located=True, confidence=0.4),
+                result(2, "3", stage3_required=False),
+            ),
             answer(result(3, "1", True)),
         ]
-        calls = self.process(e, event(1))
-        self.assertEqual([c["batch_size"] for c in calls], [2, 1])
-        self.assertEqual([a["resolved_stage"] for a in self.audit], [2, 3])
+        calls = self.process(e, event(1), denied, event(3))
+        self.assertEqual([c["stage"] for c in calls], [2, 3])
+        self.assertEqual([c["batch_size"] for c in calls], [4, 1])
+        inputs = json.loads(self.send.call_args.kwargs["input"])["events"]
+        self.assertEqual([item["event_id"] for item in inputs], ["1"])
+        self.assertEqual(
+            [a.get("resolved_stage") for a in self.audit], [2, 3, None, None]
+        )
+        self.assertEqual(self.events[1]["primary_location"]["latitude"], 46.0)
+        self.assertEqual(self.events[1]["primary_location"]["longitude"], 2.0)
+        self.assertIsNone(self.events[2]["primary_location"])
+        self.assertIsNone(self.events[3]["primary_location"])
+
+    def test_missing_or_non_boolean_stage3_decision_cannot_trigger_search(self):
+        missing = result(2)
+        del missing["stage3_required"]
+        for row in (missing, result(2, stage3_required="true")):
+            with self.subTest(row=row):
+                self.send.return_value = answer(row)
+                calls = self.process()
+                self.assertEqual([c["stage"] for c in calls], [2])
+                self.assertEqual(calls[0]["error_code"], "schema_validation_error")
+                self.assertNotIn("stage3_required", self.audit[0])
+                self.assertIsNone(self.events[0]["primary_location"])
 
     def test_search_disabled(self):
         self.assertEqual(self.process(use_grok=False), [])
@@ -617,8 +650,8 @@ class StagedTests(unittest.TestCase):
     def test_timeout_splits_batch(self):
         self.send.side_effect = [
             TimeoutError(),
-            answer(result(2, searchable=False)),
-            answer(result(2, "1", searchable=False)),
+            answer(result(2, stage3_required=False)),
+            answer(result(2, "1", stage3_required=False)),
         ]
         with patch.dict(os.environ, LOCATION_LLM_RETRIES="1"):
             calls = self.process(event(), event(1))
@@ -627,8 +660,8 @@ class StagedTests(unittest.TestCase):
 
     def test_retries_missing_rows_only(self):
         self.send.side_effect = [
-            answer(result(2, searchable=False)),
-            answer(result(2, "1", searchable=False)),
+            answer(result(2, stage3_required=False)),
+            answer(result(2, "1", stage3_required=False)),
         ]
         with patch.dict(os.environ, LOCATION_LLM_RETRIES="1"):
             calls = self.process(event(), event(1))
@@ -677,7 +710,7 @@ class StagedTests(unittest.TestCase):
         e = event()
         e["articles"][0]["body"] = QUOTE
         self.send.side_effect = [
-            answer(result(2, located=True, confidence=0.4)),
+            answer(result(2, located=True, confidence=0.4, stage3_required=True)),
             answer(result(3, located=True)),
         ]
         self.process(e)
@@ -766,6 +799,20 @@ class StagedTests(unittest.TestCase):
             self.process(use_grok=False)
         self.assertIsNone(self.events[0]["primary_location"])
         self.assertEqual(self.audit[0]["llm_status"], "disabled")
+
+    def test_web_cache_requires_approval_for_current_stage2_settings(self):
+        self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]
+        self.process()
+        self.assertEqual(self.process(use_grok=False), [])
+        self.assertEqual(self.audit[0]["resolved_stage"], 3)
+        self.assertIs(self.audit[0]["stage3_required"], True)
+
+        self.send.side_effect = None
+        self.send.return_value = answer(result(2, stage3_required=False))
+        with patch.dict(os.environ, LOCATION_GPT_EFFORT="low"):
+            self.assertEqual([c["stage"] for c in self.process()], [2])
+        self.assertIs(self.audit[0]["stage3_required"], False)
+        self.assertIsNone(self.events[0]["primary_location"])
 
     def test_only_positive_gpt_matches_can_be_replayed(self):
         e = event()

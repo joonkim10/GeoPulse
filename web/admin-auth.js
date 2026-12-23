@@ -58,6 +58,11 @@
         cache: "no-store",
         credentials: "same-origin",
       });
+      if (response.status >= 500) {
+        document.documentElement.dataset.adminBackend = "offline";
+        document.documentElement.classList.remove("auth-pending");
+        return;
+      }
       const config = await response.json();
       if (!response.ok) {
         throw new Error(config.error || "관리자 인증 설정을 확인할 수 없습니다.");
@@ -115,6 +120,11 @@
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!session.ok) {
+        if (session.status >= 500) {
+          document.documentElement.dataset.adminBackend = "offline";
+          document.documentElement.classList.remove("auth-pending");
+          return;
+        }
         let message = "이 계정에는 관리자 권한이 없습니다.";
         try {
           const body = await session.json();
@@ -126,6 +136,11 @@
       document.documentElement.classList.remove("auth-pending");
       addLogoutButton();
     } catch (error) {
+      if (error instanceof TypeError) {
+        document.documentElement.dataset.adminBackend = "offline";
+        document.documentElement.classList.remove("auth-pending");
+        return;
+      }
       showAuthError(error instanceof Error ? error.message : "인증을 완료하지 못했습니다.");
     }
   }
@@ -150,10 +165,7 @@
 
     await ready;
     if (!required) return originalFetch(input, init);
-    if (!authClient) return new Response('{"error":"Authentication is required"}', {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+    if (!authClient) return originalFetch(input, init);
     const token = await authClient.getTokenSilently();
     const headers = new Headers(
       init.headers || (input instanceof Request ? input.headers : undefined),

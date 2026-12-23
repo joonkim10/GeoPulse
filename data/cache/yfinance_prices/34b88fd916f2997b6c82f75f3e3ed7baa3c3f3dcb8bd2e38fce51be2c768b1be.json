@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "LMT",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 578.299988,
+        "daily_change_percent": -1.686441
+      },
+      {
+        "date": "2026-12-17",
+        "close": 582.650024,
+        "daily_change_percent": 0.752211
+      },
+      {
+        "date": "2026-12-18",
+        "close": 601.159973,
+        "daily_change_percent": 3.176855
+      },
+      {
+        "date": "2026-12-21",
+        "close": 609.809998,
+        "daily_change_percent": 1.438889
+      },
+      {
+        "date": "2026-12-22",
+        "close": 614.73999,
+        "daily_change_percent": 0.808447
+      }
+    ],
+    "first_close": 578.299988,
+    "latest_close": 614.73999,
+    "absolute_change": 36.440002,
+    "percent_change": 6.301228,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 614.74,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

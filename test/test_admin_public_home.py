@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer
 import json
 import threading
 import unittest
+from urllib.error import HTTPError
 from urllib.request import urlopen
 from unittest.mock import Mock, patch
 
@@ -94,3 +95,13 @@ class PublicHomeRouteTests(unittest.TestCase):
             with self.server() as base:
                 with urlopen(f"{base}/api/admin/auth/config", timeout=3) as response:
                     self.assertEqual(json.load(response), {"required": False})
+
+    def test_backend_api_only_mode_hides_admin_and_user_pages(self):
+        with patch.object(admin_server, "BACKEND_API_ONLY", True):
+            with self.server() as base:
+                for route in ("/", "/admin", "/explore"):
+                    with self.subTest(route=route), self.assertRaises(HTTPError) as error:
+                        urlopen(f"{base}{route}", timeout=3)
+                    self.assertEqual(error.exception.code, 404)
+                with urlopen(f"{base}/healthz", timeout=3) as response:
+                    self.assertEqual(json.load(response)["status"], "ok")

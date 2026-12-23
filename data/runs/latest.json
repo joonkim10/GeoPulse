@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "run_id": "a8c8998063d0",
-  "run_dir": "a8c8998063d0",
+  "run_id": "09cfa3cab42a",
+  "run_dir": "09cfa3cab42a",
   "manifest": "manifest.json",
-  "published_at": "2026-12-23T11:34:52+00:00",
+  "published_at": "2026-12-23T14:16:12+00:00",
   "summary": {
-    "run_id": "a8c8998063d0",
+    "run_id": "09cfa3cab42a",
     "articles": 251,
     "passed": 185,
     "review": 16,
@@ -21,7 +21,7 @@
     "stock_relations": 125,
     "status": "success",
     "location_status": "success",
-    "start_from": "stock_extraction",
-    "source_run_id": "19fb8bf6daf2"
+    "start_from": "location",
+    "source_run_id": "a8c8998063d0"
   }
 }

@@ -1,7 +1,7 @@
 {
   "run_id": "09cfa3cab42a",
   "schema_version": 1,
-  "generated_at": "2026-12-23T11:34:51+00:00",
+  "generated_at": "2026-12-23T14:15:16+00:00",
   "provider": "yfinance",
   "window": {
     "period": "1mo",
@@ -12,18 +12,19 @@
   "configuration_error": null,
   "statistics": {
     "input_event_rows": 156,
-    "unique_tickers": 80,
-    "eligible_tickers": 80,
-    "api_calls": 80,
+    "unique_tickers": 84,
+    "eligible_tickers": 83,
+    "api_calls": 158,
     "cache_hits": 0,
     "status_counts": {
-      "success": 80
+      "success": 83,
+      "invalid_ticker": 1
     },
-    "duration_seconds": 11.1495
+    "duration_seconds": 14.5647
   },
   "stocks": [
     {
-      "company_name": "SK hynix Inc.",
+      "company_name": "SK hynix",
       "yahoo_ticker": "000660.KS",
       "exchange": "KOSPI",
       "currency": "KRW",
@@ -72,7 +73,56 @@
       "as_of": "2026-12-23"
     },
     {
-      "company_name": "Samsung Electronics Co., Ltd.",
+      "company_name": "Korean Air Lines Co., Ltd.",
+      "yahoo_ticker": "003490.KS",
+      "exchange": "KOSPI",
+      "currency": "KRW",
+      "event_ids": [
+        "96159bb1914c9758"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-17",
+          "close": 29650.0,
+          "daily_change_percent": -3.104575
+        },
+        {
+          "date": "2026-12-18",
+          "close": 29500.0,
+          "daily_change_percent": -0.505902
+        },
+        {
+          "date": "2026-12-21",
+          "close": 29650.0,
+          "daily_change_percent": 0.508475
+        },
+        {
+          "date": "2026-12-22",
+          "close": 29800.0,
+          "daily_change_percent": 0.505902
+        },
+        {
+          "date": "2026-12-23",
+          "close": 29800.0,
+          "daily_change_percent": 0.0
+        }
+      ],
+      "first_close": 29650.0,
+      "latest_close": 29800.0,
+      "regular_market_quote": {
+        "price": 29800.0,
+        "as_of": "2026-12-23T15:30:04+09:00"
+      },
+      "absolute_change": 150.0,
+      "percent_change": 0.505902,
+      "as_of": "2026-12-23"
+    },
+    {
+      "company_name": "Samsung Electronics",
       "yahoo_ticker": "005930.KS",
       "exchange": "KOSPI",
       "currency": "KRW",
@@ -380,11 +430,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 327.679993,
-          "daily_change_percent": -1.499991
-        },
-        {
           "date": "2026-12-16",
           "close": 326.570007,
           "daily_change_percent": -0.338741
@@ -403,17 +448,71 @@
           "date": "2026-12-21",
           "close": 342.01001,
           "daily_change_percent": 1.25829
+        },
+        {
+          "date": "2026-12-22",
+          "close": 341.540009,
+          "daily_change_percent": -0.137423
         }
       ],
-      "first_close": 327.679993,
-      "latest_close": 342.01001,
+      "first_close": 326.570007,
+      "latest_close": 341.540009,
       "regular_market_quote": {
         "price": 341.54,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 14.330017,
-      "percent_change": 4.373174,
-      "as_of": "2026-12-21"
+      "absolute_change": 14.970002,
+      "percent_change": 4.58401,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Federal Agricultural Mortgage Corporation (Farmer Mac)",
+      "yahoo_ticker": "AGM",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "event_ids": [
+        "bce8d335c21f4283"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 160.610001,
+          "daily_change_percent": 1.664771
+        },
+        {
+          "date": "2026-12-17",
+          "close": 167.470001,
+          "daily_change_percent": 4.271216
+        },
+        {
+          "date": "2026-12-18",
+          "close": 163.800003,
+          "daily_change_percent": -2.191436
+        },
+        {
+          "date": "2026-12-21",
+          "close": 165.610001,
+          "daily_change_percent": 1.105005
+        },
+        {
+          "date": "2026-12-22",
+          "close": 165.869995,
+          "daily_change_percent": 0.156992
+        }
+      ],
+      "first_close": 160.610001,
+      "latest_close": 165.869995,
+      "regular_market_quote": {
+        "price": 165.87,
+        "as_of": "2026-12-22T16:00:03-05:00"
+      },
+      "absolute_change": 5.259994,
+      "percent_change": 3.27501,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Advanced Micro Devices, Inc.",
@@ -430,14 +529,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 415.790009,
-          "daily_change_percent": 1.78458
-        },
-        {
           "date": "2026-12-16",
           "close": 454.450012,
-          "daily_change_percent": 9.297964
+          "daily_change_percent": 9.297963
         },
         {
           "date": "2026-12-17",
@@ -453,17 +547,22 @@
           "date": "2026-12-21",
           "close": 504.940002,
           "daily_change_percent": -1.540446
+        },
+        {
+          "date": "2026-12-22",
+          "close": 475.640015,
+          "daily_change_percent": -5.802667
         }
       ],
-      "first_close": 415.790009,
-      "latest_close": 504.940002,
+      "first_close": 454.450012,
+      "latest_close": 475.640015,
       "regular_market_quote": {
         "price": 475.64,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 89.149994,
-      "percent_change": 21.44111,
-      "as_of": "2026-12-21"
+      "absolute_change": 21.190003,
+      "percent_change": 4.66278,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Ameriprise Financial, Inc.",
@@ -478,11 +577,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 455.23999,
-          "daily_change_percent": -1.860436
-        },
         {
           "date": "2026-12-16",
           "close": 455.329987,
@@ -501,18 +595,23 @@
         {
           "date": "2026-12-21",
           "close": 472.320007,
-          "daily_change_percent": 0.482932
+          "daily_change_percent": 0.482931
+        },
+        {
+          "date": "2026-12-22",
+          "close": 476.049988,
+          "daily_change_percent": 0.789715
         }
       ],
-      "first_close": 455.23999,
-      "latest_close": 472.320007,
+      "first_close": 455.329987,
+      "latest_close": 476.049988,
       "regular_market_quote": {
         "price": 476.05,
         "as_of": "2026-12-22T16:03:09-05:00"
       },
-      "absolute_change": 17.080017,
-      "percent_change": 3.751871,
-      "as_of": "2026-12-21"
+      "absolute_change": 20.720001,
+      "percent_change": 4.550546,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Amazon.com, Inc.",
@@ -530,11 +629,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 250.869995,
-          "daily_change_percent": -0.951518
-        },
         {
           "date": "2026-12-16",
           "close": 250.289993,
@@ -554,17 +648,22 @@
           "date": "2026-12-21",
           "close": 269.619995,
           "daily_change_percent": 1.981992
+        },
+        {
+          "date": "2026-12-22",
+          "close": 272.829987,
+          "daily_change_percent": 1.190562
         }
       ],
-      "first_close": 250.869995,
-      "latest_close": 269.619995,
+      "first_close": 250.289993,
+      "latest_close": 272.829987,
       "regular_market_quote": {
         "price": 272.83,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 18.75,
-      "percent_change": 7.473991,
-      "as_of": "2026-12-21"
+      "absolute_change": 22.539994,
+      "percent_change": 9.005551,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Arista Networks, Inc.",
@@ -579,11 +678,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 190.479996,
-          "daily_change_percent": 0.660572
-        },
         {
           "date": "2026-12-16",
           "close": 204.110001,
@@ -603,17 +697,22 @@
           "date": "2026-12-21",
           "close": 230.669998,
           "daily_change_percent": 1.976128
+        },
+        {
+          "date": "2026-12-22",
+          "close": 226.300003,
+          "daily_change_percent": -1.894479
         }
       ],
-      "first_close": 190.479996,
-      "latest_close": 230.669998,
+      "first_close": 204.110001,
+      "latest_close": 226.300003,
       "regular_market_quote": {
         "price": 226.3,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 40.190002,
-      "percent_change": 21.09933,
-      "as_of": "2026-12-21"
+      "absolute_change": 22.190002,
+      "percent_change": 10.87159,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Anthropic, PBC",
@@ -628,11 +727,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 129.220001,
-          "daily_change_percent": 4.877853
-        },
         {
           "date": "2026-12-16",
           "close": 131.399994,
@@ -652,17 +746,22 @@
           "date": "2026-12-21",
           "close": 148.5,
           "daily_change_percent": -4.236801
+        },
+        {
+          "date": "2026-12-22",
+          "close": 137.850006,
+          "daily_change_percent": -7.171713
         }
       ],
-      "first_close": 129.220001,
-      "latest_close": 148.5,
+      "first_close": 131.399994,
+      "latest_close": 137.850006,
       "regular_market_quote": {
         "price": 137.85,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 19.279999,
-      "percent_change": 14.92029,
-      "as_of": "2026-12-21"
+      "absolute_change": 6.450012,
+      "percent_change": 4.908685,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Arrowhead Pharmaceuticals, Inc.",
@@ -678,14 +777,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 45.25,
-          "daily_change_percent": -1.222443
-        },
-        {
           "date": "2026-12-16",
           "close": 46.330002,
-          "daily_change_percent": 2.386744
+          "daily_change_percent": 2.386745
         },
         {
           "date": "2026-12-17",
@@ -695,23 +789,28 @@
         {
           "date": "2026-12-18",
           "close": 44.77,
-          "daily_change_percent": -3.616793
+          "daily_change_percent": -3.616794
         },
         {
           "date": "2026-12-21",
           "close": 45.029999,
-          "daily_change_percent": 0.580742
+          "daily_change_percent": 0.580744
+        },
+        {
+          "date": "2026-12-22",
+          "close": 43.68,
+          "daily_change_percent": -2.997999
         }
       ],
-      "first_close": 45.25,
-      "latest_close": 45.029999,
+      "first_close": 46.330002,
+      "latest_close": 43.68,
       "regular_market_quote": {
         "price": 43.68,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": -0.220001,
-      "percent_change": -0.486191,
-      "as_of": "2026-12-21"
+      "absolute_change": -2.650002,
+      "percent_change": -5.71984,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Amer Sports, Inc.",
@@ -727,14 +826,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 28.959999,
-          "daily_change_percent": -4.042416
-        },
-        {
           "date": "2026-12-16",
           "close": 29.41,
-          "daily_change_percent": 1.55387
+          "daily_change_percent": 1.553871
         },
         {
           "date": "2026-12-17",
@@ -744,23 +838,28 @@
         {
           "date": "2026-12-18",
           "close": 30.129999,
-          "daily_change_percent": 0.46682
+          "daily_change_percent": 0.466819
         },
         {
           "date": "2026-12-21",
           "close": 30.5,
           "daily_change_percent": 1.228015
+        },
+        {
+          "date": "2026-12-22",
+          "close": 30.360001,
+          "daily_change_percent": -0.459013
         }
       ],
-      "first_close": 28.959999,
-      "latest_close": 30.5,
+      "first_close": 29.41,
+      "latest_close": 30.360001,
       "regular_market_quote": {
         "price": 30.36,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 1.540001,
-      "percent_change": 5.317683,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.950001,
+      "percent_change": 3.230197,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Atmos Energy Corporation",
@@ -775,11 +874,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 162.75,
-          "daily_change_percent": -1.86324
-        },
         {
           "date": "2026-12-16",
           "close": 160.899994,
@@ -799,17 +893,22 @@
           "date": "2026-12-21",
           "close": 163.479996,
           "daily_change_percent": 0.300626
+        },
+        {
+          "date": "2026-12-22",
+          "close": 164.759995,
+          "daily_change_percent": 0.78297
         }
       ],
-      "first_close": 162.75,
-      "latest_close": 163.479996,
+      "first_close": 160.899994,
+      "latest_close": 164.759995,
       "regular_market_quote": {
         "price": 164.76,
         "as_of": "2026-12-22T16:00:30-05:00"
       },
-      "absolute_change": 0.729996,
-      "percent_change": 0.448538,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.860001,
+      "percent_change": 2.399006,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Broadcom Inc.",
@@ -824,11 +923,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 349.305695,
-          "daily_change_percent": 0.525689
-        },
         {
           "date": "2026-12-16",
           "close": 360.0159,
@@ -848,25 +942,30 @@
           "date": "2026-12-21",
           "close": 399.790009,
           "daily_change_percent": 2.423596
+        },
+        {
+          "date": "2026-12-22",
+          "close": 388.940002,
+          "daily_change_percent": -2.713927
         }
       ],
-      "first_close": 349.305695,
-      "latest_close": 399.790009,
+      "first_close": 360.0159,
+      "latest_close": 388.940002,
       "regular_market_quote": {
         "price": 388.94,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 50.484314,
-      "percent_change": 14.45276,
-      "as_of": "2026-12-21"
+      "absolute_change": 28.924102,
+      "percent_change": 8.034118,
+      "as_of": "2026-12-22"
     },
     {
-      "company_name": "Boeing",
-      "yahoo_ticker": "BA",
+      "company_name": "Banco Bradesco S.A.",
+      "yahoo_ticker": "BBD",
       "exchange": "NYSE",
       "currency": "USD",
       "event_ids": [
-        "ec8def0b51e88d38"
+        "10ae1701e48526c4"
       ],
       "verification_status": [
         "UNVERIFIED"
@@ -874,40 +973,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 150.169998,
-          "daily_change_percent": -0.661507
-        },
-        {
           "date": "2026-12-16",
-          "close": 150.520004,
-          "daily_change_percent": 0.233073
+          "close": 2.39,
+          "daily_change_percent": 3.463203
         },
         {
           "date": "2026-12-17",
-          "close": 152.199997,
-          "daily_change_percent": 1.116126
+          "close": 2.47,
+          "daily_change_percent": 3.34728
         },
         {
           "date": "2026-12-18",
-          "close": 156.339996,
-          "daily_change_percent": 2.720105
+          "close": 2.47,
+          "daily_change_percent": 0.0
         },
         {
           "date": "2026-12-21",
-          "close": 161.179993,
-          "daily_change_percent": 3.095815
+          "close": 2.51,
+          "daily_change_percent": 1.619433
+        },
+        {
+          "date": "2026-12-22",
+          "close": 2.48,
+          "daily_change_percent": -1.195219
         }
       ],
-      "first_close": 150.169998,
-      "latest_close": 161.179993,
+      "first_close": 2.39,
+      "latest_close": 2.48,
       "regular_market_quote": {
-        "price": 161.02,
-        "as_of": "2026-12-22T16:00:03-05:00"
+        "price": 2.48,
+        "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 11.009995,
-      "percent_change": 7.331687,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.09,
+      "percent_change": 3.76569,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Barclays PLC",
@@ -923,40 +1022,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 19.74,
-          "daily_change_percent": -3.045191
-        },
-        {
           "date": "2026-12-16",
           "close": 19.83,
-          "daily_change_percent": 0.455928
+          "daily_change_percent": 0.455927
         },
         {
           "date": "2026-12-17",
           "close": 20.43,
-          "daily_change_percent": 3.025721
+          "daily_change_percent": 3.025719
         },
         {
           "date": "2026-12-18",
           "close": 20.5,
-          "daily_change_percent": 0.342632
+          "daily_change_percent": 0.342633
         },
         {
           "date": "2026-12-21",
           "close": 20.77,
-          "daily_change_percent": 1.317075
+          "daily_change_percent": 1.317073
+        },
+        {
+          "date": "2026-12-22",
+          "close": 20.799999,
+          "daily_change_percent": 0.144434
         }
       ],
-      "first_close": 19.74,
-      "latest_close": 20.77,
+      "first_close": 19.83,
+      "latest_close": 20.799999,
       "regular_market_quote": {
         "price": 20.8,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 1.030001,
-      "percent_change": 5.217835,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.969999,
+      "percent_change": 4.891573,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "BlackRock",
@@ -971,11 +1070,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 1061.130005,
-          "daily_change_percent": -1.037995
-        },
         {
           "date": "2026-12-16",
           "close": 1082.599976,
@@ -995,17 +1089,22 @@
           "date": "2026-12-21",
           "close": 1117.800049,
           "daily_change_percent": 1.038587
+        },
+        {
+          "date": "2026-12-22",
+          "close": 1118.569946,
+          "daily_change_percent": 0.068876
         }
       ],
-      "first_close": 1061.130005,
-      "latest_close": 1117.800049,
+      "first_close": 1082.599976,
+      "latest_close": 1118.569946,
       "regular_market_quote": {
         "price": 1118.57,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 56.670044,
-      "percent_change": 5.340537,
-      "as_of": "2026-12-21"
+      "absolute_change": 35.96997,
+      "percent_change": 3.322554,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Berkshire Hathaway Inc.",
@@ -1020,11 +1119,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 554.25,
-          "daily_change_percent": -1.270085
-        },
         {
           "date": "2026-12-16",
           "close": 558.169983,
@@ -1044,25 +1138,30 @@
           "date": "2026-12-21",
           "close": 577.73999,
           "daily_change_percent": 0.27249
+        },
+        {
+          "date": "2026-12-22",
+          "close": 584.169983,
+          "daily_change_percent": 1.112956
         }
       ],
-      "first_close": 554.25,
-      "latest_close": 577.73999,
+      "first_close": 558.169983,
+      "latest_close": 584.169983,
       "regular_market_quote": {
         "price": 584.17,
         "as_of": "2026-12-22T16:02:34-05:00"
       },
-      "absolute_change": 23.48999,
-      "percent_change": 4.238158,
-      "as_of": "2026-12-21"
+      "absolute_change": 26.0,
+      "percent_change": 4.658079,
+      "as_of": "2026-12-22"
     },
     {
-      "company_name": "Carrier Global Corporation",
-      "yahoo_ticker": "CARR",
-      "exchange": "NYSE",
+      "company_name": "Maplebear Inc. (Instacart)",
+      "yahoo_ticker": "CART",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "event_ids": [
-        "a2c8cfb508ecbf21"
+        "a88841df813e4bd4"
       ],
       "verification_status": [
         "UNVERIFIED"
@@ -1070,40 +1169,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 49.279999,
-          "daily_change_percent": -2.319132
-        },
-        {
           "date": "2026-12-16",
-          "close": 49.09,
-          "daily_change_percent": -0.385549
+          "close": 56.810001,
+          "daily_change_percent": 1.44643
         },
         {
           "date": "2026-12-17",
-          "close": 49.139999,
-          "daily_change_percent": 0.101852
+          "close": 56.279999,
+          "daily_change_percent": -0.932938
         },
         {
           "date": "2026-12-18",
-          "close": 49.189999,
-          "daily_change_percent": 0.101749
+          "close": 56.330002,
+          "daily_change_percent": 0.088847
         },
         {
           "date": "2026-12-21",
-          "close": 49.470001,
-          "daily_change_percent": 0.569227
+          "close": 56.27,
+          "daily_change_percent": -0.106519
+        },
+        {
+          "date": "2026-12-22",
+          "close": 56.330002,
+          "daily_change_percent": 0.106632
         }
       ],
-      "first_close": 49.279999,
-      "latest_close": 49.470001,
+      "first_close": 56.810001,
+      "latest_close": 56.330002,
       "regular_market_quote": {
-        "price": 49.87,
-        "as_of": "2026-12-22T16:00:02-05:00"
+        "price": 56.33,
+        "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 0.190002,
-      "percent_change": 0.385557,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.479999,
+      "percent_change": -0.84492,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Caterpillar Inc.",
@@ -1111,7 +1210,6 @@
       "exchange": "NYSE",
       "currency": "USD",
       "event_ids": [
-        "3726d840cf52ee48",
         "65f98a862d3145d2"
       ],
       "verification_status": [
@@ -1119,11 +1217,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 528.5,
-          "daily_change_percent": -0.69523
-        },
         {
           "date": "2026-12-16",
           "close": 544.630005,
@@ -1137,26 +1230,80 @@
         {
           "date": "2026-12-18",
           "close": 571.109985,
-          "daily_change_percent": 0.258053
+          "daily_change_percent": 0.258052
         },
         {
           "date": "2026-12-21",
           "close": 581.440002,
           "daily_change_percent": 1.808761
+        },
+        {
+          "date": "2026-12-22",
+          "close": 574.320007,
+          "daily_change_percent": -1.224545
         }
       ],
-      "first_close": 528.5,
-      "latest_close": 581.440002,
+      "first_close": 544.630005,
+      "latest_close": 574.320007,
       "regular_market_quote": {
         "price": 574.32,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 52.940002,
-      "percent_change": 10.01703,
-      "as_of": "2026-12-21"
+      "absolute_change": 29.690002,
+      "percent_change": 5.451408,
+      "as_of": "2026-12-22"
     },
     {
-      "company_name": "Coinbase Global, Inc.",
+      "company_name": "Capital One Financial Corporation",
+      "yahoo_ticker": "COF",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "event_ids": [
+        "bce8d335c21f4283"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 163.509995,
+          "daily_change_percent": -0.274464
+        },
+        {
+          "date": "2026-12-17",
+          "close": 169.270004,
+          "daily_change_percent": 3.522726
+        },
+        {
+          "date": "2026-12-18",
+          "close": 170.949997,
+          "daily_change_percent": 0.992493
+        },
+        {
+          "date": "2026-12-21",
+          "close": 170.369995,
+          "daily_change_percent": -0.339282
+        },
+        {
+          "date": "2026-12-22",
+          "close": 169.880005,
+          "daily_change_percent": -0.287603
+        }
+      ],
+      "first_close": 163.509995,
+      "latest_close": 169.880005,
+      "regular_market_quote": {
+        "price": 169.88,
+        "as_of": "2026-12-22T16:00:02-05:00"
+      },
+      "absolute_change": 6.37001,
+      "percent_change": 3.895792,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Coinbase Global",
       "yahoo_ticker": "COIN",
       "exchange": "NASDAQ",
       "currency": "USD",
@@ -1168,11 +1315,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 90.300003,
-          "daily_change_percent": -4.63618
-        },
         {
           "date": "2026-12-16",
           "close": 86.57,
@@ -1191,18 +1333,23 @@
         {
           "date": "2026-12-21",
           "close": 96.830002,
-          "daily_change_percent": 3.373549
+          "daily_change_percent": 3.37355
+        },
+        {
+          "date": "2026-12-22",
+          "close": 97.080002,
+          "daily_change_percent": 0.258184
         }
       ],
-      "first_close": 90.300003,
-      "latest_close": 96.830002,
+      "first_close": 86.57,
+      "latest_close": 97.080002,
       "regular_market_quote": {
         "price": 97.08,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 6.529999,
-      "percent_change": 7.231449,
-      "as_of": "2026-12-21"
+      "absolute_change": 10.510002,
+      "percent_change": 12.140467,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "CrowdStrike Holdings, Inc.",
@@ -1217,11 +1364,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 231.75,
-          "daily_change_percent": 1.939827
-        },
         {
           "date": "2026-12-16",
           "close": 235.130005,
@@ -1241,17 +1383,22 @@
           "date": "2026-12-21",
           "close": 256.119995,
           "daily_change_percent": 0.384101
+        },
+        {
+          "date": "2026-12-22",
+          "close": 253.460007,
+          "daily_change_percent": -1.038571
         }
       ],
-      "first_close": 231.75,
-      "latest_close": 256.119995,
+      "first_close": 235.130005,
+      "latest_close": 253.460007,
       "regular_market_quote": {
         "price": 253.46,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 24.369995,
-      "percent_change": 10.51564,
-      "as_of": "2026-12-21"
+      "absolute_change": 18.330002,
+      "percent_change": 7.795688,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Cisco Systems, Inc.",
@@ -1267,19 +1414,14 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 118.440002,
-          "daily_change_percent": -0.478951
-        },
-        {
           "date": "2026-12-16",
           "close": 120.150002,
-          "daily_change_percent": 1.443768
+          "daily_change_percent": 1.443769
         },
         {
           "date": "2026-12-17",
           "close": 125.220001,
-          "daily_change_percent": 4.219725
+          "daily_change_percent": 4.219724
         },
         {
           "date": "2026-12-18",
@@ -1290,17 +1432,22 @@
           "date": "2026-12-21",
           "close": 131.5,
           "daily_change_percent": 0.404672
+        },
+        {
+          "date": "2026-12-22",
+          "close": 130.619995,
+          "daily_change_percent": -0.669205
         }
       ],
-      "first_close": 118.440002,
-      "latest_close": 131.5,
+      "first_close": 120.150002,
+      "latest_close": 130.619995,
       "regular_market_quote": {
         "price": 130.62,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 13.059998,
-      "percent_change": 11.026678,
-      "as_of": "2026-12-21"
+      "absolute_change": 10.469993,
+      "percent_change": 8.714101,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Delta Air Lines, Inc.",
@@ -1316,11 +1463,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 80.370003,
-          "daily_change_percent": -1.65198
-        },
         {
           "date": "2026-12-16",
           "close": 79.400002,
@@ -1340,17 +1482,71 @@
           "date": "2026-12-21",
           "close": 82.209999,
           "daily_change_percent": 0.685851
+        },
+        {
+          "date": "2026-12-22",
+          "close": 82.290001,
+          "daily_change_percent": 0.097314
         }
       ],
-      "first_close": 80.370003,
-      "latest_close": 82.209999,
+      "first_close": 79.400002,
+      "latest_close": 82.290001,
       "regular_market_quote": {
         "price": 82.29,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 1.839996,
-      "percent_change": 2.289407,
-      "as_of": "2026-12-21"
+      "absolute_change": 2.889999,
+      "percent_change": 3.639797,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "DoorDash, Inc.",
+      "yahoo_ticker": "DASH",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "event_ids": [
+        "a88841df813e4bd4"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 166.059998,
+          "daily_change_percent": -1.084112
+        },
+        {
+          "date": "2026-12-17",
+          "close": 169.940002,
+          "daily_change_percent": 2.336507
+        },
+        {
+          "date": "2026-12-18",
+          "close": 171.669998,
+          "daily_change_percent": 1.018004
+        },
+        {
+          "date": "2026-12-21",
+          "close": 175.559998,
+          "daily_change_percent": 2.265975
+        },
+        {
+          "date": "2026-12-22",
+          "close": 174.889999,
+          "daily_change_percent": -0.381635
+        }
+      ],
+      "first_close": 166.059998,
+      "latest_close": 174.889999,
+      "regular_market_quote": {
+        "price": 174.89,
+        "as_of": "2026-12-22T16:00:01-05:00"
+      },
+      "absolute_change": 8.830001,
+      "percent_change": 5.317356,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Deckers Outdoor Corporation",
@@ -1366,11 +1562,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 73.0,
-          "daily_change_percent": -4.023137
-        },
-        {
           "date": "2026-12-16",
           "close": 73.809998,
           "daily_change_percent": 1.109586
@@ -1378,7 +1569,7 @@
         {
           "date": "2026-12-17",
           "close": 74.419998,
-          "daily_change_percent": 0.826447
+          "daily_change_percent": 0.826446
         },
         {
           "date": "2026-12-18",
@@ -1389,17 +1580,22 @@
           "date": "2026-12-21",
           "close": 75.68,
           "daily_change_percent": -0.026416
+        },
+        {
+          "date": "2026-12-22",
+          "close": 75.239998,
+          "daily_change_percent": -0.581398
         }
       ],
-      "first_close": 73.0,
-      "latest_close": 75.68,
+      "first_close": 73.809998,
+      "latest_close": 75.239998,
       "regular_market_quote": {
         "price": 75.24,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 2.68,
-      "percent_change": 3.671233,
-      "as_of": "2026-12-21"
+      "absolute_change": 1.43,
+      "percent_change": 1.937407,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Quest Diagnostics Incorporated",
@@ -1415,14 +1611,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 262.820007,
-          "daily_change_percent": 0.125726
-        },
-        {
           "date": "2026-12-16",
           "close": 268.559998,
-          "daily_change_percent": 2.184
+          "daily_change_percent": 2.184001
         },
         {
           "date": "2026-12-17",
@@ -1438,17 +1629,22 @@
           "date": "2026-12-21",
           "close": 268.339996,
           "daily_change_percent": -1.276628
+        },
+        {
+          "date": "2026-12-22",
+          "close": 269.470001,
+          "daily_change_percent": 0.421109
         }
       ],
-      "first_close": 262.820007,
-      "latest_close": 268.339996,
+      "first_close": 268.559998,
+      "latest_close": 269.470001,
       "regular_market_quote": {
         "price": 269.47,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 5.519989,
-      "percent_change": 2.100293,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.910003,
+      "percent_change": 0.338845,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "The Walt Disney Company",
@@ -1463,11 +1659,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 128.720001,
-          "daily_change_percent": -1.883371
-        },
         {
           "date": "2026-12-16",
           "close": 126.239998,
@@ -1487,17 +1678,22 @@
           "date": "2026-12-21",
           "close": 130.729996,
           "daily_change_percent": 1.246903
+        },
+        {
+          "date": "2026-12-22",
+          "close": 132.149994,
+          "daily_change_percent": 1.086207
         }
       ],
-      "first_close": 128.720001,
-      "latest_close": 130.729996,
+      "first_close": 126.239998,
+      "latest_close": 132.149994,
       "regular_market_quote": {
         "price": 132.15,
         "as_of": "2026-12-22T16:03:04-05:00"
       },
-      "absolute_change": 2.009995,
-      "percent_change": 1.561525,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.909996,
+      "percent_change": 4.681556,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Digital Realty Trust, Inc.",
@@ -1513,11 +1709,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 164.789993,
-          "daily_change_percent": 3.213071
-        },
-        {
           "date": "2026-12-16",
           "close": 167.770004,
           "daily_change_percent": 1.808369
@@ -1525,7 +1716,7 @@
         {
           "date": "2026-12-17",
           "close": 172.139999,
-          "daily_change_percent": 2.604754
+          "daily_change_percent": 2.604753
         },
         {
           "date": "2026-12-18",
@@ -1536,17 +1727,22 @@
           "date": "2026-12-21",
           "close": 172.419998,
           "daily_change_percent": -0.248775
+        },
+        {
+          "date": "2026-12-22",
+          "close": 171.110001,
+          "daily_change_percent": -0.759771
         }
       ],
-      "first_close": 164.789993,
-      "latest_close": 172.419998,
+      "first_close": 167.770004,
+      "latest_close": 171.110001,
       "regular_market_quote": {
         "price": 171.11,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 7.630005,
-      "percent_change": 4.630138,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.339997,
+      "percent_change": 1.990819,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Equifax Inc.",
@@ -1561,11 +1757,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 166.460007,
-          "daily_change_percent": -2.921791
-        },
         {
           "date": "2026-12-16",
           "close": 167.429993,
@@ -1585,17 +1776,71 @@
           "date": "2026-12-21",
           "close": 168.619995,
           "daily_change_percent": 0.602586
+        },
+        {
+          "date": "2026-12-22",
+          "close": 170.309998,
+          "daily_change_percent": 1.002255
         }
       ],
-      "first_close": 166.460007,
-      "latest_close": 168.619995,
+      "first_close": 167.429993,
+      "latest_close": 170.309998,
       "regular_market_quote": {
         "price": 170.31,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 2.159988,
-      "percent_change": 1.297602,
-      "as_of": "2026-12-21"
+      "absolute_change": 2.880005,
+      "percent_change": 1.720125,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Elbit Systems Ltd.",
+      "yahoo_ticker": "ESLT",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "event_ids": [
+        "3e963e5a72118668"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 819.841492,
+          "daily_change_percent": 0.334933
+        },
+        {
+          "date": "2026-12-17",
+          "close": 841.455994,
+          "daily_change_percent": 2.636425
+        },
+        {
+          "date": "2026-12-18",
+          "close": 846.52002,
+          "daily_change_percent": 0.601817
+        },
+        {
+          "date": "2026-12-21",
+          "close": 856.679993,
+          "daily_change_percent": 1.200205
+        },
+        {
+          "date": "2026-12-22",
+          "close": 847.320007,
+          "daily_change_percent": -1.092588
+        }
+      ],
+      "first_close": 819.841492,
+      "latest_close": 847.320007,
+      "regular_market_quote": {
+        "price": 847.32,
+        "as_of": "2026-12-22T16:00:01-05:00"
+      },
+      "absolute_change": 27.478515,
+      "percent_change": 3.351686,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Fastenal Company",
@@ -1611,11 +1856,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 51.32,
-          "daily_change_percent": -0.98399
-        },
-        {
           "date": "2026-12-16",
           "close": 51.240002,
           "daily_change_percent": -0.155881
@@ -1623,28 +1863,33 @@
         {
           "date": "2026-12-17",
           "close": 51.84,
-          "daily_change_percent": 1.170957
+          "daily_change_percent": 1.170956
         },
         {
           "date": "2026-12-18",
           "close": 52.16,
-          "daily_change_percent": 0.617283
+          "daily_change_percent": 0.617284
         },
         {
           "date": "2026-12-21",
           "close": 51.450001,
-          "daily_change_percent": -1.361195
+          "daily_change_percent": -1.361194
+        },
+        {
+          "date": "2026-12-22",
+          "close": 51.220001,
+          "daily_change_percent": -0.447036
         }
       ],
-      "first_close": 51.32,
-      "latest_close": 51.450001,
+      "first_close": 51.240002,
+      "latest_close": 51.220001,
       "regular_market_quote": {
         "price": 51.22,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 0.130001,
-      "percent_change": 0.253315,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.020001,
+      "percent_change": -0.039034,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Federated Hermes, Inc.",
@@ -1660,89 +1905,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 57.889999,
-          "daily_change_percent": -1.127241
-        },
-        {
           "date": "2026-12-16",
           "close": 59.080002,
-          "daily_change_percent": 2.055627
+          "daily_change_percent": 2.055628
         },
         {
           "date": "2026-12-17",
           "close": 59.23,
-          "daily_change_percent": 0.253889
+          "daily_change_percent": 0.25389
         },
         {
           "date": "2026-12-18",
           "close": 59.139999,
-          "daily_change_percent": -0.15195
+          "daily_change_percent": -0.151952
         },
         {
           "date": "2026-12-21",
           "close": 58.779999,
-          "daily_change_percent": -0.608726
+          "daily_change_percent": -0.608725
+        },
+        {
+          "date": "2026-12-22",
+          "close": 58.459999,
+          "daily_change_percent": -0.544403
         }
       ],
-      "first_close": 57.889999,
-      "latest_close": 58.779999,
+      "first_close": 59.080002,
+      "latest_close": 58.459999,
       "regular_market_quote": {
         "price": 58.46,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 0.889999,
-      "percent_change": 1.537397,
-      "as_of": "2026-12-21"
-    },
-    {
-      "company_name": "General Dynamics Corporation",
-      "yahoo_ticker": "GD",
-      "exchange": "NYSE",
-      "currency": "USD",
-      "event_ids": [
-        "8b8f4e9863c02286"
-      ],
-      "verification_status": [
-        "UNVERIFIED"
-      ],
-      "status": "success",
-      "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 363.649994,
-          "daily_change_percent": -2.47533
-        },
-        {
-          "date": "2026-12-16",
-          "close": 358.980011,
-          "daily_change_percent": -1.284197
-        },
-        {
-          "date": "2026-12-17",
-          "close": 359.279999,
-          "daily_change_percent": 0.083567
-        },
-        {
-          "date": "2026-12-18",
-          "close": 367.420013,
-          "daily_change_percent": 2.265646
-        },
-        {
-          "date": "2026-12-21",
-          "close": 374.880005,
-          "daily_change_percent": 2.030372
-        }
-      ],
-      "first_close": 363.649994,
-      "latest_close": 374.880005,
-      "regular_market_quote": {
-        "price": 378.31,
-        "as_of": "2026-12-22T16:00:03-05:00"
-      },
-      "absolute_change": 11.230011,
-      "percent_change": 3.088137,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.620003,
+      "percent_change": -1.04943,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "GE Vernova Inc.",
@@ -1757,11 +1953,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 706.159973,
-          "daily_change_percent": 0.36669
-        },
         {
           "date": "2026-12-16",
           "close": 767.070007,
@@ -1781,17 +1972,22 @@
           "date": "2026-12-21",
           "close": 822.169983,
           "daily_change_percent": 0.551575
+        },
+        {
+          "date": "2026-12-22",
+          "close": 799.200012,
+          "daily_change_percent": -2.793823
         }
       ],
-      "first_close": 706.159973,
-      "latest_close": 822.169983,
+      "first_close": 767.070007,
+      "latest_close": 799.200012,
       "regular_market_quote": {
         "price": 799.2,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 116.01001,
-      "percent_change": 16.42829,
-      "as_of": "2026-12-21"
+      "absolute_change": 32.130005,
+      "percent_change": 4.188667,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Alphabet Inc.",
@@ -1815,14 +2011,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 262.570007,
-          "daily_change_percent": -1.507929
-        },
-        {
           "date": "2026-12-16",
           "close": 266.0,
-          "daily_change_percent": 1.306315
+          "daily_change_percent": 1.306316
         },
         {
           "date": "2026-12-17",
@@ -1838,17 +2029,22 @@
           "date": "2026-12-21",
           "close": 290.160004,
           "daily_change_percent": 2.715145
+        },
+        {
+          "date": "2026-12-22",
+          "close": 289.920013,
+          "daily_change_percent": -0.08271
         }
       ],
-      "first_close": 262.570007,
-      "latest_close": 290.160004,
+      "first_close": 266.0,
+      "latest_close": 289.920013,
       "regular_market_quote": {
         "price": 289.92,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 27.589996,
-      "percent_change": 10.507672,
-      "as_of": "2026-12-21"
+      "absolute_change": 23.920013,
+      "percent_change": 8.992486,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "The Goldman Sachs Group, Inc.",
@@ -1864,11 +2060,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 773.76001,
-          "daily_change_percent": -0.585877
-        },
         {
           "date": "2026-12-16",
           "close": 792.940002,
@@ -1888,66 +2079,22 @@
           "date": "2026-12-21",
           "close": 820.700012,
           "daily_change_percent": -0.269768
+        },
+        {
+          "date": "2026-12-22",
+          "close": 811.47998,
+          "daily_change_percent": -1.123435
         }
       ],
-      "first_close": 773.76001,
-      "latest_close": 820.700012,
+      "first_close": 792.940002,
+      "latest_close": 811.47998,
       "regular_market_quote": {
         "price": 811.48,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 46.940002,
-      "percent_change": 6.066481,
-      "as_of": "2026-12-21"
-    },
-    {
-      "company_name": "Honeywell Aerospace",
-      "yahoo_ticker": "HONA",
-      "exchange": "NASDAQ",
-      "currency": "USD",
-      "event_ids": [
-        "ec8def0b51e88d38"
-      ],
-      "verification_status": [
-        "UNVERIFIED"
-      ],
-      "status": "success",
-      "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 163.119995,
-          "daily_change_percent": 0.598212
-        },
-        {
-          "date": "2026-12-16",
-          "close": 166.479996,
-          "daily_change_percent": 2.059834
-        },
-        {
-          "date": "2026-12-17",
-          "close": 168.990005,
-          "daily_change_percent": 1.507695
-        },
-        {
-          "date": "2026-12-18",
-          "close": 171.369995,
-          "daily_change_percent": 1.408361
-        },
-        {
-          "date": "2026-12-21",
-          "close": 171.529999,
-          "daily_change_percent": 0.093367
-        }
-      ],
-      "first_close": 163.119995,
-      "latest_close": 171.529999,
-      "regular_market_quote": {
-        "price": 169.71,
-        "as_of": "2026-12-22T16:00:01-05:00"
-      },
-      "absolute_change": 8.410004,
-      "percent_change": 5.155716,
-      "as_of": "2026-12-21"
+      "absolute_change": 18.539978,
+      "percent_change": 2.338131,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "HSBC Holdings plc",
@@ -1955,7 +2102,6 @@
       "exchange": "NYSE",
       "currency": "USD",
       "event_ids": [
-        "44a64491564a2810",
         "5b4bf837a913acd8"
       ],
       "verification_status": [
@@ -1964,89 +2110,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 75.389999,
-          "daily_change_percent": -2.735134
-        },
-        {
           "date": "2026-12-16",
           "close": 74.279999,
-          "daily_change_percent": -1.472345
+          "daily_change_percent": -1.472344
         },
         {
           "date": "2026-12-17",
           "close": 75.720001,
-          "daily_change_percent": 1.938614
+          "daily_change_percent": 1.938613
         },
         {
           "date": "2026-12-18",
           "close": 75.989998,
-          "daily_change_percent": 0.356572
+          "daily_change_percent": 0.356573
         },
         {
           "date": "2026-12-21",
           "close": 76.970001,
-          "daily_change_percent": 1.289648
+          "daily_change_percent": 1.289647
+        },
+        {
+          "date": "2026-12-22",
+          "close": 77.32,
+          "daily_change_percent": 0.454721
         }
       ],
-      "first_close": 75.389999,
-      "latest_close": 76.970001,
+      "first_close": 74.279999,
+      "latest_close": 77.32,
       "regular_market_quote": {
         "price": 77.32,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 1.580002,
-      "percent_change": 2.095771,
-      "as_of": "2026-12-21"
-    },
-    {
-      "company_name": "International Business Machines Corporation",
-      "yahoo_ticker": "IBM",
-      "exchange": "NYSE",
-      "currency": "USD",
-      "event_ids": [
-        "5b4bf837a913acd8"
-      ],
-      "verification_status": [
-        "UNVERIFIED"
-      ],
-      "status": "success",
-      "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 265.640015,
-          "daily_change_percent": -1.887345
-        },
-        {
-          "date": "2026-12-16",
-          "close": 267.769989,
-          "daily_change_percent": 0.801827
-        },
-        {
-          "date": "2026-12-17",
-          "close": 270.820007,
-          "daily_change_percent": 1.139044
-        },
-        {
-          "date": "2026-12-18",
-          "close": 276.579987,
-          "daily_change_percent": 2.126866
-        },
-        {
-          "date": "2026-12-21",
-          "close": 281.440002,
-          "daily_change_percent": 1.757183
-        }
-      ],
-      "first_close": 265.640015,
-      "latest_close": 281.440002,
-      "regular_market_quote": {
-        "price": 280.76,
-        "as_of": "2026-12-22T16:00:02-05:00"
-      },
-      "absolute_change": 15.799988,
-      "percent_change": 5.947894,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.040001,
+      "percent_change": 4.092624,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "JetBlue Airways Corporation",
@@ -2062,40 +2159,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 3.32,
-          "daily_change_percent": -4.597704
-        },
-        {
           "date": "2026-12-16",
           "close": 3.3,
-          "daily_change_percent": -0.602409
+          "daily_change_percent": -0.60241
         },
         {
           "date": "2026-12-17",
           "close": 3.36,
-          "daily_change_percent": 1.81818
+          "daily_change_percent": 1.818182
         },
         {
           "date": "2026-12-18",
           "close": 3.41,
-          "daily_change_percent": 1.488101
+          "daily_change_percent": 1.488095
         },
         {
           "date": "2026-12-21",
           "close": 3.41,
           "daily_change_percent": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 3.32,
+          "daily_change_percent": -2.639296
         }
       ],
-      "first_close": 3.32,
-      "latest_close": 3.41,
+      "first_close": 3.3,
+      "latest_close": 3.32,
       "regular_market_quote": {
         "price": 3.32,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 0.09,
-      "percent_change": 2.710848,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.02,
+      "percent_change": 0.606061,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "JPMorgan Chase & Co.",
@@ -2110,11 +2207,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 290.410004,
-          "daily_change_percent": -1.251315
-        },
         {
           "date": "2026-12-16",
           "close": 292.01001,
@@ -2134,17 +2226,22 @@
           "date": "2026-12-21",
           "close": 305.929993,
           "daily_change_percent": 0.558782
+        },
+        {
+          "date": "2026-12-22",
+          "close": 307.5,
+          "daily_change_percent": 0.513192
         }
       ],
-      "first_close": 290.410004,
-      "latest_close": 305.929993,
+      "first_close": 292.01001,
+      "latest_close": 307.5,
       "regular_market_quote": {
         "price": 307.5,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 15.519989,
-      "percent_change": 5.344165,
-      "as_of": "2026-12-21"
+      "absolute_change": 15.48999,
+      "percent_change": 5.304609,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "The Kroger Co.",
@@ -2159,11 +2256,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 66.18,
-          "daily_change_percent": -3.160662
-        },
         {
           "date": "2026-12-16",
           "close": 67.349998,
@@ -2182,18 +2274,23 @@
         {
           "date": "2026-12-21",
           "close": 67.389999,
-          "daily_change_percent": -1.992441
+          "daily_change_percent": -1.992442
+        },
+        {
+          "date": "2026-12-22",
+          "close": 68.230003,
+          "daily_change_percent": 1.246482
         }
       ],
-      "first_close": 66.18,
-      "latest_close": 67.389999,
+      "first_close": 67.349998,
+      "latest_close": 68.230003,
       "regular_market_quote": {
         "price": 68.23,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 1.209999,
-      "percent_change": 1.828346,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.880005,
+      "percent_change": 1.306615,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "LifeStance Health Group, Inc.",
@@ -2209,19 +2306,14 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 14.7,
-          "daily_change_percent": 0.204497
-        },
-        {
           "date": "2026-12-16",
           "close": 14.82,
-          "daily_change_percent": 0.816326
+          "daily_change_percent": 0.816327
         },
         {
           "date": "2026-12-17",
           "close": 14.69,
-          "daily_change_percent": -0.877194
+          "daily_change_percent": -0.877193
         },
         {
           "date": "2026-12-18",
@@ -2231,18 +2323,23 @@
         {
           "date": "2026-12-21",
           "close": 15.16,
-          "daily_change_percent": 0.066008
+          "daily_change_percent": 0.066007
+        },
+        {
+          "date": "2026-12-22",
+          "close": 14.84,
+          "daily_change_percent": -2.110818
         }
       ],
-      "first_close": 14.7,
-      "latest_close": 15.16,
+      "first_close": 14.82,
+      "latest_close": 14.84,
       "regular_market_quote": {
         "price": 14.84,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 0.46,
-      "percent_change": 3.129252,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.02,
+      "percent_change": 0.134953,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "L3Harris Technologies, Inc.",
@@ -2257,11 +2354,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 262.190002,
-          "daily_change_percent": -1.458265
-        },
         {
           "date": "2026-12-16",
           "close": 256.420013,
@@ -2281,17 +2373,22 @@
           "date": "2026-12-21",
           "close": 272.309998,
           "daily_change_percent": 3.143816
+        },
+        {
+          "date": "2026-12-22",
+          "close": 274.799988,
+          "daily_change_percent": 0.914395
         }
       ],
-      "first_close": 262.190002,
-      "latest_close": 272.309998,
+      "first_close": 256.420013,
+      "latest_close": 274.799988,
       "regular_market_quote": {
         "price": 274.8,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 10.119995,
-      "percent_change": 3.859794,
-      "as_of": "2026-12-21"
+      "absolute_change": 18.379975,
+      "percent_change": 7.167918,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Lockheed Martin",
@@ -2299,7 +2396,6 @@
       "exchange": "NYSE",
       "currency": "USD",
       "event_ids": [
-        "ec8def0b51e88d38",
         "f5560786dd2d081a"
       ],
       "verification_status": [
@@ -2307,11 +2403,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 588.219971,
-          "daily_change_percent": -3.619476
-        },
         {
           "date": "2026-12-16",
           "close": 578.299988,
@@ -2331,17 +2422,22 @@
           "date": "2026-12-21",
           "close": 609.809998,
           "daily_change_percent": 1.438889
+        },
+        {
+          "date": "2026-12-22",
+          "close": 614.73999,
+          "daily_change_percent": 0.808447
         }
       ],
-      "first_close": 588.219971,
-      "latest_close": 609.809998,
+      "first_close": 578.299988,
+      "latest_close": 614.73999,
       "regular_market_quote": {
         "price": 614.74,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 21.590027,
-      "percent_change": 3.6704,
-      "as_of": "2026-12-21"
+      "absolute_change": 36.440002,
+      "percent_change": 6.301228,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Meta Platforms, Inc.",
@@ -2358,11 +2454,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 657.719971,
-          "daily_change_percent": -0.215439
-        },
         {
           "date": "2026-12-16",
           "close": 677.909973,
@@ -2382,17 +2473,22 @@
           "date": "2026-12-21",
           "close": 722.48999,
           "daily_change_percent": 1.407794
+        },
+        {
+          "date": "2026-12-22",
+          "close": 732.039978,
+          "daily_change_percent": 1.321816
         }
       ],
-      "first_close": 657.719971,
-      "latest_close": 722.48999,
+      "first_close": 677.909973,
+      "latest_close": 732.039978,
       "regular_market_quote": {
         "price": 732.04,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 64.77002,
-      "percent_change": 9.847659,
-      "as_of": "2026-12-21"
+      "absolute_change": 54.130005,
+      "percent_change": 7.984837,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Altria Group, Inc.",
@@ -2408,11 +2504,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 73.629997,
-          "daily_change_percent": -2.990783
-        },
-        {
           "date": "2026-12-16",
           "close": 74.720001,
           "daily_change_percent": 1.48038
@@ -2425,23 +2516,28 @@
         {
           "date": "2026-12-18",
           "close": 76.389999,
-          "daily_change_percent": 0.83157
+          "daily_change_percent": 0.831569
         },
         {
           "date": "2026-12-21",
           "close": 75.800003,
-          "daily_change_percent": -0.772348
+          "daily_change_percent": -0.772347
+        },
+        {
+          "date": "2026-12-22",
+          "close": 76.400002,
+          "daily_change_percent": 0.791555
         }
       ],
-      "first_close": 73.629997,
-      "latest_close": 75.800003,
+      "first_close": 74.720001,
+      "latest_close": 76.400002,
       "regular_market_quote": {
         "price": 76.4,
         "as_of": "2026-12-22T16:02:50-05:00"
       },
-      "absolute_change": 2.170006,
-      "percent_change": 2.947176,
-      "as_of": "2026-12-21"
+      "absolute_change": 1.680001,
+      "percent_change": 2.248395,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Morningstar, Inc.",
@@ -2456,11 +2552,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 218.070007,
-          "daily_change_percent": -5.125081
-        },
         {
           "date": "2026-12-16",
           "close": 222.479996,
@@ -2480,17 +2571,22 @@
           "date": "2026-12-21",
           "close": 220.380005,
           "daily_change_percent": -1.046204
+        },
+        {
+          "date": "2026-12-22",
+          "close": 222.070007,
+          "daily_change_percent": 0.766858
         }
       ],
-      "first_close": 218.070007,
-      "latest_close": 220.380005,
+      "first_close": 222.479996,
+      "latest_close": 222.070007,
       "regular_market_quote": {
         "price": 222.07,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 2.309998,
-      "percent_change": 1.059292,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.409989,
+      "percent_change": -0.184281,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Microsoft Corporation",
@@ -2500,7 +2596,6 @@
       "event_ids": [
         "1c5f0f931ed42e37",
         "364efe2a0195bef8",
-        "3726d840cf52ee48",
         "4fb685bd2bda1be7",
         "570033b37568ed90",
         "5c20253e9c50986e",
@@ -2512,11 +2607,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 422.279999,
-          "daily_change_percent": -1.380229
-        },
         {
           "date": "2026-12-16",
           "close": 422.290009,
@@ -2536,17 +2626,22 @@
           "date": "2026-12-21",
           "close": 458.76001,
           "daily_change_percent": 1.461908
+        },
+        {
+          "date": "2026-12-22",
+          "close": 458.910004,
+          "daily_change_percent": 0.032696
         }
       ],
-      "first_close": 422.279999,
-      "latest_close": 458.76001,
+      "first_close": 422.290009,
+      "latest_close": 458.910004,
       "regular_market_quote": {
         "price": 458.91,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 36.480011,
-      "percent_change": 8.63882,
-      "as_of": "2026-12-21"
+      "absolute_change": 36.619995,
+      "percent_change": 8.671764,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Micron Technology, Inc.",
@@ -2563,11 +2658,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 743.26001,
-          "daily_change_percent": 0.488067
-        },
         {
           "date": "2026-12-16",
           "close": 801.789978,
@@ -2587,17 +2677,36 @@
           "date": "2026-12-21",
           "close": 800.0,
           "daily_change_percent": -0.789959
+        },
+        {
+          "date": "2026-12-22",
+          "close": 773.914978,
+          "daily_change_percent": -3.260628
         }
       ],
-      "first_close": 743.26001,
-      "latest_close": 800.0,
+      "first_close": 801.789978,
+      "latest_close": 773.914978,
       "regular_market_quote": {
         "price": 773.915,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 56.73999,
-      "percent_change": 7.633936,
-      "as_of": "2026-12-21"
+      "absolute_change": -27.875,
+      "percent_change": -3.476596,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Indeed",
+      "yahoo_ticker": "N/A",
+      "exchange": "N/A",
+      "currency": "UNKNOWN",
+      "event_ids": [
+        "bf153b2ff9380dea"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "invalid_ticker",
+      "error": "ticker_format_rejected"
     },
     {
       "company_name": "Cloudflare, Inc.",
@@ -2613,11 +2722,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 343.540009,
-          "daily_change_percent": 10.271554
-        },
         {
           "date": "2026-12-16",
           "close": 348.51001,
@@ -2637,17 +2741,22 @@
           "date": "2026-12-21",
           "close": 398.0,
           "daily_change_percent": 6.181473
+        },
+        {
+          "date": "2026-12-22",
+          "close": 388.589996,
+          "daily_change_percent": -2.364323
         }
       ],
-      "first_close": 343.540009,
-      "latest_close": 398.0,
+      "first_close": 348.51001,
+      "latest_close": 388.589996,
       "regular_market_quote": {
         "price": 388.59,
         "as_of": "2026-12-22T16:02:41-05:00"
       },
-      "absolute_change": 54.459991,
-      "percent_change": 15.852591,
-      "as_of": "2026-12-21"
+      "absolute_change": 40.079986,
+      "percent_change": 11.500383,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "NIKE, Inc.",
@@ -2663,11 +2772,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 33.799999,
-          "daily_change_percent": -2.085751
-        },
-        {
           "date": "2026-12-16",
           "close": 33.59,
           "daily_change_percent": -0.621299
@@ -2675,28 +2779,33 @@
         {
           "date": "2026-12-17",
           "close": 34.009998,
-          "daily_change_percent": 1.250367
+          "daily_change_percent": 1.250366
         },
         {
           "date": "2026-12-18",
           "close": 31.75,
-          "daily_change_percent": -6.6451
+          "daily_change_percent": -6.645099
         },
         {
           "date": "2026-12-21",
           "close": 32.389999,
-          "daily_change_percent": 2.015746
+          "daily_change_percent": 2.015745
+        },
+        {
+          "date": "2026-12-22",
+          "close": 32.619999,
+          "daily_change_percent": 0.710096
         }
       ],
-      "first_close": 33.799999,
-      "latest_close": 32.389999,
+      "first_close": 33.59,
+      "latest_close": 32.619999,
       "regular_market_quote": {
         "price": 32.62,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": -1.41,
-      "percent_change": -4.171597,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.970001,
+      "percent_change": -2.887767,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Nelnet, Inc.",
@@ -2712,11 +2821,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 110.029999,
-          "daily_change_percent": -2.86042
-        },
-        {
           "date": "2026-12-16",
           "close": 107.449997,
           "daily_change_percent": -2.344817
@@ -2724,28 +2828,33 @@
         {
           "date": "2026-12-17",
           "close": 109.089996,
-          "daily_change_percent": 1.526291
+          "daily_change_percent": 1.52629
         },
         {
           "date": "2026-12-18",
           "close": 110.360001,
-          "daily_change_percent": 1.16418
+          "daily_change_percent": 1.164181
         },
         {
           "date": "2026-12-21",
           "close": 110.080002,
           "daily_change_percent": -0.253714
+        },
+        {
+          "date": "2026-12-22",
+          "close": 114.059998,
+          "daily_change_percent": 3.615549
         }
       ],
-      "first_close": 110.029999,
-      "latest_close": 110.080002,
+      "first_close": 107.449997,
+      "latest_close": 114.059998,
       "regular_market_quote": {
         "price": 114.06,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 0.050003,
-      "percent_change": 0.045445,
-      "as_of": "2026-12-21"
+      "absolute_change": 6.610001,
+      "percent_change": 6.1517,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Northrop Grumman Corporation",
@@ -2760,11 +2869,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 558.409973,
-          "daily_change_percent": -2.799007
-        },
         {
           "date": "2026-12-16",
           "close": 544.359985,
@@ -2784,17 +2888,22 @@
           "date": "2026-12-21",
           "close": 566.830017,
           "daily_change_percent": 1.098692
+        },
+        {
+          "date": "2026-12-22",
+          "close": 577.400024,
+          "daily_change_percent": 1.864758
         }
       ],
-      "first_close": 558.409973,
-      "latest_close": 566.830017,
+      "first_close": 544.359985,
+      "latest_close": 577.400024,
       "regular_market_quote": {
         "price": 577.4,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 8.420044,
-      "percent_change": 1.507861,
-      "as_of": "2026-12-21"
+      "absolute_change": 33.040039,
+      "percent_change": 6.06952,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "NVIDIA Corporation",
@@ -2812,6 +2921,7 @@
         "aec56f1a73db95a0",
         "d5d53068fbbd318e",
         "dc0f8641c7d2f4b8",
+        "ec8def0b51e88d38",
         "f43a625e5b394738"
       ],
       "verification_status": [
@@ -2820,11 +2930,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 119.220001,
-          "daily_change_percent": -3.559296
-        },
-        {
           "date": "2026-12-16",
           "close": 123.279999,
           "daily_change_percent": 3.405467
@@ -2832,7 +2937,7 @@
         {
           "date": "2026-12-17",
           "close": 137.770004,
-          "daily_change_percent": 11.753736
+          "daily_change_percent": 11.753735
         },
         {
           "date": "2026-12-18",
@@ -2843,17 +2948,22 @@
           "date": "2026-12-21",
           "close": 141.440002,
           "daily_change_percent": 0.155786
+        },
+        {
+          "date": "2026-12-22",
+          "close": 134.929993,
+          "daily_change_percent": -4.602665
         }
       ],
-      "first_close": 119.220001,
-      "latest_close": 141.440002,
+      "first_close": 123.279999,
+      "latest_close": 134.929993,
       "regular_market_quote": {
         "price": 134.93,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 22.220001,
-      "percent_change": 18.637813,
-      "as_of": "2026-12-21"
+      "absolute_change": 11.649994,
+      "percent_change": 9.450028,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "On Holding AG",
@@ -2869,11 +2979,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 28.26,
-          "daily_change_percent": -2.585315
-        },
-        {
           "date": "2026-12-16",
           "close": 28.559999,
           "daily_change_percent": 1.061568
@@ -2881,28 +2986,33 @@
         {
           "date": "2026-12-17",
           "close": 28.67,
-          "daily_change_percent": 0.385156
+          "daily_change_percent": 0.385158
         },
         {
           "date": "2026-12-18",
           "close": 28.5,
-          "daily_change_percent": -0.592955
+          "daily_change_percent": -0.592954
         },
         {
           "date": "2026-12-21",
           "close": 28.5,
           "daily_change_percent": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 27.85,
+          "daily_change_percent": -2.280702
         }
       ],
-      "first_close": 28.26,
-      "latest_close": 28.5,
+      "first_close": 28.559999,
+      "latest_close": 27.85,
       "regular_market_quote": {
         "price": 27.85,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 0.24,
-      "percent_change": 0.849256,
-      "as_of": "2026-12-21"
+      "absolute_change": -0.709999,
+      "percent_change": -2.485991,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Oracle Corporation",
@@ -2919,14 +3029,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 108.32,
-          "daily_change_percent": 9.858014
-        },
-        {
           "date": "2026-12-16",
           "close": 112.419998,
-          "daily_change_percent": 3.78508
+          "daily_change_percent": 3.785079
         },
         {
           "date": "2026-12-17",
@@ -2942,17 +3047,22 @@
           "date": "2026-12-21",
           "close": 120.980003,
           "daily_change_percent": 0.431682
+        },
+        {
+          "date": "2026-12-22",
+          "close": 118.059998,
+          "daily_change_percent": -2.413626
         }
       ],
-      "first_close": 108.32,
-      "latest_close": 120.980003,
+      "first_close": 112.419998,
+      "latest_close": 118.059998,
       "regular_market_quote": {
         "price": 118.06,
         "as_of": "2026-12-22T16:03:08-05:00"
       },
-      "absolute_change": 12.660004,
-      "percent_change": 11.687596,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.64,
+      "percent_change": 5.016901,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Palo Alto Networks, Inc.",
@@ -2968,14 +3078,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 439.640015,
-          "daily_change_percent": 2.210962
-        },
-        {
           "date": "2026-12-16",
           "close": 455.269989,
-          "daily_change_percent": 3.555176
+          "daily_change_percent": 3.555175
         },
         {
           "date": "2026-12-17",
@@ -2991,17 +3096,22 @@
           "date": "2026-12-21",
           "close": 493.26001,
           "daily_change_percent": 1.191917
+        },
+        {
+          "date": "2026-12-22",
+          "close": 492.880005,
+          "daily_change_percent": -0.077039
         }
       ],
-      "first_close": 439.640015,
-      "latest_close": 493.26001,
+      "first_close": 455.269989,
+      "latest_close": 492.880005,
       "regular_market_quote": {
         "price": 492.88,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 53.619995,
-      "percent_change": 12.196341,
-      "as_of": "2026-12-21"
+      "absolute_change": 37.610016,
+      "percent_change": 8.261036,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Pembina Pipeline Corporation",
@@ -3017,11 +3127,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 48.580002,
-          "daily_change_percent": -1.900193
-        },
-        {
           "date": "2026-12-16",
           "close": 48.650002,
           "daily_change_percent": 0.144092
@@ -3029,28 +3134,33 @@
         {
           "date": "2026-12-17",
           "close": 49.700001,
-          "daily_change_percent": 2.158272
+          "daily_change_percent": 2.158271
         },
         {
           "date": "2026-12-18",
           "close": 50.810001,
-          "daily_change_percent": 2.233402
+          "daily_change_percent": 2.2334
         },
         {
           "date": "2026-12-21",
           "close": 51.439999,
-          "daily_change_percent": 1.239908
+          "daily_change_percent": 1.239909
+        },
+        {
+          "date": "2026-12-22",
+          "close": 51.869999,
+          "daily_change_percent": 0.835925
         }
       ],
-      "first_close": 48.580002,
-      "latest_close": 51.439999,
+      "first_close": 48.650002,
+      "latest_close": 51.869999,
       "regular_market_quote": {
         "price": 51.87,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 2.859997,
-      "percent_change": 5.88719,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.219997,
+      "percent_change": 6.618699,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Principal Financial Group",
@@ -3066,89 +3176,40 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 93.220001,
-          "daily_change_percent": -0.956228
-        },
-        {
           "date": "2026-12-16",
           "close": 92.410004,
-          "daily_change_percent": -0.86891
+          "daily_change_percent": -0.868909
         },
         {
           "date": "2026-12-17",
           "close": 94.639999,
-          "daily_change_percent": 2.413154
+          "daily_change_percent": 2.413153
         },
         {
           "date": "2026-12-18",
           "close": 95.769997,
-          "daily_change_percent": 1.193995
+          "daily_change_percent": 1.193996
         },
         {
           "date": "2026-12-21",
           "close": 96.580002,
           "daily_change_percent": 0.845782
+        },
+        {
+          "date": "2026-12-22",
+          "close": 97.449997,
+          "daily_change_percent": 0.900802
         }
       ],
-      "first_close": 93.220001,
-      "latest_close": 96.580002,
+      "first_close": 92.410004,
+      "latest_close": 97.449997,
       "regular_market_quote": {
         "price": 97.45,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 3.360001,
-      "percent_change": 3.604377,
-      "as_of": "2026-12-21"
-    },
-    {
-      "company_name": "RTX",
-      "yahoo_ticker": "RTX",
-      "exchange": "NYSE",
-      "currency": "USD",
-      "event_ids": [
-        "ec8def0b51e88d38"
-      ],
-      "verification_status": [
-        "UNVERIFIED"
-      ],
-      "status": "success",
-      "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 199.649994,
-          "daily_change_percent": -2.671482
-        },
-        {
-          "date": "2026-12-16",
-          "close": 196.610001,
-          "daily_change_percent": -1.522661
-        },
-        {
-          "date": "2026-12-17",
-          "close": 196.589996,
-          "daily_change_percent": -0.010175
-        },
-        {
-          "date": "2026-12-18",
-          "close": 201.699997,
-          "daily_change_percent": 2.599319
-        },
-        {
-          "date": "2026-12-21",
-          "close": 205.410004,
-          "daily_change_percent": 1.839369
-        }
-      ],
-      "first_close": 199.649994,
-      "latest_close": 205.410004,
-      "regular_market_quote": {
-        "price": 206.84,
-        "as_of": "2026-12-22T16:00:02-05:00"
-      },
-      "absolute_change": 5.76001,
-      "percent_change": 2.885054,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.039993,
+      "percent_change": 5.453947,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Royal Bank of Canada",
@@ -3164,11 +3225,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 177.520004,
-          "daily_change_percent": -0.336846
-        },
-        {
           "date": "2026-12-16",
           "close": 177.289993,
           "daily_change_percent": -0.129569
@@ -3176,28 +3232,33 @@
         {
           "date": "2026-12-17",
           "close": 178.669998,
-          "daily_change_percent": 0.778388
+          "daily_change_percent": 0.778389
         },
         {
           "date": "2026-12-18",
           "close": 178.779999,
-          "daily_change_percent": 0.061566
+          "daily_change_percent": 0.061567
         },
         {
           "date": "2026-12-21",
           "close": 179.960007,
           "daily_change_percent": 0.660034
+        },
+        {
+          "date": "2026-12-22",
+          "close": 181.240005,
+          "daily_change_percent": 0.711268
         }
       ],
-      "first_close": 177.520004,
-      "latest_close": 179.960007,
+      "first_close": 177.289993,
+      "latest_close": 181.240005,
       "regular_market_quote": {
         "price": 181.24,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 2.440002,
-      "percent_change": 1.374494,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.950012,
+      "percent_change": 2.227995,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "The Charles Schwab Corporation",
@@ -3213,11 +3274,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 89.120003,
-          "daily_change_percent": -2.108961
-        },
-        {
           "date": "2026-12-16",
           "close": 89.519997,
           "daily_change_percent": 0.448826
@@ -3225,7 +3281,7 @@
         {
           "date": "2026-12-17",
           "close": 91.959999,
-          "daily_change_percent": 2.725651
+          "daily_change_percent": 2.72565
         },
         {
           "date": "2026-12-18",
@@ -3235,18 +3291,23 @@
         {
           "date": "2026-12-21",
           "close": 94.040001,
-          "daily_change_percent": 1.358054
+          "daily_change_percent": 1.358053
+        },
+        {
+          "date": "2026-12-22",
+          "close": 94.75,
+          "daily_change_percent": 0.754997
         }
       ],
-      "first_close": 89.120003,
-      "latest_close": 94.040001,
+      "first_close": 89.519997,
+      "latest_close": 94.75,
       "regular_market_quote": {
         "price": 94.75,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 4.919998,
-      "percent_change": 5.520644,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.230003,
+      "percent_change": 5.842273,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Sea Limited",
@@ -3261,11 +3322,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 73.230003,
-          "daily_change_percent": -0.149977
-        },
         {
           "date": "2026-12-16",
           "close": 71.190002,
@@ -3285,17 +3341,22 @@
           "date": "2026-12-21",
           "close": 75.739998,
           "daily_change_percent": 1.067515
+        },
+        {
+          "date": "2026-12-22",
+          "close": 76.129997,
+          "daily_change_percent": 0.514918
         }
       ],
-      "first_close": 73.230003,
-      "latest_close": 75.739998,
+      "first_close": 71.190002,
+      "latest_close": 76.129997,
       "regular_market_quote": {
         "price": 76.13,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 2.509995,
-      "percent_change": 3.427549,
-      "as_of": "2026-12-21"
+      "absolute_change": 4.939995,
+      "percent_change": 6.93917,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Skydance Corporation",
@@ -3311,14 +3372,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 7.76,
-          "daily_change_percent": 0.258404
-        },
-        {
           "date": "2026-12-16",
           "close": 7.64,
-          "daily_change_percent": -1.546396
+          "daily_change_percent": -1.546392
         },
         {
           "date": "2026-12-17",
@@ -3328,23 +3384,77 @@
         {
           "date": "2026-12-18",
           "close": 8.35,
-          "daily_change_percent": -1.183425
+          "daily_change_percent": -1.183432
         },
         {
           "date": "2026-12-21",
           "close": 8.44,
-          "daily_change_percent": 1.077835
+          "daily_change_percent": 1.077844
+        },
+        {
+          "date": "2026-12-22",
+          "close": 8.64,
+          "daily_change_percent": 2.369668
         }
       ],
-      "first_close": 7.76,
-      "latest_close": 8.44,
+      "first_close": 7.64,
+      "latest_close": 8.64,
       "regular_market_quote": {
         "price": 8.64,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 0.679999,
-      "percent_change": 8.762878,
-      "as_of": "2026-12-21"
+      "absolute_change": 1.0,
+      "percent_change": 13.089005,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Super Micro Computer, Inc.",
+      "yahoo_ticker": "SMCI",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "event_ids": [
+        "d5d53068fbbd318e"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 23.040001,
+          "daily_change_percent": 9.246093
+        },
+        {
+          "date": "2026-12-17",
+          "close": 25.440001,
+          "daily_change_percent": 10.416666
+        },
+        {
+          "date": "2026-12-18",
+          "close": 26.059999,
+          "daily_change_percent": 2.437099
+        },
+        {
+          "date": "2026-12-21",
+          "close": 26.450001,
+          "daily_change_percent": 1.496554
+        },
+        {
+          "date": "2026-12-22",
+          "close": 25.98,
+          "daily_change_percent": -1.776941
+        }
+      ],
+      "first_close": 23.040001,
+      "latest_close": 25.98,
+      "regular_market_quote": {
+        "price": 25.98,
+        "as_of": "2026-12-22T16:00:00-05:00"
+      },
+      "absolute_change": 2.939999,
+      "percent_change": 12.760412,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Snap-on Incorporated",
@@ -3360,14 +3470,9 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 334.25,
-          "daily_change_percent": -1.867234
-        },
-        {
           "date": "2026-12-16",
           "close": 335.160004,
-          "daily_change_percent": 0.272252
+          "daily_change_percent": 0.272253
         },
         {
           "date": "2026-12-17",
@@ -3383,69 +3488,25 @@
           "date": "2026-12-21",
           "close": 344.029999,
           "daily_change_percent": 1.012981
+        },
+        {
+          "date": "2026-12-22",
+          "close": 346.950012,
+          "daily_change_percent": 0.848767
         }
       ],
-      "first_close": 334.25,
-      "latest_close": 344.029999,
+      "first_close": 335.160004,
+      "latest_close": 346.950012,
       "regular_market_quote": {
         "price": 346.95,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 9.779999,
-      "percent_change": 2.925953,
-      "as_of": "2026-12-21"
+      "absolute_change": 11.790008,
+      "percent_change": 3.517725,
+      "as_of": "2026-12-22"
     },
     {
-      "company_name": "Stellantis N.V.",
-      "yahoo_ticker": "STLA",
-      "exchange": "NYSE",
-      "currency": "USD",
-      "event_ids": [
-        "a2c8cfb508ecbf21"
-      ],
-      "verification_status": [
-        "UNVERIFIED"
-      ],
-      "status": "success",
-      "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 3.02,
-          "daily_change_percent": -1.628663
-        },
-        {
-          "date": "2026-12-16",
-          "close": 2.73,
-          "daily_change_percent": -9.602648
-        },
-        {
-          "date": "2026-12-17",
-          "close": 2.82,
-          "daily_change_percent": 3.2967
-        },
-        {
-          "date": "2026-12-18",
-          "close": 2.87,
-          "daily_change_percent": 1.773048
-        },
-        {
-          "date": "2026-12-21",
-          "close": 3.09,
-          "daily_change_percent": 7.665507
-        }
-      ],
-      "first_close": 3.02,
-      "latest_close": 3.09,
-      "regular_market_quote": {
-        "price": 3.05,
-        "as_of": "2026-12-22T16:00:03-05:00"
-      },
-      "absolute_change": 0.07,
-      "percent_change": 2.317879,
-      "as_of": "2026-12-21"
-    },
-    {
-      "company_name": "AT&T Inc.",
+      "company_name": "AT&T",
       "yahoo_ticker": "T",
       "exchange": "NYSE",
       "currency": "USD",
@@ -3457,11 +3518,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 22.299999,
-          "daily_change_percent": -1.108647
-        },
         {
           "date": "2026-12-16",
           "close": 22.43,
@@ -3475,23 +3531,28 @@
         {
           "date": "2026-12-18",
           "close": 23.620001,
-          "daily_change_percent": 3.778562
+          "daily_change_percent": 3.778563
         },
         {
           "date": "2026-12-21",
           "close": 23.57,
-          "daily_change_percent": -0.21169
+          "daily_change_percent": -0.211689
+        },
+        {
+          "date": "2026-12-22",
+          "close": 23.950001,
+          "daily_change_percent": 1.612223
         }
       ],
-      "first_close": 22.299999,
-      "latest_close": 23.57,
+      "first_close": 22.43,
+      "latest_close": 23.950001,
       "regular_market_quote": {
         "price": 23.95,
         "as_of": "2026-12-22T16:02:55-05:00"
       },
-      "absolute_change": 1.27,
-      "percent_change": 5.69507,
-      "as_of": "2026-12-21"
+      "absolute_change": 1.520001,
+      "percent_change": 6.776643,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Target Corporation",
@@ -3507,11 +3568,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 158.610001,
-          "daily_change_percent": -2.61558
-        },
-        {
           "date": "2026-12-16",
           "close": 162.369995,
           "daily_change_percent": 2.370591
@@ -3524,23 +3580,77 @@
         {
           "date": "2026-12-18",
           "close": 166.830002,
-          "daily_change_percent": 2.230528
+          "daily_change_percent": 2.230529
         },
         {
           "date": "2026-12-21",
           "close": 159.190002,
           "daily_change_percent": -4.579512
+        },
+        {
+          "date": "2026-12-22",
+          "close": 160.639999,
+          "daily_change_percent": 0.910859
         }
       ],
-      "first_close": 158.610001,
-      "latest_close": 159.190002,
+      "first_close": 162.369995,
+      "latest_close": 160.639999,
       "regular_market_quote": {
         "price": 160.64,
         "as_of": "2026-12-22T16:02:55-05:00"
       },
-      "absolute_change": 0.580002,
-      "percent_change": 0.365678,
-      "as_of": "2026-12-21"
+      "absolute_change": -1.729996,
+      "percent_change": -1.065465,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "UP Fintech Holding Limited",
+      "yahoo_ticker": "TIGR",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "event_ids": [
+        "09f544da35429a0b"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 4.4,
+          "daily_change_percent": -0.677201
+        },
+        {
+          "date": "2026-12-17",
+          "close": 4.4,
+          "daily_change_percent": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 4.43,
+          "daily_change_percent": 0.681818
+        },
+        {
+          "date": "2026-12-21",
+          "close": 4.5,
+          "daily_change_percent": 1.580135
+        },
+        {
+          "date": "2026-12-22",
+          "close": 4.51,
+          "daily_change_percent": 0.222222
+        }
+      ],
+      "first_close": 4.4,
+      "latest_close": 4.51,
+      "regular_market_quote": {
+        "price": 4.51,
+        "as_of": "2026-12-22T16:00:00-05:00"
+      },
+      "absolute_change": 0.11,
+      "percent_change": 2.5,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Targa Resources",
@@ -3556,19 +3666,14 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 290.690002,
-          "daily_change_percent": -1.454339
-        },
-        {
           "date": "2026-12-16",
           "close": 290.5,
-          "daily_change_percent": -0.065363
+          "daily_change_percent": -0.065362
         },
         {
           "date": "2026-12-17",
           "close": 298.920013,
-          "daily_change_percent": 2.898456
+          "daily_change_percent": 2.898455
         },
         {
           "date": "2026-12-18",
@@ -3579,17 +3684,22 @@
           "date": "2026-12-21",
           "close": 308.51001,
           "daily_change_percent": 0.932411
+        },
+        {
+          "date": "2026-12-22",
+          "close": 312.309998,
+          "daily_change_percent": 1.231723
         }
       ],
-      "first_close": 290.690002,
-      "latest_close": 308.51001,
+      "first_close": 290.5,
+      "latest_close": 312.309998,
       "regular_market_quote": {
         "price": 312.31,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 17.820007,
-      "percent_change": 6.130244,
-      "as_of": "2026-12-21"
+      "absolute_change": 21.809998,
+      "percent_change": 7.507745,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "TransUnion",
@@ -3604,11 +3714,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 69.559998,
-          "daily_change_percent": -3.388892
-        },
         {
           "date": "2026-12-16",
           "close": 69.970001,
@@ -3628,17 +3733,22 @@
           "date": "2026-12-21",
           "close": 71.0,
           "daily_change_percent": 1.125197
+        },
+        {
+          "date": "2026-12-22",
+          "close": 71.75,
+          "daily_change_percent": 1.056338
         }
       ],
-      "first_close": 69.559998,
-      "latest_close": 71.0,
+      "first_close": 69.970001,
+      "latest_close": 71.75,
       "regular_market_quote": {
         "price": 71.75,
         "as_of": "2026-12-22T16:00:03-05:00"
       },
-      "absolute_change": 1.440002,
-      "percent_change": 2.070159,
-      "as_of": "2026-12-21"
+      "absolute_change": 1.779999,
+      "percent_change": 2.543946,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Take-Two Interactive Software, Inc.",
@@ -3655,11 +3765,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 207.679993,
-          "daily_change_percent": -1.175352
-        },
         {
           "date": "2026-12-16",
           "close": 201.580002,
@@ -3679,17 +3784,22 @@
           "date": "2026-12-21",
           "close": 209.970001,
           "daily_change_percent": -0.019044
+        },
+        {
+          "date": "2026-12-22",
+          "close": 212.190002,
+          "daily_change_percent": 1.057294
         }
       ],
-      "first_close": 207.679993,
-      "latest_close": 209.970001,
+      "first_close": 201.580002,
+      "latest_close": 212.190002,
       "regular_market_quote": {
         "price": 212.19,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 2.290009,
-      "percent_change": 1.102662,
-      "as_of": "2026-12-21"
+      "absolute_change": 10.61,
+      "percent_change": 5.263419,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Texas Instruments",
@@ -3704,11 +3814,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 259.040009,
-          "daily_change_percent": -1.073133
-        },
         {
           "date": "2026-12-16",
           "close": 273.26001,
@@ -3728,17 +3833,22 @@
           "date": "2026-12-21",
           "close": 299.029999,
           "daily_change_percent": -0.290095
+        },
+        {
+          "date": "2026-12-22",
+          "close": 291.859985,
+          "daily_change_percent": -2.397757
         }
       ],
-      "first_close": 259.040009,
-      "latest_close": 299.029999,
+      "first_close": 273.26001,
+      "latest_close": 291.859985,
       "regular_market_quote": {
         "price": 291.86,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 39.98999,
-      "percent_change": 15.437766,
-      "as_of": "2026-12-21"
+      "absolute_change": 18.599975,
+      "percent_change": 6.806695,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "United Airlines Holdings, Inc.",
@@ -3753,11 +3863,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 108.029999,
-          "daily_change_percent": -0.744209
-        },
         {
           "date": "2026-12-16",
           "close": 104.75,
@@ -3777,17 +3882,71 @@
           "date": "2026-12-21",
           "close": 106.510002,
           "daily_change_percent": -0.290206
+        },
+        {
+          "date": "2026-12-22",
+          "close": 105.010002,
+          "daily_change_percent": -1.408318
         }
       ],
-      "first_close": 108.029999,
-      "latest_close": 106.510002,
+      "first_close": 104.75,
+      "latest_close": 105.010002,
       "regular_market_quote": {
         "price": 105.01,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": -1.519997,
-      "percent_change": -1.407013,
-      "as_of": "2026-12-21"
+      "absolute_change": 0.260002,
+      "percent_change": 0.248212,
+      "as_of": "2026-12-22"
+    },
+    {
+      "company_name": "Uber Technologies, Inc.",
+      "yahoo_ticker": "UBER",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "event_ids": [
+        "a88841df813e4bd4"
+      ],
+      "verification_status": [
+        "UNVERIFIED"
+      ],
+      "status": "success",
+      "prices": [
+        {
+          "date": "2026-12-16",
+          "close": 58.299999,
+          "daily_change_percent": 1.197705
+        },
+        {
+          "date": "2026-12-17",
+          "close": 58.93,
+          "daily_change_percent": 1.080619
+        },
+        {
+          "date": "2026-12-18",
+          "close": 59.830002,
+          "daily_change_percent": 1.527239
+        },
+        {
+          "date": "2026-12-21",
+          "close": 60.419998,
+          "daily_change_percent": 0.986121
+        },
+        {
+          "date": "2026-12-22",
+          "close": 60.919998,
+          "daily_change_percent": 0.827541
+        }
+      ],
+      "first_close": 58.299999,
+      "latest_close": 60.919998,
+      "regular_market_quote": {
+        "price": 60.92,
+        "as_of": "2026-12-22T16:00:02-05:00"
+      },
+      "absolute_change": 2.619999,
+      "percent_change": 4.493995,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "UnitedHealth Group",
@@ -3803,11 +3962,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 337.76001,
-          "daily_change_percent": -0.606203
-        },
-        {
           "date": "2026-12-16",
           "close": 338.880005,
           "daily_change_percent": 0.331595
@@ -3820,23 +3974,28 @@
         {
           "date": "2026-12-18",
           "close": 347.279999,
-          "daily_change_percent": -0.538436
+          "daily_change_percent": -0.538437
         },
         {
           "date": "2026-12-21",
           "close": 348.730011,
           "daily_change_percent": 0.417534
+        },
+        {
+          "date": "2026-12-22",
+          "close": 344.109985,
+          "daily_change_percent": -1.324815
         }
       ],
-      "first_close": 337.76001,
-      "latest_close": 348.730011,
+      "first_close": 338.880005,
+      "latest_close": 344.109985,
       "regular_market_quote": {
         "price": 344.11,
         "as_of": "2026-12-22T16:00:02-05:00"
       },
-      "absolute_change": 10.970001,
-      "percent_change": 3.247869,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.22998,
+      "percent_change": 1.543313,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Versant Media Group, Inc.",
@@ -3852,11 +4011,6 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 36.32,
-          "daily_change_percent": -0.411301
-        },
-        {
           "date": "2026-12-16",
           "close": 36.490002,
           "daily_change_percent": 0.468067
@@ -3864,28 +4018,33 @@
         {
           "date": "2026-12-17",
           "close": 36.389999,
-          "daily_change_percent": -0.274054
+          "daily_change_percent": -0.274056
         },
         {
           "date": "2026-12-18",
           "close": 37.189999,
-          "daily_change_percent": 2.198404
+          "daily_change_percent": 2.198406
         },
         {
           "date": "2026-12-21",
           "close": 39.330002,
-          "daily_change_percent": 5.754244
+          "daily_change_percent": 5.754243
+        },
+        {
+          "date": "2026-12-22",
+          "close": 41.52,
+          "daily_change_percent": 5.568263
         }
       ],
-      "first_close": 36.32,
-      "latest_close": 39.330002,
+      "first_close": 36.490002,
+      "latest_close": 41.52,
       "regular_market_quote": {
         "price": 41.52,
         "as_of": "2026-12-22T16:00:00-05:00"
       },
-      "absolute_change": 3.010002,
-      "percent_change": 8.287451,
-      "as_of": "2026-12-21"
+      "absolute_change": 5.029998,
+      "percent_change": 13.784592,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Wells Fargo & Company",
@@ -3900,11 +4059,6 @@
       ],
       "status": "success",
       "prices": [
-        {
-          "date": "2026-12-15",
-          "close": 73.230003,
-          "daily_change_percent": -0.960237
-        },
         {
           "date": "2026-12-16",
           "close": 74.239998,
@@ -3923,18 +4077,23 @@
         {
           "date": "2026-12-21",
           "close": 78.25,
-          "daily_change_percent": -0.191328
+          "daily_change_percent": -0.191329
+        },
+        {
+          "date": "2026-12-22",
+          "close": 78.300003,
+          "daily_change_percent": 0.063902
         }
       ],
-      "first_close": 73.230003,
-      "latest_close": 78.25,
+      "first_close": 74.239998,
+      "latest_close": 78.300003,
       "regular_market_quote": {
         "price": 78.3,
         "as_of": "2026-12-22T16:01:52-05:00"
       },
-      "absolute_change": 5.019997,
-      "percent_change": 6.855109,
-      "as_of": "2026-12-21"
+      "absolute_change": 4.060005,
+      "percent_change": 5.468757,
+      "as_of": "2026-12-22"
     },
     {
       "company_name": "Walmart Inc.",
@@ -3950,19 +4109,14 @@
       "status": "success",
       "prices": [
         {
-          "date": "2026-12-15",
-          "close": 120.360001,
-          "daily_change_percent": -1.827078
-        },
-        {
           "date": "2026-12-16",
           "close": 119.43,
-          "daily_change_percent": -0.772682
+          "daily_change_percent": -0.772683
         },
         {
           "date": "2026-12-17",
           "close": 120.120003,
-          "daily_change_percent": 0.577746
+          "daily_change_percent": 0.577747
         },
         {
           "date": "2026-12-18",
@@ -3973,17 +4127,22 @@
           "date": "2026-12-21",
           "close": 121.660004,
           "daily_change_percent": -0.098534
+        },
+        {
+          "date": "2026-12-22",
+          "close": 122.940002,
+          "daily_change_percent": 1.052111
         }
       ],
-      "first_close": 120.360001,
-      "latest_close": 121.660004,
+      "first_close": 119.43,
+      "latest_close": 122.940002,
       "regular_market_quote": {
         "price": 122.94,
         "as_of": "2026-12-22T16:00:01-05:00"
       },
-      "absolute_change": 1.300003,
-      "percent_change": 1.080096,
-      "as_of": "2026-12-21"
+      "absolute_change": 3.510002,
+      "percent_change": 2.938962,
+      "as_of": "2026-12-22"
     }
   ]
 }

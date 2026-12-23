@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "MSFT",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 422.290009,
+        "daily_change_percent": 0.00237
+      },
+      {
+        "date": "2026-12-17",
+        "close": 439.200012,
+        "daily_change_percent": 4.004358
+      },
+      {
+        "date": "2026-12-18",
+        "close": 452.149994,
+        "daily_change_percent": 2.948539
+      },
+      {
+        "date": "2026-12-21",
+        "close": 458.76001,
+        "daily_change_percent": 1.461908
+      },
+      {
+        "date": "2026-12-22",
+        "close": 458.910004,
+        "daily_change_percent": 0.032696
+      }
+    ],
+    "first_close": 422.290009,
+    "latest_close": 458.910004,
+    "absolute_change": 36.619995,
+    "percent_change": 8.671764,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 458.91,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

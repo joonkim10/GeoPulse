@@ -1,4 +1,4 @@
-"""Private Replit admin UI and run-control API for GeoPulse."""
+"""GeoPulse analysis backend and authenticated operations API."""
 
 import io
 import hashlib
@@ -61,6 +61,9 @@ LOG_FILES_BY_ID = {entry["id"]: entry for entry in LOG_FILE_CATALOG}
 RUN_STATE_PATH = LOG_DIR / "admin-run-state.json"
 HOST = "0.0.0.0"
 PORT = int(os.environ.get("PORT", "5000"))
+BACKEND_API_ONLY = os.environ.get("GEOPULSE_BACKEND_API_ONLY", "").strip().lower() in {
+    "1", "true", "yes", "on",
+}
 MAX_REQUEST_BYTES = 16 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
 MAX_JSON_ARCHIVE_BYTES = 50 * 1024 * 1024
@@ -164,7 +167,8 @@ CODE_FILE_CATALOG = (
     {"id": "run_context", "path": "pipeline/run_context.py", "label": "실행 컨텍스트·원자적 배포", "language": "python", "category": "파이프라인"},
     {"id": "analysis_progress", "path": "pipeline/analysis_progress.py", "label": "병렬 분석 진행 상태", "language": "python", "category": "파이프라인"},
     {"id": "integrity", "path": "pipeline/integrity.py", "label": "산출물 무결성 검증", "language": "python", "category": "파이프라인"},
-    {"id": "admin_server", "path": "admin_server.py", "label": "관리 서버", "language": "python", "category": "관리 도구"},
+    {"id": "admin_server", "path": "admin_server.py", "label": "관리 백엔드 API", "language": "python", "category": "관리 도구"},
+    {"id": "admin_dashboard_server", "path": "admin_dashboard/server.py", "label": "독립 관리자 웹 서버", "language": "python", "category": "관리 도구"},
     {"id": "admin_auth", "path": "geopulse_mcp/admin_auth.py", "label": "관리자 Auth0 권한 검증", "language": "python", "category": "보안"},
     {"id": "admin_proxy", "path": "geopulse_mcp/admin_proxy.py", "label": "MCP·관리 웹 통합 라우팅", "language": "python", "category": "웹 서버"},
     {"id": "public_home_html", "path": "web/public-home/index.html", "label": "공개 랜딩 페이지 HTML", "language": "html", "category": "웹 화면"},
@@ -333,6 +337,241 @@ def _save_run_state():
         encoding="utf-8",
     )
     temporary.replace(RUN_STATE_PATH)
+    try:
+        _record_terminal_run(RUN_STATE)
+    except OSError:
+        LOGGER.warning("Could not save pipeline history")
+
+
+def _usage_metrics_for_dir(run_dir, expected_run_id=None):
+    """Aggregate available usage audits without mixing data from other runs."""
+    sources = (
+        ("clustering", "cluster_pair_audit.json", "api_calls"),
+        ("relationship_verification", "event_relationship_verification_audit.json", "api_calls"),
+        ("reconciliation", "cluster_reconciliation_audit.json", "api_calls"),
+        ("review_triage", "review_decisions.json", "api_calls"),
+        ("location", "location_extraction_audit.json", "llm_api_calls"),
+        ("stocks", "stock_extraction_audit.json", "api_calls"),
+        ("map_localization", "map_display_events.json", "api_calls"),
+        ("stock_prices", "stock_price_history.json", "api_calls"),
+    )
+    totals = {
+        "api_calls": 0,
+        "cache_hits": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "retry_api_calls": 0,
+        "estimated_cost_usd": 0.0,
+    }
+    costs_available = False
+    cost_incomplete = False
+    stages = {}
+    for stage, filename, call_field in sources:
+        payload = _safe_json(run_dir / filename)
+        if not isinstance(payload, dict):
+            continue
+        run_id = payload.get("run_id")
+        if expected_run_id and run_id and run_id != expected_run_id:
+            continue
+        stats = (
+            payload.get("llm_triage_stats")
+            if stage == "review_triage"
+            else payload.get("statistics")
+        )
+        if not isinstance(stats, dict):
+            continue
+        calls = stats.get(call_field)
+        if call_field == "llm_api_calls":
+            calls = (calls or 0) + (stats.get("geocoding_api_calls") or 0)
+        calls = calls if type(calls) is int and calls >= 0 else 0
+        retry_calls = stats.get("retry_api_calls", stats.get("retry_calls", 0))
+        retry_calls = retry_calls if type(retry_calls) is int and retry_calls >= 0 else 0
+        stage_row = {
+            "api_calls": calls,
+            "cache_hits": stats.get("cache_hits", 0) or 0,
+            "input_tokens": stats.get("input_tokens", 0) or 0,
+            "cached_input_tokens": stats.get("cached_input_tokens", 0) or 0,
+            "output_tokens": stats.get("output_tokens", 0) or 0,
+            "reasoning_tokens": stats.get("reasoning_tokens", 0) or 0,
+            "retry_api_calls": retry_calls,
+        }
+        for key in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_tokens"):
+            if type(stage_row[key]) is not int or stage_row[key] < 0:
+                stage_row[key] = 0
+        if type(stage_row["cache_hits"]) is not int or stage_row["cache_hits"] < 0:
+            stage_row["cache_hits"] = 0
+        estimate = stats.get("estimated_cost_usd")
+        if type(estimate) in (int, float) and estimate >= 0:
+            stage_row["estimated_cost_usd"] = float(estimate)
+            totals["estimated_cost_usd"] += float(estimate)
+            costs_available = True
+        elif calls and stage in {"map_localization", "review_triage"}:
+            # These stages record usage but do not persist a cost estimate.
+            cost_incomplete = True
+        for key in (
+            "api_calls", "input_tokens", "cached_input_tokens", "output_tokens",
+            "cache_hits", "reasoning_tokens", "retry_api_calls",
+        ):
+            totals[key] += stage_row[key]
+        stages[stage] = stage_row
+    totals["estimated_cost_usd"] = (
+        round(totals["estimated_cost_usd"], 8) if costs_available else None
+    )
+    # News collection does not currently persist its Grok usage in a run audit.
+    # Keep totals explicitly partial rather than implying a full invoice total.
+    totals["cost_complete"] = (
+        costs_available and not cost_incomplete and "news_collection" in stages
+    )
+    totals["cost_notes"] = [
+        "News/Grok collection cost is not currently persisted in a run audit."
+    ]
+    if cost_incomplete:
+        totals["cost_notes"].append(
+            "At least one API-using stage has no saved cost estimate."
+        )
+    totals["stages"] = stages
+    return totals
+
+
+def _run_metrics_for_id(run_id):
+    """Read usage only from this run's own artifacts."""
+    run_dir = RUNS_DIR / str(run_id)
+    try:
+        run_dir.resolve(strict=True).relative_to(RUNS_DIR.resolve(strict=True))
+    except (OSError, ValueError):
+        return {}
+    manifest = _safe_json(run_dir / "manifest.json")
+    summary = manifest.get("summary") if isinstance(manifest, dict) else None
+    summary = summary if isinstance(summary, dict) else {}
+    return {
+        **{
+            key: summary[key]
+            for key in ("articles", "passed", "review", "dropped", "events")
+            if summary.get(key) is not None
+        },
+        **_usage_metrics_for_dir(run_dir, expected_run_id=str(run_id)),
+    }
+
+
+def _record_terminal_run(run):
+    """Keep bounded, per-run records so dashboard history survives new runs."""
+    if (
+        not isinstance(run, dict)
+        or not run.get("id")
+        or run.get("status") not in {
+            "completed", "completed_with_warnings", "stopped", "failed", "interrupted",
+        }
+        or not run.get("finished_at")
+    ):
+        return
+
+    history_path = LOG_DIR / "admin-run-history.json"
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        saved = json.loads(history_path.read_text(encoding="utf-8"))
+        history = [item for item in saved if isinstance(item, dict)] if isinstance(saved, list) else []
+    except (OSError, ValueError):
+        history = []
+
+    record = {
+        key: run.get(key)
+        for key in (
+            "id", "status", "started_at", "finished_at", "return_code",
+            "selected_feed_count", "use_grok", "map_localization_enabled",
+            "checkpoint", "source_run_id",
+        )
+    }
+    record["metrics"] = _run_metrics_for_id(run["id"])
+    for index, existing in enumerate(history):
+        if isinstance(existing, dict) and existing.get("id") == run["id"]:
+            history[index] = record
+            break
+    else:
+        history.append(record)
+    history = history[-250:]
+    temporary = history_path.with_suffix(".tmp")
+    temporary.write_text(
+        json.dumps(history, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    temporary.replace(history_path)
+
+
+def _run_history_payload(limit=50):
+    try:
+        limit = max(1, min(int(limit), 100))
+    except (TypeError, ValueError):
+        limit = 50
+    try:
+        history = json.loads(
+            (LOG_DIR / "admin-run-history.json").read_text(encoding="utf-8")
+        )
+    except (OSError, ValueError):
+        history = []
+    if not isinstance(history, list):
+        history = []
+    history = [item for item in history if isinstance(item, dict)]
+    by_id = {}
+    try:
+        run_dirs = list(RUNS_DIR.iterdir())
+    except OSError:
+        run_dirs = []
+    for run_dir in run_dirs:
+        if not run_dir.is_dir() or run_dir.is_symlink():
+            continue
+        manifest = _safe_json(run_dir / "manifest.json")
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("run_id") != run_dir.name
+            or manifest.get("integrity_verified") is not True
+        ):
+            continue
+        summary = manifest.get("summary")
+        summary = summary if isinstance(summary, dict) else {}
+        published_at = manifest.get("created_at")
+        by_id[run_dir.name] = {
+            "id": run_dir.name,
+            "status": summary.get("status", "completed"),
+            "started_at": None,
+            "finished_at": published_at,
+            "published_at": published_at,
+            "return_code": None,
+            "metrics": _run_metrics_for_id(run_dir.name),
+        }
+    for item in history:
+        if item.get("id"):
+            by_id[item["id"]] = item
+    with RUN_LOCK:
+        current = {
+            key: RUN_STATE.get(key)
+            for key in (
+                "id", "status", "started_at", "finished_at", "return_code",
+                "selected_feed_count", "use_grok", "map_localization_enabled",
+                "checkpoint", "source_run_id",
+            )
+        }
+    if current.get("id") and current["id"] not in by_id:
+        current["metrics"] = _run_metrics_for_id(current["id"])
+        by_id[current["id"]] = current
+    if current.get("id") and current["id"] in by_id:
+        by_id[current["id"]].update(current)
+    history = list(by_id.values())
+    history.sort(
+        key=lambda item: str(
+            item.get("started_at")
+            or item.get("published_at")
+            or item.get("finished_at")
+            or ""
+        ),
+        reverse=True,
+    )
+    return {
+        "runs": history[:limit],
+        "total": len(history),
+        "limit": limit,
+    }
 
 
 def _safe_json(path):
@@ -358,11 +597,15 @@ def _list_count(filename, base_dir=None):
 
 
 def _read_metrics():
-    _, _, artifact_dir, _ = _resolve_artifact_source()
+    source_kind, source_run_id, artifact_dir, _ = _resolve_artifact_source()
     statistics = {}
     audit = _safe_json(artifact_dir / "cluster_pair_audit.json")
     if isinstance(audit, dict) and isinstance(audit.get("statistics"), dict):
         statistics = audit["statistics"]
+    usage = _usage_metrics_for_dir(
+        artifact_dir,
+        expected_run_id=source_run_id if source_kind == "published" else None,
+    )
 
     passed = _list_count("semantic_filtered_news.json", artifact_dir)
     review = _list_count("review_news.json", artifact_dir)
@@ -430,14 +673,15 @@ def _read_metrics():
         "candidates": candidates,
         "events": events,
         "merged_articles": merged_articles,
-        "api_calls": statistics.get("api_calls"),
+        "api_calls": usage.get("api_calls"),
         "llm_pairs": statistics.get("llm_pairs"),
-        "cache_hits": statistics.get("cache_hits"),
-        "input_tokens": statistics.get("input_tokens"),
-        "cached_input_tokens": statistics.get("cached_input_tokens"),
-        "output_tokens": statistics.get("output_tokens"),
-        "estimated_cost_usd": statistics.get("estimated_cost_usd"),
-        "retry_api_calls": statistics.get("retry_api_calls"),
+        "cache_hits": usage.get("cache_hits"),
+        "input_tokens": usage.get("input_tokens"),
+        "cached_input_tokens": usage.get("cached_input_tokens"),
+        "output_tokens": usage.get("output_tokens"),
+        "estimated_cost_usd": usage.get("estimated_cost_usd"),
+        "cost_complete": usage.get("cost_complete"),
+        "retry_api_calls": usage.get("retry_api_calls"),
         "retry_pairs": statistics.get("retry_pairs"),
         "retry_estimated_cost_usd": statistics.get("retry_estimated_cost_usd"),
         "event_relationship_count": relationship_count,
@@ -1183,9 +1427,14 @@ def _state_payload():
 
     if run["status"] in {"starting", "running", "stopping"}:
         api_calls, llm_pairs = _live_api_metrics()
-        if metrics is None:
-            metrics = {}
-        metrics["api_calls"] = api_calls
+        live_usage = _run_metrics_for_id(run.get("id")) if run.get("id") else {}
+        metrics = metrics or {}
+        for key in (
+            "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens",
+            "estimated_cost_usd", "cost_complete", "retry_api_calls",
+        ):
+            metrics[key] = live_usage.get(key)
+        metrics["api_calls"] = max(api_calls, live_usage.get("api_calls") or 0)
         metrics["llm_pairs"] = llm_pairs
         metrics_scope = "current_run_live"
 
@@ -1458,6 +1707,14 @@ class AdminHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlsplit(self.path)
         path = parsed.path
+
+        if path == "/healthz":
+            self._send_json({"status": "ok", "service": "geopulse-backend"})
+            return
+
+        if BACKEND_API_ONLY and not path.startswith("/api/admin/"):
+            self._send_error_json("Not found", 404)
+            return
 
         if path == "/api/admin/auth/config":
             if not admin_auth.auth_required():
@@ -1734,6 +1991,47 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/api/admin/state":
             self._send_json(_state_payload())
+            return
+
+        if path == "/api/admin/usage":
+            state = _state_payload()
+            run = state.get("run") or {}
+            run_id = run.get("id")
+            usage = _run_metrics_for_id(run_id) if run_id else {}
+            if not run_id:
+                published = resolve_published_run(RUNS_DIR)
+                if published:
+                    run_id = published[0]
+                    usage = _run_metrics_for_id(run_id)
+            cost_available = usage.get("estimated_cost_usd") is not None
+            self._send_json({
+                "run": run,
+                "scope": state.get("metrics_scope"),
+                "updated_at": state.get("updated_at"),
+                "api_calls": usage.get("api_calls"),
+                "input_tokens": usage.get("input_tokens"),
+                "cached_input_tokens": usage.get("cached_input_tokens"),
+                "output_tokens": usage.get("output_tokens"),
+                "reasoning_tokens": usage.get("reasoning_tokens"),
+                "estimated_cost_usd": usage.get("estimated_cost_usd"),
+                "cost_complete": usage.get("cost_complete", False),
+                "cost_status": (
+                    "estimated" if cost_available and usage.get("cost_complete")
+                    else "partial" if cost_available
+                    else "not_yet_available"
+                ),
+                "cost_notes": usage.get("cost_notes", []),
+                "retry_api_calls": usage.get("retry_api_calls"),
+                "cache_hits": usage.get("cache_hits"),
+                "stages": usage.get("stages", {}),
+            })
+            return
+
+        if path == "/api/admin/runs/history":
+            query = parse_qs(parsed.query)
+            self._send_json(
+                _run_history_payload(query.get("limit", ["50"])[0])
+            )
             return
 
         if path == "/api/admin/relationships":

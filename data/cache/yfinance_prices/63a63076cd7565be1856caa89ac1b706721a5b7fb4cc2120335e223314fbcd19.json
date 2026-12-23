@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "AMZN",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 250.289993,
+        "daily_change_percent": -0.231196
+      },
+      {
+        "date": "2026-12-17",
+        "close": 259.429993,
+        "daily_change_percent": 3.651764
+      },
+      {
+        "date": "2026-12-18",
+        "close": 264.380005,
+        "daily_change_percent": 1.908034
+      },
+      {
+        "date": "2026-12-21",
+        "close": 269.619995,
+        "daily_change_percent": 1.981992
+      },
+      {
+        "date": "2026-12-22",
+        "close": 272.829987,
+        "daily_change_percent": 1.190562
+      }
+    ],
+    "first_close": 250.289993,
+    "latest_close": 272.829987,
+    "absolute_change": 22.539994,
+    "percent_change": 9.005551,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 272.83,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

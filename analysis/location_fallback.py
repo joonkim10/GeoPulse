@@ -599,9 +599,13 @@ _DOMAINS = (
 # 각 단계별 결과 스키마 필드 정의
 _GPT_FIELDS = {
     **RESULT["properties"],
+    "stage3_required": {"type": "boolean"},
+}
+_WEB_FIELDS = {
+    **RESULT["properties"],
     "searchable": {"type": "boolean"},
-}  # 2단계: 검색 가능 여부 포함
-_WEB_FIELDS = {**_GPT_FIELDS, "source_url": {"type": "string"}}  # 3단계: 출처 URL 포함
+    "source_url": {"type": "string"},
+}
 _VERIFY_FIELDS = {
     **_WEB_FIELDS,
     "second_url": {"type": "string"},  # 4단계: 두 번째 출처 URL
@@ -625,7 +629,7 @@ _CODE_FENCE_RE = re.compile(
 )
 _JSON_KEY_MARKER_RE = re.compile(
     r'"(?:results|event_id|location_type|country_code|country|region|city|'
-    r"location_name|confidence|evidence|searchable|source_url|"
+    r"location_name|confidence|evidence|stage3_required|searchable|source_url|"
     r'second_url|second_evidence)"\s*:'
 )
 _TRAILING_KEY_COLON_RE = re.compile(r'"\s*:\s*$')
@@ -1845,14 +1849,14 @@ def _reported_sources(stage, raw):
 
 
 def _check(stage, item, raw, citations, pages):
-    """단계별 응답을 검증해 정규화된 행, 검색 가능 여부, 출처 목록을 반환한다."""
+    """단계별 응답을 검증해 정규화된 행, 검색 판단, 출처 목록을 반환한다."""
     if not isinstance(raw, dict) or set(raw) != set(_CONTRACTS[stage.number]):
         raise ValueError("invalid_fields_or_id")
-    # searchable 은 bool, 나머지(confidence 제외)는 문자열이어야 함
-    if type(raw["searchable"]) is not bool or any(
+    search_field = "searchable" if stage.web else "stage3_required"
+    if type(raw[search_field]) is not bool or any(
         not isinstance(v, str)
         for k, v in raw.items()
-        if k not in ("searchable", "confidence")
+        if k not in (search_field, "confidence")
     ):
         raise ValueError("invalid_field_type")
     token = item.data["event_id"]
@@ -1893,7 +1897,7 @@ def _check(stage, item, raw, citations, pages):
         # The source string here comes from a verified page, not just the model.
         # [해석] 여기서 쓰는 출처 문자열은 모델이 아니라 검증된 페이지에서 온 것이다.
         row = validate(core, token, src["quote"])
-    return row, raw["searchable"], sources
+    return row, raw[search_field], sources
 
 
 def _client(stage):
@@ -2418,7 +2422,7 @@ def _request(client, stage, batch, attempt, debug_dir=None):
     return rows, log, citations
 
 
-def _digest(stage, data):
+def _digest(stage, data, *, stage2_key=None):
     """특정 단계의 캐시 키(다이제스트)를 계산한다."""
     parts = [
         "geopulse-location-v3",
@@ -2428,8 +2432,10 @@ def _digest(stage, data):
         _SCHEMAS[stage.number],  # 단계 스키마
         dict(data, event_id=""),  # 이벤트 데이터 (event_id 제외)
     ]
-    # 기존 검증 완료 캐시와 2단계 키는 유지한다. 검증 생략 결과는 별도 키에
-    # 저장해 설정을 다시 켰을 때 검증된 출처로 재사용되지 않도록 한다.
+    if stage.web:
+        # 웹 결과는 해당 입력을 승인한 2단계 설정에서만 재사용한다.
+        parts.append(stage2_key)
+    # 검증 생략 결과는 출처를 검증한 결과와 별도 키에 저장한다.
     if stage.skip_source_validation:
         parts.append("source_validation_skipped")
     return hashlib.sha256(
@@ -2488,7 +2494,7 @@ def _reuse(item, geo, stages, previous):
     token = item.data["event_id"]
     previous = previous or {}
     for stage in reversed(stages):  # 상위 단계(4→3→2)부터 역순 확인
-        digest = _digest(stage, item.data)
+        digest = _digest(stage, item.data, stage2_key=item.digest)
         hit = geo.db.execute(
             "SELECT payload FROM location_inference WHERE key=?", (digest,)
         ).fetchone()  # DB 캐시 조회
@@ -2503,6 +2509,7 @@ def _reuse(item, geo, stages, previous):
                     continue
                 sources = obj["sources"]
                 row = dict(obj["result"], event_id=token)
+                stage3_required = obj.get("stage3_required")
             elif (
                 # DB 에 없으면 이전 실행 결과(previous)에서 비웹 단계 재생 시도
                 not stage.web
@@ -2513,8 +2520,11 @@ def _reuse(item, geo, stages, previous):
                 origin = "replayed"
                 sources = []
                 row = dict(previous["llm_fallback"], event_id=token)
+                stage3_required = previous.get("stage3_required")
             else:
                 continue
+            if type(stage3_required) is not bool or (stage.web and not stage3_required):
+                raise ValueError("invalid_cached_stage3_decision")
             if row.get("location_type") == "unknown":
                 continue  # unknown 결과는 재사용하지 않음
             # 검증 생략 시 URL과 문구가 모두 빈 항목은 저장하지 않으므로 개수의
@@ -2555,7 +2565,11 @@ def _reuse(item, geo, stages, previous):
             item.audit["invalid_cache"] = True  # 잘못된 캐시 표시
             continue
         if _apply(item, checked, sources, geo, stage, origin):
-            item.audit.update(inference_key=digest, llm_status=origin)
+            item.audit.update(
+                inference_key=digest,
+                llm_status=origin,
+                stage3_required=stage3_required,
+            )
             geo.stats[
                 "llm_cache_hits" if origin == "cached" else "llm_replayed_events"
             ] += 1  # 캐시/재생 통계 증가
@@ -2595,7 +2609,7 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
                 raise ValueError("missing_result")  # 결과 누락
             if by_token[token] is None:
                 raise ValueError("duplicate_result")  # 결과 중복
-            row, searchable, sources = _check(
+            row, search_decision, sources = _check(
                 stage, item, by_token[token], citations, pages
             )  # 응답 검증
         except ValueError as exc:
@@ -2619,11 +2633,14 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
             continue
         state.pop("reason", None)
         item.audit.pop("validation_error", None)
-        state["searchable"] = searchable  # 검색 가능 여부 저장
+        if stage.web:
+            state["searchable"] = search_decision
+        else:
+            item.audit["stage3_required"] = search_decision
         accepted = _apply(item, row, sources, geo, stage, "success")  # 결과 적용
         if accepted:
             log["accepted_events"] += 1
-            digest = _digest(stage, item.data)
+            digest = _digest(stage, item.data, stage2_key=item.digest)
             item.audit["inference_key"] = digest
             # 캐시 항목 구성 (단계/결과/출처/확인 시각)
             cached = {
@@ -2631,6 +2648,7 @@ def _accept_batch(stage, batch, response, log, citations, geo, pages):
                 "result": row,
                 "sources": sources,
                 "checked_at": time.time(),
+                "stage3_required": item.audit["stage3_required"],
             }
             with geo.db:  # DB 트랜잭션으로 캐시 저장
                 geo.db.execute(
@@ -2813,6 +2831,8 @@ def _advance(item, stage):
         )
     if state.get("reason") == "geocoding_limit":
         return False  # 지오코딩 예산 소진 시 중단
+    if stage.number == 2:
+        return item.audit.get("stage3_required") is True
     if state.get("location_type") in ("unknown", "global"):
         return state.get("searchable", False)  # unknown/global 은 검색 가능할 때만 진행
     return True
@@ -2886,10 +2906,11 @@ def run_fallback(
             "llm_calls",
             "circuit_reason",
             "unresolved_reason",
+            "stage3_required",
         ):
             audit.pop(field, None)
         data = payload(event, audit, str(i))  # LLM 입력 페이로드 생성
-        item = Item(event, audit, data, "")  # 처리 단위 생성
+        item = Item(event, audit, data, _digest(stages[0], data))
         if not _reuse(item, geo, stages, (previous or {}).get(event["event_id"])):
             pending.append(item)  # 캐시 미스면 대기 목록에 추가
         else:

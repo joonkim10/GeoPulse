@@ -18,6 +18,7 @@ from geopulse_mcp.admin_auth import (
     ADMIN_SCOPE,
     AdminAuthConfig,
     AdminAuthError,
+    auth_required,
     verify_admin_token,
 )
 
@@ -117,6 +118,12 @@ class AdminAuthTests(unittest.TestCase):
         with self.assertRaises(AdminAuthError) as error:
             verify_admin_token(invalid, env=self.env, jwks_client=self.jwks)
         self.assertEqual(error.exception.status, 401)
+
+    def test_backend_api_only_mode_forces_auth_even_if_disabled_elsewhere(self):
+        self.assertTrue(auth_required({
+            "GEOPULSE_BACKEND_API_ONLY": "1",
+            "GEOPULSE_ADMIN_AUTH_REQUIRED": "0",
+        }))
 
 
 class AdminHTTPAuthTests(unittest.TestCase):

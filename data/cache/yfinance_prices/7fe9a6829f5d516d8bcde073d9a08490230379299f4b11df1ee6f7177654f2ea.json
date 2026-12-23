@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "JPM",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 292.01001,
+        "daily_change_percent": 0.550947
+      },
+      {
+        "date": "2026-12-17",
+        "close": 300.899994,
+        "daily_change_percent": 3.044411
+      },
+      {
+        "date": "2026-12-18",
+        "close": 304.230011,
+        "daily_change_percent": 1.106686
+      },
+      {
+        "date": "2026-12-21",
+        "close": 305.929993,
+        "daily_change_percent": 0.558782
+      },
+      {
+        "date": "2026-12-22",
+        "close": 307.5,
+        "daily_change_percent": 0.513192
+      }
+    ],
+    "first_close": 292.01001,
+    "latest_close": 307.5,
+    "absolute_change": 15.48999,
+    "percent_change": 5.304609,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 307.5,
+      "as_of": "2026-12-22T16:00:02-05:00"
+    }
+  }
+}

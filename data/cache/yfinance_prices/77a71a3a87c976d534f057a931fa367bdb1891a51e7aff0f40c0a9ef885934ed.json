@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "GS",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 792.940002,
+        "daily_change_percent": 2.478804
+      },
+      {
+        "date": "2026-12-17",
+        "close": 814.51001,
+        "daily_change_percent": 2.720257
+      },
+      {
+        "date": "2026-12-18",
+        "close": 822.919983,
+        "daily_change_percent": 1.032519
+      },
+      {
+        "date": "2026-12-21",
+        "close": 820.700012,
+        "daily_change_percent": -0.269768
+      },
+      {
+        "date": "2026-12-22",
+        "close": 811.47998,
+        "daily_change_percent": -1.123435
+      }
+    ],
+    "first_close": 792.940002,
+    "latest_close": 811.47998,
+    "absolute_change": 18.539978,
+    "percent_change": 2.338131,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 811.48,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

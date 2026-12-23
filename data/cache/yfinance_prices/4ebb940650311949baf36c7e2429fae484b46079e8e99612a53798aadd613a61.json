@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "COIN",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 86.57,
+        "daily_change_percent": -4.130679
+      },
+      {
+        "date": "2026-12-17",
+        "close": 92.870003,
+        "daily_change_percent": 7.277351
+      },
+      {
+        "date": "2026-12-18",
+        "close": 93.669998,
+        "daily_change_percent": 0.861414
+      },
+      {
+        "date": "2026-12-21",
+        "close": 96.830002,
+        "daily_change_percent": 3.37355
+      },
+      {
+        "date": "2026-12-22",
+        "close": 97.080002,
+        "daily_change_percent": 0.258184
+      }
+    ],
+    "first_close": 86.57,
+    "latest_close": 97.080002,
+    "absolute_change": 10.510002,
+    "percent_change": 12.140467,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 97.08,
+      "as_of": "2026-12-22T16:00:01-05:00"
+    }
+  }
+}

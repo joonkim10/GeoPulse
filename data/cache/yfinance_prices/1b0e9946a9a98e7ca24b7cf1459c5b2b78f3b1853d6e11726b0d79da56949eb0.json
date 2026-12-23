@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "FHI",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 59.080002,
+        "daily_change_percent": 2.055628
+      },
+      {
+        "date": "2026-12-17",
+        "close": 59.23,
+        "daily_change_percent": 0.25389
+      },
+      {
+        "date": "2026-12-18",
+        "close": 59.139999,
+        "daily_change_percent": -0.151952
+      },
+      {
+        "date": "2026-12-21",
+        "close": 58.779999,
+        "daily_change_percent": -0.608725
+      },
+      {
+        "date": "2026-12-22",
+        "close": 58.459999,
+        "daily_change_percent": -0.544403
+      }
+    ],
+    "first_close": 59.080002,
+    "latest_close": 58.459999,
+    "absolute_change": -0.620003,
+    "percent_change": -1.04943,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 58.46,
+      "as_of": "2026-12-22T16:00:03-05:00"
+    }
+  }
+}

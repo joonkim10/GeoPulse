@@ -10525,10 +10525,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "United Kingdom",
+        "original_name": "United Kingdom",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.theguardian.com/business/2026/dec/18/retail-sales-expected-rise-november-great-britain-grand-theft-auto-vi"
+        ],
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": null,
+        "latitude": 54.0,
+        "longitude": -2.0,
+        "precision": "country",
+        "geocoding_source": "countryinfo",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.93,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": true,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "United Kingdom",
+      "original_name": "United Kingdom",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.theguardian.com/business/2026/dec/18/retail-sales-expected-rise-november-great-britain-grand-theft-auto-vi"
+      ],
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": null,
+      "latitude": 54.0,
+      "longitude": -2.0,
+      "precision": "country",
+      "geocoding_source": "countryinfo",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.93,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": true,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "156834671a0136d6",
@@ -13738,11 +13786,58 @@
           "6d1899a0-01bc-5eb5-a677-62d87fac9f4f"
         ],
         "is_map_venue": false
+      },
+      {
+        "name": "Tehran",
+        "original_name": "Tehran",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes"
+        ],
+        "country": "Iran",
+        "country_code": "IR",
+        "admin_region": "26",
+        "latitude": 35.69439,
+        "longitude": 51.42151,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.98,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
       }
     ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Tehran",
+      "original_name": "Tehran",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes"
+      ],
+      "country": "Iran",
+      "country_code": "IR",
+      "admin_region": "26",
+      "latitude": 35.69439,
+      "longitude": 51.42151,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.98,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "PARTIALLY_RESOLVED"
   },
   {
     "event_id": "364efe2a0195bef8",
@@ -17101,10 +17196,58 @@
         "article_count": 1
       }
     ],
-    "map_locations": [],
+    "map_locations": [
+      {
+        "name": "Winchester",
+        "original_name": "Winchester",
+        "inferred": true,
+        "label": "GPE",
+        "reliability": "high",
+        "mentions": 1,
+        "article_count": 0,
+        "evidence_urls": [
+          "https://www.aljazeera.com/news/2026/12/21/british-court-sentences-man-to-life-for-raping-ex-wife-in-pelicot-like-case"
+        ],
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "admin_region": "England",
+        "latitude": 51.06513,
+        "longitude": -1.3187,
+        "precision": "city",
+        "geocoding_source": "geonames_local",
+        "location_role": "EVENT_LOCATION",
+        "confidence": 0.91,
+        "evidence_article_ids": [],
+        "coordinate_is_approximate": false,
+        "is_map_venue": true
+      }
+    ],
     "location_schema_version": 2,
-    "primary_location": null,
-    "location_status": "UNRESOLVED"
+    "primary_location": {
+      "name": "Winchester",
+      "original_name": "Winchester",
+      "inferred": true,
+      "label": "GPE",
+      "reliability": "high",
+      "mentions": 1,
+      "article_count": 0,
+      "evidence_urls": [
+        "https://www.aljazeera.com/news/2026/12/21/british-court-sentences-man-to-life-for-raping-ex-wife-in-pelicot-like-case"
+      ],
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "admin_region": "England",
+      "latitude": 51.06513,
+      "longitude": -1.3187,
+      "precision": "city",
+      "geocoding_source": "geonames_local",
+      "location_role": "EVENT_LOCATION",
+      "confidence": 0.91,
+      "evidence_article_ids": [],
+      "coordinate_is_approximate": false,
+      "is_map_venue": true
+    },
+    "location_status": "RESOLVED"
   },
   {
     "event_id": "570033b37568ed90",

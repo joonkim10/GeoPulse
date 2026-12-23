@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "ticker": "TGT",
+  "saved_at": "2026-12-23T14:15:01.580351+00:00",
+  "data": {
+    "status": "success",
+    "prices": [
+      {
+        "date": "2026-12-16",
+        "close": 162.369995,
+        "daily_change_percent": 2.370591
+      },
+      {
+        "date": "2026-12-17",
+        "close": 163.190002,
+        "daily_change_percent": 0.505024
+      },
+      {
+        "date": "2026-12-18",
+        "close": 166.830002,
+        "daily_change_percent": 2.230529
+      },
+      {
+        "date": "2026-12-21",
+        "close": 159.190002,
+        "daily_change_percent": -4.579512
+      },
+      {
+        "date": "2026-12-22",
+        "close": 160.639999,
+        "daily_change_percent": 0.910859
+      }
+    ],
+    "first_close": 162.369995,
+    "latest_close": 160.639999,
+    "absolute_change": -1.729996,
+    "percent_change": -1.065465,
+    "as_of": "2026-12-22",
+    "regular_market_quote": {
+      "price": 160.64,
+      "as_of": "2026-12-22T16:02:55-05:00"
+    }
+  }
+}
