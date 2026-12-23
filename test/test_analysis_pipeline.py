@@ -214,7 +214,7 @@ class AnalysisPipelineTests(unittest.TestCase):
                         "text": json.dumps({"results": rows}),
                         "annotations": [
                             {"type": "url_citation", "url": url, "title": "Source"}
-                            for url in (source, listing)
+                            for url in (source,)
                         ],
                     }],
                 }
