@@ -277,7 +277,10 @@ class RunPodDashboardRouteTests(unittest.TestCase):
             ),
             patch(
                 "admin_dashboard.server.perform_pod_action",
-                return_value={"action": "stop", "pod": {"id": "pod-test-123"}},
+                side_effect=lambda action: {
+                    "action": action,
+                    "pod": {"id": "pod-test-123"},
+                },
             ) as action,
         ):
             for operation in ("stop", "restart"):

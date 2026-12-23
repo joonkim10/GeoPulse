@@ -584,7 +584,8 @@ def _load_embedding_model(model_name):
     from sentence_transformers import SentenceTransformer
     from preprocessing import local_model_runtime as runtime
 
-    if os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {"1", "true", "yes"}:
+    if (not runtime.enabled()
+            or os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {"1", "true", "yes"}):
         model_name = LEGACY_MODEL_NAME
     device = runtime.preferred_device()
     try:
@@ -713,7 +714,7 @@ def classify_pairs(
 
     # ModernBERT handles confident same/different classifications locally.
     # GPT-6 Luna is called only for scores inside the configured gray band.
-    if pending and not LEGACY_EVENT_CLASSIFIER:
+    if pending and not LEGACY_EVENT_CLASSIFIER and os.getenv("GEOPULSE_LOCAL_MODELS", "1").lower() not in {"0", "false", "no", "off"}:
         try:
             from preprocessing.local_event_classifier import MODEL_ID, predict_pairs
             from preprocessing import local_model_runtime as runtime
@@ -1445,10 +1446,11 @@ def cluster_events(
     # 1. MODEL LOADING
     # ======================================
 
+    selected_model_name = model_name
     if model is None:
-
-        from sentence_transformers import SentenceTransformer
-        model = SentenceTransformer(model_name)
+        model, selected_model_name = _load_embedding_model(model_name)
+    model_name = selected_model_name
+    statistics["embedding_model"] = model_name
 
     dates = [
         parse_date(
@@ -1468,6 +1470,10 @@ def cluster_events(
         articles,
         model
     )
+    if model is not None and model_name != LEGACY_MODEL_NAME and os.getenv("GEOPULSE_KEEP_EMBEDDER_LOADED", "0").lower() not in {"1", "true", "yes"}:
+        from preprocessing import local_model_runtime as runtime
+        runtime.release(model)
+        model = None
 
     # ======================================
     # 3. COSINE SIMILARITY

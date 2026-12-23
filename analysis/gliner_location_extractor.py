@@ -6,7 +6,8 @@ import re
 from functools import lru_cache
 
 
-MODEL_ID = "EmergentMethods/gliner_medium_news-v2.1"
+MODEL_ID = os.getenv("GEOPULSE_GLINER_MODEL", "EmergentMethods/gliner_large_news-v2.1")
+LEGACY_MODEL_ID = "EmergentMethods/gliner_medium_news-v2.1"
 LABELS = ("location",)
 CHUNK_CHARS = 1200
 TEXT_FIELDS = ("title", "summary", "incipit", "lead", "body", "content")
@@ -22,9 +23,21 @@ def _bounded_int(name, default, minimum, maximum):
 
 @lru_cache(maxsize=1)
 def _load_model():
+    from preprocessing import local_model_runtime as runtime
     from gliner import GLiNER
-
-    return GLiNER.from_pretrained(MODEL_ID)
+    selected = MODEL_ID if runtime.enabled() else LEGACY_MODEL_ID
+    try:
+        model = GLiNER.from_pretrained(selected, cache_dir=str(runtime.MODEL_CACHE_DIR / "huggingface"))
+    except Exception:
+        if selected == LEGACY_MODEL_ID:
+            raise
+        selected = LEGACY_MODEL_ID
+        model = GLiNER.from_pretrained(selected, cache_dir=str(runtime.MODEL_CACHE_DIR / "huggingface"))
+    device = runtime.preferred_device()
+    if hasattr(model, "to"):
+        model = model.to(device)
+    model._geopulse_model_id = selected
+    return model
 
 
 def _threshold():
@@ -96,69 +109,65 @@ def extract_candidates(events, *, model=None):
             row["error_types"].append(error_type)
             row["status"] = "failed"
         return results
+    model_id = getattr(model, "_geopulse_model_id", MODEL_ID)
+    for row in results:
+        row["model"] = model_id
 
     batch_size = _bounded_int("LOCATION_GLINER_BATCH_SIZE", 8, 1, 32)
     threshold = _threshold()
-    for offset in range(0, len(work), batch_size):
-        batch = work[offset : offset + batch_size]
-        event_indices = {row[0] for row in batch}
-        try:
-            predictions = model.inference(
-                [row[1] for row in batch],
-                list(LABELS),
-                batch_size=batch_size,
-                threshold=threshold,
-            )
-            if not isinstance(predictions, list) or len(predictions) != len(batch):
-                raise ValueError("invalid_prediction_count")
-        except Exception as exc:
-            error_type = type(exc).__name__
-            for event_index in event_indices:
-                row = results[event_index]
-                row["failed_chunks"] += sum(
-                    1 for work_item in batch if work_item[0] == event_index
+    try:
+        for offset in range(0, len(work), batch_size):
+            batch = work[offset : offset + batch_size]
+            event_indices = {item[0] for item in batch}
+            try:
+                predictions = model.inference(
+                    [item[1] for item in batch], list(LABELS),
+                    batch_size=batch_size, threshold=threshold,
                 )
-                row["error_types"].append(error_type)
-            continue
-
-        for (event_index, _, article_id), entities in zip(batch, predictions):
-            row = results[event_index]
-            row["chunks_scanned"] += 1
-            row["status"] = "success"
-            if not isinstance(entities, list):
+                if not isinstance(predictions, list) or len(predictions) != len(batch):
+                    raise ValueError("invalid_prediction_count")
+            except Exception as exc:
+                error_type = type(exc).__name__
+                for event_index in event_indices:
+                    row = results[event_index]
+                    row["failed_chunks"] += sum(item[0] == event_index for item in batch)
+                    row["error_types"].append(error_type)
                 continue
-            by_name = {item["name"].casefold(): item for item in row["candidates"]}
-            for entity in entities:
-                if not isinstance(entity, dict):
+
+            for (event_index, _, article_id), entities in zip(batch, predictions):
+                row = results[event_index]
+                row["chunks_scanned"] += 1
+                row["status"] = "success"
+                if not isinstance(entities, list):
                     continue
-                if str(entity.get("label", "")).casefold() != "location":
-                    continue
-                name = re.sub(r"\s+", " ", str(entity.get("text") or "")).strip()
-                try:
-                    score = float(entity.get("score", 0))
-                except (TypeError, ValueError):
-                    continue
-                if (
-                    not name
-                    or len(name) > 120
-                    or not math.isfinite(score)
-                    or score < threshold
-                ):
-                    continue
-                key = name.casefold()
-                candidate = by_name.get(key)
-                if candidate is None:
-                    candidate = {
-                        "name": name,
-                        "score": score,
-                        "article_ids": [],
-                    }
-                    by_name[key] = candidate
-                    row["candidates"].append(candidate)
-                else:
-                    candidate["score"] = max(candidate["score"], score)
-                if article_id and article_id not in candidate["article_ids"]:
-                    candidate["article_ids"].append(article_id)
+                by_name = {item["name"].casefold(): item for item in row["candidates"]}
+                for entity in entities:
+                    if not isinstance(entity, dict) or str(entity.get("label", "")).casefold() != "location":
+                        continue
+                    name = re.sub(r"\s+", " ", str(entity.get("text") or "")).strip()
+                    try:
+                        score = float(entity.get("score", 0))
+                    except (TypeError, ValueError):
+                        continue
+                    if not name or len(name) > 120 or not math.isfinite(score) or score < threshold:
+                        continue
+                    key = name.casefold()
+                    candidate = by_name.get(key)
+                    if candidate is None:
+                        candidate = {"name": name, "score": score, "article_ids": []}
+                        by_name[key] = candidate
+                        row["candidates"].append(candidate)
+                    else:
+                        candidate["score"] = max(candidate["score"], score)
+                    if article_id and article_id not in candidate["article_ids"]:
+                        candidate["article_ids"].append(article_id)
+    finally:
+        if model is not None and os.getenv("GEOPULSE_KEEP_GLINER_LOADED", "0").lower() not in {"1", "true", "yes"}:
+            from preprocessing import local_model_runtime as runtime
+            model_ref = model
+            model = None
+            _load_model.cache_clear()
+            runtime.release(model_ref)
 
     for row in results:
         row["error_types"] = sorted(set(row["error_types"]))
@@ -166,6 +175,4 @@ def extract_candidates(events, *, model=None):
             row["status"] = "partial_failure"
         elif row["failed_chunks"]:
             row["status"] = "failed"
-        elif row["chunks_scanned"]:
-            row["status"] = "success"
     return results
