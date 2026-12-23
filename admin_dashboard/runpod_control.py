@@ -263,6 +263,44 @@ def configured_backend_url(env=None):
     return f"https://{pod_id}-{port}.proxy.runpod.net"
 
 
+def get_connection_config(*, env=None, auth_configured=False):
+    """Expose configuration presence and routing mode, never credential values."""
+    env = os.environ if env is None else env
+    api_key_configured = bool(env.get("RUNPOD_API_KEY", "").strip())
+    pod_id = env.get("RUNPOD_POD_ID", "").strip()
+    pod_id_configured = bool(POD_ID_PATTERN.fullmatch(pod_id))
+    override = (
+        env.get("RUNPOD_BACKEND_URL", "").strip()
+        or env.get("GEOPULSE_BACKEND_URL", "").strip()
+    )
+    if override:
+        backend_route = "custom"
+        backend_port = None
+    else:
+        backend_route = (
+            "runpod_proxy"
+            if pod_id_configured and configured_backend_url(env)
+            else "unavailable"
+        )
+        try:
+            backend_port = (
+                int(env.get("RUNPOD_BACKEND_PORT", "8000"))
+                if backend_route == "runpod_proxy"
+                else None
+            )
+        except (TypeError, ValueError):
+            backend_port = None
+            backend_route = "unavailable"
+    return {
+        "configured": api_key_configured and pod_id_configured,
+        "api_key_configured": api_key_configured,
+        "pod_id_configured": pod_id_configured,
+        "backend_route": backend_route,
+        "backend_port": backend_port,
+        "auth_configured": auth_configured is True,
+    }
+
+
 def _health_url(backend_url):
     try:
         parsed = urlsplit(backend_url)

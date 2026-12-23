@@ -208,6 +208,33 @@ class RunPodControlTests(unittest.TestCase):
             "https://api.example.net",
         )
 
+    def test_connection_config_reports_presence_without_returning_secret_values(self):
+        config = runpod_control.get_connection_config(
+            env=TEST_ENV | {"RUNPOD_BACKEND_PORT": "9000"},
+            auth_configured=True,
+        )
+        self.assertEqual(config, {
+            "configured": True,
+            "api_key_configured": True,
+            "pod_id_configured": True,
+            "backend_route": "runpod_proxy",
+            "backend_port": 9000,
+            "auth_configured": True,
+        })
+        serialized = json.dumps(config)
+        self.assertNotIn(TEST_ENV["RUNPOD_API_KEY"], serialized)
+        self.assertNotIn(TEST_ENV["RUNPOD_POD_ID"], serialized)
+
+    def test_connection_config_marks_invalid_or_missing_configuration(self):
+        config = runpod_control.get_connection_config(
+            env={"RUNPOD_API_KEY": " ", "RUNPOD_POD_ID": "bad/id"}
+        )
+        self.assertFalse(config["configured"])
+        self.assertFalse(config["api_key_configured"])
+        self.assertFalse(config["pod_id_configured"])
+        self.assertEqual(config["backend_route"], "unavailable")
+        self.assertIsNone(config["backend_port"])
+
 
 class RunPodDashboardRouteTests(unittest.TestCase):
     def setUp(self):
@@ -263,6 +290,27 @@ class RunPodDashboardRouteTests(unittest.TestCase):
                 status = json.load(response)
             verify.assert_called_once_with("mock-admin-token")
         self.assertIn("backend", status)
+
+    def test_runpod_config_requires_auth_and_returns_only_safe_presence_flags(self):
+        with self.assertRaises(HTTPError) as denied:
+            urlopen(f"{self.base}/api/admin/runpod/config", timeout=3)
+        self.assertEqual(denied.exception.code, 401)
+
+        with patch(
+            "admin_dashboard.server.admin_auth.verify_admin_token",
+            return_value={"sub": "auth0|admin-test"},
+        ):
+            request = Request(
+                f"{self.base}/api/admin/runpod/config",
+                headers={"Authorization": "Bearer mock-admin-token"},
+            )
+            with urlopen(request, timeout=3) as response:
+                config = json.load(response)
+        self.assertTrue(config["configured"])
+        self.assertTrue(config["auth_configured"])
+        serialized = json.dumps(config)
+        self.assertNotIn(TEST_ENV["RUNPOD_API_KEY"], serialized)
+        self.assertNotIn(TEST_ENV["RUNPOD_POD_ID"], serialized)
 
     def test_stop_requires_exact_confirmation_and_same_origin(self):
         headers = {
@@ -356,6 +404,26 @@ class CombinedAdminRunPodRouteTests(unittest.TestCase):
                 status = json.load(response)
         self.assertEqual(status["pod"]["state"], "RUNNING")
         self.assertTrue(status["backend"]["healthy"])
+
+    def test_existing_admin_server_serves_runpod_setup_page_and_config_api(self):
+        with urlopen(f"{self.base}/runpod-setup", timeout=3) as response:
+            page = response.read().decode("utf-8")
+        self.assertIn("RunPod 연결 설정", page)
+        self.assertIn('href="/runpod-setup.css"', page)
+        self.assertIn('src="/runpod-setup.js"', page)
+
+        with patch(
+            "admin_server.admin_auth.verify_admin_token",
+            return_value={"sub": "auth0|admin-test"},
+        ):
+            request = Request(
+                f"{self.base}/api/admin/runpod/config",
+                headers={"Authorization": "Bearer mock-admin-token"},
+            )
+            with urlopen(request, timeout=3) as response:
+                config = json.load(response)
+        self.assertTrue(config["configured"])
+        self.assertNotIn(TEST_ENV["RUNPOD_API_KEY"], json.dumps(config))
 
     def test_existing_admin_server_requires_stop_confirmation(self):
         headers = {

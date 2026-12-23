@@ -48,6 +48,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .nav-item:hover { color: #fff; background: rgba(203, 229, 215, .1); }
 .grid-icon { display: grid; width: 14px; height: 14px; grid-template-columns: repeat(2, 1fr); gap: 2px; }
 .grid-icon i { border: 1px solid currentColor; border-radius: 1px; }
+.server-icon { position: relative; width: 16px; height: 16px; border: 1.4px solid currentColor; border-radius: 3px; flex: 0 0 auto; }
+.server-icon::before { position: absolute; top: 3px; left: 2px; right: 2px; height: 4px; content: ""; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.server-icon::after { position: absolute; left: 2px; bottom: 2px; width: 2px; height: 2px; content: ""; border-radius: 50%; background: currentColor; box-shadow: 5px 0 currentColor; }
 .file-icon { position: relative; width: 13px; height: 15px; border: 1px solid currentColor; border-radius: 2px; flex: 0 0 auto; }
 .file-icon:before { content: ""; position: absolute; top: 3px; left: 3px; width: 5px; height: 1px; background: currentColor; box-shadow: 0 3px currentColor, 0 6px currentColor; opacity: .8; }
 .log-icon { width: 16px; flex: 0 0 auto; color: currentColor; font: 700 17px/12px var(--mono); text-align: center; }

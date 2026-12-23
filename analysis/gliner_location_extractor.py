@@ -27,12 +27,12 @@ def _load_model():
     from gliner import GLiNER
     selected = MODEL_ID if runtime.enabled() else LEGACY_MODEL_ID
     try:
-        model = GLiNER.from_pretrained(selected, cache_dir=str(runtime.MODEL_CACHE_DIR / "huggingface"))
+        model = GLiNER.from_pretrained(selected)
     except Exception:
         if selected == LEGACY_MODEL_ID:
             raise
         selected = LEGACY_MODEL_ID
-        model = GLiNER.from_pretrained(selected, cache_dir=str(runtime.MODEL_CACHE_DIR / "huggingface"))
+        model = GLiNER.from_pretrained(selected)
     device = runtime.preferred_device()
     if hasattr(model, "to"):
         model = model.to(device)
@@ -99,6 +99,7 @@ def extract_candidates(events, *, model=None):
     if not work:
         return results
 
+    own_model = model is None
     try:
         model = model or _load_model()
     except Exception as exc:
@@ -162,7 +163,7 @@ def extract_candidates(events, *, model=None):
                     if article_id and article_id not in candidate["article_ids"]:
                         candidate["article_ids"].append(article_id)
     finally:
-        if model is not None and os.getenv("GEOPULSE_KEEP_GLINER_LOADED", "0").lower() not in {"1", "true", "yes"}:
+        if own_model and model is not None and os.getenv("GEOPULSE_KEEP_GLINER_LOADED", "0").lower() not in {"1", "true", "yes"}:
             from preprocessing import local_model_runtime as runtime
             model_ref = model
             model = None

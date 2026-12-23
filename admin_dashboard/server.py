@@ -19,6 +19,7 @@ from geopulse_mcp.admin_auth import AdminAuthError
 from admin_dashboard.runpod_control import (
     RunPodControlError,
     configured_backend_url,
+    get_connection_config,
     get_control_status,
     perform_pod_action,
 )
@@ -42,6 +43,10 @@ STATIC_ROUTES = {
     "/files/": "files.html",
     "/files.css": "files.css",
     "/files.js": "files.js",
+    "/runpod-setup": "runpod-setup.html",
+    "/runpod-setup/": "runpod-setup.html",
+    "/runpod-setup.css": "runpod-setup.css",
+    "/runpod-setup.js": "runpod-setup.js",
     "/logs": "logs.html",
     "/logs/": "logs.html",
     "/logs.css": "logs.css",
@@ -241,6 +246,20 @@ class AdminDashboardHandler(BaseHTTPRequestHandler):
             if self._admin_auth_failure():
                 return
             self._runpod_status()
+            return
+        if parsed.path == "/api/admin/runpod/config":
+            if self._admin_auth_failure():
+                return
+            try:
+                admin_auth.AdminAuthConfig.from_env()
+                auth_configured = True
+            except AdminAuthError:
+                auth_configured = False
+            payload = get_connection_config(auth_configured=auth_configured)
+            self._send(
+                200,
+                json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            )
             return
         if parsed.path == "/favicon.ico":
             self._send(204, b"", "image/x-icon")

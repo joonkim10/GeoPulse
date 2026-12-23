@@ -167,6 +167,26 @@ def get_client():
     return client
 
 
+def get_generation_client():
+    """Use an OpenAI-compatible local Qwen server when configured."""
+    base_url = os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip()
+    if not base_url:
+        return get_client()
+    from openai import OpenAI
+    return OpenAI(
+        api_key=os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "local"),
+        base_url=base_url,
+        timeout=120.0,
+        max_retries=0,
+    )
+
+
+def generation_model():
+    if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+        return os.getenv("GEOPULSE_LOCAL_LLM_MODEL", "Qwen3.5-9B")
+    return LLM_MODEL
+
+
 # ==========================================
 # UTILITIES
 # ==========================================
@@ -1372,6 +1392,18 @@ def cluster_events(
     cache_path=None,
 ):
 
+    # A benchmark-produced value is model-specific. Keep the historical
+    # threshold until a validation artifact is explicitly generated.
+    if similarity_threshold == SIMILARITY_THRESHOLD and model_name == MODEL_NAME:
+        from preprocessing import local_model_runtime as runtime
+        calibration_file = runtime.MODEL_CACHE_DIR / "event_similarity_calibration.json"
+        try:
+            calibration = json.loads(calibration_file.read_text(encoding="utf-8"))
+            if calibration.get("model") == model_name:
+                similarity_threshold = float(calibration["threshold"])
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            pass
+
     if not articles:
         if output_dir is not None:
             empty_stats = {
@@ -1472,8 +1504,9 @@ def cluster_events(
     )
     if model is not None and model_name != LEGACY_MODEL_NAME and os.getenv("GEOPULSE_KEEP_EMBEDDER_LOADED", "0").lower() not in {"1", "true", "yes"}:
         from preprocessing import local_model_runtime as runtime
-        runtime.release(model)
+        model_ref = model
         model = None
+        runtime.release(model_ref)
 
     # ======================================
     # 3. COSINE SIMILARITY

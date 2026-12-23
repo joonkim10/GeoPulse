@@ -159,7 +159,7 @@ def request(api, batch, task=RELATIONSHIP):
     stats = Counter(api_calls=1)
     try:
         response = api.responses.create(
-            model=ec.LLM_MODEL,
+            model=ec.generation_model(),
             service_tier=ec.SERVICE_TIER,
             store=False,
             reasoning={"effort": "none"},
@@ -223,10 +223,12 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
         return
     if not budget.blocked_reason and budget.remaining:
         try:
-            api = api or ec.get_client()
+            api = api or ec.get_generation_client()
         except (OpenAIError, OSError, ValueError, RuntimeError) as exc:
             budget.blocked_reason = (
-                "OPENAI_API_KEY missing" if not os.getenv("OPENAI_API_KEY") else type(exc).__name__
+                "local Qwen endpoint unavailable" if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL") else (
+                    "OPENAI_API_KEY missing" if not os.getenv("OPENAI_API_KEY") else type(exc).__name__
+                )
             )
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for attempt in range(retries + 1):

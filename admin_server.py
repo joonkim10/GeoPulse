@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from collectors.news import RSS_SOURCES, select_rss_sources
 from admin_dashboard.runpod_control import (
     RunPodControlError,
+    get_connection_config,
     get_control_status,
     perform_pod_action,
 )
@@ -185,6 +186,9 @@ CODE_FILE_CATALOG = (
     {"id": "public_explorer_js", "path": "web/public-home/app.js", "label": "사건 지도 상호작용", "language": "javascript", "category": "웹 화면"},
     {"id": "admin_auth_js", "path": "web/admin-auth.js", "label": "관리자 로그인 동작", "language": "javascript", "category": "보안"},
     {"id": "admin_runpod_js", "path": "web/admin-runpod.js", "label": "RunPod 서버 제어 화면", "language": "javascript", "category": "웹 화면"},
+    {"id": "runpod_setup_html", "path": "web/runpod-setup.html", "label": "RunPod 연결 설정 HTML", "language": "html", "category": "웹 화면"},
+    {"id": "runpod_setup_css", "path": "web/runpod-setup.css", "label": "RunPod 연결 설정 스타일", "language": "css", "category": "웹 화면"},
+    {"id": "runpod_setup_js", "path": "web/runpod-setup.js", "label": "RunPod 연결 설정 동작", "language": "javascript", "category": "웹 화면"},
     {"id": "runpod_start_script", "path": "deploy/runpod/start_backend.sh", "label": "RunPod 백엔드 시작 스크립트", "language": "shell", "category": "배포"},
     {"id": "admin_auth_callback", "path": "web/admin-auth-callback.html", "label": "관리자 로그인 콜백", "language": "html", "category": "보안"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
@@ -1757,6 +1761,15 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self._send_error_json(str(error), error.status)
             return
 
+        if path == "/api/admin/runpod/config":
+            try:
+                admin_auth.AdminAuthConfig.from_env()
+                auth_configured = True
+            except admin_auth.AdminAuthError:
+                auth_configured = False
+            self._send_json(get_connection_config(auth_configured=auth_configured))
+            return
+
         if path == "/":
             self._serve_file("public-home/index.html", "text/html; charset=utf-8")
             return
@@ -1767,6 +1780,10 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path in {"/admin", "/admin/"}:
             self._serve_file("admin.html", "text/html; charset=utf-8")
+            return
+
+        if path in {"/runpod-setup", "/runpod-setup/"}:
+            self._serve_file("runpod-setup.html", "text/html; charset=utf-8")
             return
 
         if path == "/admin-auth/callback":
@@ -1829,6 +1846,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._serve_file("code.css", "text/css; charset=utf-8")
             return
 
+        if path == "/runpod-setup.css":
+            self._serve_file("runpod-setup.css", "text/css; charset=utf-8")
+            return
+
         if path in {"/admin.js", "/static/admin.js"}:
             self._serve_file(
                 "admin.js",
@@ -1853,6 +1874,13 @@ class AdminHandler(BaseHTTPRequestHandler):
         if path == "/code.js":
             self._serve_file(
                 "code.js",
+                "text/javascript; charset=utf-8",
+            )
+            return
+
+        if path == "/runpod-setup.js":
+            self._serve_file(
+                "runpod-setup.js",
                 "text/javascript; charset=utf-8",
             )
             return

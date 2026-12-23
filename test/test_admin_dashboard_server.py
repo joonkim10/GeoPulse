@@ -104,6 +104,25 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("/api/admin/runpod/status", script)
         self.assertIn('value !== "STOP"', script)
 
+    def test_runpod_setup_page_assets_are_served_without_secret_inputs(self):
+        with urlopen(f"{self.base}/runpod-setup", timeout=3) as response:
+            page = response.read().decode("utf-8")
+        self.assertEqual(response.status, 200)
+        self.assertIn("RunPod 연결 설정", page)
+        self.assertIn('href="/runpod-setup.css"', page)
+        self.assertIn('src="/runpod-setup.js"', page)
+        self.assertNotIn('type="password"', page)
+        self.assertNotIn('name="api_key"', page)
+
+        with urlopen(f"{self.base}/runpod-setup.js", timeout=3) as response:
+            script = response.read().decode("utf-8")
+        self.assertEqual(response.status, 200)
+        self.assertIn("/api/admin/runpod/config", script)
+        self.assertIn("/api/admin/runpod/status", script)
+        self.assertNotIn("/api/admin/runpod/start", script)
+        self.assertNotIn("/api/admin/runpod/stop", script)
+        self.assertNotIn("/api/admin/runpod/restart", script)
+
     def test_offline_backend_returns_service_error_without_breaking_health(self):
         with patch.dict(os.environ, {"GEOPULSE_BACKEND_URL": ""}):
             health = json.load(urlopen(f"{self.base}/healthz", timeout=3))

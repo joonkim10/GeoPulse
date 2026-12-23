@@ -85,6 +85,12 @@ the browser, backend, or logs. Pod status and actions use
 route. Browser API requests remain same-origin, so the backend does not need to
 enable cross-origin access.
 
+Open `/runpod-setup` in the admin dashboard to see whether the server-side
+RunPod settings and Auth0 configuration are present. The page does not accept
+credentials; set them in the dashboard host's secret/environment manager, then
+restart the dashboard service. Its connection test only performs a Pod status
+GET and backend health check.
+
 Start the dashboard:
 
 ```bash
@@ -135,6 +141,7 @@ authenticated endpoints include:
 | `GET` | `/api/admin/state` | Current run, analysis stages, API usage, estimated cost, and latest published run |
 | `GET` | `/api/admin/usage` | Current run's stage-aggregated calls, tokens, cost estimate, and retries |
 | `GET` | `/api/admin/runs/history?limit=50` | Recent terminal runs and their available per-run usage metrics |
+| `GET` | `/api/admin/runpod/config` | Safe configuration-presence flags and backend route mode; never returns secret values |
 | `GET` | `/api/admin/runpod/status` | Pod state, GPU, uptime, backend health, and current pipeline activity |
 | `POST` | `/api/admin/runpod/start` | Start the configured Pod |
 | `POST` | `/api/admin/runpod/stop` | Stop the Pod; request body must include `"confirmation":"STOP"` |

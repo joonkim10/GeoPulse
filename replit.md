@@ -73,7 +73,8 @@ independent dashboard host may also set `RUNPOD_API_KEY` and `RUNPOD_POD_ID` to
 manage an existing Pod; never put the API key in client code or logs. Pod stop
 and restart require typing `STOP`, and pipeline execution remains disabled until
 the backend Health Check succeeds. See `docs_admin_auth.md` for Auth0 and Pod
-setup.
+setup. Open `/runpod-setup` for server-side configuration presence and a
+read-only RunPod/backend connection check; credentials are never entered there.
 
 ## Event analysis
 
@@ -174,3 +175,44 @@ Event clustering requires the `OPENAI_API_KEY` secret. Add it in Replit's Secret
 News collection supplements the selected RSS feeds with Grok web search by default. The admin page can turn off Grok calls per run, or use `--no-grok` from the shell. When enabled, Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the `XAI_API_KEY` secret is missing, collection continues with RSS results and any location requests requiring Grok report a configuration error. Grok usage may incur charges.
 
 The first run may take time while the sentence-transformers models download.
+
+### Local GPU models
+
+On the planned 24 GB CUDA host, the clustering and location stages lazily load
+`BAAI/bge-large-en-v1.5`, `Juanillaberia/articles-pairs-event-detection`, and
+`EmergentMethods/gliner_large_news-v2.1`. Hugging Face downloads are cached in
+`data/models/huggingface` by default and survive process restarts on persistent
+storage. Each stage releases its CUDA allocations when finished. Set
+`GEOPULSE_MODEL_CACHE` to another persistent disk path if desired.
+
+The embedding stage regenerates article embeddings on every clustering run,
+so changing to BGE does not reuse old MiniLM vectors. Existing behavior can be
+restored with `GEOPULSE_LEGACY_EMBEDDINGS=1` and
+`GEOPULSE_LEGACY_EVENT_CLASSIFIER=1`. Set `GEOPULSE_LOCAL_MODELS=0` to use
+legacy embedding and GLiNER models. ModernBERT is the first pair classifier.
+Pairs with probabilities between `GEOPULSE_EVENT_DIFFERENT_THRESHOLD` (0.20)
+and `GEOPULSE_EVENT_SAME_THRESHOLD` (0.80) are sent to the existing GPT-6 Luna
+verifier. Batch size and max length can be set with `GEOPULSE_EVENT_BATCH_SIZE`
+and `GEOPULSE_EVENT_MAX_LENGTH`.
+
+Qwen3.5-9B is available to the event relationship verification stage through an
+OpenAI-compatible local endpoint. Configure `GEOPULSE_LOCAL_LLM_BASE_URL`
+(for example `http://127.0.0.1:8000/v1`) and `GEOPULSE_LOCAL_LLM_MODEL` to the
+served model name. When no local endpoint is configured, the existing GPT-6
+Luna client is used. Event-pair gray-zone verification continues to use GPT-6
+Luna.
+
+Run the local model benchmark on the GPU host with:
+
+```bash
+python -m preprocessing.model_benchmark --runs data/runs --output data/model_benchmark.json --write-threshold
+```
+
+The benchmark compares the BGE and legacy embedding models and ModernBERT
+against historical GPT-verified cluster pair audits. It tunes the similarity
+threshold on a training split at a 0.90 minimum precision target, reports
+holdout metrics, elapsed time, and peak VRAM, then writes a model-specific
+threshold to the persistent model cache. The historical GPT judgments are
+useful labels but are not an independently adjudicated gold set. A stricter
+comparison can use a separately reviewed pair set before writing the deployed
+threshold.
