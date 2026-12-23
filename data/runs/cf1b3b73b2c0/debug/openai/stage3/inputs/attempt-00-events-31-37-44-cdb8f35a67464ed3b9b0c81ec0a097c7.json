@@ -1,0 +1,153 @@
+{
+  "events": [
+    {
+      "event_id": "31",
+      "title": "Ancient woodland purchase expands nature reserve",
+      "summary": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+      "article": {
+        "title": "Ancient woodland purchase expands nature reserve",
+        "incipit": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T07:05:49+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/ckvg22q6wl24o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Ancient",
+          "label": "ORG"
+        },
+        {
+          "name": "Kent Wildlife Trust",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Ancient woodland"
+      ],
+      "published_at": "2026-12-20T07:05:49+00:00",
+      "category": "environment",
+      "venue_clues": [
+        {
+          "original_name": "Ancient woodland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "37",
+      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+      "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+      "article": {
+        "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+        "incipit": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+        "publisher": "TechCrunch",
+        "published_at": "2026-12-18T22:19:44+00:00",
+        "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Google",
+          "label": "ORG"
+        },
+        {
+          "name": "Bing",
+          "label": "PERSON"
+        },
+        {
+          "name": "EFF",
+          "label": "ORG"
+        },
+        {
+          "name": "Search",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Search"
+      ],
+      "published_at": "2026-12-18T22:19:44+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Search",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "44",
+      "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
+      "summary": "In 2027, all roads will lead to Disrupt, as we gather founders, innovators, and investors across a wider range of cities than we have in years.",
+      "article": {
+        "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
+        "incipit": "In 2027, all roads will lead to Disrupt, as we gather founders, innovators, and investors across a wider range of cities than we have in years.",
+        "publisher": "TechCrunch",
+        "published_at": "2026-12-18T19:29:10+00:00",
+        "url": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Austin",
+          "label": "GPE"
+        },
+        {
+          "name": "Disrupt",
+          "label": "GPE"
+        },
+        {
+          "name": "Miami",
+          "label": "GPE"
+        },
+        {
+          "name": "NYC",
+          "label": "ORG"
+        },
+        {
+          "name": "TechCrunch",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Austin",
+        "Disrupt",
+        "Miami"
+      ],
+      "published_at": "2026-12-18T19:29:10+00:00",
+      "category": "technology",
+      "venue_clues": [
+        {
+          "original_name": "Austin",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "insufficient evidence"
+        },
+        {
+          "original_name": "Disrupt",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Miami",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Miami": {
+          "type": "city",
+          "country": "United States",
+          "country_code": "US"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}

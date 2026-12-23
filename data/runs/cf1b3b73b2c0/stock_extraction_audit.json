@@ -11,24 +11,24 @@
   "prompt_sha256": "311b9c1e033a4021fd878908b49513c2aa432214e59d7a34185c25246e105b28",
   "statistics": {
     "input_events": 156,
-    "analyzed_events": 156,
+    "analyzed_events": 133,
     "events_with_stocks": 0,
-    "events_without_stocks": 156,
-    "failed_events": 0,
+    "events_without_stocks": 133,
+    "failed_events": 23,
     "extracted_stock_relations": 0,
     "unique_stocks": 0,
     "verified_stocks": 0,
     "unverified_stocks": 0,
-    "cache_hits": 60,
-    "api_calls": 32,
-    "retry_calls": 0,
-    "input_tokens": 912177,
-    "cached_input_tokens": 138360,
-    "output_tokens": 53787,
-    "reasoning_tokens": 41894,
-    "web_search_calls": 83,
-    "estimated_cost_usd": 0.937408325,
-    "duration_seconds": 291.7439
+    "cache_hits": 133,
+    "api_calls": 16,
+    "retry_calls": 8,
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "web_search_calls": 0,
+    "estimated_cost_usd": null,
+    "duration_seconds": 13.8798
   },
   "calls": [
     {
@@ -38,21 +38,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "4c989643223c793f",
-        "4cb19bc7d4131e8f",
-        "4ebbedf969c21151"
+        "b9325bb3a43b3218",
+        "027485a6eaeccf2e",
+        "0630de7957ce4e32"
       ],
       "attempt": 1,
-      "input_tokens": 24690,
-      "output_tokens": 1450,
-      "estimated_cost_usd": 0.023345125,
-      "cached_input_tokens": 0,
-      "cache_write_tokens": 6045,
-      "reasoning_tokens": 1125,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 2,
@@ -61,21 +56,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "4fb685bd2bda1be7",
-        "53a37f1b8397de39",
-        "546143221f0d09ef"
+        "0c62a285d88e09fe",
+        "125e1e199485ae40",
+        "1435ebb331d41091"
       ],
       "attempt": 1,
-      "input_tokens": 71968,
-      "output_tokens": 4900,
-      "estimated_cost_usd": 0.07979902500000001,
-      "cached_input_tokens": 0,
-      "cache_write_tokens": 6089,
-      "reasoning_tokens": 3551,
-      "web_search_calls": 7,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 3,
@@ -84,21 +74,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "55b026a5c7982e1c",
-        "570033b37568ed90",
-        "588dc65565beca55"
+        "156834671a0136d6",
+        "18968fccf51dc563",
+        "3484920a55a37298"
       ],
       "attempt": 1,
-      "input_tokens": 14625,
-      "output_tokens": 424,
-      "estimated_cost_usd": 0.011297645,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1529,
-      "reasoning_tokens": 359,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 4,
@@ -107,21 +92,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "5ab80ada3c76b2d4",
-        "5ae69433073265b4",
-        "5b472552e960398c"
+        "3726d840cf52ee48",
+        "38b3cda83b43f37b",
+        "429d090b4b2f274c"
       ],
       "attempt": 1,
-      "input_tokens": 20849,
-      "output_tokens": 991,
-      "estimated_cost_usd": 0.022199395,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1363,
-      "reasoning_tokens": 623,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 5,
@@ -130,21 +110,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "5b4bf837a913acd8",
         "5b9ea2bcbfe7f537",
-        "5bd6921904a9c866"
+        "68fa560ae4a32091",
+        "83840bc25077c3ef"
       ],
       "attempt": 1,
-      "input_tokens": 23543,
-      "output_tokens": 1280,
-      "estimated_cost_usd": 0.02262352,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1772,
-      "reasoning_tokens": 1016,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 6,
@@ -153,21 +128,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "5c20253e9c50986e",
-        "60b31752deab1cba",
-        "6130ec7882e8d888"
+        "8e62baa58f082a19",
+        "939e8b4ee1f3c72c",
+        "a2c8cfb508ecbf21"
       ],
       "attempt": 1,
-      "input_tokens": 40300,
-      "output_tokens": 2098,
-      "estimated_cost_usd": 0.034703445,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1581,
-      "reasoning_tokens": 1671,
-      "web_search_calls": 3,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 7,
@@ -176,21 +146,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "62a849cbfee3a0c9",
-        "64da28b3f864e48c",
-        "65d2a9f85ff622e5"
+        "bbda70bd0a5e2bb3",
+        "e3eefdb769f223fb",
+        "e7c815f67d2ddb2e"
       ],
       "attempt": 1,
-      "input_tokens": 23341,
-      "output_tokens": 1895,
-      "estimated_cost_usd": 0.02290257,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1442,
-      "reasoning_tokens": 1613,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 8,
@@ -199,21 +164,15 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "65f98a862d3145d2",
-        "683aaa272d149ac4",
-        "68fa560ae4a32091"
+        "ec8def0b51e88d38",
+        "f9e5ef2d12806de2"
       ],
       "attempt": 1,
-      "input_tokens": 45179,
-      "output_tokens": 2240,
-      "estimated_cost_usd": 0.05527647,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2146,
-      "reasoning_tokens": 1798,
-      "web_search_calls": 5,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 9,
@@ -222,21 +181,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "6a908c4d3deac0fc",
-        "6b6bd8b9a91509e4",
-        "6f5bcf0a93dd054d"
+        "b9325bb3a43b3218",
+        "027485a6eaeccf2e",
+        "0630de7957ce4e32"
       ],
-      "attempt": 1,
-      "input_tokens": 14730,
-      "output_tokens": 565,
-      "estimated_cost_usd": 0.011375945,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1421,
-      "reasoning_tokens": 491,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 10,
@@ -245,21 +199,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "771d680aec8fe82e",
-        "777bbaddab7fd1bc",
-        "7e274194c84439c6"
+        "0c62a285d88e09fe",
+        "125e1e199485ae40",
+        "1435ebb331d41091"
       ],
-      "attempt": 1,
-      "input_tokens": 37533,
-      "output_tokens": 2698,
-      "estimated_cost_usd": 0.044766995000000004,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 3191,
-      "reasoning_tokens": 1657,
-      "web_search_calls": 4,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 11,
@@ -268,21 +217,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "7e5128d5adad291d",
-        "7fcf9f6d96f36df2",
-        "804393d5baacefc7"
+        "156834671a0136d6",
+        "18968fccf51dc563",
+        "3484920a55a37298"
       ],
-      "attempt": 1,
-      "input_tokens": 21290,
-      "output_tokens": 750,
-      "estimated_cost_usd": 0.02213617,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1890,
-      "reasoning_tokens": 553,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 12,
@@ -291,21 +235,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "810fb9d4254d0220",
-        "83840bc25077c3ef",
-        "898eb5cccda93439"
+        "3726d840cf52ee48",
+        "38b3cda83b43f37b",
+        "429d090b4b2f274c"
       ],
-      "attempt": 1,
-      "input_tokens": 39815,
-      "output_tokens": 2391,
-      "estimated_cost_usd": 0.044825795,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2555,
-      "reasoning_tokens": 2121,
-      "web_search_calls": 4,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 13,
@@ -314,21 +253,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "8b3485e3116a5bad",
-        "8b8f4e9863c02286",
-        "8c8a670e7696b6cb"
+        "5b9ea2bcbfe7f537",
+        "68fa560ae4a32091",
+        "83840bc25077c3ef"
       ],
-      "attempt": 1,
-      "input_tokens": 14896,
-      "output_tokens": 565,
-      "estimated_cost_usd": 0.011405795,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1951,
-      "reasoning_tokens": 493,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 14,
@@ -338,20 +272,15 @@
       "web_search_enabled": true,
       "event_ids": [
         "8e62baa58f082a19",
-        "91ec24187afaacdc",
-        "925695ecbee24927"
+        "939e8b4ee1f3c72c",
+        "a2c8cfb508ecbf21"
       ],
-      "attempt": 1,
-      "input_tokens": 30877,
-      "output_tokens": 2333,
-      "estimated_cost_usd": 0.033889695,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2023,
-      "reasoning_tokens": 1939,
-      "web_search_calls": 3,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 15,
@@ -360,21 +289,16 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "926adb12eddfd89e",
-        "939e8b4ee1f3c72c",
-        "96159bb1914c9758"
+        "bbda70bd0a5e2bb3",
+        "e3eefdb769f223fb",
+        "e7c815f67d2ddb2e"
       ],
-      "attempt": 1,
-      "input_tokens": 37903,
-      "output_tokens": 2383,
-      "estimated_cost_usd": 0.04461317,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1858,
-      "reasoning_tokens": 1606,
-      "web_search_calls": 4,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     },
     {
       "call_id": 16,
@@ -383,389 +307,15 @@
       "reasoning_effort": "medium",
       "web_search_enabled": true,
       "event_ids": [
-        "9a0f2388f357f9dd",
-        "9a2a4eb8626c479d",
-        "9c4332e3c0330a49"
-      ],
-      "attempt": 1,
-      "input_tokens": 21061,
-      "output_tokens": 1354,
-      "estimated_cost_usd": 0.022406945,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1557,
-      "reasoning_tokens": 1083,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 17,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "a2c8cfb508ecbf21",
-        "a34a7fc3b42d50a5",
-        "a61632cecc8ed497"
-      ],
-      "attempt": 1,
-      "input_tokens": 24545,
-      "output_tokens": 944,
-      "estimated_cost_usd": 0.022584295,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2915,
-      "reasoning_tokens": 665,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 18,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "a6e3cee62c268778",
-        "a88841df813e4bd4",
-        "ad105a68e4bc8197"
-      ],
-      "attempt": 1,
-      "input_tokens": 14229,
-      "output_tokens": 666,
-      "estimated_cost_usd": 0.011375795000000001,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1399,
-      "reasoning_tokens": 599,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 19,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "adc99bc434d486e1",
-        "aeabd91ef5a262df",
-        "aec56f1a73db95a0"
-      ],
-      "attempt": 1,
-      "input_tokens": 37435,
-      "output_tokens": 2658,
-      "estimated_cost_usd": 0.034715845,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2337,
-      "reasoning_tokens": 2076,
-      "web_search_calls": 3,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 20,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "af89e7ff5f3a082f",
-        "b545e7ee1e66ef14",
-        "b6e73619bb31c528"
-      ],
-      "attempt": 1,
-      "input_tokens": 23349,
-      "output_tokens": 1870,
-      "estimated_cost_usd": 0.02289487,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1602,
-      "reasoning_tokens": 1221,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 21,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "b812886845dbe038",
-        "ba9c53119ebf995b",
-        "ba9f97acaafec0a1"
-      ],
-      "attempt": 1,
-      "input_tokens": 14907,
-      "output_tokens": 854,
-      "estimated_cost_usd": 0.011547445,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1793,
-      "reasoning_tokens": 788,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 22,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "bbda70bd0a5e2bb3",
-        "bce8d335c21f4283",
-        "bd170eeb8d5687e8"
-      ],
-      "attempt": 1,
-      "input_tokens": 31747,
-      "output_tokens": 1627,
-      "estimated_cost_usd": 0.02362682,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2148,
-      "reasoning_tokens": 1346,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 23,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "bdd7cf60c352d946",
-        "bf153b2ff9380dea",
-        "c3f391fbbdfc5b9c"
-      ],
-      "attempt": 1,
-      "input_tokens": 34547,
-      "output_tokens": 2646,
-      "estimated_cost_usd": 0.044402695,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1603,
-      "reasoning_tokens": 1678,
-      "web_search_calls": 4,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 24,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "d3fd64b0afb1f7f5",
-        "d431fd3f3f0cc7c9",
-        "d4c7b212beb63ac1"
-      ],
-      "attempt": 1,
-      "input_tokens": 37836,
-      "output_tokens": 2736,
-      "estimated_cost_usd": 0.04477267,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1446,
-      "reasoning_tokens": 2295,
-      "web_search_calls": 4,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 25,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "d5d53068fbbd318e",
-        "d6d1986929ada1d1",
-        "d8d71b19d5ca4a38"
-      ],
-      "attempt": 1,
-      "input_tokens": 24548,
-      "output_tokens": 1469,
-      "estimated_cost_usd": 0.022841995,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2711,
-      "reasoning_tokens": 1212,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 26,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "d9256db79ac6d66c",
-        "d9c8cb8e532a9c89",
-        "dd1a8d2d7872c3fa"
-      ],
-      "attempt": 1,
-      "input_tokens": 14817,
-      "output_tokens": 673,
-      "estimated_cost_usd": 0.01144647,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1734,
-      "reasoning_tokens": 599,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 27,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "de7b8d7d7acc83f7",
-        "dfc7bdb29db1b5de",
-        "e3eefdb769f223fb"
-      ],
-      "attempt": 1,
-      "input_tokens": 16801,
-      "output_tokens": 852,
-      "estimated_cost_usd": 0.02172962,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1544,
-      "reasoning_tokens": 781,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 28,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "e4d4dfd0313b8f24",
-        "e4e613d7d9558e9c",
-        "e61edc5dd267a40c"
-      ],
-      "attempt": 1,
-      "input_tokens": 15110,
-      "output_tokens": 338,
-      "estimated_cost_usd": 0.011316145,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2049,
-      "reasoning_tokens": 264,
-      "web_search_calls": 1,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 29,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "e7c815f67d2ddb2e",
-        "e7f9aa4a8688fb9f",
-        "eb838bec65fb967f"
-      ],
-      "attempt": 1,
-      "input_tokens": 31352,
-      "output_tokens": 2004,
-      "estimated_cost_usd": 0.033793645,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2861,
-      "reasoning_tokens": 1602,
-      "web_search_calls": 3,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 30,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
         "ec8def0b51e88d38",
-        "efe8a05db3aa8732",
-        "f4b1c1e2842cf681"
-      ],
-      "attempt": 1,
-      "input_tokens": 23800,
-      "output_tokens": 1013,
-      "estimated_cost_usd": 0.02253247,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 2442,
-      "reasoning_tokens": 943,
-      "web_search_calls": 2,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 31,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "f5560786dd2d081a",
-        "f8a45bce1aafe5c1",
         "f9e5ef2d12806de2"
       ],
-      "attempt": 1,
-      "input_tokens": 55004,
-      "output_tokens": 2558,
-      "estimated_cost_usd": 0.056403220000000004,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1556,
-      "reasoning_tokens": 1805,
-      "web_search_calls": 5,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
-    },
-    {
-      "call_id": 32,
-      "provider": "openai",
-      "model": "gpt-6-luna",
-      "reasoning_effort": "medium",
-      "web_search_enabled": true,
-      "event_ids": [
-        "fa484058c27e3254",
-        "fd980336d63fb836",
-        "fefe5e505e78d769"
-      ],
-      "attempt": 1,
-      "input_tokens": 29550,
-      "output_tokens": 2562,
-      "estimated_cost_usd": 0.03385662,
-      "cached_input_tokens": 4612,
-      "cache_write_tokens": 1428,
-      "reasoning_tokens": 2321,
-      "web_search_calls": 3,
-      "cost_basis": "estimated_openai_tokens_and_web_search",
-      "sources": [],
-      "web_search": true
+      "attempt": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": null,
+      "error": "RateLimitError",
+      "http_status": 429
     }
   ],
   "events": [
@@ -1125,12 +675,23 @@
     },
     {
       "event_id": "b9325bb3a43b3218",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        1,
+        9
+      ],
+      "failures": [
+        {
+          "call_id": 1,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 9,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:26:31+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -1278,12 +839,23 @@
     },
     {
       "event_id": "027485a6eaeccf2e",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        1,
+        9
+      ],
+      "failures": [
+        {
+          "call_id": 1,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 9,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:26:39+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -1300,12 +872,23 @@
     },
     {
       "event_id": "0630de7957ce4e32",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        1,
+        9
+      ],
+      "failures": [
+        {
+          "call_id": 1,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 9,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:26:43+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -1629,51 +1212,25 @@
     },
     {
       "event_id": "0c62a285d88e09fe",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
-      "sources": [],
-      "searched_at": "2026-12-22T16:27:15+00:00",
-      "candidates": [
+      "status": "failed",
+      "call_ids": [
+        2,
+        10
+      ],
+      "failures": [
         {
-          "company_name": "Pembina Pipeline Corporation",
-          "ticker": "PBA",
-          "exchange": "NYSE",
-          "country_code": "CA",
-          "relationship_type": "DIRECT",
-          "relevance_score": 0.98,
-          "reason": "Pembina is a project participant in Pacific Link and is considering an economic interest in the proposed pipeline.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "Pembina Pipeline Corporation common shares trade on the New York Stock Exchange under ticker PBA.",
-          "listing_url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000070/october12026pressrelease.htm",
-          "event_urls": [
-            "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_campaign=rss&at_medium=RSS",
-            "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000070/october12026pressrelease.htm"
-          ]
+          "call_id": 2,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 10,
+          "error": "RateLimitError"
         }
       ],
+      "sources": [],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "Pembina Pipeline Corporation",
-            "ticker": "PBA",
-            "exchange": "NYSE",
-            "country_code": "CA",
-            "relationship_type": "DIRECT",
-            "relevance_score": 0.98,
-            "reason": "Pembina is a project participant in Pacific Link and is considering an economic interest in the proposed pipeline.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "Pembina Pipeline Corporation common shares trade on the New York Stock Exchange under ticker PBA.",
-            "listing_url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000070/october12026pressrelease.htm",
-            "event_urls": [
-              "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_campaign=rss&at_medium=RSS",
-              "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000070/october12026pressrelease.htm"
-            ]
-          },
-          "reason": "unsupported market or country mismatch"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "0d2eef0ab5943a6b",
@@ -1758,12 +1315,23 @@
     },
     {
       "event_id": "125e1e199485ae40",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        2,
+        10
+      ],
+      "failures": [
+        {
+          "call_id": 2,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 10,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:27:32+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -1852,108 +1420,67 @@
     },
     {
       "event_id": "1435ebb331d41091",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
-      "sources": [],
-      "searched_at": "2026-12-22T16:27:32+00:00",
-      "candidates": [
+      "status": "failed",
+      "call_ids": [
+        2,
+        10
+      ],
+      "failures": [
         {
-          "company_name": "Take-Two Interactive Software, Inc.",
-          "ticker": "TTWO",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "DIRECT",
-          "relevance_score": 0.99,
-          "reason": "Take-Two publishes Grand Theft Auto VI through Rockstar Games; the reported increase in shop sales is specifically attributed to demand for that game.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "Take-Two Interactive Software, Inc. common stock is listed on NASDAQ under ticker TTWO.",
-          "listing_url": "https://www.nasdaq.com/market-activity/stocks/ttwo",
-          "event_urls": [
-            "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS",
-            "https://ir.take2games.com/static-files/14bd40cd-5ef8-4ff2-a53a-b2946bced3b9"
-          ]
+          "call_id": 2,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 10,
+          "error": "RateLimitError"
         }
       ],
+      "sources": [],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "Take-Two Interactive Software, Inc.",
-            "ticker": "TTWO",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "DIRECT",
-            "relevance_score": 0.99,
-            "reason": "Take-Two publishes Grand Theft Auto VI through Rockstar Games; the reported increase in shop sales is specifically attributed to demand for that game.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "Take-Two Interactive Software, Inc. common stock is listed on NASDAQ under ticker TTWO.",
-            "listing_url": "https://www.nasdaq.com/market-activity/stocks/ttwo",
-            "event_urls": [
-              "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS",
-              "https://ir.take2games.com/static-files/14bd40cd-5ef8-4ff2-a53a-b2946bced3b9"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "156834671a0136d6",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
-      "sources": [],
-      "searched_at": "2026-12-22T16:27:32+00:00",
-      "candidates": [
+      "status": "failed",
+      "call_ids": [
+        3,
+        11
+      ],
+      "failures": [
         {
-          "company_name": "NVIDIA Corporation",
-          "ticker": "NVDA",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "SUPPLIER",
-          "relevance_score": 0.88,
-          "reason": "The restrictions limit listed firms’ access to advanced computing items, including Nvidia AI chips. That creates a direct channel affecting access to Nvidia products and potential sales to those entities.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-          "listing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-          "event_urls": [
-            "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841",
-            "https://sg.finance.yahoo.com/news/us-bans-13-singaporean-firms-225600703.html"
-          ]
+          "call_id": 3,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 11,
+          "error": "RateLimitError"
         }
       ],
+      "sources": [],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "NVIDIA Corporation",
-            "ticker": "NVDA",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "SUPPLIER",
-            "relevance_score": 0.88,
-            "reason": "The restrictions limit listed firms’ access to advanced computing items, including Nvidia AI chips. That creates a direct channel affecting access to Nvidia products and potential sales to those entities.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-            "listing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-            "event_urls": [
-              "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841",
-              "https://sg.finance.yahoo.com/news/us-bans-13-singaporean-firms-225600703.html"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "18968fccf51dc563",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        3,
+        11
+      ],
+      "failures": [
+        {
+          "call_id": 3,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 11,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:27:32+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -2324,12 +1851,23 @@
     },
     {
       "event_id": "3484920a55a37298",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        3,
+        11
+      ],
+      "failures": [
+        {
+          "call_id": 3,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 11,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:28:54+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -2381,51 +1919,25 @@
     },
     {
       "event_id": "3726d840cf52ee48",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
-      "sources": [],
-      "searched_at": "2026-12-22T16:29:14+00:00",
-      "candidates": [
+      "status": "failed",
+      "call_ids": [
+        4,
+        12
+      ],
+      "failures": [
         {
-          "company_name": "NVIDIA Corporation",
-          "ticker": "NVDA",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "INDIRECT",
-          "relevance_score": 0.72,
-          "reason": "Nscale, which is building the Anthropic data centre involved in the reported collapse, is Nvidia-backed; Nvidia disclosed as an investor in Nscale’s financing. This is an investor link, not evidence Nvidia was involved in the construction incident.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-          "listing_url": "https://www.nasdaq.com/market-activity/stocks/nvda",
-          "event_urls": [
-            "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076",
-            "https://www.nscale.com/press-releases/pre-ipo-convertible-financing"
-          ]
+          "call_id": 4,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 12,
+          "error": "RateLimitError"
         }
       ],
+      "sources": [],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "NVIDIA Corporation",
-            "ticker": "NVDA",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "INDIRECT",
-            "relevance_score": 0.72,
-            "reason": "Nscale, which is building the Anthropic data centre involved in the reported collapse, is Nvidia-backed; Nvidia disclosed as an investor in Nscale’s financing. This is an investor link, not evidence Nvidia was involved in the construction incident.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-            "listing_url": "https://www.nasdaq.com/market-activity/stocks/nvda",
-            "event_urls": [
-              "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076",
-              "https://www.nscale.com/press-releases/pre-ipo-convertible-financing"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "387296ae64ce2ee9",
@@ -2440,51 +1952,25 @@
     },
     {
       "event_id": "38b3cda83b43f37b",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
-      "sources": [],
-      "searched_at": "2026-12-22T16:29:14+00:00",
-      "candidates": [
+      "status": "failed",
+      "call_ids": [
+        4,
+        12
+      ],
+      "failures": [
         {
-          "company_name": "NVIDIA Corporation",
-          "ticker": "NVDA",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "CUSTOMER",
-          "relevance_score": 0.84,
-          "reason": "Independent reports identify Megaspeed as a buyer of Nvidia chips and describe the blacklist as part of scrutiny over alleged diversion of those chips. The event concerns restrictions on Megaspeed, not a listing of Nvidia.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-          "listing_url": "https://www.nasdaq.com/market-activity/stocks/nvda",
-          "event_urls": [
-            "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
-            "https://www.straitstimes.com/world/united-states/trump-administration-blacklists-megaspeed-unit-in-wake-of-nvidia-chips-scandal"
-          ]
+          "call_id": 4,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 12,
+          "error": "RateLimitError"
         }
       ],
+      "sources": [],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "NVIDIA Corporation",
-            "ticker": "NVDA",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "CUSTOMER",
-            "relevance_score": 0.84,
-            "reason": "Independent reports identify Megaspeed as a buyer of Nvidia chips and describe the blacklist as part of scrutiny over alleged diversion of those chips. The event concerns restrictions on Megaspeed, not a listing of Nvidia.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
-            "listing_url": "https://www.nasdaq.com/market-activity/stocks/nvda",
-            "event_urls": [
-              "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
-              "https://www.straitstimes.com/world/united-states/trump-administration-blacklists-megaspeed-unit-in-wake-of-nvidia-chips-scandal"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "3da4fe820d78be00",
@@ -2532,12 +2018,23 @@
     },
     {
       "event_id": "429d090b4b2f274c",
-      "status": "cached",
-      "call_ids": [],
-      "failures": [],
+      "status": "failed",
+      "call_ids": [
+        4,
+        12
+      ],
+      "failures": [
+        {
+          "call_id": 4,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 12,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-22T16:29:23+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
@@ -2659,10 +2156,8 @@
     },
     {
       "event_id": "4c989643223c793f",
-      "status": "analyzed",
-      "call_ids": [
-        1
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:16+00:00",
@@ -2672,10 +2167,8 @@
     },
     {
       "event_id": "4cb19bc7d4131e8f",
-      "status": "analyzed",
-      "call_ids": [
-        1
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:16+00:00",
@@ -2720,10 +2213,8 @@
     },
     {
       "event_id": "4ebbedf969c21151",
-      "status": "analyzed",
-      "call_ids": [
-        1
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:16+00:00",
@@ -2768,10 +2259,8 @@
     },
     {
       "event_id": "4fb685bd2bda1be7",
-      "status": "analyzed",
-      "call_ids": [
-        2
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:44+00:00",
@@ -2981,10 +2470,8 @@
     },
     {
       "event_id": "53a37f1b8397de39",
-      "status": "analyzed",
-      "call_ids": [
-        2
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:44+00:00",
@@ -2994,10 +2481,8 @@
     },
     {
       "event_id": "546143221f0d09ef",
-      "status": "analyzed",
-      "call_ids": [
-        2
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:44+00:00",
@@ -3079,10 +2564,8 @@
     },
     {
       "event_id": "55b026a5c7982e1c",
-      "status": "analyzed",
-      "call_ids": [
-        3
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:48+00:00",
@@ -3092,10 +2575,8 @@
     },
     {
       "event_id": "570033b37568ed90",
-      "status": "analyzed",
-      "call_ids": [
-        3
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:48+00:00",
@@ -3105,10 +2586,8 @@
     },
     {
       "event_id": "588dc65565beca55",
-      "status": "analyzed",
-      "call_ids": [
-        3
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:48+00:00",
@@ -3118,10 +2597,8 @@
     },
     {
       "event_id": "5ab80ada3c76b2d4",
-      "status": "analyzed",
-      "call_ids": [
-        4
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:55+00:00",
@@ -3199,10 +2676,8 @@
     },
     {
       "event_id": "5ae69433073265b4",
-      "status": "analyzed",
-      "call_ids": [
-        4
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:55+00:00",
@@ -3212,10 +2687,8 @@
     },
     {
       "event_id": "5b472552e960398c",
-      "status": "analyzed",
-      "call_ids": [
-        4
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:04:55+00:00",
@@ -3225,10 +2698,8 @@
     },
     {
       "event_id": "5b4bf837a913acd8",
-      "status": "analyzed",
-      "call_ids": [
-        5
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:06+00:00",
@@ -3275,23 +2746,30 @@
     },
     {
       "event_id": "5b9ea2bcbfe7f537",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        5
+        5,
+        13
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 5,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 13,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:05:06+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "5bd6921904a9c866",
-      "status": "analyzed",
-      "call_ids": [
-        5
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:06+00:00",
@@ -3301,10 +2779,8 @@
     },
     {
       "event_id": "5c20253e9c50986e",
-      "status": "analyzed",
-      "call_ids": [
-        6
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:12+00:00",
@@ -3386,10 +2862,8 @@
     },
     {
       "event_id": "60b31752deab1cba",
-      "status": "analyzed",
-      "call_ids": [
-        6
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:12+00:00",
@@ -3399,10 +2873,8 @@
     },
     {
       "event_id": "6130ec7882e8d888",
-      "status": "analyzed",
-      "call_ids": [
-        6
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:12+00:00",
@@ -3412,10 +2884,8 @@
     },
     {
       "event_id": "62a849cbfee3a0c9",
-      "status": "analyzed",
-      "call_ids": [
-        7
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:26+00:00",
@@ -3425,10 +2895,8 @@
     },
     {
       "event_id": "64da28b3f864e48c",
-      "status": "analyzed",
-      "call_ids": [
-        7
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:26+00:00",
@@ -3438,10 +2906,8 @@
     },
     {
       "event_id": "65d2a9f85ff622e5",
-      "status": "analyzed",
-      "call_ids": [
-        7
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:26+00:00",
@@ -3490,10 +2956,8 @@
     },
     {
       "event_id": "65f98a862d3145d2",
-      "status": "analyzed",
-      "call_ids": [
-        8
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:31+00:00",
@@ -3540,10 +3004,8 @@
     },
     {
       "event_id": "683aaa272d149ac4",
-      "status": "analyzed",
-      "call_ids": [
-        8
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:31+00:00",
@@ -3590,23 +3052,30 @@
     },
     {
       "event_id": "68fa560ae4a32091",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        8
+        5,
+        13
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 5,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 13,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:05:31+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "6a908c4d3deac0fc",
-      "status": "analyzed",
-      "call_ids": [
-        9
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:36+00:00",
@@ -3616,10 +3085,8 @@
     },
     {
       "event_id": "6b6bd8b9a91509e4",
-      "status": "analyzed",
-      "call_ids": [
-        9
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:36+00:00",
@@ -3629,10 +3096,8 @@
     },
     {
       "event_id": "6f5bcf0a93dd054d",
-      "status": "analyzed",
-      "call_ids": [
-        9
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:36+00:00",
@@ -3642,10 +3107,8 @@
     },
     {
       "event_id": "771d680aec8fe82e",
-      "status": "analyzed",
-      "call_ids": [
-        10
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:50+00:00",
@@ -3655,10 +3118,8 @@
     },
     {
       "event_id": "777bbaddab7fd1bc",
-      "status": "analyzed",
-      "call_ids": [
-        10
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:50+00:00",
@@ -3880,10 +3341,8 @@
     },
     {
       "event_id": "7e274194c84439c6",
-      "status": "analyzed",
-      "call_ids": [
-        10
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:50+00:00",
@@ -3893,10 +3352,8 @@
     },
     {
       "event_id": "7e5128d5adad291d",
-      "status": "analyzed",
-      "call_ids": [
-        11
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:58+00:00",
@@ -3906,10 +3363,8 @@
     },
     {
       "event_id": "7fcf9f6d96f36df2",
-      "status": "analyzed",
-      "call_ids": [
-        11
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:58+00:00",
@@ -3919,10 +3374,8 @@
     },
     {
       "event_id": "804393d5baacefc7",
-      "status": "analyzed",
-      "call_ids": [
-        11
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:05:58+00:00",
@@ -3967,10 +3420,8 @@
     },
     {
       "event_id": "810fb9d4254d0220",
-      "status": "analyzed",
-      "call_ids": [
-        12
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:10+00:00",
@@ -3980,60 +3431,30 @@
     },
     {
       "event_id": "83840bc25077c3ef",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        12
+        5,
+        13
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 5,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 13,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:06:10+00:00",
-      "candidates": [
-        {
-          "company_name": "Principal Financial Group, Inc.",
-          "ticker": "PFG",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "INDUSTRY",
-          "relevance_score": 0.72,
-          "reason": "Potential changes to workplace-plan access, auto-IRAs and rollovers could affect demand for Principal’s retirement-plan and IRA services; a Principal policy director is also participating in discussion of the potential SECURE 3.0 agenda.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "SEC filings identify Principal Financial Group, Inc. common stock as PFG on Nasdaq.",
-          "listing_url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926120103/pfg-20260930x10q_htm.xml",
-          "event_urls": [
-            "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html",
-            "https://www.planadviser.com/incoming-democrat-led-congress-may-have-retirement-policy-wait/"
-          ]
-        }
-      ],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "Principal Financial Group, Inc.",
-            "ticker": "PFG",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "INDUSTRY",
-            "relevance_score": 0.72,
-            "reason": "Potential changes to workplace-plan access, auto-IRAs and rollovers could affect demand for Principal’s retirement-plan and IRA services; a Principal policy director is also participating in discussion of the potential SECURE 3.0 agenda.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "SEC filings identify Principal Financial Group, Inc. common stock as PFG on Nasdaq.",
-            "listing_url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926120103/pfg-20260930x10q_htm.xml",
-            "event_urls": [
-              "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html",
-              "https://www.planadviser.com/incoming-democrat-led-congress-may-have-retirement-policy-wait/"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "898eb5cccda93439",
-      "status": "analyzed",
-      "call_ids": [
-        12
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:10+00:00",
@@ -4043,10 +3464,8 @@
     },
     {
       "event_id": "8b3485e3116a5bad",
-      "status": "analyzed",
-      "call_ids": [
-        13
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:15+00:00",
@@ -4056,10 +3475,8 @@
     },
     {
       "event_id": "8b8f4e9863c02286",
-      "status": "analyzed",
-      "call_ids": [
-        13
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:15+00:00",
@@ -4069,10 +3486,8 @@
     },
     {
       "event_id": "8c8a670e7696b6cb",
-      "status": "analyzed",
-      "call_ids": [
-        13
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:15+00:00",
@@ -4082,23 +3497,30 @@
     },
     {
       "event_id": "8e62baa58f082a19",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
+        6,
         14
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 6,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 14,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:06:28+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "91ec24187afaacdc",
-      "status": "analyzed",
-      "call_ids": [
-        14
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:28+00:00",
@@ -4143,10 +3565,8 @@
     },
     {
       "event_id": "925695ecbee24927",
-      "status": "analyzed",
-      "call_ids": [
-        14
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:28+00:00",
@@ -4193,10 +3613,8 @@
     },
     {
       "event_id": "926adb12eddfd89e",
-      "status": "analyzed",
-      "call_ids": [
-        15
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:47+00:00",
@@ -4348,23 +3766,30 @@
     },
     {
       "event_id": "939e8b4ee1f3c72c",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        15
+        6,
+        14
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 6,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 14,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:06:47+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "96159bb1914c9758",
-      "status": "analyzed",
-      "call_ids": [
-        15
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:47+00:00",
@@ -4374,10 +3799,8 @@
     },
     {
       "event_id": "9a0f2388f357f9dd",
-      "status": "analyzed",
-      "call_ids": [
-        16
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:47+00:00",
@@ -4424,10 +3847,8 @@
     },
     {
       "event_id": "9a2a4eb8626c479d",
-      "status": "analyzed",
-      "call_ids": [
-        16
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:47+00:00",
@@ -4437,10 +3858,8 @@
     },
     {
       "event_id": "9c4332e3c0330a49",
-      "status": "analyzed",
-      "call_ids": [
-        16
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:47+00:00",
@@ -4450,60 +3869,30 @@
     },
     {
       "event_id": "a2c8cfb508ecbf21",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        17
+        6,
+        14
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 6,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 14,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:06:56+00:00",
-      "candidates": [
-        {
-          "company_name": "Micron Technology, Inc.",
-          "ticker": "MU",
-          "exchange": "NASDAQ",
-          "country_code": "US",
-          "relationship_type": "DIRECT",
-          "relevance_score": 1.0,
-          "reason": "The event is specifically about Micron’s planned $100 billion memory-chip megafab in Clay, New York.",
-          "listing_status": "ACTIVE",
-          "listing_fact": "Micron Technology, Inc. common stock is listed on the Nasdaq Global Select Market under ticker MU.",
-          "listing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000037/a202610karscopy.pdf#page=53",
-          "event_urls": [
-            "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
-            "https://investors.micron.com/news/press-release/2026/Micron-Celebrates-Official-Groundbreaking-at-New-York-Megafab-Site-01-16-2026/default.aspx"
-          ]
-        }
-      ],
+      "failure": "RateLimitError",
       "extracted": [],
-      "excluded": [
-        {
-          "candidate": {
-            "company_name": "Micron Technology, Inc.",
-            "ticker": "MU",
-            "exchange": "NASDAQ",
-            "country_code": "US",
-            "relationship_type": "DIRECT",
-            "relevance_score": 1.0,
-            "reason": "The event is specifically about Micron’s planned $100 billion memory-chip megafab in Clay, New York.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "Micron Technology, Inc. common stock is listed on the Nasdaq Global Select Market under ticker MU.",
-            "listing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000037/a202610karscopy.pdf#page=53",
-            "event_urls": [
-              "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
-              "https://investors.micron.com/news/press-release/2026/Micron-Celebrates-Official-Groundbreaking-at-New-York-Megafab-Site-01-16-2026/default.aspx"
-            ]
-          },
-          "reason": "no cited event evidence"
-        }
-      ]
+      "excluded": []
     },
     {
       "event_id": "a34a7fc3b42d50a5",
-      "status": "analyzed",
-      "call_ids": [
-        17
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:56+00:00",
@@ -4513,10 +3902,8 @@
     },
     {
       "event_id": "a61632cecc8ed497",
-      "status": "analyzed",
-      "call_ids": [
-        17
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:56+00:00",
@@ -4526,10 +3913,8 @@
     },
     {
       "event_id": "a6e3cee62c268778",
-      "status": "analyzed",
-      "call_ids": [
-        18
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:56+00:00",
@@ -4539,10 +3924,8 @@
     },
     {
       "event_id": "a88841df813e4bd4",
-      "status": "analyzed",
-      "call_ids": [
-        18
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:56+00:00",
@@ -4552,10 +3935,8 @@
     },
     {
       "event_id": "ad105a68e4bc8197",
-      "status": "analyzed",
-      "call_ids": [
-        18
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:06:56+00:00",
@@ -4565,10 +3946,8 @@
     },
     {
       "event_id": "adc99bc434d486e1",
-      "status": "analyzed",
-      "call_ids": [
-        19
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4578,10 +3957,8 @@
     },
     {
       "event_id": "aeabd91ef5a262df",
-      "status": "analyzed",
-      "call_ids": [
-        19
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4663,10 +4040,8 @@
     },
     {
       "event_id": "aec56f1a73db95a0",
-      "status": "analyzed",
-      "call_ids": [
-        19
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4711,10 +4086,8 @@
     },
     {
       "event_id": "af89e7ff5f3a082f",
-      "status": "analyzed",
-      "call_ids": [
-        20
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4761,10 +4134,8 @@
     },
     {
       "event_id": "b545e7ee1e66ef14",
-      "status": "analyzed",
-      "call_ids": [
-        20
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4774,10 +4145,8 @@
     },
     {
       "event_id": "b6e73619bb31c528",
-      "status": "analyzed",
-      "call_ids": [
-        20
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:15+00:00",
@@ -4859,10 +4228,8 @@
     },
     {
       "event_id": "b812886845dbe038",
-      "status": "analyzed",
-      "call_ids": [
-        21
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:22+00:00",
@@ -4872,10 +4239,8 @@
     },
     {
       "event_id": "ba9c53119ebf995b",
-      "status": "analyzed",
-      "call_ids": [
-        21
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:22+00:00",
@@ -4885,10 +4250,8 @@
     },
     {
       "event_id": "ba9f97acaafec0a1",
-      "status": "analyzed",
-      "call_ids": [
-        21
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:22+00:00",
@@ -4898,23 +4261,30 @@
     },
     {
       "event_id": "bbda70bd0a5e2bb3",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        22
+        7,
+        15
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 7,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 15,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:07:32+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "bce8d335c21f4283",
-      "status": "analyzed",
-      "call_ids": [
-        22
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:32+00:00",
@@ -4961,10 +4331,8 @@
     },
     {
       "event_id": "bd170eeb8d5687e8",
-      "status": "analyzed",
-      "call_ids": [
-        22
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:32+00:00",
@@ -4974,10 +4342,8 @@
     },
     {
       "event_id": "bdd7cf60c352d946",
-      "status": "analyzed",
-      "call_ids": [
-        23
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:52+00:00",
@@ -5059,10 +4425,8 @@
     },
     {
       "event_id": "bf153b2ff9380dea",
-      "status": "analyzed",
-      "call_ids": [
-        23
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:52+00:00",
@@ -5072,10 +4436,8 @@
     },
     {
       "event_id": "c3f391fbbdfc5b9c",
-      "status": "analyzed",
-      "call_ids": [
-        23
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:52+00:00",
@@ -5192,10 +4554,8 @@
     },
     {
       "event_id": "d3fd64b0afb1f7f5",
-      "status": "analyzed",
-      "call_ids": [
-        24
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:52+00:00",
@@ -5205,10 +4565,8 @@
     },
     {
       "event_id": "d431fd3f3f0cc7c9",
-      "status": "analyzed",
-      "call_ids": [
-        24
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:52+00:00",
@@ -5290,10 +4648,8 @@
     },
     {
       "event_id": "d4c7b212beb63ac1",
-      "status": "analyzed",
-      "call_ids": [
-        24
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:07:53+00:00",
@@ -5303,10 +4659,8 @@
     },
     {
       "event_id": "d5d53068fbbd318e",
-      "status": "analyzed",
-      "call_ids": [
-        25
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5353,10 +4707,8 @@
     },
     {
       "event_id": "d6d1986929ada1d1",
-      "status": "analyzed",
-      "call_ids": [
-        25
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5366,10 +4718,8 @@
     },
     {
       "event_id": "d8d71b19d5ca4a38",
-      "status": "analyzed",
-      "call_ids": [
-        25
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5379,10 +4729,8 @@
     },
     {
       "event_id": "d9256db79ac6d66c",
-      "status": "analyzed",
-      "call_ids": [
-        26
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5392,10 +4740,8 @@
     },
     {
       "event_id": "d9c8cb8e532a9c89",
-      "status": "analyzed",
-      "call_ids": [
-        26
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5405,10 +4751,8 @@
     },
     {
       "event_id": "dd1a8d2d7872c3fa",
-      "status": "analyzed",
-      "call_ids": [
-        26
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:04+00:00",
@@ -5418,10 +4762,8 @@
     },
     {
       "event_id": "de7b8d7d7acc83f7",
-      "status": "analyzed",
-      "call_ids": [
-        27
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:14+00:00",
@@ -5431,10 +4773,8 @@
     },
     {
       "event_id": "dfc7bdb29db1b5de",
-      "status": "analyzed",
-      "call_ids": [
-        27
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:14+00:00",
@@ -5444,23 +4784,30 @@
     },
     {
       "event_id": "e3eefdb769f223fb",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        27
+        7,
+        15
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 7,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 15,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:08:14+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "e4d4dfd0313b8f24",
-      "status": "analyzed",
-      "call_ids": [
-        28
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:14+00:00",
@@ -5470,10 +4817,8 @@
     },
     {
       "event_id": "e4e613d7d9558e9c",
-      "status": "analyzed",
-      "call_ids": [
-        28
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:14+00:00",
@@ -5483,10 +4828,8 @@
     },
     {
       "event_id": "e61edc5dd267a40c",
-      "status": "analyzed",
-      "call_ids": [
-        28
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:14+00:00",
@@ -5496,23 +4839,30 @@
     },
     {
       "event_id": "e7c815f67d2ddb2e",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        29
+        7,
+        15
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 7,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 15,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:08:29+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "e7f9aa4a8688fb9f",
-      "status": "analyzed",
-      "call_ids": [
-        29
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:29+00:00",
@@ -5522,10 +4872,8 @@
     },
     {
       "event_id": "eb838bec65fb967f",
-      "status": "analyzed",
-      "call_ids": [
-        29
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:29+00:00",
@@ -5607,23 +4955,30 @@
     },
     {
       "event_id": "ec8def0b51e88d38",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        30
+        8,
+        16
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 8,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 16,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:08:29+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "efe8a05db3aa8732",
-      "status": "analyzed",
-      "call_ids": [
-        30
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:29+00:00",
@@ -5633,10 +4988,8 @@
     },
     {
       "event_id": "f4b1c1e2842cf681",
-      "status": "analyzed",
-      "call_ids": [
-        30
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:29+00:00",
@@ -5646,10 +4999,8 @@
     },
     {
       "event_id": "f5560786dd2d081a",
-      "status": "analyzed",
-      "call_ids": [
-        31
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:53+00:00",
@@ -5830,10 +5181,8 @@
     },
     {
       "event_id": "f8a45bce1aafe5c1",
-      "status": "analyzed",
-      "call_ids": [
-        31
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:53+00:00",
@@ -5843,23 +5192,30 @@
     },
     {
       "event_id": "f9e5ef2d12806de2",
-      "status": "analyzed",
+      "status": "failed",
       "call_ids": [
-        31
+        8,
+        16
       ],
-      "failures": [],
+      "failures": [
+        {
+          "call_id": 8,
+          "error": "RateLimitError"
+        },
+        {
+          "call_id": 16,
+          "error": "RateLimitError"
+        }
+      ],
       "sources": [],
-      "searched_at": "2026-12-23T02:08:53+00:00",
-      "candidates": [],
+      "failure": "RateLimitError",
       "extracted": [],
       "excluded": []
     },
     {
       "event_id": "fa484058c27e3254",
-      "status": "analyzed",
-      "call_ids": [
-        32
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:53+00:00",
@@ -5869,10 +5225,8 @@
     },
     {
       "event_id": "fd980336d63fb836",
-      "status": "analyzed",
-      "call_ids": [
-        32
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:53+00:00",
@@ -5919,10 +5273,8 @@
     },
     {
       "event_id": "fefe5e505e78d769",
-      "status": "analyzed",
-      "call_ids": [
-        32
-      ],
+      "status": "cached",
+      "call_ids": [],
       "failures": [],
       "sources": [],
       "searched_at": "2026-12-23T02:08:53+00:00",
