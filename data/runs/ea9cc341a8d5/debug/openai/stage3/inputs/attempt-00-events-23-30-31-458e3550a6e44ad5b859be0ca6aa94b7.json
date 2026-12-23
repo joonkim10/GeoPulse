@@ -1,0 +1,300 @@
+{
+  "events": [
+    {
+      "event_id": "23",
+      "title": "New Berkshire buys push its Delta stake above 10%",
+      "summary": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+      "article": {
+        "title": "New Berkshire buys push its Delta stake above 10%",
+        "incipit": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+        "publisher": "CNBC",
+        "published_at": "2026-12-20T12:30:21+00:00",
+        "url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Berkshire Hathaway",
+          "label": "PERSON"
+        },
+        {
+          "name": "Delta",
+          "label": "ORG"
+        },
+        {
+          "name": "Delta Air Lines",
+          "label": "ORG"
+        },
+        {
+          "name": "New Berkshire",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "New Berkshire"
+      ],
+      "published_at": "2026-12-20T12:30:21+00:00",
+      "category": "economy",
+      "venue_clues": [
+        {
+          "original_name": "New Berkshire",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    },
+    {
+      "event_id": "30",
+      "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "summary": "",
+      "article": {
+        "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+        "body": "PERTH, Dec 21 : Oil prices rose in early trade on Monday on persistent concerns about attacks on oil and gas facilities and tankers by Iran and Yemen’s Iran-aligned Houthis. Brent futures rose 48 cents, or 0.53 per cent, to $90.50 a barrel by 0116 GMT. US West Texas Intermediate February futures rose 50 cents, or 0.62 per cent, to $81.19. The January WTI contract, which was barely traded, expires on Monday. Brent jumped 6 per cent last week, its first weekly gain in three weeks, while WTI rose more than 5 per cent, as an escalation in attacks by Iran on tankers in the Middle East and by the Houthis on Saudi Arabia raised concerns about potential supply disruptions. Prices had earlier hit a four-month low on growing expectations the market is heading towards oversupply. “The Hormuz departures continue to be volatile and below the good levels observed in October and November,” said Mukesh Sahdev, chief oil analyst at XAnalysts. “The attacks in the Red Sea by the Houthis, Hormuz and in Ukraine-Russia are escalating. US crude stocks in draw mode further add to the bullish sentiment return.\" Fighting between Saudi Arabia and the Houthis has intensified since the group captured strategic areas along Yemen's Red Sea coast in September, advancing towards the Bab el-Mandeb Strait, a key global shipping route for Gulf oil producers on the other side of the Arabian Peninsula from the Strait of Hormuz. Southern Saudi Arabia, which borders Yemen, has come under repeated missile and drone attacks by the Houthis on military installations and energy infrastructure, including the Jazan refinery, which has a capacity of 400,000 barrels of crude oil per day. Goldman Sachs said on Friday that elevated shipping costs would likely persist until the Middle East conflict is resolved, citing ship-to-ship transfers, a blockade of Iran's tanker fleet and continued risks to vessels crossing the Strait of Hormuz.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T01:25:20+00:00",
+        "url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Houthis",
+          "label": "PERSON"
+        },
+        {
+          "name": "Iran",
+          "label": "GPE"
+        },
+        {
+          "name": "Yemen",
+          "label": "GPE"
+        },
+        {
+          "name": "Hormuz",
+          "label": "PERSON"
+        },
+        {
+          "name": "Middle East",
+          "label": "LOC"
+        },
+        {
+          "name": "Saudi Arabia",
+          "label": "GPE"
+        },
+        {
+          "name": "the Middle East",
+          "label": "LOC"
+        },
+        {
+          "name": "the Strait of Hormuz",
+          "label": "LOC"
+        },
+        {
+          "name": "United States",
+          "label": "GPE"
+        },
+        {
+          "name": "0116 GMT",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Brent",
+          "label": "ORG"
+        },
+        {
+          "name": "Goldman Sachs",
+          "label": "ORG"
+        },
+        {
+          "name": "Gulf",
+          "label": "LOC"
+        },
+        {
+          "name": "Jazan",
+          "label": "PERSON"
+        },
+        {
+          "name": "Mukesh Sahdev",
+          "label": "PERSON"
+        },
+        {
+          "name": "PERTH",
+          "label": "ORG"
+        },
+        {
+          "name": "Red Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "the Arabian Peninsula",
+          "label": "LOC"
+        },
+        {
+          "name": "the Bab el-Mandeb Strait",
+          "label": "ORG"
+        },
+        {
+          "name": "the Red Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "Ukraine",
+          "label": "GPE"
+        },
+        {
+          "name": "XAnalysts",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Iran",
+        "Yemen",
+        "Middle East",
+        "Saudi Arabia",
+        "the Strait of Hormuz",
+        "United States",
+        "Gulf",
+        "Red Sea",
+        "Russia",
+        "the Arabian Peninsula",
+        "Ukraine"
+      ],
+      "published_at": "2026-12-21T01:25:20+00:00",
+      "category": "energy",
+      "venue_clues": [
+        {
+          "original_name": "Iran",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Yemen",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Middle East",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Saudi Arabia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Strait of Hormuz",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "United States",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Gulf",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Red Sea",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Arabian Peninsula",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Ukraine",
+          "location_role": "EVENT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Iran": {
+          "type": "country",
+          "country": "Iran",
+          "country_code": "IR"
+        },
+        "Yemen": {
+          "type": "country",
+          "country": "Yemen",
+          "country_code": "YE"
+        },
+        "Saudi Arabia": {
+          "type": "country",
+          "country": "Saudi Arabia",
+          "country_code": "SA"
+        },
+        "United States": {
+          "type": "country",
+          "country": "United States",
+          "country_code": "US"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        },
+        "Ukraine": {
+          "type": "country",
+          "country": "Ukraine",
+          "country_code": "UA"
+        }
+      },
+      "verified_venues": [
+        "Ukraine"
+      ]
+    },
+    {
+      "event_id": "31",
+      "title": "Ancient woodland purchase expands nature reserve",
+      "summary": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+      "article": {
+        "title": "Ancient woodland purchase expands nature reserve",
+        "incipit": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+        "publisher": "BBC",
+        "published_at": "2026-12-20T07:05:49+00:00",
+        "url": "https://www.bbc.co.uk/news/articles/ckvg22q6wl24o"
+      },
+      "other_articles": [],
+      "entities": [
+        {
+          "name": "Ancient",
+          "label": "ORG"
+        },
+        {
+          "name": "Kent Wildlife Trust",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Ancient woodland"
+      ],
+      "published_at": "2026-12-20T07:05:49+00:00",
+      "category": "environment",
+      "venue_clues": [
+        {
+          "original_name": "Ancient woodland",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {},
+      "verified_venues": []
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "events": [
+    {
+      "event_id": "3",
+      "title": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+      "summary": "Ukraine says its latest attacks have fully cut transport links between Russia and Russian-occupied Crimea.",
+      "article": {
+        "title": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+        "incipit": "Ukraine says its latest attacks have fully cut transport links between Russia and Russian-occupied Crimea.",
+        "publisher": "DW",
+        "published_at": "2026-12-20T19:04:00+00:00",
+        "url": "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329"
+      },
+      "other_articles": [
+        {
+          "title": "Ukraine stages new attack on Crimea bridge",
+          "incipit": "The latest Ukrainian attack on the bridge linking Russia to annexed Crimea comes just days before an agreed Christmas ceasefire.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T06:51:11+00:00",
+          "url": "https://www.channelnewsasia.com/world/ukraine-stages-new-attack-crimea-bridge-6729146"
+        },
+        {
+          "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+          "incipit": "Services across the bridge have been suspended as officials inspect the structure for damage.",
+          "publisher": "BBC",
+          "published_at": "2026-12-21T06:32:34+00:00",
+          "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo"
+        },
+        {
+          "title": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says",
+          "incipit": "\"The only place where the Kerch Bridge truly belongs is at the bottom of the Black Sea,\" Ukrainian Defence Minister Yevhenii Khmara said in a statement.",
+          "publisher": "CNA",
+          "published_at": "2026-12-20T16:57:00+00:00",
+          "url": "https://www.channelnewsasia.com/world/ukraine-strikes-halt-transport-crimean-bridge-6728171"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Ukraine",
+          "label": "GPE"
+        },
+        {
+          "name": "Crimea",
+          "label": "ORG"
+        },
+        {
+          "name": "Russia",
+          "label": "GPE"
+        },
+        {
+          "name": "Crimean Bridge",
+          "label": "FAC"
+        },
+        {
+          "name": "Crimean Bridge",
+          "label": "ORG"
+        },
+        {
+          "name": "Russian",
+          "label": "NORP"
+        },
+        {
+          "name": "Kyiv",
+          "label": "PERSON"
+        },
+        {
+          "name": "New Ukrainian",
+          "label": "NORP"
+        },
+        {
+          "name": "Putin",
+          "label": "PERSON"
+        },
+        {
+          "name": "the Black Sea",
+          "label": "LOC"
+        },
+        {
+          "name": "the Kerch Bridge",
+          "label": "ORG"
+        },
+        {
+          "name": "Ukrainian",
+          "label": "NORP"
+        },
+        {
+          "name": "Yevhenii Khmara",
+          "label": "PERSON"
+        }
+      ],
+      "location_candidates": [
+        "Ukraine",
+        "Russia",
+        "the Black Sea"
+      ],
+      "published_at": "2026-12-20T16:57:00+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Ukraine",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Russia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "the Black Sea",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        }
+      ],
+      "gazetteer": {
+        "Ukraine": {
+          "type": "country",
+          "country": "Ukraine",
+          "country_code": "UA"
+        },
+        "Russia": {
+          "type": "country",
+          "country": "Russia",
+          "country_code": "RU"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "5",
+      "title": "Key political coalition pulls support for Malaysia PM Anwar Ibrahim",
+      "summary": "The Barisan Nasional coalition's leader says all its ministers will resign, a move that may trigger an early election.",
+      "article": {
+        "title": "Key political coalition pulls support for Malaysia PM Anwar Ibrahim",
+        "incipit": "The Barisan Nasional coalition's leader says all its ministers will resign, a move that may trigger an early election.",
+        "body": "Malaysia’s Barisan Nasional (BN), or National Front, coalition has said it will withdraw all its ministers from the government after losing confidence in Prime Minister Anwar Ibrahim, a move that could trigger an early election. Ahmad Zahid Hamidi, the bloc’s chairperson, announced the move Monday. The coalition, which includes the once-dominant United ‌Malays National Organisation (UMNO), no longer supports Anwar’s unity government, he said in a statement. “Concurrently, all Ministers and Deputy Ministers from Barisan Nasional – in agreement with the UMNO President and the BN Chairman – have decided to resign from their posts,” the statement said. Ahmad Zahid said he had learned that Anwar would soon be replacing him as deputy prime minister, citing a call from Anwar to a top UMNO official. He said the alleged plan was “highly irresponsible” and a violation of the agreement his bloc and Anwar’s had struck in 2022 to form the current unity government. Ahmad Zahid also called it “an attempt to sow division” within the UMNO, following a series of state elections in which the UMNO outperformed Anwar’s bloc. Anwar’s office did not immediately respond to the Reuters news agency’s request for comment. Anwar’s coalition won the most seats in the 2022 general elections but not enough to form a government, prompting him to form a coalition with former political rival Barisan Nasional. The bloc’s withdrawal would leave Anwar with a slim majority in parliament, though he also retains support from 13 opposition and independent lawmakers who signed an agreement earlier this year pledging to back him to the end of the current parliamentary term. But Barisan Nasional’s absence would leave ‌Anwar without the two-thirds majority needed to pass constitutional amendments, including some of the reforms promised under the agreement, such as capping the prime minister’s tenure at two terms. Malaysia’s next general elections must be held by February 2028, though Anwar could call a snap poll before then. Barisan Nasional’s ‌announcement follows days of uncertainty and simmering tension since Thursday, when Anwar claimed that Malaysia had been shaken by attempts to “topple the government”. In his statement, Ahmad Zahid said Anwar’s allegations were ‌aimed at “diverting public attention from UMNO’s consistent stance: that parliament should be dissolved immediately to seek a fresh mandate from the people”.",
+        "publisher": "Al Jazeera",
+        "published_at": "2026-12-21T04:34:18+00:00",
+        "url": "https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim"
+      },
+      "other_articles": [
+        {
+          "title": "Malaysia’s BN pulls support for PM Anwar, citing loss of confidence in his leadership",
+          "incipit": "Barisan Nasional chairman Ahmad Zahid Hamidi said that all of the coalition’s ministers and deputy ministers will resign from their respective posts.",
+          "publisher": "CNA",
+          "published_at": "2026-12-21T01:57:00+00:00",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-barisan-nasional-umno-quits-pm-anwar-unity-government-6728701"
+        },
+        {
+          "title": "Malaysia’s PM under pressure after coalition partner quits",
+          "incipit": "Malaysia’s Barisan Nasional coalition says it’s withdrawing all its ministers from the government of PM Anwar Ibrahim.",
+          "publisher": "Al Jazeera",
+          "published_at": "2026-12-21T06:39:41+00:00",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/malaysias-pm-under-pressure-after-coalition-partner-quits"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        },
+        {
+          "name": "Anwar Ibrahim",
+          "label": "PERSON"
+        },
+        {
+          "name": "Ahmad Zahid Hamidi",
+          "label": "PERSON"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "ORG"
+        },
+        {
+          "name": "Anwar",
+          "label": "PERSON"
+        },
+        {
+          "name": "UMNO",
+          "label": "ORG"
+        },
+        {
+          "name": "Ahmad Zahid",
+          "label": "PERSON"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "PERSON"
+        },
+        {
+          "name": "Anwar’s bloc",
+          "label": "PRODUCT"
+        },
+        {
+          "name": "Barisan Nasional",
+          "label": "FAC"
+        },
+        {
+          "name": "Barisan Nasional (BN",
+          "label": "ORG"
+        },
+        {
+          "name": "BN",
+          "label": "ORG"
+        },
+        {
+          "name": "National Front",
+          "label": "ORG"
+        },
+        {
+          "name": "Reuters",
+          "label": "ORG"
+        },
+        {
+          "name": "United ‌Malays National Organisation (UMNO",
+          "label": "ORG"
+        }
+      ],
+      "location_candidates": [
+        "Malaysia"
+      ],
+      "published_at": "2026-12-21T01:57:00+00:00",
+      "category": "politics",
+      "venue_clues": [
+        {
+          "original_name": "Malaysia",
+          "location_role": "ACTOR_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        }
+      },
+      "verified_venues": []
+    },
+    {
+      "event_id": "12",
+      "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+      "summary": "The rescue operation began after two Bangladeshi men swam to a village in Krabi province and alerted authorities that they had been held captive for weeks.",
+      "article": {
+        "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+        "incipit": "The rescue operation began after two Bangladeshi men swam to a village in Krabi province and alerted authorities that they had been held captive for weeks.",
+        "publisher": "CNA",
+        "published_at": "2026-12-21T07:17:00+00:00",
+        "url": "https://www.channelnewsasia.com/asia/thailand-rescue-bangladesh-rohingya-migrants-human-trafficking-ring-6729131"
+      },
+      "other_articles": [
+        {
+          "title": "Thai police launch trafficking probe as 240 foreigners found on islands",
+          "incipit": "The foreigners paid smugglers to go to Malaysia but were taken to a Thai camp instead, police say.",
+          "publisher": "BBC",
+          "published_at": "2026-12-21T04:56:57+00:00",
+          "url": "https://www.bbc.co.uk/news/articles/ck9qqgn3gy10o"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Bangladeshi",
+          "label": "ORG"
+        },
+        {
+          "name": "Krabi province",
+          "label": "GPE"
+        },
+        {
+          "name": "Thai",
+          "label": "NORP"
+        },
+        {
+          "name": "Thailand",
+          "label": "GPE"
+        },
+        {
+          "name": "Malaysia",
+          "label": "GPE"
+        }
+      ],
+      "location_candidates": [
+        "Krabi province",
+        "Thailand",
+        "Malaysia",
+        "Krabi"
+      ],
+      "published_at": "2026-12-21T04:56:57+00:00",
+      "category": "conflict",
+      "venue_clues": [
+        {
+          "original_name": "Krabi province",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "no match"
+        },
+        {
+          "original_name": "Thailand",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Malaysia",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        },
+        {
+          "original_name": "Krabi",
+          "location_role": "CONTEXT_LOCATION",
+          "disambiguation": "unique"
+        }
+      ],
+      "gazetteer": {
+        "Thailand": {
+          "type": "country",
+          "country": "Thailand",
+          "country_code": "TH"
+        },
+        "Malaysia": {
+          "type": "country",
+          "country": "Malaysia",
+          "country_code": "MY"
+        },
+        "Krabi": {
+          "type": "city",
+          "country": "Thailand",
+          "country_code": "TH"
+        }
+      },
+      "verified_venues": []
+    }
+  ]
+}
