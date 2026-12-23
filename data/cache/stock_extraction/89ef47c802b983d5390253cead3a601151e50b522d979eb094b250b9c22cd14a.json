@@ -1,0 +1,39 @@
+{
+  "row": {
+    "event_id": "5ab80ada3c76b2d4",
+    "candidates": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The report concerns Alphabet’s EU tax payments and European sales.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Alphabet Inc. Class A Common Stock is listed on the Nasdaq Global Select Market under ticker GOOGL.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOG",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The report concerns Alphabet’s EU tax payments and European sales.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Alphabet Inc. Class C Capital Stock is listed on the Nasdaq Global Select Market under ticker GOOG.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000344/goog014907-ars.pdf",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:04:55+00:00"
+}

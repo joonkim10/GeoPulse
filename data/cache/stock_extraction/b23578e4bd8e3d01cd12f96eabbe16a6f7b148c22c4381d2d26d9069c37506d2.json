@@ -1,0 +1,105 @@
+{
+  "row": {
+    "event_id": "777bbaddab7fd1bc",
+    "candidates": [
+      {
+        "company_name": "Microsoft Corporation",
+        "ticker": "MSFT",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Microsoft announced the accelerated post-quantum cryptography timeline described in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Microsoft Corporation common stock is listed on Nasdaq under ticker MSFT.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/msft",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+        ]
+      },
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Amazon was among the companies that publicly backed the U.S. guidance to accelerate migration to post-quantum cryptography, the same security transition discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Amazon.com, Inc. common stock is listed on Nasdaq under ticker AMZN.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/amzn",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        ]
+      },
+      {
+        "company_name": "Apple Inc.",
+        "ticker": "AAPL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Apple was among the companies that publicly backed the U.S. guidance to accelerate migration to post-quantum cryptography, the same security transition discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Apple Inc. common stock is listed on Nasdaq under ticker AAPL.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/aapl",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        ]
+      },
+      {
+        "company_name": "Cloudflare, Inc.",
+        "ticker": "NET",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Cloudflare was among the companies that publicly backed the U.S. guidance to accelerate migration to post-quantum cryptography, the same security transition discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Cloudflare, Inc. Class A common stock is registered on the New York Stock Exchange under ticker NET.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.6,
+        "reason": "Google, Alphabet's subsidiary, was among the companies that publicly backed the U.S. guidance to accelerate migration to post-quantum cryptography, the same security transition discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Alphabet Inc. Class A common stock is listed on Nasdaq under ticker GOOGL.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/googl",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        ]
+      },
+      {
+        "company_name": "Oracle Corporation",
+        "ticker": "ORCL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.65,
+        "reason": "Oracle was among the companies that publicly backed the U.S. guidance to accelerate migration to post-quantum cryptography, the same security transition discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Oracle Corporation is listed on the New York Stock Exchange under ticker ORCL.",
+        "listing_url": "https://www.nyse.com/quote/XNYS:ORCL",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:05:50+00:00"
+}

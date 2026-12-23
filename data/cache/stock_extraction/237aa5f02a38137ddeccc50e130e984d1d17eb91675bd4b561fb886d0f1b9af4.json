@@ -1,0 +1,24 @@
+{
+  "row": {
+    "event_id": "804393d5baacefc7",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event reports NVIDIA’s own request that AI cloud providers report known or suspected export-control violations.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "NVIDIA Corporation common stock is traded on Nasdaq under the symbol NVDA.",
+        "listing_url": "https://investor.nvidia.com/investor-resources/faqs/default.aspx?sh_print=yes",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:05:58+00:00"
+}

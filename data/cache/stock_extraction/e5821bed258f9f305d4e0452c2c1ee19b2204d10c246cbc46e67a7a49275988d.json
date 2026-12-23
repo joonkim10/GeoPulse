@@ -1,0 +1,73 @@
+{
+  "row": {
+    "event_id": "926adb12eddfd89e",
+    "candidates": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event directly reports Micron’s revenue outlook and AI-related demand commentary.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Micron Technology, Inc. common stock is listed on Nasdaq under ticker MU.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/mu",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+          "https://investors.micron.com/financials/quarterly-results/"
+        ]
+      },
+      {
+        "company_name": "Samsung Electronics Co., Ltd.",
+        "ticker": "005930",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.74,
+        "reason": "Samsung competes with Micron in DRAM and HBM memory; Micron’s reported supply constraints and AI-memory demand outlook transmit to the shared memory market and Samsung’s outlook. This connection is discussed in independent coverage of Micron’s results.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Samsung Electronics’ original shares are listed on the Korea Exchange; common-stock code 005930.",
+        "listing_url": "https://www.samsung.com/global/ir/stock-information/listing-Info/",
+        "event_urls": [
+          "https://www.mt.co.kr/en/industry/2026/12/18/2026121813225823694",
+          "https://en.edaily.co.kr/news/eda202612185361/"
+        ]
+      },
+      {
+        "company_name": "SK hynix Inc.",
+        "ticker": "000660",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.74,
+        "reason": "SK hynix competes with Micron in DRAM and HBM memory; Micron’s reported supply constraints and AI-memory demand outlook transmit to the shared memory market and SK hynix’s outlook. This connection is discussed in independent coverage of Micron’s results.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SK hynix Inc. original common shares are listed on the Korea Exchange under ticker 000660.",
+        "listing_url": "https://www.skhynix.com/ir/UI-FR-IR03/",
+        "event_urls": [
+          "https://www.mt.co.kr/en/industry/2026/12/18/2026121813225823694",
+          "https://en.edaily.co.kr/news/eda202612185361/"
+        ]
+      },
+      {
+        "company_name": "SK hynix Inc.",
+        "ticker": "SKHY",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "COMPETITOR",
+        "relevance_score": 0.74,
+        "reason": "SK hynix competes with Micron in DRAM and HBM memory; Micron’s reported supply constraints and AI-memory demand outlook transmit to the shared memory market and SK hynix’s outlook. This connection is discussed in independent coverage of Micron’s results.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SK hynix Inc. depositary shares are listed on Nasdaq under ticker SKHY.",
+        "listing_url": "https://www.skhynix.com/ir/UI-FR-IR03/",
+        "event_urls": [
+          "https://www.mt.co.kr/en/industry/2026/12/18/2026121813225823694",
+          "https://en.edaily.co.kr/news/eda202612185361/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:06:47+00:00"
+}

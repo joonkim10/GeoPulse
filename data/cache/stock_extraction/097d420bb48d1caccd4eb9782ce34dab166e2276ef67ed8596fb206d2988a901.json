@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "83840bc25077c3ef",
+    "candidates": [
+      {
+        "company_name": "Principal Financial Group, Inc.",
+        "ticker": "PFG",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.72,
+        "reason": "Potential changes to workplace-plan access, auto-IRAs and rollovers could affect demand for Principal’s retirement-plan and IRA services; a Principal policy director is also participating in discussion of the potential SECURE 3.0 agenda.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SEC filings identify Principal Financial Group, Inc. common stock as PFG on Nasdaq.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926120103/pfg-20260930x10q_htm.xml",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html",
+          "https://www.planadviser.com/incoming-democrat-led-congress-may-have-retirement-policy-wait/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:06:10+00:00"
+}

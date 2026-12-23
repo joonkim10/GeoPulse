@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "fd980336d63fb836",
+    "candidates": [
+      {
+        "company_name": "Air Space Intelligence, Inc.",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.96,
+        "reason": "The FAA selected Air Space Intelligence to develop SMART, the system at the center of the whistleblower’s rollout concerns.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "PitchBook identifies Air Space Intelligence as privately held; no active listing on the covered exchanges was identified.",
+        "listing_url": "https://pitchbook.com/profiles/company/416589-67",
+        "event_urls": [
+          "https://www.faa.gov/newsroom/modern-skies-trumps-transportation-secretary-sean-p-duffy-selects-air-space-intelligence",
+          "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:08:53+00:00"
+}

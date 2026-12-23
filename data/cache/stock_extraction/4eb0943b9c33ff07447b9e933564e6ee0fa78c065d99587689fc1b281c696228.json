@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "0fb4f5e3289e6fb2",
+    "candidates": [
+      {
+        "company_name": "Warner Music Group Corp.",
+        "ticker": "WMG",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.72,
+        "reason": "Warner Music’s recorded-music business earns revenue from physical music sales, providing a concrete channel through which the reported CD-sales revival could affect the company. Independent coverage reports the CD resurgence.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Warner Music Group Corp. Class A common stock is registered on Nasdaq under ticker WMG.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1319161/000131916126000042/wmg-20260930.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html",
+          "https://qz.com/cds-comeback-us-gen-z-streaming-fatigue-121826"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:27:15+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "683aaa272d149ac4",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Nvidia is the company at the center of the congressional scrutiny and share-price move described in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html",
+          "https://www.reuters.com/technology/nvidia-shares-jump-lutnick-senate-hearing-december-17-2026/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:05:31+00:00"
+}

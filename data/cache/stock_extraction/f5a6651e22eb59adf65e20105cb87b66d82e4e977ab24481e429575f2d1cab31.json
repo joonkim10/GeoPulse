@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "925695ecbee24927",
+    "candidates": [
+      {
+        "company_name": "Equifax Inc.",
+        "ticker": "EFX",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "CUSTOMER",
+        "relevance_score": 0.45,
+        "reason": "Alberta says it will offer affected residents credit monitoring and identity-protection services through Equifax, linking the company as a service provider in the breach response.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SEC records identify Equifax Inc. (EFX) as listed on the NYSE.",
+        "listing_url": "https://www.sec.gov/edgar/browse/index.html?cik=33185",
+        "event_urls": [
+          "https://www.alberta.ca/cybersecurity-incident",
+          "https://www.hrreporter.com/focus-areas/hr-technology/1-million-in-credit-monitoring-promised-after-alberta-cyberattack/395317"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:06:28+00:00"
+}

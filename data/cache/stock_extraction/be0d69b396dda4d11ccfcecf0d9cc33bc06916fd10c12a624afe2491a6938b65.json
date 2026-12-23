@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "5b4bf837a913acd8",
+    "candidates": [
+      {
+        "company_name": "HSBC Holdings plc",
+        "ticker": "HSBC",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Its Hong Kong subsidiary, The Hongkong and Shanghai Banking Corporation Limited, is listed as a member of the HKMA’s Quantum Finance Expert Group.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "HSBC Holdings plc ADSs trade on the New York Stock Exchange under ticker HSBC, as recorded in its SEC filing.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1089113/000108911326000010/hsbc-20251231.htm",
+        "event_urls": [
+          "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/",
+          "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261221e4a1.pdf"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:05:06+00:00"
+}

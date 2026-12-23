@@ -1,0 +1,26 @@
+{
+  "row": {
+    "event_id": "22f75fb7743605ad",
+    "candidates": [
+      {
+        "company_name": "Arrowhead Pharmaceuticals, Inc.",
+        "ticker": "ARWR",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.9,
+        "reason": "Arrowhead is developing ARO-MAPT, the tau-targeting injection behind the dementia-jab headline covered in the roundup.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Arrowhead Pharmaceuticals, Inc. common stock is listed on the Nasdaq Global Select Market under ticker ARWR.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/R1.htm",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/c699904zmj8vo?at_campaign=rss&at_medium=RSS",
+          "https://podcasts.whipscribe.com/womans-hour/tabby-stoecker-kissing-a-newborns-head-author-santa-montefiore",
+          "https://arrowheadpharma.com/en-us/newsroom/arrowhead-pharmaceuticals-announces-aro-mapt-interim-phase-12a"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:28:35+00:00"
+}

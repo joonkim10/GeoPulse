@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "0805fcc2686ffa03",
+    "candidates": [
+      {
+        "company_name": "Berkshire Hathaway Inc.",
+        "ticker": "BRK.B",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Berkshire is the investor that disclosed additional Delta shares, taking its stake above 10%.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Berkshire Hathaway Inc. Class B common stock is listed on NYSE under ticker BRK.B.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html",
+          "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X05/ownership.xml"
+        ]
+      },
+      {
+        "company_name": "Delta Air Lines, Inc.",
+        "ticker": "DAL",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Delta is the issuer whose shares Berkshire bought and whose ownership stake was reported to exceed 10%.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Delta Air Lines, Inc. common stock is listed on NYSE under ticker DAL.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000038/R1.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html",
+          "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X05/ownership.xml"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:26:43+00:00"
+}

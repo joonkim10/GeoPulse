@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "1435ebb331d41091",
+    "candidates": [
+      {
+        "company_name": "Take-Two Interactive Software, Inc.",
+        "ticker": "TTWO",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Take-Two publishes Grand Theft Auto VI through Rockstar Games; the reported increase in shop sales is specifically attributed to demand for that game.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Take-Two Interactive Software, Inc. common stock is listed on NASDAQ under ticker TTWO.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/ttwo",
+        "event_urls": [
+          "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS",
+          "https://ir.take2games.com/static-files/14bd40cd-5ef8-4ff2-a53a-b2946bced3b9"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:27:32+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "3726d840cf52ee48",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.72,
+        "reason": "Nscale, which is building the Anthropic data centre involved in the reported collapse, is Nvidia-backed; Nvidia disclosed as an investor in Nscale’s financing. This is an investor link, not evidence Nvidia was involved in the construction incident.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "NVIDIA Corporation common stock is listed on the Nasdaq Global Select Market under ticker NVDA.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/nvda",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076",
+          "https://www.nscale.com/press-releases/pre-ipo-convertible-financing"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:29:14+00:00"
+}

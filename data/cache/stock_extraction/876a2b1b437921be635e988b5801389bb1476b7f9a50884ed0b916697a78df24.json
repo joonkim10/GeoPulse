@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "9a0f2388f357f9dd",
+    "candidates": [
+      {
+        "company_name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Meta Platforms, Inc. was the claimant whose challenge to Ofcom’s Online Safety Act fee and penalty rules was dismissed.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Meta Platforms, Inc. Class A common stock is listed on The Nasdaq Stock Market LLC under ticker META.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+        "event_urls": [
+          "https://www.judiciary.uk/wp-content/uploads/2026/12/Meta-v-Ofcom-2026-EWHC-3376-Admin-Judgment-Summary.pdf",
+          "https://www.fidelity.com/news/article/company-news/202612180530RTRSNEWSCOMBINED_KCN3XN199-OUSBS_1"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:06:47+00:00"
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sqlite3
 
+from analysis.country_coordinates import assign_country_coordinates
 from analysis.geocoder import valid as valid_map_location
 from pipeline.run_context import utc_now
 
@@ -278,6 +279,9 @@ def generate_map_display_events(
         config_error = "invalid_configuration"
 
     eligible = _eligible_events(events)
+    coordinate_report = assign_country_coordinates(
+        eligible, ctx.run_id, existing_events=events
+    )
     records = {
         item["event_id"]: {
             "event_id": item["event_id"],
@@ -300,6 +304,8 @@ def generate_map_display_events(
         "input_tokens": 0,
         "output_tokens": 0,
         "cache_write_failures": 0,
+        "country_coordinates_generated": coordinate_report["generated"],
+        "country_coordinates_unresolved": coordinate_report["unresolved"],
     }
     errors = []
     cache = None
@@ -401,6 +407,7 @@ def generate_map_display_events(
         "model": MODEL,
         "prompt_sha256": PROMPT_HASH,
         "statistics": stats,
+        "country_coordinate_generation": coordinate_report,
         "cache_error": cache_error,
         "configuration_error": config_error,
         "errors": errors,

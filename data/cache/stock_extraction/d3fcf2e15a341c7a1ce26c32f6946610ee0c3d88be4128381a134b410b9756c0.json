@@ -1,0 +1,69 @@
+{
+  "row": {
+    "event_id": "09f544da35429a0b",
+    "candidates": [
+      {
+        "company_name": "PRM Technology",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "CN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as an applicant in the reported Hong Kong IPOs; no active listing on the specified exchanges was verified.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "PRM Technology is a private IPO applicant seeking a Hong Kong listing; no listed exchange ticker is available.",
+        "listing_url": "",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/four-chinese-tech-firms-seek-up-275-million-in-hong-kong-ipos-6728781"
+        ]
+      },
+      {
+        "company_name": "Hefei Youibot Robotics",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "CN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as an applicant in the reported Hong Kong IPOs; no active listing on the specified exchanges was verified.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "Hefei Youibot Robotics is a private IPO applicant seeking a Hong Kong listing; no listed exchange ticker is available.",
+        "listing_url": "",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/four-chinese-tech-firms-seek-up-275-million-in-hong-kong-ipos-6728781"
+        ]
+      },
+      {
+        "company_name": "XTX Technology",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "CN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as an applicant in the reported Hong Kong IPOs; no active listing on the specified exchanges was verified.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "XTX Technology is a private IPO applicant seeking a Hong Kong listing; no listed exchange ticker is available.",
+        "listing_url": "",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/four-chinese-tech-firms-seek-up-275-million-in-hong-kong-ipos-6728781"
+        ]
+      },
+      {
+        "company_name": "Shenzhen CVA Innovation",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "CN",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.99,
+        "reason": "Named as an applicant in the reported Hong Kong IPOs; no active listing on the specified exchanges was verified.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "Shenzhen CVA Innovation is a private IPO applicant seeking a Hong Kong listing; no listed exchange ticker is available.",
+        "listing_url": "",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/four-chinese-tech-firms-seek-up-275-million-in-hong-kong-ipos-6728781"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:27:15+00:00"
+}

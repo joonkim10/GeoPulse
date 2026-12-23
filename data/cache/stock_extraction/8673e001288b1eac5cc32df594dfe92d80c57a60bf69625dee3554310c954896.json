@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "ca7c4e62cf2dda06",
+    "candidates": [
+      {
+        "company_name": "Space Exploration Technologies Corp. (SpaceX)",
+        "ticker": "SPCX",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "SpaceX is the company whose Starship test-flight attempt was aborted.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Space Exploration Technologies Corp. is listed on Nasdaq under the ticker SPCX.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spacex-20260930.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+          "https://www.channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:26:31+00:00"
+}

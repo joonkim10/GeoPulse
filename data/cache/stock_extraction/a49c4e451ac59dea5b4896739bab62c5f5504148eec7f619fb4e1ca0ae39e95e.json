@@ -1,0 +1,86 @@
+{
+  "row": {
+    "event_id": "f5560786dd2d081a",
+    "candidates": [
+      {
+        "company_name": "Texas Instruments Incorporated",
+        "ticker": "TXN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Named as a dividend-stock idea for 2027 in the article.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Texas Instruments Incorporated common stock is listed on Nasdaq under ticker TXN.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/txn",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Lockheed Martin Corporation",
+        "ticker": "LMT",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.97,
+        "reason": "Named as a dividend-stock idea for 2027 in the article.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Lockheed Martin Corporation common stock trades on the New York Stock Exchange under ticker LMT.",
+        "listing_url": "https://investors.lockheedmartin.com/shareholder-services/investor-faqs",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Targa Resources Corp.",
+        "ticker": "TRGP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.96,
+        "reason": "Named as a dividend-stock idea for 2027 in the article.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Targa Resources Corp. is listed on the New York Stock Exchange under ticker TRGP.",
+        "listing_url": "https://www.targaresources.com/node/29531/xbrl-viewer",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+        ]
+      },
+      {
+        "company_name": "Snap-on Incorporated",
+        "ticker": "SNA",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "Identified among the dividend growers highlighted in the article’s 2027 discussion.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Snap-on Incorporated common stock is listed on the New York Stock Exchange under ticker SNA.",
+        "listing_url": "https://www.snapon.com/EN/Investors",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html",
+          "https://manifest.news/stories/1b4d6134-85e4-48bf-81b2-0dffdff88067"
+        ]
+      },
+      {
+        "company_name": "Fastenal Company",
+        "ticker": "FAST",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.91,
+        "reason": "Identified among the dividend growers highlighted in the article’s 2027 discussion.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Fastenal Company common stock is Nasdaq-listed under ticker FAST.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/fast",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html",
+          "https://manifest.news/stories/1b4d6134-85e4-48bf-81b2-0dffdff88067"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:08:53+00:00"
+}

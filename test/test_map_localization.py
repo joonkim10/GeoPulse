@@ -5,6 +5,13 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from analysis.country_coordinates import (
+    MIN_DISTANCE_METERS,
+    _features_by_country,
+    _geometry_contains,
+    _haversine_meters,
+    assign_country_coordinates,
+)
 from analysis.map_localization import (
     MODEL,
     Settings,
@@ -90,6 +97,179 @@ class MapLocalizationTests(unittest.TestCase):
         self.assertEqual(request["text"]["format"]["type"], "json_schema")
         self.assertTrue(
             (self.ctx.run_dir / "map_display_events.json").is_file()
+        )
+
+    def test_country_location_uses_polygon_and_stays_clear_of_existing_points(self):
+        geojson = Path(self.temp.name) / "countries.geojson"
+        feature = {
+            "type": "Feature",
+            "properties": {"admin": "Testland", "iso_a2": "TL"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [-1.0, -1.0],
+                    [1.0, -1.0],
+                    [1.0, 1.0],
+                    [-1.0, 1.0],
+                    [-1.0, -1.0],
+                ]],
+            },
+        }
+        geojson.write_text(
+            json.dumps({"type": "FeatureCollection", "features": [feature]}),
+            encoding="utf-8",
+        )
+        existing = {
+            "latitude": 0.0,
+            "longitude": 0.0,
+            "precision": "city",
+        }
+        rows = [
+            {
+                "event_id": "country-event",
+                "location": {
+                    "country": "Testland",
+                    "country_code": "TL",
+                    "precision": "country",
+                    "latitude": 0.0,
+                    "longitude": 0.0,
+                },
+            },
+            {"event_id": "city-event", "location": existing},
+        ]
+
+        report = assign_country_coordinates(
+            rows, "test-run", geojson_path=geojson
+        )
+        location = rows[0]["location"]
+        by_code, _ = _features_by_country(geojson)
+        geometry = by_code["TL"][0]
+        point = (location["longitude"], location["latitude"])
+
+        self.assertEqual(report["generated"], 1)
+        self.assertEqual(report["unresolved"], 0)
+        self.assertTrue(_geometry_contains(point, geometry))
+        self.assertGreaterEqual(
+            _haversine_meters(
+                (location["latitude"], location["longitude"]),
+                (existing["latitude"], existing["longitude"]),
+            ),
+            MIN_DISTANCE_METERS,
+        )
+        self.assertEqual(existing["latitude"], 0.0)
+        self.assertEqual(existing["longitude"], 0.0)
+
+    def test_country_points_are_separated_and_non_country_locations_unchanged(self):
+        geojson = Path(self.temp.name) / "countries.geojson"
+        feature = {
+            "type": "Feature",
+            "properties": {"admin": "Testland", "iso_a2": "TL"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [-2.0, -2.0],
+                    [2.0, -2.0],
+                    [2.0, 2.0],
+                    [-2.0, 2.0],
+                    [-2.0, -2.0],
+                ]],
+            },
+        }
+        geojson.write_text(
+            json.dumps({"type": "FeatureCollection", "features": [feature]}),
+            encoding="utf-8",
+        )
+        rows = [
+            {
+                "event_id": event_id,
+                "location": {
+                    "country": "Testland",
+                    "country_code": "TL",
+                    "precision": "country",
+                    "latitude": 0.0,
+                    "longitude": 0.0,
+                },
+            }
+            for event_id in ("country-a", "country-b")
+        ]
+        rows.append(
+            {
+                "event_id": "city",
+                "location": {"precision": "city", "latitude": 4.0, "longitude": 4.0},
+            }
+        )
+        city_before = dict(rows[-1]["location"])
+
+        report = assign_country_coordinates(rows, "test-run", geojson_path=geojson)
+
+        first, second = rows[0]["location"], rows[1]["location"]
+        self.assertEqual(report["generated"], 2)
+        self.assertGreaterEqual(
+            _haversine_meters(
+                (first["latitude"], first["longitude"]),
+                (second["latitude"], second["longitude"]),
+            ),
+            MIN_DISTANCE_METERS,
+        )
+        self.assertEqual(rows[-1]["location"], city_before)
+
+    def test_generated_map_json_uses_country_point_without_mutating_source_events(self):
+        geojson = Path(self.temp.name) / "india.geojson"
+        feature = {
+            "type": "Feature",
+            "properties": {"admin": "India", "iso_a2": "IN"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [70.0, 5.0],
+                    [90.0, 5.0],
+                    [90.0, 30.0],
+                    [70.0, 30.0],
+                    [70.0, 5.0],
+                ]],
+            },
+        }
+        geojson.write_text(
+            json.dumps({"type": "FeatureCollection", "features": [feature]}),
+            encoding="utf-8",
+        )
+        source_event = event("country-event")
+        source_event["primary_location"] = {
+            "name": "India",
+            "country": "India",
+            "country_code": "IN",
+            "precision": "country",
+            "latitude": 20.0,
+            "longitude": 77.0,
+            "coordinate_is_approximate": True,
+            "is_map_venue": True,
+        }
+        original_location = dict(source_event["primary_location"])
+        client = self.client_with(response([self.korean_row("country-event")]))
+
+        with patch.dict("os.environ", {"GEOPULSE_COUNTRY_GEOJSON": str(geojson)}):
+            artifact = generate_map_display_events(
+                [source_event],
+                self.ctx,
+                settings=self.settings,
+                client_factory=lambda: client,
+            )
+
+        generated_location = artifact["events"][0]["location"]
+        self.assertEqual(artifact["statistics"]["country_coordinates_generated"], 1)
+        self.assertEqual(source_event["primary_location"], original_location)
+        self.assertTrue(
+            _geometry_contains(
+                (generated_location["longitude"], generated_location["latitude"]),
+                feature["geometry"],
+            )
+        )
+        self.assertGreaterEqual(
+            _haversine_meters(
+                (generated_location["latitude"], generated_location["longitude"]),
+                (20.0, 77.0),
+            ),
+            MIN_DISTANCE_METERS,
         )
 
     def test_successful_copy_is_cached_across_runs(self):

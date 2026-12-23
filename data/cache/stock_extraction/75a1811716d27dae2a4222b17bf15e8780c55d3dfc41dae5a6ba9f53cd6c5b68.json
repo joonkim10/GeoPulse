@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "bdd7cf60c352d946",
+    "candidates": [
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet is Google’s parent and is the issuer behind Google’s Gemini Helium launch.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Alphabet Inc. Class A common stock is listed on Nasdaq under GOOGL.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "event_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+        ]
+      },
+      {
+        "company_name": "Alphabet Inc.",
+        "ticker": "GOOG",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Alphabet is Google’s parent and is the issuer behind Google’s Gemini Helium launch.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Alphabet Inc. Class C capital stock is listed on Nasdaq under GOOG.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "event_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:07:52+00:00"
+}

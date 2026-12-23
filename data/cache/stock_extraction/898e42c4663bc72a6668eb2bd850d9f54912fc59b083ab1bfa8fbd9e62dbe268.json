@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "d431fd3f3f0cc7c9",
+    "candidates": [
+      {
+        "company_name": "Royal Bank of Canada",
+        "ticker": "RY",
+        "exchange": "NYSE",
+        "country_code": "CA",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.72,
+        "reason": "RBC BlueBay is part of RBC Global Asset Management; RBC BlueBay’s chief investment officer is quoted on the bond outlook, linking RBC through its asset-management business.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Royal Bank of Canada common shares are listed on the NYSE under ticker RY.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274d40f.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+          "https://www.rbcbluebay.com/en/corporate/corporate-governance/"
+        ]
+      },
+      {
+        "company_name": "Ameriprise Financial, Inc.",
+        "ticker": "AMP",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.68,
+        "reason": "Keith Patton of Columbia Threadneedle Investments is quoted on the bond outlook; Ameriprise’s SEC filing identifies Columbia Threadneedle entities within its controlled group, providing a concrete asset-management link.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Ameriprise Financial, Inc. common stock is registered on the NYSE under ticker AMP.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/820027/000082002726000054/R1.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+          "https://www.sec.gov/Archives/edgar/data/820027/000082002726000054/amp-20260930.htm"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:07:52+00:00"
+}

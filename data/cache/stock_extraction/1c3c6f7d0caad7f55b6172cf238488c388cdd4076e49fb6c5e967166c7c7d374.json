@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "f43a625e5b394738",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The export-control legislation specifically targets advanced AI chip exports, and reporting identifies Nvidia and its chips as central to the controversy behind the Senate action.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SEC filing identifies NVIDIA Corporation common stock as listed on the Nasdaq Global Select Market under ticker NVDA.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm",
+        "event_urls": [
+          "https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233",
+          "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac"
+        ]
+      },
+      {
+        "company_name": "ASML Holding N.V.",
+        "ticker": "ASML",
+        "exchange": "NASDAQ",
+        "country_code": "NL",
+        "relationship_type": "INDUSTRY",
+        "relevance_score": 0.82,
+        "reason": "The legislation would constrain allied sales of chipmaking equipment to China, including ASML DUV immersion machines; this is a concrete potential restriction on a product line ASML supplies, not merely sector exposure.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SEC filing identifies ASML Holding N.V. ordinary shares as listed on The Nasdaq Stock Market LLC under ticker ASML.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/exhibit21.htm",
+        "event_urls": [
+          "https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233",
+          "https://apnews.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:26:09+00:00"
+}

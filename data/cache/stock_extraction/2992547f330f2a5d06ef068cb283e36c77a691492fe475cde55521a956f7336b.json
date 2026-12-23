@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "eb838bec65fb967f",
+    "candidates": [
+      {
+        "company_name": "Amazon.com, Inc.",
+        "ticker": "AMZN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.95,
+        "reason": "Amazon Web Services (AWS), Amazon’s cloud business, is proceeding with a 100 MW Singapore data-centre project discussed in the event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Amazon.com, Inc. common stock is listed on Nasdaq under ticker AMZN.",
+        "listing_url": "https://www.nasdaq.com/market-activity/stocks/amzn",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176",
+          "https://press.aboutamazon.com/aws/2026/12/aws-and-edb-sign-memorandum-of-understanding-on-proposed-100mw-of-new-data-centre-capacity-in-singapore"
+        ]
+      },
+      {
+        "company_name": "Sea Limited",
+        "ticker": "SE",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.94,
+        "reason": "Sea announced a 40 MW AI data-centre project in Singapore, which the event describes as part of the country’s AI-compute development amid new chip licensing rules.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Sea Limited ADSs are listed on the New York Stock Exchange under ticker SE.",
+        "listing_url": "https://www.nyse.com/quote/XNYS:SE",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176",
+          "https://www.sea.com/news/431"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:08:29+00:00"
+}

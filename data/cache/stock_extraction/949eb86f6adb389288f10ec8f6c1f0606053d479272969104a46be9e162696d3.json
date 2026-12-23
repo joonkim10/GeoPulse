@@ -1,0 +1,24 @@
+{
+  "row": {
+    "event_id": "1de641842a85f5ca",
+    "candidates": [
+      {
+        "company_name": "JetBlue Airways Corporation",
+        "ticker": "JBLU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.85,
+        "reason": "The event article specifically reports that JetBlue’s landing fees and rent increased as airport costs rose amid terminal upgrades.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "JetBlue Airways Corporation common stock is registered with the SEC on Nasdaq under ticker JBLU.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846326000097/R1.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:27:58+00:00"
+}

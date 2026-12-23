@@ -1,0 +1,41 @@
+{
+  "row": {
+    "event_id": "b6e73619bb31c528",
+    "candidates": [
+      {
+        "company_name": "Kakao Pay",
+        "ticker": "377300",
+        "exchange": "KOSPI",
+        "country_code": "KR",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Kakao Pay is one of the two named parties exploring a won-backed stablecoin initiative with Coinbase.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "KRX identifies Kakao Pay (종목코드 377300) as listed on the KOSPI market (유가증권시장).",
+        "listing_url": "https://kind.krx.co.kr/common/companysummary.do?method=searchCompanySummary&strIsurCd=37730",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/south-korea-kakao-pay-partners-coinbase-won-backed-stablecoin-initiative-6729001",
+          "https://www.investing.com/news/stock-market-news/south-koreas-kakao-pay-partners-with-coinbase-on-wonbacked-stablecoin-initiative-5097453"
+        ]
+      },
+      {
+        "company_name": "Coinbase Global, Inc.",
+        "ticker": "COIN",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Coinbase is the other named party exploring the won-backed stablecoin initiative with Kakao Pay.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Coinbase Global, Inc.'s SEC filing identifies Class A common stock ticker COIN on The Nasdaq Stock Market LLC.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/south-korea-kakao-pay-partners-coinbase-won-backed-stablecoin-initiative-6729001",
+          "https://www.investing.com/news/stock-market-news/south-koreas-kakao-pay-partners-with-coinbase-on-wonbacked-stablecoin-initiative-5097453"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:07:15+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "41348c061057a9f8",
+    "candidates": [
+      {
+        "company_name": "OpenAI",
+        "ticker": "",
+        "exchange": "",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "The event concerns OpenAI’s own experimental model and agents.",
+        "listing_status": "PRIVATE",
+        "listing_fact": "OpenAI is privately held; no exchange or public ticker.",
+        "listing_url": "",
+        "event_urls": [
+          "https://openai.com/safety-alignment/misalignment-reports/?sort=created",
+          "https://www.channelnewsasia.com/world/openai-rogue-ai-agents-pursue-own-goals-group-wedding-6728571"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:25:39+00:00"
+}

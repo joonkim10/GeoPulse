@@ -1,0 +1,1434 @@
+{
+  "schema_version": 1,
+  "run_id": "341530b2b247",
+  "enabled": false,
+  "skip_reason": "GEOPULSE_STOCK_EXTRACTION is disabled (set to 1 to enable)",
+  "model": "grok-4.7",
+  "prompt_version": "1",
+  "prompt_sha256": "311b9c1e033a4021fd878908b49513c2aa432214e59d7a34185c25246e105b28",
+  "statistics": {
+    "input_events": 156,
+    "analyzed_events": 0,
+    "events_with_stocks": 0,
+    "events_without_stocks": 0,
+    "failed_events": 0,
+    "extracted_stock_relations": 0,
+    "unique_stocks": 0,
+    "verified_stocks": 0,
+    "unverified_stocks": 0,
+    "cache_hits": 0,
+    "api_calls": 0,
+    "retry_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0,
+    "duration_seconds": 0.002
+  },
+  "calls": [],
+  "events": [
+    {
+      "event_id": "41348c061057a9f8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5edd1aab75184944",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "611a2f809ad52aa7",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "c5033040fa6ba825",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "88fefd873c7aa7e7",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b632217f95d94b36",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "f43a625e5b394738",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0b4177d752d678a4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5812e59a74f1a924",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "77c0da666cfc56b3",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "9d9e571de4f7a0b8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b65092a190ff1b66",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b9325bb3a43b3218",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "ca7c4e62cf2dda06",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "dc0f8641c7d2f4b8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e5d6e7f5cdb1230c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "eb66440f6ddc3d67",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "fe3bdc24d90eb903",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "00c1affaf215bda6",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "027485a6eaeccf2e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0401f9a8cde35f92",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0630de7957ce4e32",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0719af60d69eaeaa",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0805fcc2686ffa03",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "090e8cf46e950512",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "09f544da35429a0b",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0c62a285d88e09fe",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0d2eef0ab5943a6b",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "0fb4f5e3289e6fb2",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "10ae1701e48526c4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "123071a0d9d50d82",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "125e1e199485ae40",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "13946225f33d64de",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "1435ebb331d41091",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "156834671a0136d6",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "18968fccf51dc563",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "1b83d55bc3fb4328",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "1c5f0f931ed42e37",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "1de641842a85f5ca",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "22f75fb7743605ad",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "284c096c21e21c24",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "28804ee98bf370b2",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "2b3149c93210d72b",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "2d16cc54f45e79da",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "2febadf2296195c4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "335dcb6be8a4ad0f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3484920a55a37298",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "364efe2a0195bef8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3726d840cf52ee48",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "387296ae64ce2ee9",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "38b3cda83b43f37b",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3da4fe820d78be00",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3db2a71b7f1ce2f3",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3e963e5a72118668",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "3fc84fc2a338a676",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "429d090b4b2f274c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "42e6d80dfc104378",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "44a64491564a2810",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "46f70d2e180a5510",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "4bee3656163b5cdc",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "4c989643223c793f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "4cb19bc7d4131e8f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "4ebbedf969c21151",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "4fb685bd2bda1be7",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "53a37f1b8397de39",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "546143221f0d09ef",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "55b026a5c7982e1c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "570033b37568ed90",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "588dc65565beca55",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5ab80ada3c76b2d4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5ae69433073265b4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5b472552e960398c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5b4bf837a913acd8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5b9ea2bcbfe7f537",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5bd6921904a9c866",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "5c20253e9c50986e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "60b31752deab1cba",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "6130ec7882e8d888",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "62a849cbfee3a0c9",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "64da28b3f864e48c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "65d2a9f85ff622e5",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "65f98a862d3145d2",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "683aaa272d149ac4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "68fa560ae4a32091",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "6a908c4d3deac0fc",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "6b6bd8b9a91509e4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "6f5bcf0a93dd054d",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "771d680aec8fe82e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "777bbaddab7fd1bc",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "7e274194c84439c6",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "7e5128d5adad291d",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "7fcf9f6d96f36df2",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "804393d5baacefc7",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "810fb9d4254d0220",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "83840bc25077c3ef",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "898eb5cccda93439",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "8b3485e3116a5bad",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "8b8f4e9863c02286",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "8c8a670e7696b6cb",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "8e62baa58f082a19",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "91ec24187afaacdc",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "925695ecbee24927",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "926adb12eddfd89e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "939e8b4ee1f3c72c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "96159bb1914c9758",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "9a0f2388f357f9dd",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "9a2a4eb8626c479d",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "9c4332e3c0330a49",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "a2c8cfb508ecbf21",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "a34a7fc3b42d50a5",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "a61632cecc8ed497",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "a6e3cee62c268778",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "a88841df813e4bd4",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "ad105a68e4bc8197",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "adc99bc434d486e1",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "aeabd91ef5a262df",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "aec56f1a73db95a0",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "af89e7ff5f3a082f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b545e7ee1e66ef14",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b6e73619bb31c528",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "b812886845dbe038",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "ba9c53119ebf995b",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "ba9f97acaafec0a1",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "bbda70bd0a5e2bb3",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "bce8d335c21f4283",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "bd170eeb8d5687e8",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "bdd7cf60c352d946",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "bf153b2ff9380dea",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "c3f391fbbdfc5b9c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d3fd64b0afb1f7f5",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d431fd3f3f0cc7c9",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d4c7b212beb63ac1",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d5d53068fbbd318e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d6d1986929ada1d1",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d8d71b19d5ca4a38",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d9256db79ac6d66c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "d9c8cb8e532a9c89",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "dd1a8d2d7872c3fa",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "de7b8d7d7acc83f7",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "dfc7bdb29db1b5de",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e3eefdb769f223fb",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e4d4dfd0313b8f24",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e4e613d7d9558e9c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e61edc5dd267a40c",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e7c815f67d2ddb2e",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "e7f9aa4a8688fb9f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "eb838bec65fb967f",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "ec8def0b51e88d38",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "efe8a05db3aa8732",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "f4b1c1e2842cf681",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "f5560786dd2d081a",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "f8a45bce1aafe5c1",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "f9e5ef2d12806de2",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "fa484058c27e3254",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "fd980336d63fb836",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    },
+    {
+      "event_id": "fefe5e505e78d769",
+      "status": "disabled",
+      "call_ids": [],
+      "failures": [],
+      "sources": [],
+      "extracted": [],
+      "excluded": []
+    }
+  ]
+}

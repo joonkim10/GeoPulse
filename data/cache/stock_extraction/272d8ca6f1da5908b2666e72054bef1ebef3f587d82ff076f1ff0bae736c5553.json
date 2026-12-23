@@ -1,0 +1,26 @@
+{
+  "row": {
+    "event_id": "65d2a9f85ff622e5",
+    "candidates": [
+      {
+        "company_name": "Skydance Corporation",
+        "ticker": "SKYD",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.68,
+        "reason": "Skydance completed its acquisition of Warner Bros. Discovery, and Warner Bros. distributes Dune: Part Three worldwide. The film’s director’s AI comments therefore connect to Skydance through its Warner Bros. studio business.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "SEC records identify Skydance Corporation common stock as listed on the NYSE under ticker SKYD.",
+        "listing_url": "https://www.sec.gov/edgar/browse/index.html?cik=2041610",
+        "event_urls": [
+          "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+          "https://www.dunemovie.com/ownitnow/",
+          "https://www.nasdaq.com/press-release/paramount-completes-acquisition-warner-bros-discovery-creating-new-global"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T02:05:26+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "9d9e571de4f7a0b8",
+    "candidates": [
+      {
+        "company_name": "Micron Technology, Inc.",
+        "ticker": "MU",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "DIRECT",
+        "relevance_score": 1.0,
+        "reason": "Micron’s earnings announcement and sharp after-hours share drop are the direct developments identified as putting the tech-led market rally at risk.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Micron Technology, Inc. common stock is listed on the Nasdaq Global Select Market under ticker MU.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+        "event_urls": [
+          "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-22T16:26:09+00:00"
+}
