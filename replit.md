@@ -53,8 +53,8 @@ python main.py --start-from map_localization --source-run-id <latest_run_id>
 `clustering` reuses that run's collected and filtered articles, then reruns
 clustering and every downstream stage. `location` reuses its final enriched
 events and reruns location, stock extraction, and Korean map-copy generation.
-`stock_extraction` reuses location-enriched events and reruns stock extraction
-and map-copy generation. `map_localization` reruns only Korean map-copy
+`stock_extraction` reuses location-enriched events and reruns stock extraction,
+recent stock prices, and map-copy generation. `map_localization` reruns only Korean map-copy
 generation. Checkpoint inputs must be the latest published run and pass manifest
 and artifact-integrity checks. Each checkpoint creates a new run directory; the
 source run stays unchanged, and the latest pointer changes only after the new
@@ -99,6 +99,17 @@ resolution and optional stock extraction use the final event IDs.
   defaults to 80 including retries. A limit of 0 permits only cache hits.
   `GEOPULSE_STOCK_TTL_HOURS` defaults to 24. The stage extracts company and
   listing evidence only; it does not request price history from yfinance.
+- Immediately after related-stock extraction, `stock_price_history.json` records
+  the latest five available daily closes and the period change for verified
+  Yahoo Finance tickers. It uses adjusted close data, deduplicates tickers across
+  events, and leaves unverified listings out of external lookups. Successful
+  results are cached for six hours. Set `GEOPULSE_YFINANCE_ENABLED=0` to disable
+  lookups, `GEOPULSE_YFINANCE_MAX_TICKERS` to cap per-run requests (default 100),
+  `GEOPULSE_YFINANCE_WORKERS` to control parallel requests (default 3), or
+  `GEOPULSE_YFINANCE_CACHE_TTL_HOURS` to change the cache lifetime (default 6).
+  `GEOPULSE_YFINANCE_TIMEOUT_SECONDS` defaults to 15. The JSON is available from
+  the admin download catalog. Quotes come from Yahoo Finance via yfinance and may
+  be missing for delisted, unsupported, or recently listed symbols.
 - `event_stock_relations.json` lists company, ticker, exchange, relevance,
   rationale and sources by event. Supported exchanges are NASDAQ, NYSE,
   KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.

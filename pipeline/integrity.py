@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from pipeline.run_context import (
@@ -168,7 +169,7 @@ def _validate_map_display_events(payload, records, errors):
         seen.add(event_id)
 
         status = row.get("status")
-        if status not in allowed_statuses:
+        if not isinstance(status, str) or status not in allowed_statuses:
             errors.append(f"{filename}.events[{index}]: invalid status")
         else:
             status_counts[status] += 1
@@ -210,6 +211,77 @@ def _validate_map_display_events(payload, records, errors):
     for status, count in status_counts.items():
         if statistics.get(status if status != "cached" else "cache_hits") != count:
             errors.append(f"{filename}: statistics mismatch for {status}")
+
+
+def _validate_stock_price_history(payload, records, valid_event_ids, errors):
+    filename = "stock_price_history.json"
+    if not isinstance(payload.get("statistics"), dict):
+        errors.append(f"{filename}: missing statistics")
+        return
+    statistics = payload["statistics"]
+    if not isinstance(payload.get("window"), dict) or payload["window"].get("sessions") != 5:
+        errors.append(f"{filename}: unsupported price window")
+    if payload.get("provider") != "yfinance":
+        errors.append(f"{filename}: invalid provider")
+    seen = set()
+    counts = {}
+    allowed_statuses = {
+        "success",
+        "cached",
+        "insufficient_history",
+        "no_data",
+        "failed",
+        "disabled",
+        "unverified_listing",
+        "invalid_ticker",
+        "skipped_limit",
+    }
+    for index, row in enumerate(records):
+        if not isinstance(row, dict):
+            errors.append(f"{filename}.stocks[{index}]: expected object")
+            continue
+        ticker = row.get("yahoo_ticker")
+        if not isinstance(ticker, str) or not ticker or ticker in seen:
+            errors.append(f"{filename}.stocks[{index}]: invalid or duplicate ticker")
+        elif isinstance(ticker, str):
+            seen.add(ticker)
+        status = row.get("status")
+        if status not in allowed_statuses:
+            errors.append(f"{filename}.stocks[{index}]: invalid status")
+        else:
+            counts[status] = counts.get(status, 0) + 1
+        event_ids = row.get("event_ids")
+        if not isinstance(event_ids, list) or any(
+            not isinstance(event_id, str) or event_id not in valid_event_ids
+            for event_id in event_ids
+        ):
+            errors.append(f"{filename}.stocks[{index}]: invalid event references")
+        prices = row.get("prices", [])
+        if not isinstance(prices, list) or len(prices) > 5:
+            errors.append(f"{filename}.stocks[{index}]: invalid prices")
+            continue
+        market_status = row.get("market_status") if status == "cached" else status
+        if market_status == "success" and len(prices) != 5:
+            errors.append(f"{filename}.stocks[{index}]: success requires five sessions")
+        if market_status == "insufficient_history" and not 1 <= len(prices) < 5:
+            errors.append(f"{filename}.stocks[{index}]: invalid partial history")
+        if market_status == "no_data" and prices:
+            errors.append(f"{filename}.stocks[{index}]: no_data must not contain prices")
+        dates = []
+        for price in prices:
+            if not isinstance(price, dict) or not isinstance(price.get("date"), str):
+                errors.append(f"{filename}.stocks[{index}]: malformed price row")
+                continue
+            close = price.get("close")
+            if not isinstance(close, (int, float)) or not math.isfinite(close) or close <= 0:
+                errors.append(f"{filename}.stocks[{index}]: invalid close")
+            dates.append(price["date"])
+        if dates != sorted(set(dates)):
+            errors.append(f"{filename}.stocks[{index}]: duplicate or unordered price dates")
+    if statistics.get("unique_tickers") != len(records):
+        errors.append(f"{filename}: unique ticker count mismatch")
+    if statistics.get("status_counts") != counts:
+        errors.append(f"{filename}: status count mismatch")
 
 
 def _validate_optional_downstream(run_dir, expected_run_id, valid_event_ids, errors):
@@ -254,6 +326,11 @@ def _validate_optional_downstream(run_dir, expected_run_id, valid_event_ids, err
                     records = payload[key]
                     break
             if records is not None:
+                if filename == "stock_price_history.json":
+                    _validate_stock_price_history(
+                        payload, records, valid_event_ids, errors
+                    )
+                    continue
                 if filename == "map_display_events.json":
                     _validate_map_display_events(payload, records, errors)
                 if filename in {"event_locations.json", "event_stocks.json"}:

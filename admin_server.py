@@ -132,6 +132,12 @@ JSON_FILE_CATALOG = (
         "description": "최종 사건별 관련 회사, 티커, 관계 유형, 근거와 검증 상태입니다.",
     },
     {
+        "id": "stock_price_history",
+        "filename": "stock_price_history.json",
+        "label": "관련주 최근 5거래일 주가",
+        "description": "관련주별 최근 5거래일 종가와 기간 등락률을 담은 파일입니다.",
+    },
+    {
         "id": "stock_extraction_audit",
         "filename": "stock_extraction_audit.json",
         "label": "관련주 추출 감사 자료",
@@ -184,6 +190,7 @@ CODE_FILE_CATALOG = (
     {"id": "cluster_reconciliation", "path": "analysis/cluster_reconciliation.py", "label": "사건 클러스터 재통합", "language": "python", "category": "분석"},
     {"id": "event_relationship_verifier", "path": "analysis/event_relationship_verifier.py", "label": "사건 간 관계 검증", "language": "python", "category": "분석"},
     {"id": "stock_extractor", "path": "analysis/stock_extractor.py", "label": "사건 관련주 추출", "language": "python", "category": "분석"},
+    {"id": "yfinance_prices", "path": "analysis/yfinance_prices.py", "label": "관련주 최근 주가 조회", "language": "python", "category": "분석"},
     {"id": "prompt_event_cluster", "path": "prompts/event_cluster.txt", "label": "사건 관계 기본 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "prompt_event_cluster_precision", "path": "prompts/event_cluster_precision.txt", "label": "사건 관계 정밀 프롬프트", "language": "text", "category": "프롬프트"},
     {"id": "prompt_relationship_verifier", "path": "prompts/event_relationship_verifier.txt", "label": "사건 관계 검증 프롬프트", "language": "text", "category": "프롬프트"},
@@ -212,6 +219,7 @@ CODE_FILE_CATALOG = (
     {"id": "test_location_recovery", "path": "test/test_location_recovery.py", "label": "위치 재시도·복구 테스트", "language": "python", "category": "테스트"},
     {"id": "test_event_relationship_verifier", "path": "test/test_event_relationship_verifier.py", "label": "사건 관계 검증 테스트", "language": "python", "category": "테스트"},
     {"id": "test_stock_extractor", "path": "test/test_stock_extractor.py", "label": "관련주 추출 테스트", "language": "python", "category": "테스트"},
+    {"id": "test_yfinance_prices", "path": "test/test_yfinance_prices.py", "label": "관련주 주가 조회 테스트", "language": "python", "category": "테스트"},
     {"id": "test_map_localization", "path": "test/test_map_localization.py", "label": "지도 사건 한국어 문구 테스트", "language": "python", "category": "테스트"},
     {"id": "test_rss_selection", "path": "test/test_rss_selection.py", "label": "RSS 선택 테스트", "language": "python", "category": "테스트"},
 )

@@ -153,6 +153,12 @@ OPTIONAL_DOWNSTREAM_ARTIFACTS = (
         "label": "관련주 보강 사건",
         "schema_version": 1,
     },
+    {
+        "id": "stock_price_history",
+        "filename": "stock_price_history.json",
+        "label": "최근 관련주 주가",
+        "schema_version": 1,
+    },
 )
 
 ARTIFACT_BY_FILENAME = {

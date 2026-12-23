@@ -66,6 +66,16 @@ class AdminDownloadTests(unittest.TestCase):
             json.dumps(stock_audit),
             encoding="utf-8",
         )
+        stock_prices = {
+            "run_id": "stock-test",
+            "schema_version": 1,
+            "provider": "yfinance",
+            "stocks": [],
+        }
+        (self.raw_dir / "stock_price_history.json").write_text(
+            json.dumps(stock_prices),
+            encoding="utf-8",
+        )
 
         payload = admin_server._files_payload()
         records = {item["id"]: item for item in payload["files"]}
@@ -83,6 +93,7 @@ class AdminDownloadTests(unittest.TestCase):
         self.assertTrue(records["map_display_events"]["available"])
         self.assertTrue(records["event_stock_relations"]["downloadable"])
         self.assertTrue(records["stock_extraction_audit"]["available"])
+        self.assertTrue(records["stock_price_history"]["downloadable"])
 
     def test_manifest_disables_downloads_while_pipeline_runs(self):
         (self.raw_dir / "news.json").write_text("[]", encoding="utf-8")
@@ -163,6 +174,20 @@ class AdminDownloadTests(unittest.TestCase):
         )
         self.assertEqual(stock_entry["filename"], "event_stock_relations.json")
         self.assertEqual(json.loads(stock_content), stocks)
+        prices = {
+            "run_id": "stock-test",
+            "schema_version": 1,
+            "provider": "yfinance",
+            "stocks": [],
+        }
+        (self.raw_dir / "stock_price_history.json").write_text(
+            json.dumps(prices), encoding="utf-8"
+        )
+        prices_entry, prices_content = admin_server._load_download_file(
+            "stock_price_history"
+        )
+        self.assertEqual(prices_entry["filename"], "stock_price_history.json")
+        self.assertEqual(json.loads(prices_content), prices)
         with self.assertRaises(FileNotFoundError):
             admin_server._load_download_file("../outside")
 
@@ -185,6 +210,14 @@ class AdminDownloadTests(unittest.TestCase):
             "event_id": "event-1",
             "related_stocks": [],
         }]
+        expected_prices = {
+            "run_id": "run-zip",
+            "schema_version": 1,
+            "provider": "yfinance",
+            "window": {"sessions": 5},
+            "statistics": {"unique_tickers": 0},
+            "stocks": [],
+        }
         expected_map = {
             "run_id": "run-zip",
             "schema_version": 1,
@@ -204,6 +237,10 @@ class AdminDownloadTests(unittest.TestCase):
         )
         (self.raw_dir / "event_stock_relations.json").write_text(
             json.dumps(expected_stocks),
+            encoding="utf-8",
+        )
+        (self.raw_dir / "stock_price_history.json").write_text(
+            json.dumps(expected_prices),
             encoding="utf-8",
         )
         (self.raw_dir / "map_display_events.json").write_text(
@@ -226,6 +263,7 @@ class AdminDownloadTests(unittest.TestCase):
                     "news.json",
                     "clustered_events.json",
                     "event_stock_relations.json",
+                    "stock_price_history.json",
                     "map_display_events.json",
                     "manifest.json",
                 },
@@ -243,13 +281,17 @@ class AdminDownloadTests(unittest.TestCase):
                 expected_stocks,
             )
             self.assertEqual(
+                json.loads(archive.read("stock_price_history.json")),
+                expected_prices,
+            )
+            self.assertEqual(
                 json.loads(archive.read("map_display_events.json")),
                 expected_map,
             )
             zipped_manifest = json.loads(archive.read("manifest.json"))
 
         self.assertEqual(manifest["snapshot_id"], "latest-available")
-        self.assertEqual(len(manifest["files"]), 4)
+        self.assertEqual(len(manifest["files"]), 5)
         self.assertEqual(zipped_manifest["files"], manifest["files"])
 
     def test_json_zip_rejects_active_runs_invalid_json_and_empty_catalog(self):

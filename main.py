@@ -109,6 +109,7 @@ def _run_checkpoint_pipeline(
     from analysis.location_resolution import run as resolve_locations
     from analysis.map_localization import generate_map_display_events
     from analysis.stock_extractor import run_stage as extract_stocks
+    from analysis.yfinance_prices import run_stage as extract_stock_prices
     from collectors.news import fetch_public_article_bodies, save_news
     from preprocessing.event_cluster import cluster_events, print_events
 
@@ -188,6 +189,7 @@ def _run_checkpoint_pipeline(
 
     if start_from != "map_localization":
         extract_stocks(enriched_events, ctx)
+        extract_stock_prices(ctx)
     generate_map_display_events(enriched_events, ctx)
     return _publish_run(ctx, location_status)
 
@@ -225,6 +227,7 @@ def main(
     from analysis.location_resolution import run as resolve_locations
     from analysis.map_localization import generate_map_display_events
     from analysis.stock_extractor import run_stage as extract_stocks
+    from analysis.yfinance_prices import run_stage as extract_stock_prices
     from collectors.news import (
         fetch_news,
         fetch_public_article_bodies,
@@ -392,7 +395,10 @@ def main(
     # 10. 최종 사건의 관련주 추출
     extract_stocks(enriched_events, ctx)
 
-    # 11. 지도용 한국어 제목과 설명 생성
+    # 11. 최근 주가 이력 추출
+    extract_stock_prices(ctx)
+
+    # 12. 지도용 한국어 제목과 설명 생성
     generate_map_display_events(enriched_events, ctx)
 
     return _publish_run(ctx, location_status)

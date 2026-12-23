@@ -243,8 +243,15 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         map_copy = ctx.read_json("map_display_events.json")
         self.assertEqual(map_copy["run_id"], run_id)
         self.assertEqual(map_copy["model"], "gpt-6-luna")
+        prices = ctx.read_json("stock_price_history.json")
+        self.assertEqual(prices["run_id"], run_id)
+        self.assertEqual(prices["provider"], "yfinance")
         self.assertIn(
             "map_display_events.json",
+            {entry["filename"] for entry in manifest["files"]},
+        )
+        self.assertIn(
+            "stock_price_history.json",
             {entry["filename"] for entry in manifest["files"]},
         )
         summary = validate_run_artifacts(run_dir, run_id, check_manifest=True)
