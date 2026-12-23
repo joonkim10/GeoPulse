@@ -456,6 +456,40 @@ def _read_tail(path, limit):
     return [_redact(line.rstrip("\r\n")) for line in lines[-limit:]]
 
 
+def _read_run_tail(path, limit, run_id):
+    """Return only lines written after the requested run's ID marker."""
+    marker = f"[RUN] id={run_id}"
+    newer_lines = []
+
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as file:
+            current_lines = file.readlines()
+    except OSError:
+        current_lines = []
+
+    for index, line in enumerate(current_lines):
+        if marker in line:
+            selected = current_lines[index:]
+            return [_redact(item.rstrip("\r\n")) for item in selected[-limit:]]
+    newer_lines = current_lines
+
+    # A long run can rotate the start marker into a backup. Walk from newest
+    # to oldest, then append newer files in chronological order once found.
+    for backup_index in range(1, 6):
+        backup = path.with_name(f"{path.name}.{backup_index}")
+        try:
+            with backup.open("r", encoding="utf-8", errors="replace") as file:
+                lines = file.readlines()
+        except OSError:
+            continue
+        for index, line in enumerate(lines):
+            if marker in line:
+                selected = lines[index:] + newer_lines
+                return [_redact(item.rstrip("\r\n")) for item in selected[-limit:]]
+        newer_lines = lines + newer_lines
+    return []
+
+
 def _redact(line):
     patterns = (
         (
@@ -1718,8 +1752,15 @@ class AdminHandler(BaseHTTPRequestHandler):
             except (TypeError, ValueError):
                 limit = 200
             limit = max(1, min(limit, 500))
+            with RUN_LOCK:
+                run_id = RUN_STATE.get("id")
+            lines = (
+                _read_run_tail(PIPELINE_LOG, limit, run_id)
+                if isinstance(run_id, str) and run_id
+                else _read_tail(PIPELINE_LOG, limit)
+            )
             self._send_json({
-                "lines": _read_tail(PIPELINE_LOG, limit),
+                "lines": lines,
                 "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
             })
             return

@@ -9,6 +9,7 @@
     metrics: null,
     latestPublishedRunId: null,
     logs: [],
+    logRunId: null,
     feedLoaded: false,
     stateOnline: false,
     logsOnline: false,
@@ -405,6 +406,15 @@
     }
   }
 
+  function resetLogsForRun(runId) {
+    state.logRunId = runId;
+    state.logRequest = null;
+    state.logs = [];
+    state.logsOnline = true;
+    $("#log-line-count").textContent = "0줄";
+    renderLogs();
+  }
+
   async function loadState() {
     const request = requestJson("/api/admin/state");
     state.stateRequest = request;
@@ -417,6 +427,12 @@
         response.capabilities && response.capabilities.force_stop === true
       );
       state.run = response.run || null;
+      const nextLogRunId = state.run && state.run.id ? state.run.id : null;
+      const runChanged = nextLogRunId !== state.logRunId;
+      if (runChanged) {
+        resetLogsForRun(nextLogRunId);
+        void loadLogs();
+      }
       state.metrics = response.metrics || null;
       updateCheckpointOptions();
       renderMetricsScope(response.metrics_scope);
@@ -516,7 +532,10 @@
           source_run_id: fullRun ? null : state.latestPublishedRunId
         })
       });
-      if (result.run) state.run = result.run;
+      if (result.run) {
+        state.run = result.run;
+        if (result.run.id !== state.logRunId) resetLogsForRun(result.run.id);
+      }
       renderRun();
       updateSelection();
       $("#confirm-dialog").close();
