@@ -82,6 +82,22 @@ class RecoveryTests(unittest.TestCase):
                 GEONAMES_USERNAME="",
             )
         )
+        self.enterContext(
+            patch(
+                "analysis.location_resolution.extract_gliner_candidates",
+                side_effect=lambda events: [
+                    {
+                        "model": "test-model",
+                        "status": "success",
+                        "chunks_scanned": 0,
+                        "failed_chunks": 0,
+                        "error_types": [],
+                        "candidates": [],
+                    }
+                    for _ in events
+                ],
+            )
+        )
         self.log = self.enterContext(redirect_stdout(io.StringIO()))
         self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.geo = Geocoder(":memory:")

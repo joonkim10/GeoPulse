@@ -16,6 +16,22 @@ class Locations(unittest.TestCase):
         self.db = Path(tmp.name) / "cache.db"
         self.geo = Geocoder(self.db)
         self.addCleanup(self.geo.db.close)
+        self.enterContext(
+            patch(
+                "analysis.location_resolution.extract_gliner_candidates",
+                side_effect=lambda events: [
+                    {
+                        "model": "test-model",
+                        "status": "success",
+                        "chunks_scanned": 0,
+                        "failed_chunks": 0,
+                        "error_types": [],
+                        "candidates": [],
+                    }
+                    for _ in events
+                ],
+            )
+        )
 
     def event(self, title, *names, **article):
         e = {

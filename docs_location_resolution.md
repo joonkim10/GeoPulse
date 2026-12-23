@@ -2,10 +2,10 @@
 
 ## 처리 순서
 
-1. 사건과 기사 제목, 요약, 도입부, 본문, GPE·LOC 엔티티에서 후보와 별칭을 모은다. 재처리 때 기존 좌표와 모델 추론으로 추가한 지점은 입력 근거에서 제외한다.
+1. GLiNER `EmergentMethods/gliner_medium_news-v2.1`이 사건과 기사 텍스트에서 위치 후보를 추출한다. 이후 기존 후보·별칭 및 로컬 지명 자료와 함께 처리하며, 재처리 때 이전 좌표와 추론으로 추가한 지점은 입력 근거에서 제외한다.
 2. SQLite 캐시와 로컬 GeoNames, countryinfo, 미국 인구조사국 주별 중심점 자료에서 후보를 조회한다. 외부 GeoNames 조회는 계정과 요청 예산이 있을 때만 사용한다.
 3. 사건의 발생지와 국내 법률·제도·경제 지표의 적용 관할을 `EVENT_LOCATION`으로 판정한다. 발언자·조직 소속은 `ACTOR_LOCATION`, 영향 지역은 `AFFECTED_LOCATION`, 비교·과거 사건·발신지·가정은 `CONTEXT_LOCATION`으로 구분한다. 특정 장소를 지정할 근거가 없는 전역 사건은 `GLOBAL`로 둔다.
-4. 확정되지 않았거나 추가 발생지 확인이 필요한 사건과 신뢰도 0.7 미만인 사건만 LLM에 전달한다. 확정된 복수 발생지와 전역 사건은 제외한다. 입력·제공자·모델·추론 설정·서비스 등급·프롬프트·스키마가 같은 캐시를 먼저 확인한다.
+4. GLiNER와 로컬 검증으로 위치를 확정하지 못한 사건만 외부 LLM 단계로 전달한다. 확정된 복수 발생지와 전역 사건은 제외한다. 입력·제공자·모델·추론 설정·서비스 등급·프롬프트·스키마가 같은 캐시를 먼저 확인한다.
 5. 사건 ID, 필드, 국가명과 코드, 신뢰도를 검사한다. 근거 문구와 지오코딩 후보가 뒷받침하는 도시, 행정구역, 국가 순으로 선택한다. 국가 코드만으로 동명 도시를 확정하지 않는다. 이전 응답을 사용해도 위치 역할과 지오코딩을 다시 검증한다.
 6. `location_schema_version=2`를 유지한다. `map_locations`에서 `is_map_venue=true`인 항목만 지도에 표시한다. 나머지 후보는 좌표를 비운다. 국가 좌표에는 `coordinate_is_approximate=true`를 붙인다. 발생지가 한 곳이면 `primary_location`을 채우며 여러 곳이면 `MULTI_LOCATION`으로 표시하고 대표 위치를 비운다. 기존 확정 지점과 미확인 발생지가 함께 있으면 `PARTIALLY_RESOLVED`로 기록한다.
 
@@ -51,6 +51,9 @@
 | `LOCATION_LLM_BATCH_SIZE` | 5 | 한 요청의 사건 수. 1~20 |
 | `LOCATION_LLM_WORKERS` | 2 | 첫 배치를 확인한 뒤 사용하는 최대 동시 호출 수. 1~4 |
 | `LOCATION_LLM_RETRIES` | 1 | 최초 요청 뒤의 추가 시도 한도. 0~3 |
+| `LOCATION_GLINER_THRESHOLD` | 0.5 | GLiNER 위치 후보 신뢰도 기준. 0~1 |
+| `LOCATION_GLINER_BATCH_SIZE` | 8 | 로컬 GLiNER 추론 배치 크기. 1~32 |
+| `LOCATION_GLINER_MAX_CHUNKS` | 12 | 사건당 GLiNER 입력 텍스트 청크 상한. 1~64 |
 | `GEONAMES_USERNAME` | 미설정 | 설정한 경우에만 외부 GeoNames 조회 활성화 |
 | `LOCATION_GEOCODING_LIMIT` | 10 | 외부 GeoNames 호출 한도 |
 

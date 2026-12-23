@@ -9,6 +9,7 @@ from pathlib import Path
 
 import config
 from analysis import location_api
+from analysis.gliner_location_extractor import extract_candidates as extract_gliner_candidates
 from analysis.geocoder import (
     CACHE,
     Geocoder,
@@ -237,7 +238,7 @@ def documents(e):
                     yield aid, field, sentence
 
 
-def candidates(e, docs):
+def candidates(e, docs, gliner_candidates=()):
     records = {}
     excluded = []
     for item in e.get("map_locations", []):
@@ -296,6 +297,18 @@ def candidates(e, docs):
             aliases[k] = set(ent.get("aliases", []))
         else:
             excluded.append({"name": ent["name"], "reason": "NER reliability filter"})
+    for candidate in gliner_candidates:
+        name = str(candidate.get("name") or "").strip()
+        k = key(name)
+        if not k or k in blocked or k in records:
+            continue
+        records[k] = {
+            "name": name,
+            "label": "LOC",
+            "reliability": "gliner",
+            "mentions": 1,
+            "article_count": len(candidate.get("article_ids") or []),
+        }
     # Also recover headline subjects missed by NER, but only with a venue cue.
     subject = re.compile(
         r"^([A-Z][\w.-]*(?: [A-Z][\w.-]*){0,2}) (?=(?i:"
@@ -666,15 +679,33 @@ def llm_roles(e, locs, audit, stats):
     audit["role_request"] = log
 
 
-def resolve(e, geo, llm_limit=0):
+def resolve(e, geo, llm_limit=0, gliner_result=None):
     docs = list(documents(e))
-    records, aliases, excluded = candidates(e, docs)
+    if gliner_result is None:
+        gliner_result = extract_gliner_candidates([e])[0]
+    gliner_candidates = gliner_result.get("candidates", [])
+    records, aliases, excluded = candidates(e, docs, gliner_candidates)
     audit = {
         "event_id": e["event_id"],
         "initial_candidates": [x["name"] for x in records.values()],
         "excluded": excluded,
         "decisions": [],
+        "gliner": {
+            "model": gliner_result.get("model"),
+            "status": gliner_result.get("status"),
+            "chunks_scanned": gliner_result.get("chunks_scanned", 0),
+            "failed_chunks": gliner_result.get("failed_chunks", 0),
+            "error_types": gliner_result.get("error_types", []),
+            "candidates": gliner_candidates,
+        },
     }
+    geo.stats["gliner_processed_events"] += gliner_result.get("status") != "no_input"
+    geo.stats["gliner_failed_events"] += gliner_result.get("status") in (
+        "failed",
+        "partial_failure",
+    )
+    geo.stats["gliner_candidates"] += len(gliner_candidates)
+    geo.stats["gliner_inference_chunks"] += gliner_result.get("chunks_scanned", 0)
     audit["ner_candidates"] = [
         ent["name"] for ent in e.get("entities", []) if ent["label"] in ("GPE", "LOC")
     ]
@@ -815,7 +846,11 @@ def run(
         else None
     )
     try:
-        rows = [resolve(e, geo) for e in events]
+        gliner_results = extract_gliner_candidates(events)
+        rows = [
+            resolve(e, geo, gliner_result=gliner_result)
+            for e, gliner_result in zip(events, gliner_results, strict=True)
+        ]
         local_count = sum(bool(row["accepted"]) for row in rows)
         calls = run_fallback(
             events,
@@ -860,7 +895,20 @@ def run(
         if counts["mapped_events"] or counts["llm_success_events"]
         else "failed"
     )
-    stages = {"llm": llm_status, "geocoding": geocoding_status}
+    gliner_status = (
+        "not_run"
+        if not geo.stats["gliner_processed_events"]
+        else "failed"
+        if geo.stats["gliner_failed_events"] == geo.stats["gliner_processed_events"]
+        else "partial_failure"
+        if geo.stats["gliner_failed_events"]
+        else "success"
+    )
+    stages = {
+        "gliner": gliner_status,
+        "llm": llm_status,
+        "geocoding": geocoding_status,
+    }
     keys = [
         "api_failures",
         "mapped_events",
@@ -886,6 +934,10 @@ def run(
         "final_unresolved_events",
         "input_events",
         "location_candidates",
+        "gliner_processed_events",
+        "gliner_failed_events",
+        "gliner_candidates",
+        "gliner_inference_chunks",
         *(s.lower() + "_events" for s in STATUSES),
         "ambiguous_locations",
         "geocoding_cache_hits",

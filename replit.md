@@ -89,9 +89,12 @@ resolution and optional stock extraction use the final event IDs.
   to 3, with 0 disabling merges. Clustering, verification, reconciliation
   and rechecks share `GEOPULSE_MAX_API_CALLS` (default 300). Location fallback
   keeps its [separate limits](docs_location_resolution.md).
-- Location inference calls the xAI Responses API with `XAI_API_KEY` and no search tools.
-  Set `LOCATION_LLM_LIMIT=0` to disable new location requests independently
-  of news and stock searches. OpenAI location caches cannot supply Grok results.
+- Location extraction first finds candidates locally with
+  `EmergentMethods/gliner_medium_news-v2.1`, then applies the local gazetteer,
+  evidence, and geocoding checks. Only unresolved candidates continue to the
+  existing external LLM fallback stages. The first model download comes from
+  Hugging Face and is cached locally. `LOCATION_LLM_LIMIT=0` disables new
+  location API requests independently of news and stock searches.
 - Stock extraction runs by default after final event clustering using OpenAI
   `gpt-6-luna` with medium reasoning and required web search. It uses
   `OPENAI_API_KEY`; the admin Grok toggle does not disable this stage.
