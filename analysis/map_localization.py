@@ -18,6 +18,11 @@ PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "map_localizatio
 PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
 PROMPT_HASH = hashlib.sha256(PROMPT.encode("utf-8")).hexdigest()
 HANGUL = re.compile(r"[가-힣]")
+FRONTEND_CATEGORY_MAP = {
+    "climate": {"climate", "environment", "disaster", "weather"},
+    "infrastructure": {"infrastructure", "technology", "energy", "transport"},
+    "community": {"community", "society", "politics", "conflict", "economy"},
+}
 
 STRING = {"type": "string"}
 ROW_SCHEMA = {
@@ -93,12 +98,158 @@ def _location_record(location):
     }
 
 
+def _frontend_category(source_category):
+    normalized = str(source_category or "").strip().lower()
+    for category, source_categories in FRONTEND_CATEGORY_MAP.items():
+        if normalized in source_categories:
+            return category
+    return "community"
+
+
+def _frontend_date_time(value):
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=UTC)
+        parsed = parsed.astimezone(UTC)
+    except (TypeError, ValueError):
+        return "날짜 미상", "시간 미상"
+    return f"{parsed.month}월 {parsed.day}일", parsed.strftime("%H:%M UTC")
+
+
+def _frontend_location_label(location):
+    name = str(location.get("name") or location.get("city") or "").strip()
+    country = str(location.get("country") or "").strip()
+    if name and country and country.casefold() not in name.casefold():
+        return f"{name}, {country}"
+    return name or country or "위치 정보 없음"
+
+
+def _frontend_event(item, record):
+    source = item["source"]
+    metadata = item["display"]
+    location = item["location"]
+    date, time = _frontend_date_time(metadata.get("published_at"))
+    headlines = []
+    seen_headlines = set()
+    for headline in metadata.get("article_titles", []):
+        normalized = headline.casefold()
+        if headline and normalized not in seen_headlines:
+            seen_headlines.add(normalized)
+            headlines.append(headline[:240])
+        if len(headlines) == 3:
+            break
+
+    latitude = location.get("latitude")
+    longitude = location.get("longitude")
+    return {
+        "id": item["event_id"],
+        "code": f"GP-{item['event_id']}",
+        "date": date,
+        "time": time,
+        "category": _frontend_category(metadata.get("category")),
+        "source_category": str(metadata.get("category") or ""),
+        "location": _frontend_location_label(location),
+        "coords": [latitude, longitude],
+        "title": record.get("title_ko") or source["title"],
+        "summary": record.get("description_ko") or source["summary"],
+        "impact": "",
+        "scale": "",
+        "highlights": headlines,
+        "copy_status": record["status"],
+    }
+
+
+def _frontend_relationships(ctx, event_ids):
+    try:
+        payload = ctx.read_json("event_relationships.json")
+    except (OSError, ValueError):
+        return []
+    relationships = payload.get("relationships") if isinstance(payload, dict) else None
+    if not isinstance(relationships, list):
+        return []
+
+    included = []
+    directed_types = {"CAUSAL", "IMPACT", "RESPONSE"}
+    accepted_types = directed_types | {"COMMON_CAUSE"}
+    for row in relationships:
+        if not isinstance(row, dict):
+            continue
+        event_a_id = row.get("event_a_id")
+        event_b_id = row.get("event_b_id")
+        relationship_type = row.get("relationship_type")
+        direction = row.get("direction")
+        reason = row.get("reason")
+        if (
+            row.get("relation") != "RELATED_EVENT"
+            or row.get("event_level_verified") is not True
+            or row.get("verification_level") != "event_level"
+            or not isinstance(relationship_type, str)
+            or relationship_type not in accepted_types
+            or not isinstance(event_a_id, str)
+            or not isinstance(event_b_id, str)
+            or event_a_id == event_b_id
+            or event_a_id not in event_ids
+            or event_b_id not in event_ids
+            or not isinstance(reason, str)
+            or not reason.strip()
+        ):
+            continue
+        if relationship_type in directed_types:
+            if not isinstance(direction, str) or direction not in {
+                "A_TO_B",
+                "B_TO_A",
+                "UNKNOWN",
+            }:
+                continue
+        elif direction != "SYMMETRIC":
+            continue
+
+        evidence = []
+        seen_article_ids = set()
+        for item in row.get("evidence", []):
+            if not isinstance(item, dict):
+                continue
+            article_id = item.get("article_id")
+            quote = item.get("quote")
+            if (
+                not isinstance(article_id, str)
+                or not article_id.strip()
+                or article_id in seen_article_ids
+                or not isinstance(quote, str)
+                or not quote.strip()
+            ):
+                continue
+            seen_article_ids.add(article_id)
+            evidence.append({"article_id": article_id, "quote": quote})
+        if len(evidence) < 2:
+            continue
+
+        included.append(
+            {
+                "event_a_id": event_a_id,
+                "event_b_id": event_b_id,
+                "relation": "RELATED_EVENT",
+                "relationship_type": relationship_type,
+                "direction": direction,
+                "event_level_verified": True,
+                "verification_level": "event_level",
+                "reason": reason.strip(),
+                "evidence": evidence,
+            }
+        )
+    return included
+
+
 def _eligible_events(events):
     eligible = []
     seen_ids = set()
     for event in events:
         if not isinstance(event, dict):
             continue
+        articles = event.get("articles")
+        if not isinstance(articles, list):
+            articles = []
         location = event.get("primary_location")
         if (
             not isinstance(location, dict)
@@ -139,6 +290,16 @@ def _eligible_events(events):
                 "event_id": event_id,
                 "source": source,
                 "location": location_record,
+                "display": {
+                    "category": str(event.get("category") or ""),
+                    "published_at": str(event.get("first_published_at") or ""),
+                    "article_titles": [
+                        str(article.get("title") or "").strip()
+                        for article in articles
+                        if isinstance(article, dict)
+                        and str(article.get("title") or "").strip()
+                    ],
+                },
                 "cache_key": cache_key,
             }
         )
@@ -400,6 +561,14 @@ def generate_map_display_events(
         if cache:
             cache.close()
 
+    frontend_events = [
+        _frontend_event(item, records[item["event_id"]])
+        for item in eligible
+    ]
+    frontend_relationships = _frontend_relationships(
+        ctx,
+        {item["event_id"] for item in eligible},
+    )
     artifact = {
         "run_id": ctx.run_id,
         "schema_version": 1,
@@ -412,6 +581,11 @@ def generate_map_display_events(
         "configuration_error": config_error,
         "errors": errors,
         "events": list(records.values()),
+        "frontend_compatibility": {
+            "schema_version": 1,
+            "events": frontend_events,
+            "causalRelationships": frontend_relationships,
+        },
     }
     ctx.write_json("map_display_events.json", artifact)
     print(

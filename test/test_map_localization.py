@@ -26,6 +26,13 @@ def event(event_id="event-1", *, location=True):
         "event_id": event_id,
         "title": "Central bank announces an interest-rate cut",
         "summary": "The central bank announced a quarter-point cut on Tuesday.",
+        "category": "technology",
+        "first_published_at": "2026-12-20T15:40:00+00:00",
+        "articles": [
+            {"title": "Central bank announces a rate cut"},
+            {"title": "Central bank announces a rate cut"},
+            {"title": "Markets respond to the central bank decision"},
+        ],
     }
     if location:
         row["primary_location"] = {
@@ -91,6 +98,33 @@ class MapLocalizationTests(unittest.TestCase):
         self.assertEqual(artifact["events"][0]["event_id"], "event-1")
         self.assertEqual(artifact["events"][0]["status"], "generated")
         self.assertEqual(artifact["events"][0]["location"]["country_code"], "KR")
+        frontend = artifact["frontend_compatibility"]
+        self.assertEqual(frontend["schema_version"], 1)
+        self.assertEqual(len(frontend["events"]), 1)
+        display_event = frontend["events"][0]
+        self.assertEqual(display_event["id"], "event-1")
+        self.assertEqual(display_event["code"], "GP-event-1")
+        self.assertEqual(display_event["date"], "12월 20일")
+        self.assertEqual(display_event["time"], "15:40 UTC")
+        self.assertEqual(display_event["category"], "infrastructure")
+        self.assertEqual(display_event["source_category"], "technology")
+        self.assertEqual(display_event["location"], "Seoul, South Korea")
+        self.assertEqual(display_event["coords"], [37.5665, 126.978])
+        self.assertEqual(display_event["title"], "한국은행, 기준금리 인하 발표")
+        self.assertEqual(
+            display_event["summary"],
+            "한국은행이 화요일 기준금리를 0.25%포인트 인하한다고 발표했습니다.",
+        )
+        self.assertEqual(
+            display_event["highlights"],
+            [
+                "Central bank announces a rate cut",
+                "Markets respond to the central bank decision",
+            ],
+        )
+        self.assertEqual(display_event["impact"], "")
+        self.assertEqual(display_event["scale"], "")
+        self.assertEqual(frontend["causalRelationships"], [])
         request = client.responses.create.call_args.kwargs
         self.assertEqual(request["model"], "gpt-6-luna")
         self.assertFalse(request["store"])
@@ -98,6 +132,66 @@ class MapLocalizationTests(unittest.TestCase):
         self.assertTrue(
             (self.ctx.run_dir / "map_display_events.json").is_file()
         )
+
+    def test_frontend_relationships_include_only_verified_causal_links(self):
+        second_event = event("event-2")
+        second_event["primary_location"].update(
+            name="Tokyo",
+            city="Tokyo",
+            latitude=35.6762,
+            longitude=139.6503,
+        )
+        self.ctx.write_json(
+            "event_relationships.json",
+            {
+                "relationships": [
+                    {
+                        "event_a_id": "event-1",
+                        "event_b_id": "event-2",
+                        "relation": "RELATED_EVENT",
+                        "relationship_type": "RESPONSE",
+                        "direction": "A_TO_B",
+                        "event_level_verified": True,
+                        "verification_level": "event_level",
+                        "reason": "사건 B가 사건 A에 대한 대응으로 확인됐습니다.",
+                        "evidence": [
+                            {"article_id": "article-a", "quote": "첫 번째 근거 문장"},
+                            {"article_id": "article-b", "quote": "두 번째 근거 문장"},
+                        ],
+                    },
+                    {
+                        "event_a_id": "event-1",
+                        "event_b_id": "event-2",
+                        "relation": "RELATED_EVENT",
+                        "relationship_type": "SPECIFIC_CONTEXT",
+                        "direction": "SYMMETRIC",
+                        "event_level_verified": True,
+                        "verification_level": "event_level",
+                        "reason": "주제 맥락만 공유합니다.",
+                        "evidence": [
+                            {"article_id": "article-c", "quote": "세 번째 근거 문장"},
+                            {"article_id": "article-d", "quote": "네 번째 근거 문장"},
+                        ],
+                    },
+                ]
+            },
+        )
+        client = self.client_with(
+            response([self.korean_row("event-1"), self.korean_row("event-2")])
+        )
+
+        artifact = generate_map_display_events(
+            [event("event-1"), second_event],
+            self.ctx,
+            settings=self.settings,
+            client_factory=lambda: client,
+        )
+
+        relationships = artifact["frontend_compatibility"]["causalRelationships"]
+        self.assertEqual(len(relationships), 1)
+        self.assertEqual(relationships[0]["relationship_type"], "RESPONSE")
+        self.assertEqual(relationships[0]["direction"], "A_TO_B")
+        self.assertEqual(len(relationships[0]["evidence"]), 2)
 
     def test_country_location_uses_polygon_and_stays_clear_of_existing_points(self):
         geojson = Path(self.temp.name) / "countries.geojson"

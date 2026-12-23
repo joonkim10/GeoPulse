@@ -261,6 +261,137 @@ def _validate_map_display_events(payload, records, errors):
                         f"{filename}.events[{index}]: invalid Korean {field}"
                     )
 
+    frontend = payload.get("frontend_compatibility") if isinstance(payload, dict) else None
+    if frontend is not None:
+        if not isinstance(frontend, dict) or frontend.get("schema_version") != 1:
+            errors.append(f"{filename}: invalid frontend compatibility block")
+        else:
+            frontend_events = frontend.get("events")
+            expected_ids = {
+                str(row.get("event_id") or "").strip()
+                for row in records
+                if isinstance(row, dict) and str(row.get("event_id") or "").strip()
+            }
+            frontend_ids = set()
+            allowed_categories = {"climate", "infrastructure", "community"}
+            if not isinstance(frontend_events, list):
+                errors.append(f"{filename}.frontend_compatibility: missing events list")
+                frontend_events = []
+            for index, row in enumerate(frontend_events):
+                prefix = f"{filename}.frontend_compatibility.events[{index}]"
+                if not isinstance(row, dict):
+                    errors.append(f"{prefix}: expected object")
+                    continue
+                event_id = row.get("id")
+                if not isinstance(event_id, str) or not event_id.strip():
+                    errors.append(f"{prefix}: missing id")
+                else:
+                    if event_id in frontend_ids:
+                        errors.append(f"{prefix}: duplicate id {event_id!r}")
+                    frontend_ids.add(event_id)
+                category = row.get("category")
+                if not isinstance(category, str) or category not in allowed_categories:
+                    errors.append(f"{prefix}: invalid display category")
+                for field in (
+                    "code",
+                    "date",
+                    "time",
+                    "location",
+                    "title",
+                    "summary",
+                    "impact",
+                    "scale",
+                    "source_category",
+                ):
+                    if not isinstance(row.get(field), str):
+                        errors.append(f"{prefix}: {field} must be a string")
+                coords = row.get("coords")
+                if (
+                    not isinstance(coords, list)
+                    or len(coords) != 2
+                    or type(coords[0]) not in (int, float)
+                    or not -90 <= coords[0] <= 90
+                    or type(coords[1]) not in (int, float)
+                    or not -180 <= coords[1] <= 180
+                ):
+                    errors.append(f"{prefix}: invalid coordinates")
+                highlights = row.get("highlights")
+                if not isinstance(highlights, list) or not all(
+                    isinstance(item, str) for item in highlights
+                ):
+                    errors.append(f"{prefix}: highlights must be a string list")
+            if frontend_ids != expected_ids:
+                errors.append(
+                    f"{filename}.frontend_compatibility: event IDs do not match events"
+                )
+
+            allowed_relationship_types = {
+                "CAUSAL",
+                "IMPACT",
+                "RESPONSE",
+                "COMMON_CAUSE",
+            }
+            relationships = frontend.get("causalRelationships")
+            if not isinstance(relationships, list):
+                errors.append(
+                    f"{filename}.frontend_compatibility: missing causalRelationships list"
+                )
+                relationships = []
+            for index, relationship in enumerate(relationships):
+                prefix = (
+                    f"{filename}.frontend_compatibility."
+                    f"causalRelationships[{index}]"
+                )
+                if not isinstance(relationship, dict):
+                    errors.append(f"{prefix}: expected object")
+                    continue
+                event_a_id = relationship.get("event_a_id")
+                event_b_id = relationship.get("event_b_id")
+                relationship_type = relationship.get("relationship_type")
+                direction = relationship.get("direction")
+                if (
+                    not isinstance(event_a_id, str)
+                    or not isinstance(event_b_id, str)
+                    or event_a_id not in frontend_ids
+                    or event_b_id not in frontend_ids
+                    or event_a_id == event_b_id
+                ):
+                    errors.append(f"{prefix}: unknown or identical event IDs")
+                if (
+                    relationship.get("relation") != "RELATED_EVENT"
+                    or relationship.get("event_level_verified") is not True
+                    or relationship.get("verification_level") != "event_level"
+                    or not isinstance(relationship_type, str)
+                    or relationship_type not in allowed_relationship_types
+                ):
+                    errors.append(f"{prefix}: relationship is not frontend-verifiable")
+                if relationship_type in {"CAUSAL", "IMPACT", "RESPONSE"}:
+                    valid_direction = isinstance(direction, str) and direction in {
+                        "A_TO_B",
+                        "B_TO_A",
+                        "UNKNOWN",
+                    }
+                else:
+                    valid_direction = direction == "SYMMETRIC"
+                if not valid_direction:
+                    errors.append(f"{prefix}: invalid direction")
+                if not isinstance(relationship.get("reason"), str) or not relationship[
+                    "reason"
+                ].strip():
+                    errors.append(f"{prefix}: missing reason")
+                evidence = relationship.get("evidence")
+                evidence_ids = [
+                    item.get("article_id")
+                    for item in evidence
+                    if isinstance(item, dict)
+                    and isinstance(item.get("article_id"), str)
+                    and item.get("article_id").strip()
+                    and isinstance(item.get("quote"), str)
+                    and item.get("quote").strip()
+                ] if isinstance(evidence, list) else []
+                if len(set(evidence_ids)) < 2:
+                    errors.append(f"{prefix}: requires evidence from two articles")
+
     # statistics 객체 검증
     statistics = payload.get("statistics") if isinstance(payload, dict) else None
     if not isinstance(statistics, dict):
