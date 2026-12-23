@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pandas as pd
 
@@ -106,6 +106,31 @@ class YFinancePriceTests(unittest.TestCase):
             artifact, artifact["stocks"], {"event-a", "event-b"}, errors
         )
         self.assertEqual(errors, [])
+
+    def test_default_ticker_factory_is_used_when_not_injected(self):
+        factory = Mock(
+            return_value=SimpleNamespace(history=Mock(return_value=history_frame()))
+        )
+        with patch("analysis.yfinance_prices._ticker_factory", return_value=factory):
+            artifact = run_stage(
+                self.ctx,
+                stock_results=[{
+                    "event_id": "event-a",
+                    "related_stocks": [{
+                        "company_name": "Example Corp",
+                        "yahoo_ticker": "EXMP",
+                        "exchange": "NASDAQ",
+                        "currency": "USD",
+                        "verification_status": "VERIFIED",
+                    }],
+                }],
+                settings=self.settings,
+                now=self.now,
+            )
+
+        factory.assert_called_once_with("EXMP")
+        self.assertEqual(artifact["stocks"][0]["status"], "success")
+        self.assertEqual(artifact["statistics"]["api_calls"], 1)
 
     def test_cached_prices_prevent_a_second_market_request(self):
         calls = Mock(return_value=SimpleNamespace(history=Mock(return_value=history_frame())))

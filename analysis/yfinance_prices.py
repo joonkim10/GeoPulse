@@ -296,7 +296,7 @@ def run_stage(
     def fetch_one(item):
         ticker, group, path = item
         try:
-            data = _fetch(ticker, ticker_factory, settings.timeout_seconds)
+            data = _fetch(ticker, factory, settings.timeout_seconds)
         except Exception as error:  # noqa: BLE001 - third-party boundary; details can contain request data
             return ticker, group, path, None, type(error).__name__
         return ticker, group, path, data, None
