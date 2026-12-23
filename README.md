@@ -37,8 +37,8 @@ variables in the RunPod secret/environment settings:
 | `OPENAI_API_KEY` | Required by the existing analysis pipeline |
 
 Add `XAI_API_KEY` when using Grok-backed collection or analysis. Configure any
-other existing pipeline secrets in RunPod's secret store. Do not place secret
-values in the dashboard service.
+other existing pipeline secrets in RunPod's secret store. These analysis
+credentials stay on RunPod and are not copied to the dashboard host.
 
 Start the backend:
 
@@ -54,25 +54,41 @@ issuer, audience, SPA client, `geopulse:admin` permission, and subject allowlist
 
 ## Run the dashboard on a separate host
 
-Check out the repository or deploy `admin_dashboard/server.py` together with
-the existing `web/` dashboard assets. Set:
+Check out the repository or deploy `admin_dashboard/server.py`,
+`admin_dashboard/runpod_control.py`, `geopulse_mcp/admin_auth.py`, and the
+existing `web/` dashboard assets. Set:
 
 | Variable | Required value |
 | --- | --- |
 | `PORT` | Public dashboard HTTP port, for example `8080` |
-| `GEOPULSE_BACKEND_URL` | Backend HTTPS origin, such as `https://api.example.net` |
+| `RUNPOD_API_KEY` | Secret RunPod REST API key; only stored on the dashboard server |
+| `RUNPOD_POD_ID` | ID of the existing Pod to manage |
+| `RUNPOD_BACKEND_PORT` | Optional Pod HTTP port; defaults to `8000` |
+| `RUNPOD_BACKEND_URL` | Optional HTTPS backend URL override |
+| `GEOPULSE_BACKEND_URL` | Optional fixed backend HTTPS origin; takes precedence over the derived Pod proxy URL |
 | `GEOPULSE_ADMIN_ASSETS_DIR` | Optional absolute path to the existing `web/` directory |
+| `AUTH0_ISSUER_URL` | Auth0 tenant issuer URL, ending in `/` |
+| `GEOPULSE_ADMIN_AUDIENCE` | Identifier of the Auth0 administrator API |
+| `GEOPULSE_ADMIN_CLIENT_ID` | Auth0 SPA application client ID |
+| `GEOPULSE_ADMIN_SUBJECTS` | Comma-separated allowlist of administrator `sub` claims |
 
 The default asset path is `web/` in the repository checkout. The dashboard
-server only accepts a secure HTTPS backend URL, except for localhost development
-targets. It forwards the browser's Auth0 bearer token to that configured backend
-and does not store the token. Browser API requests remain same-origin, so the
-backend does not need to enable cross-origin access.
+server serves the Auth0 configuration and validates admin bearer tokens locally,
+so login and Pod controls remain available when RunPod is stopped. It also
+forwards the same token to the analysis backend and does not store it. The
+dashboard server makes RunPod REST calls itself; `RUNPOD_API_KEY` never reaches
+the browser, backend, or logs. Pod status and actions use
+`GET /v1/pods/{podId}` and `POST /v1/pods/{podId}/{start|stop|restart}` on
+`https://rest.runpod.io`. The backend URL defaults to
+`https://{RUNPOD_POD_ID}-{RUNPOD_BACKEND_PORT}.proxy.runpod.net`; set
+`RUNPOD_BACKEND_URL` or `GEOPULSE_BACKEND_URL` if the Pod uses a custom HTTPS
+route. Browser API requests remain same-origin, so the backend does not need to
+enable cross-origin access.
 
 Start the dashboard:
 
 ```bash
-PORT=8080 GEOPULSE_BACKEND_URL=https://api.example.net \
+PORT=8080 RUNPOD_BACKEND_PORT=8000 \
   python admin_dashboard/server.py
 ```
 
@@ -88,6 +104,27 @@ The backend should not be configured with the dashboard host as an implicit
 trust rule. It continues to validate the token itself on every protected API
 request.
 
+### Pod startup and safe controls
+
+Configure the RunPod container's start command to run the checked-in startup
+script from the mounted project directory, for example:
+
+```bash
+bash /workspace/GeoPulse/deploy/runpod/start_backend.sh
+```
+
+Expose the matching HTTP port (default `8000`) and keep the project's `data/`
+directory on a persistent volume. The script starts `admin_server.py` in
+API-only mode and keeps it in the foreground. After the Pod starts, the admin
+page waits for `/healthz` to return the GeoPulse backend identity before it
+enables pipeline execution.
+
+The dashboard can start, stop, and restart the configured Pod; it never calls
+the Pod deletion/termination API. Stop and restart require typing `STOP`. The
+dialog warns when a pipeline is active or its status cannot be checked. Start
+or restart may fail when RunPod cannot allocate the configured GPU; the page
+shows a safe error and never prints the API key or provider response body.
+
 ## REST API
 
 The dashboard preserves the existing `/api/admin/*` contract. Important
@@ -98,6 +135,10 @@ authenticated endpoints include:
 | `GET` | `/api/admin/state` | Current run, analysis stages, API usage, estimated cost, and latest published run |
 | `GET` | `/api/admin/usage` | Current run's stage-aggregated calls, tokens, cost estimate, and retries |
 | `GET` | `/api/admin/runs/history?limit=50` | Recent terminal runs and their available per-run usage metrics |
+| `GET` | `/api/admin/runpod/status` | Pod state, GPU, uptime, backend health, and current pipeline activity |
+| `POST` | `/api/admin/runpod/start` | Start the configured Pod |
+| `POST` | `/api/admin/runpod/stop` | Stop the Pod; request body must include `"confirmation":"STOP"` |
+| `POST` | `/api/admin/runpod/restart` | Restart the Pod; request body must include `"confirmation":"STOP"` |
 | `GET` | `/api/admin/logs?limit=500` | Redacted live/current run log tail |
 | `GET` | `/api/admin/feeds` | Available RSS feed selection |
 | `POST` | `/api/admin/runs` | Start a run or checkpoint using the existing validated options |
@@ -132,6 +173,7 @@ GEOPULSE_BACKEND_URL=http://127.0.0.1:8000 PORT=8080 \
 
 For local Auth0 testing, set the same Auth0 variables on the backend and register
 the dashboard's local callback URL and origin in Auth0.
+Do not use a real RunPod key for local mock tests.
 
 Run the regression tests from the repository root:
 

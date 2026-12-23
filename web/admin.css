@@ -176,6 +176,19 @@ h2 { font: 700 15px/1.2 var(--display); letter-spacing: -.3px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; box-shadow: var(--shadow); }
 .feed-panel { padding: 18px 18px 0; }
 .activity-panel { padding: 18px 18px 0; display: flex; flex-direction: column; min-height: 420px; }
+.runpod-panel { margin-top: 18px; padding: 18px 20px; }
+.runpod-status-line { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 11px; }
+.runpod-status-line .status-dot { flex: none; }
+.runpod-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.runpod-info { min-width: 0; min-height: 66px; display: grid; align-content: center; gap: 5px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); }
+.runpod-info strong { overflow-wrap: anywhere; font-size: 13px; }
+.runpod-message { margin: 12px 0 0; color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
+.runpod-message[data-tone="error"] { color: var(--red); }
+.runpod-actions { display: flex; gap: 8px; margin-top: 12px; }
+.runpod-actions button { min-height: 34px; padding: 0 13px; }
+.runpod-secondary-button { border: 1px solid var(--line-dark); border-radius: 5px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; }
+.runpod-secondary-button:hover:not(:disabled) { border-color: var(--forest); color: var(--forest); }
+.runpod-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .panel-count { color: #91a098; font: 9px var(--mono); letter-spacing: .5px; }
 .panel-intro { color: var(--ink-soft); font-size: 11px; line-height: 1.55; margin: 11px 0 14px; max-width: 510px; }
 .checkpoint-field { display: grid; gap: 6px; margin: 0 0 12px; color: var(--forest-deep); font-size: 10px; font-weight: 700; }
@@ -300,6 +313,7 @@ h2 { font: 700 15px/1.2 var(--display); letter-spacing: -.3px; }
   .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lower-grid { grid-template-columns: minmax(285px, .85fr) minmax(360px, 1.15fr); }
   .usage-panel { grid-template-columns: 150px 1fr; gap: 10px; }
+  .runpod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .usage-data { grid-template-columns: repeat(4, minmax(65px, 1fr)); row-gap: 12px; }
   .usage-cell:nth-child(5) { border-left: 1px solid var(--line); }
 }
@@ -317,6 +331,10 @@ h2 { font: 700 15px/1.2 var(--display); letter-spacing: -.3px; }
   .activity-panel { min-height: 390px; }
   .log-output { min-height: 250px; max-height: min(65vh, 700px); }
   .usage-panel { grid-template-columns: 1fr; }
+  .runpod-panel { padding: 15px 13px; }
+  .runpod-grid { gap: 7px; }
+  .runpod-info { padding: 9px; }
+  .runpod-actions { flex-wrap: wrap; }
   .relation-row { grid-column: 1; }
   .usage-data { grid-template-columns: repeat(4, 1fr); }
 }

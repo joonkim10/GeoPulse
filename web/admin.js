@@ -13,6 +13,7 @@
     feedLoaded: false,
     stateOnline: false,
     logsOnline: false,
+    backendReady: Boolean(window.GeoPulseRunPod?.backendReady),
     runPending: false,
     stopPending: false,
     stopSupported: false,
@@ -381,9 +382,12 @@
       : "저장된 실행 사용";
     $("#start-run").disabled = state.runPending
       || isActiveRun(state.run)
+      || !state.backendReady
       || (fullRun ? (!state.feedLoaded || count === 0) : !hasSource);
     $("#start-run").title = isActiveRun(state.run)
       ? "이미 파이프라인 실행 중입니다"
+      : !state.backendReady
+        ? "RunPod 백엔드 Health Check가 성공해야 실행할 수 있습니다"
       : fullRun
         ? (count ? "" : "피드를 하나 이상 선택하세요")
         : (hasSource ? "" : "체크포인트 실행에는 완료된 실행이 필요합니다");
@@ -588,7 +592,8 @@
     const feedIds = [...state.selected];
     const checkpoint = $("#pipeline-checkpoint").value;
     const fullRun = checkpoint === "collection";
-    if ((fullRun && !feedIds.length) || state.runPending || isActiveRun(state.run)) return;
+    if (!state.backendReady || (fullRun && !feedIds.length)
+      || state.runPending || isActiveRun(state.run)) return;
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
@@ -626,7 +631,9 @@
   function openConfirmation() {
     const checkpoint = $("#pipeline-checkpoint").value;
     const fullRun = checkpoint === "collection";
-    if ((fullRun && (!state.selected.size || !state.feedLoaded)) || isActiveRun(state.run)) return;
+    if (!state.backendReady
+      || (fullRun && (!state.selected.size || !state.feedLoaded))
+      || isActiveRun(state.run)) return;
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
@@ -859,6 +866,11 @@
     refreshAll();
     loadRelationships();
     loadReviewQueue();
+    window.GeoPulseRunPod?.refresh?.();
+  });
+  document.addEventListener("geopulse-backend-health", (event) => {
+    state.backendReady = event.detail?.healthy === true;
+    updateSelection();
   });
   $("#dismiss-alert").addEventListener("click", clearAlert);
   $("#retry-feeds").addEventListener("click", loadFeeds);

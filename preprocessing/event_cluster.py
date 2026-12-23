@@ -31,7 +31,9 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 
 CACHE_PATH = CACHE_DIR / "event_cluster.sqlite3"
 
-MODEL_NAME = "all-MiniLM-L6-v2"
+LEGACY_MODEL_NAME = "all-MiniLM-L6-v2"
+MODEL_NAME = os.getenv("GEOPULSE_EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
+LEGACY_EVENT_CLASSIFIER = os.getenv("GEOPULSE_LEGACY_EVENT_CLASSIFIER", "0").lower() in {"1", "true", "yes"}
 
 LLM_MODEL = "gpt-6-luna"
 SERVICE_TIER = "default"
@@ -257,7 +259,7 @@ def cache_key(article_a, article_b):
 
     text = "|".join([
         LLM_MODEL,
-        PROMPT_VERSION,
+        "local-event-v1" if not LEGACY_EVENT_CLASSIFIER else PROMPT_VERSION,
         hashes[0],
         hashes[1]
     ])
@@ -577,6 +579,33 @@ def create_embeddings(articles, model):
     )
 
 
+def _load_embedding_model(model_name):
+    """Prefer the configured local model and retain a legacy fallback switch."""
+    from sentence_transformers import SentenceTransformer
+    from preprocessing import local_model_runtime as runtime
+
+    if os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {"1", "true", "yes"}:
+        model_name = LEGACY_MODEL_NAME
+    device = runtime.preferred_device()
+    try:
+        model = SentenceTransformer(
+            model_name,
+            device=device,
+            cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
+        )
+        return model, model_name
+    except Exception as exc:
+        if model_name == LEGACY_MODEL_NAME:
+            raise
+        print(f"[WARNING] Embedding model {model_name} unavailable, using legacy model: {exc}")
+        model = SentenceTransformer(
+            LEGACY_MODEL_NAME,
+            device=device,
+            cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
+        )
+        return model, LEGACY_MODEL_NAME
+
+
 # ==========================================
 # CANDIDATE SEARCH
 # ==========================================
@@ -681,6 +710,60 @@ def classify_pairs(
     )
 
     pending = pending[:remaining]
+
+    # ModernBERT handles confident same/different classifications locally.
+    # GPT-6 Luna is called only for scores inside the configured gray band.
+    if pending and not LEGACY_EVENT_CLASSIFIER:
+        try:
+            from preprocessing.local_event_classifier import MODEL_ID, predict_pairs
+            from preprocessing import local_model_runtime as runtime
+
+            torch = None
+            try:
+                import torch as _torch
+                torch = _torch
+                if torch.cuda.is_available():
+                    torch.cuda.reset_peak_memory_stats()
+            except (ImportError, RuntimeError):
+                pass
+            local_started = time.perf_counter()
+            predictions = predict_pairs(articles, pending)
+            statistics["local_event_model"] = MODEL_ID
+            statistics["local_event_elapsed_seconds"] = round(time.perf_counter() - local_started, 4)
+            statistics["local_event_vram"] = runtime.memory_snapshot()
+            statistics.setdefault("local_event_pairs", 0)
+            statistics.setdefault("local_event_uncertain_pairs", 0)
+            unresolved = []
+            for (i, j), (same_probability, uncertain) in zip(pending, predictions):
+                statistics["local_event_pairs"] += 1
+                if uncertain:
+                    statistics["local_event_uncertain_pairs"] += 1
+                    unresolved.append((i, j))
+                    continue
+                relation = "SAME_EVENT" if same_probability >= 0.5 else "DIFFERENT_EVENT"
+                kind = "SAME_EVENT" if relation == "SAME_EVENT" else "NONE"
+                result = {
+                    "relation": relation,
+                    "relationship_type": kind,
+                    "direction": "NONE",
+                    "reason": f"ModernBERT same-event probability={same_probability:.4f}",
+                }
+                key = pair_key(i, j)
+                decisions[key] = {
+                    **result,
+                    "source": "local_modernbert",
+                    "similarity": float(similarities[i, j]),
+                }
+                write_cache(connection, cache_key(articles[i], articles[j]), result)
+            pending = unresolved
+            statistics["gpt_fallback_pairs"] = statistics.get("gpt_fallback_pairs", 0) + len(unresolved)
+        except Exception as exc:
+            # A missing local checkpoint or unsupported host preserves the
+            # existing GPT-only behavior and output contract.
+            print(f"[WARNING] ModernBERT unavailable, using GPT verification: {exc}")
+
+    if not pending:
+        return
 
     # 기사 쌍 일괄 처리
     for start in range(

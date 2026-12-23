@@ -19,6 +19,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from collectors.news import RSS_SOURCES, select_rss_sources
+from admin_dashboard.runpod_control import (
+    RunPodControlError,
+    get_control_status,
+    perform_pod_action,
+)
 from pipeline.analysis_progress import read_analysis_progress
 from pipeline.integrity import (
     ArtifactIntegrityError,
@@ -169,6 +174,7 @@ CODE_FILE_CATALOG = (
     {"id": "integrity", "path": "pipeline/integrity.py", "label": "산출물 무결성 검증", "language": "python", "category": "파이프라인"},
     {"id": "admin_server", "path": "admin_server.py", "label": "관리 백엔드 API", "language": "python", "category": "관리 도구"},
     {"id": "admin_dashboard_server", "path": "admin_dashboard/server.py", "label": "독립 관리자 웹 서버", "language": "python", "category": "관리 도구"},
+    {"id": "runpod_control", "path": "admin_dashboard/runpod_control.py", "label": "RunPod Pod 관리 API", "language": "python", "category": "관리 도구"},
     {"id": "admin_auth", "path": "geopulse_mcp/admin_auth.py", "label": "관리자 Auth0 권한 검증", "language": "python", "category": "보안"},
     {"id": "admin_proxy", "path": "geopulse_mcp/admin_proxy.py", "label": "MCP·관리 웹 통합 라우팅", "language": "python", "category": "웹 서버"},
     {"id": "public_home_html", "path": "web/public-home/index.html", "label": "공개 랜딩 페이지 HTML", "language": "html", "category": "웹 화면"},
@@ -178,6 +184,8 @@ CODE_FILE_CATALOG = (
     {"id": "public_explorer_css", "path": "web/public-home/styles.css", "label": "사건 지도 스타일", "language": "css", "category": "웹 화면"},
     {"id": "public_explorer_js", "path": "web/public-home/app.js", "label": "사건 지도 상호작용", "language": "javascript", "category": "웹 화면"},
     {"id": "admin_auth_js", "path": "web/admin-auth.js", "label": "관리자 로그인 동작", "language": "javascript", "category": "보안"},
+    {"id": "admin_runpod_js", "path": "web/admin-runpod.js", "label": "RunPod 서버 제어 화면", "language": "javascript", "category": "웹 화면"},
+    {"id": "runpod_start_script", "path": "deploy/runpod/start_backend.sh", "label": "RunPod 백엔드 시작 스크립트", "language": "shell", "category": "배포"},
     {"id": "admin_auth_callback", "path": "web/admin-auth-callback.html", "label": "관리자 로그인 콜백", "language": "html", "category": "보안"},
     {"id": "config", "path": "config.py", "label": "프로젝트 설정", "language": "python", "category": "설정"},
     {"id": "run_logging", "path": "run_logging.py", "label": "실행 로그", "language": "python", "category": "공통"},
@@ -1737,6 +1745,18 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_json({"authenticated": True})
             return
 
+        if path == "/api/admin/runpod/status":
+            with RUN_LOCK:
+                pipeline_active = RUN_STATE.get("status") in ACTIVE_RUN_STATUSES
+            try:
+                self._send_json(get_control_status(
+                    backend_url=f"http://127.0.0.1:{PORT}",
+                    pipeline_active=pipeline_active,
+                ))
+            except RunPodControlError as error:
+                self._send_error_json(str(error), error.status)
+            return
+
         if path == "/":
             self._serve_file("public-home/index.html", "text/html; charset=utf-8")
             return
@@ -1755,6 +1775,10 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if path == "/admin-auth.js":
             self._serve_file("admin-auth.js", "text/javascript; charset=utf-8")
+            return
+
+        if path == "/admin-runpod.js":
+            self._serve_file("admin-runpod.js", "text/javascript; charset=utf-8")
             return
 
         if path == "/home.css":
@@ -2076,6 +2100,9 @@ class AdminHandler(BaseHTTPRequestHandler):
             "/api/admin/runs",
             "/api/admin/runs/stop",
             "/api/admin/review",
+            "/api/admin/runpod/start",
+            "/api/admin/runpod/stop",
+            "/api/admin/runpod/restart",
         }:
             self._send_error_json("Not found", 404)
             return
@@ -2111,6 +2138,22 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         if not isinstance(request, dict):
             self._send_error_json("Invalid JSON object", 400)
+            return
+
+        if route_path.startswith("/api/admin/runpod/"):
+            action = route_path.rsplit("/", 1)[-1]
+            if action in {"stop", "restart"} and request.get("confirmation") != "STOP":
+                self._send_error_json(
+                    "Type STOP exactly to confirm stopping or restarting the Pod",
+                    400,
+                )
+                return
+            try:
+                result = perform_pod_action(action)
+            except RunPodControlError as error:
+                self._send_error_json(str(error), error.status)
+                return
+            self._send_json(result, 202)
             return
 
         if route_path == "/api/admin/review":

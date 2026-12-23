@@ -61,14 +61,19 @@ source run stays unchanged, and the latest pointer changes only after the new
 run passes validation. The admin page offers all four checkpoints and displays
 the source run ID before execution.
 
-The admin server serves both the public demo and the operations dashboard.
-Cloud Run runs `python admin_server.py`; the server reads the deployment port
-from `PORT` and keeps the Replit preview on port 5000 by default. The public
-admin API requires Auth0 authentication, the `geopulse:admin` permission, an
-authorized SPA client, and an explicit subject allowlist. Set
+The combined development server serves the public demo and operations dashboard.
+It reads the deployment port from `PORT` and keeps the Replit preview on port
+5000 by default. For independent dashboard and RunPod deployment, follow the
+service-specific instructions in `README.md`. The admin API requires Auth0
+authentication, the `geopulse:admin` permission, an authorized SPA client, and
+an explicit subject allowlist. Set
 `AUTH0_ISSUER_URL`, `GEOPULSE_ADMIN_AUDIENCE`, `GEOPULSE_ADMIN_CLIENT_ID`, and
-`GEOPULSE_ADMIN_SUBJECTS` in the Production environment. See `docs_admin_auth.md`
-for Auth0 setup and callback/origin configuration.
+`GEOPULSE_ADMIN_SUBJECTS` on both the dashboard host and analysis backend. The
+independent dashboard host may also set `RUNPOD_API_KEY` and `RUNPOD_POD_ID` to
+manage an existing Pod; never put the API key in client code or logs. Pod stop
+and restart require typing `STOP`, and pipeline execution remains disabled until
+the backend Health Check succeeds. See `docs_admin_auth.md` for Auth0 and Pod
+setup.
 
 ## Event analysis
 

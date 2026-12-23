@@ -14,7 +14,7 @@
 4. Auth0 SPA 애플리케이션에 관리자 대시보드의 callback, logout URL, Web Origin을 등록합니다.
    Callback URL은 `https://<dashboard-host>/admin-auth/callback`이며,
    Logout URL과 Web Origin은 `https://<dashboard-host>/`입니다.
-5. 다음 환경변수를 분석 백엔드 서비스에 설정합니다.
+5. Auth0 설정값은 분석 백엔드와 독립 관리자 서버 양쪽에 설정합니다.
 
 | 변수 | 용도 |
 | --- | --- |
@@ -28,6 +28,21 @@
 
 Client ID와 audience는 로그인 구성에 필요한 공개 식별자이며 비밀 키가 아닙니다. 서버는 서명, issuer, audience, 승인된 client, `geopulse:admin` 권한, `sub` 허용 목록을 확인합니다. 설정이 빠지면 공개 서비스는 동작할 수 있지만 관리자 API는 닫힌 상태로 응답합니다.
 
+## RunPod Pod 관리
+
+RunPod 제어 요청은 분석 백엔드가 아니라 독립 관리자 서버가 RunPod REST API에 직접 보냅니다. 다음 값은 관리자 서버의 환경변수로만 설정합니다.
+
+| 변수 | 용도 |
+| --- | --- |
+| `RUNPOD_API_KEY` | RunPod REST API 인증용 비밀 키 |
+| `RUNPOD_POD_ID` | 시작·중지·재시작을 허용할 기존 Pod ID |
+| `RUNPOD_BACKEND_PORT` | Pod 안의 GeoPulse HTTP 포트, 기본값 `8000` |
+| `RUNPOD_BACKEND_URL` | Pod proxy를 쓰지 않을 때 사용할 HTTPS 주소 |
+
+API 키를 브라우저, 백엔드, 소스 코드, 요청 로그에 전달하지 않습니다. 관리 API는 `GET /v1/pods/{podId}`와 `POST /v1/pods/{podId}/start|stop|restart`만 사용합니다. Pod 삭제/Terminate 경로는 제공하지 않습니다. 중지와 재시작은 대문자 `STOP` 확인이 필요합니다.
+
+Pod 상태와 백엔드 Health Check는 별도로 표시합니다. RunPod Pod proxy를 사용하는 기본 주소는 `https://{RUNPOD_POD_ID}-{RUNPOD_BACKEND_PORT}.proxy.runpod.net`이며, 파이프라인 실행은 `/healthz`가 GeoPulse 백엔드임을 확인한 뒤에만 활성화됩니다.
+
 ## 별도 서비스 실행
 
 RunPod 또는 분석 백엔드 호스트에서:
@@ -40,7 +55,7 @@ PORT=8000 GEOPULSE_BACKEND_API_ONLY=1 GEOPULSE_ADMIN_AUTH_REQUIRED=1 \
 관리자 전용 호스트에서, 기존 `web/` 디렉터리와 함께:
 
 ```bash
-PORT=8080 GEOPULSE_BACKEND_URL=https://<backend-host> \
+PORT=8080 RUNPOD_BACKEND_PORT=8000 \
   python admin_dashboard/server.py
 ```
 

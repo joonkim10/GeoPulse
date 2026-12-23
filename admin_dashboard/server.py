@@ -6,7 +6,22 @@ import json
 import os
 from pathlib import Path
 import socket
-from urllib.parse import urlsplit
+import sys
+from urllib.parse import urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from geopulse_mcp import admin_auth
+from geopulse_mcp.admin_auth import AdminAuthError
+from admin_dashboard.runpod_control import (
+    RunPodControlError,
+    configured_backend_url,
+    get_control_status,
+    perform_pod_action,
+)
 
 
 MAX_PROXY_BODY_BYTES = 50 * 1024 * 1024
@@ -18,6 +33,7 @@ STATIC_ROUTES = {
     "/admin/": "admin.html",
     "/admin-auth/callback": "admin-auth-callback.html",
     "/admin-auth.js": "admin-auth.js",
+    "/admin-runpod.js": "admin-runpod.js",
     "/admin.css": "admin.css",
     "/static/admin.css": "admin.css",
     "/admin.js": "admin.js",
@@ -51,7 +67,7 @@ _FORWARDED_RESPONSE_HEADERS = {
 
 
 def _backend_url():
-    value = os.environ.get("GEOPULSE_BACKEND_URL", "").strip()
+    value = configured_backend_url()
     if not value:
         return None
     parsed = urlsplit(value)
@@ -115,16 +131,116 @@ class AdminDashboardHandler(BaseHTTPRequestHandler):
             json.dumps({"error": message}, separators=(",", ":")).encode("utf-8"),
         )
 
+    def _admin_auth_failure(self):
+        try:
+            token = admin_auth.bearer_token(self.headers.get("Authorization"))
+            if token is None:
+                raise AdminAuthError("Sign in to access the administrator.", 401)
+            admin_auth.verify_admin_token(token)
+        except AdminAuthError as error:
+            headers = (
+                [("WWW-Authenticate", 'Bearer realm="GeoPulse admin"')]
+                if error.status == 401 else []
+            )
+            self._send(
+                error.status,
+                json.dumps({"error": str(error)}, ensure_ascii=False).encode("utf-8"),
+                headers=headers,
+            )
+            return error.status
+        return None
+
+    def _backend_pipeline_active(self, token):
+        backend = _backend_url()
+        if backend is None:
+            return None
+        path = backend.path.rstrip("/") + "/api/admin/state"
+        request_path = path or "/api/admin/state"
+        request = Request(
+            urlunsplit((
+                backend.scheme,
+                backend.netloc,
+                request_path,
+                "",
+                "",
+            )),
+            headers={
+                "Accept": "application/json",
+                "Authorization": f"Bearer {token}",
+            },
+            method="GET",
+        )
+        try:
+            with urlopen(request, timeout=5) as response:
+                payload = json.loads(response.read(1024 * 1024).decode("utf-8"))
+        except Exception:
+            return None
+        run = payload.get("run") if isinstance(payload, dict) else None
+        status = run.get("status") if isinstance(run, dict) else None
+        return status in {"starting", "running", "stopping"} if isinstance(status, str) else None
+
+    def _runpod_status(self, *, pipeline_active=None):
+        try:
+            backend = _backend_url()
+            status = get_control_status(
+                backend_url=(
+                    urlunsplit((backend.scheme, backend.netloc, backend.path, "", ""))
+                    if backend else None
+                ),
+                pipeline_active=pipeline_active,
+            )
+            if (
+                pipeline_active is None
+                and status.get("backend", {}).get("healthy")
+            ):
+                token = admin_auth.bearer_token(self.headers.get("Authorization"))
+                if token:
+                    status["pipeline_active"] = self._backend_pipeline_active(token)
+            self._send(
+                200,
+                json.dumps(status, ensure_ascii=False).encode("utf-8"),
+            )
+        except (RunPodControlError, ValueError) as error:
+            self._send_json_error(
+                error.status if isinstance(error, RunPodControlError) else 503,
+                str(error),
+            )
+
+    def _local_auth_config(self):
+        try:
+            config = admin_auth.AdminAuthConfig.from_env()
+        except AdminAuthError as error:
+            self._send_json_error(error.status, str(error))
+            return
+        self._send(
+            200,
+            json.dumps(
+                {"required": True, **config.public_client_config()},
+                ensure_ascii=False,
+            ).encode("utf-8"),
+        )
+
     def do_GET(self):
         parsed = urlsplit(self.path)
         if parsed.path == "/healthz":
             self._send(200, json.dumps({
                 "status": "ok",
                 "service": "geopulse-admin-dashboard",
-                "backend_configured": bool(
-                    os.environ.get("GEOPULSE_BACKEND_URL", "").strip()
-                ),
+                "backend_configured": bool(configured_backend_url()),
             }).encode("utf-8"))
+            return
+        if parsed.path == "/api/admin/auth/config":
+            self._local_auth_config()
+            return
+        if parsed.path == "/api/admin/auth/session":
+            if self._admin_auth_failure():
+                return
+            self._send(200, b'{"authenticated":true}')
+            return
+        if parsed.path == "/api/admin/runpod/status":
+            if self._admin_auth_failure():
+                return
+            self._runpod_status()
             return
         if parsed.path == "/favicon.ico":
             self._send(204, b"", "image/x-icon")
@@ -143,7 +259,64 @@ class AdminDashboardHandler(BaseHTTPRequestHandler):
         if not parsed.path.startswith("/api/admin/"):
             self._send_json_error(404, "Not found")
             return
+        if parsed.path in {
+            "/api/admin/runpod/start",
+            "/api/admin/runpod/stop",
+            "/api/admin/runpod/restart",
+        }:
+            if self._admin_auth_failure():
+                return
+            self._handle_runpod_action(parsed.path.rsplit("/", 1)[-1])
+            return
         self._proxy_api("POST", parsed)
+
+    def _handle_runpod_action(self, action):
+        origin = self.headers.get("Origin", "")
+        host = self.headers.get("Host", "")
+        try:
+            parsed_origin = urlsplit(origin)
+            same_origin = (
+                parsed_origin.scheme in {"http", "https"}
+                and parsed_origin.netloc.casefold() == host.casefold()
+                and not parsed_origin.username
+                and not parsed_origin.password
+                and not parsed_origin.query
+                and not parsed_origin.fragment
+            )
+        except ValueError:
+            same_origin = False
+        if not same_origin:
+            self._send_json_error(403, "Request must come from this dashboard")
+            return
+        if self.headers.get_content_type() != "application/json":
+            self._send_json_error(415, "Expected application/json")
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 1 or length > 4096:
+                raise ValueError
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            self._send_json_error(400, "Invalid RunPod action request")
+            return
+        if not isinstance(payload, dict):
+            self._send_json_error(400, "Invalid RunPod action request")
+            return
+        if action in {"stop", "restart"} and payload.get("confirmation") != "STOP":
+            self._send_json_error(
+                400,
+                "Type STOP exactly to confirm stopping or restarting the Pod",
+            )
+            return
+        try:
+            result = perform_pod_action(action)
+        except RunPodControlError as error:
+            self._send_json_error(error.status, str(error))
+            return
+        self._send(
+            202,
+            json.dumps(result, ensure_ascii=False).encode("utf-8"),
+        )
 
     def _serve_static(self, filename):
         root = Path(self.server.assets_dir).resolve()

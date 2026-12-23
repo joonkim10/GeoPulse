@@ -97,6 +97,13 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("운영 대시보드", page)
         self.assertIn('src="/admin.js"', page)
 
+    def test_runpod_controls_script_is_served_with_the_dashboard(self):
+        with urlopen(f"{self.base}/admin-runpod.js", timeout=3) as response:
+            script = response.read().decode("utf-8")
+        self.assertEqual(response.status, 200)
+        self.assertIn("/api/admin/runpod/status", script)
+        self.assertIn('value !== "STOP"', script)
+
     def test_offline_backend_returns_service_error_without_breaking_health(self):
         with patch.dict(os.environ, {"GEOPULSE_BACKEND_URL": ""}):
             health = json.load(urlopen(f"{self.base}/healthz", timeout=3))
