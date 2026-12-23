@@ -100,8 +100,10 @@ resolution and optional stock extraction use the final event IDs.
   `OPENAI_API_KEY`; the admin Grok toggle does not disable this stage.
   `GEOPULSE_STOCK_EXTRACTION=0` disables it. `GEOPULSE_STOCK_MAX_CALLS`
   defaults to 80 including retries. A limit of 0 permits only cache hits.
-  `GEOPULSE_STOCK_TTL_HOURS` defaults to 24. The stage extracts company and
-  listing evidence only; it does not request price history from yfinance.
+  `GEOPULSE_STOCK_TTL_HOURS` defaults to 24. GPT returns each selected company's
+  rationale in both `reason` (compatibility) and `selection_reason` fields.
+  GeoPulse no longer independently verifies listing or citation evidence, so
+  these new results remain `UNVERIFIED`; it does not request price history here.
 - Immediately after related-stock extraction, `stock_price_history.json` records
   the latest five available daily closes and the period change for verified
   Yahoo Finance tickers. It uses adjusted close data, deduplicates tickers across
@@ -114,8 +116,9 @@ resolution and optional stock extraction use the final event IDs.
   the admin download catalog. Quotes come from Yahoo Finance via yfinance and may
   be missing for delisted, unsupported, or recently listed symbols.
 - `event_stock_relations.json` lists company, ticker, exchange, relevance,
-  rationale and sources by event. Supported exchanges are NASDAQ, NYSE,
-  KOSPI and KOSDAQ. `UNVERIFIED` marks insufficient listing evidence.
+  rationale and sources by event. Supported exchange mappings are NASDAQ, NYSE,
+  KOSPI and KOSDAQ. Since listing verification is disabled, newly selected
+  tickers remain `UNVERIFIED` and are excluded from yfinance lookups.
   `stock_extraction_audit.json` distinguishes disabled or failed searches
   from completed searches with no matches. Both files are available in the
   admin JSON downloads.

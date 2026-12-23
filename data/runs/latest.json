@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "run_id": "cf1b3b73b2c0",
-  "run_dir": "cf1b3b73b2c0",
+  "run_id": "19fb8bf6daf2",
+  "run_dir": "19fb8bf6daf2",
   "manifest": "manifest.json",
-  "published_at": "2026-12-23T06:19:57+00:00",
+  "published_at": "2026-12-23T07:40:32+00:00",
   "summary": {
-    "run_id": "cf1b3b73b2c0",
+    "run_id": "19fb8bf6daf2",
     "articles": 251,
     "passed": 185,
     "review": 16,
@@ -19,9 +19,9 @@
     "reconciliation_merges": 0,
     "verified_relationships": 48,
     "stock_relations": 0,
-    "status": "completed_with_warnings",
-    "location_status": "partial_failure",
+    "status": "success",
+    "location_status": "success",
     "start_from": "location",
-    "source_run_id": "421c621fe5f4"
+    "source_run_id": "cf1b3b73b2c0"
   }
 }

@@ -25,7 +25,7 @@ try:
     )
 except OSError:
     PROMPT = ""
-VERSION = "2"
+VERSION = "3"
 MODEL = "gpt-6-luna"
 REASONING_EFFORT = "medium"
 WEB_SEARCH_TOOL = {"type": "web_search"}
@@ -35,24 +35,19 @@ CACHED_INPUT_COST_PER_MILLION_USD = 0.01
 INPUT_CACHE_WRITE_COST_PER_MILLION_USD = 0.125
 OUTPUT_COST_PER_MILLION_USD = 0.50
 RELATIONS = Literal["DIRECT", "SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
-US = r"[A-Z]{1,5}(?:[.-][A-Z])?"
-KR = r"[0-9]{6}"
-
 
 @dataclass(frozen=True)
 class Market:
     country: str
     currency: str
     suffix: str
-    pattern: str
-    authorities: tuple[str, ...]
 
 
 MARKETS = {
-    "NASDAQ": Market("US", "USD", "", US, ("nasdaq.com", "nasdaqtrader.com", "sec.gov")),
-    "NYSE": Market("US", "USD", "", US, ("nyse.com", "sec.gov")),
-    "KOSPI": Market("KR", "KRW", ".KS", KR, ("krx.co.kr", "dart.fss.or.kr")),
-    "KOSDAQ": Market("KR", "KRW", ".KQ", KR, ("krx.co.kr", "dart.fss.or.kr")),
+    "NASDAQ": Market("US", "USD", ""),
+    "NYSE": Market("US", "USD", ""),
+    "KOSPI": Market("KR", "KRW", ".KS"),
+    "KOSDAQ": Market("KR", "KRW", ".KQ"),
 }
 
 
@@ -61,16 +56,13 @@ class Strict(BaseModel):
 
 
 class Candidate(Strict):
-    company_name: str
-    ticker: str
-    exchange: str
-    country_code: str
+    company_name: str = Field(min_length=1)
+    ticker: str = Field(min_length=1)
+    exchange: str = Field(min_length=1)
+    country_code: str = Field(min_length=1)
     relationship_type: RELATIONS
     relevance_score: float = Field(ge=0, le=1)
-    reason: str
-    listing_status: Literal["ACTIVE", "UNKNOWN", "PRIVATE", "DELISTED", "SUSPENDED"]
-    listing_fact: str
-    listing_url: str
+    reason: str = Field(min_length=1)
     event_urls: list[str]
 
 
@@ -96,6 +88,7 @@ class Stock(Strict):
     relationship_type: RELATIONS
     relevance_score: float = Field(ge=0, le=1)
     reason: str
+    selection_reason: str = ""
     evidence_urls: list[str]
     verification_status: Literal["VERIFIED", "UNVERIFIED"]
 
@@ -226,90 +219,48 @@ def normalized(url):
         return ""
 
 
-def official(url, market):
-    parts = urlsplit(url)
-    host = parts.hostname or ""
-    return bool(parts.path.strip("/") or parts.query) and any(
-        host == domain or host.endswith("." + domain) for domain in market.authorities
-    )
-
-
-def assess(c, cited):
-    if c.listing_status in {"PRIVATE", "DELISTED", "SUSPENDED"}:
-        return None, c.listing_status
-    market = MARKETS.get(c.exchange)
-    if not market or c.country_code != market.country:
-        return None, "unsupported market or country mismatch"
-    if not re.fullmatch(market.pattern, c.ticker) or c.ticker in {
-        "000000",
-        "NONE",
-        "NULL",
-    }:
-        return None, "invalid ticker"
-    if re.search(
-        r"\b(?:same (?:industry|sector|country)|sector peer|geographic proximity|no (?:direct|specific) (?:link|connection))\b",
-        c.reason,
-        re.IGNORECASE,
-    ):
-        return None, "generic association"
-    if not c.company_name.strip() or len(c.reason.strip()) < 20:
-        return None, "missing company or explanation"
-    urls = sorted({normalized(u) for u in c.event_urls} & cited)
-    urls = [u for u in urls if urlsplit(u).path.strip("/") or urlsplit(u).query]
-    if not urls:
-        return None, "no cited event evidence"
-    if c.relationship_type != "DIRECT":
-        domains = {urlsplit(u).hostname.removeprefix("www.") for u in urls}
-        if len(domains) < 2 or c.relevance_score < 0.7:
-            return None, "insufficient non-direct evidence"
-    listing = normalized(c.listing_url)
-    fact = c.listing_fact.upper()
-    checks = (
-        c.listing_status == "ACTIVE"
-        and listing in cited
-        and listing not in urls
-        and official(listing, market)
-        and not re.search(
-            r"\b(?:inactive|suspended|delisted|unlisted|formerly|private)\b", fact, re.IGNORECASE
-        )
-        and c.exchange in fact
-        and c.company_name.strip().upper() in fact
-        and re.search(r"(?<![A-Z0-9])" + re.escape(c.ticker) + r"(?![A-Z0-9])", fact)
-    )
-    if listing in cited and listing not in urls:
-        urls.append(listing)
-    ticker = c.ticker.replace("-", ".") if market.country == "US" else c.ticker
+def to_stock(c):
+    """Convert GPT's selected company directly; do not independently vet its listing."""
+    exchange = c.exchange.strip().upper()
+    market = MARKETS.get(exchange)
+    ticker = c.ticker.strip()
+    if market and market.country == "US":
+        ticker = ticker.replace("-", ".")
+    yahoo_ticker = ticker.replace(".", "-") + market.suffix if market else ticker
+    reason = c.reason.strip()
     return Stock(
         company_name=c.company_name.strip(),
         ticker=ticker,
-        exchange=c.exchange,
-        country_code=market.country,
-        currency=market.currency,
-        yahoo_ticker=ticker.replace(".", "-") + market.suffix,
+        exchange=exchange,
+        country_code=market.country if market else c.country_code.strip().upper(),
+        currency=market.currency if market else "UNKNOWN",
+        yahoo_ticker=yahoo_ticker,
         relationship_type=c.relationship_type,
         relevance_score=c.relevance_score,
-        reason=c.reason.strip(),
-        evidence_urls=urls,
-        verification_status="VERIFIED" if checks else "UNVERIFIED",
-    ), None
+        reason=reason,
+        selection_reason=reason,
+        evidence_urls=sorted(
+            {normalized(url) for url in c.event_urls if normalized(url)}
+        ),
+        # This status is deliberately not VERIFIED: listing research is no longer
+        # independently checked by GeoPulse after GPT selects the candidate.
+        verification_status="UNVERIFIED",
+    )
 
 
-def select(row, citations):
+def select(row, citations=None):
+    """Keep GPT-selected candidates and collapse duplicate exchange/ticker pairs."""
     selected = {}
     excluded = []
 
     def priority(p):
         return (
-            p.verification_status == "VERIFIED",
             p.relationship_type == "DIRECT",
             p.relevance_score,
         )
 
     for c in row.candidates:
-        stock, reason = assess(c, citations)
-        if stock is None:
-            excluded.append({"candidate": c.model_dump(), "reason": reason})
-            continue
+        stock = to_stock(c)
         key = stock.exchange, stock.ticker
         if key in selected:
             old = selected[key]
@@ -579,14 +530,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                                 row = SearchRow.model_validate(matches[0])
                                 data = {
                                     "row": row.model_dump(),
-                                    "sources": sorted(
-                                        sources
-                                        & {
-                                            normalized(u)
-                                            for c in row.candidates
-                                            for u in [c.listing_url, *c.event_urls]
-                                        }
-                                    ),
+                                    "sources": sorted(sources),
                                     "searched_at": utc_now(),
                                 }
                                 record.update(data, status="analyzed")
@@ -759,13 +703,14 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
 
 
 def validate_results(data, audit, events):
-    """Recheck the selected listings against the recorded candidates and sources."""
+    """Validate artifact shape and IDs without rechecking GPT's company selection."""
 
     def require(condition, reason):
         if not condition:
             raise ValueError(reason)
 
     expected = [e["event_id"] for e in events]
+    current_schema = audit.get("prompt_version") == VERSION
     require(
         [r["event_id"] for r in data] == expected
         and [r["event_id"] for r in audit["events"]] == expected,
@@ -786,12 +731,20 @@ def validate_results(data, audit, events):
             all(isinstance(u, str) and u and normalized(u) == u for u in record["sources"]),
             "invalid stock source",
         )
+        if current_schema:
+            require(
+                all(
+                    stock.selection_reason.strip()
+                    and stock.reason == stock.selection_reason
+                    and stock.verification_status == "UNVERIFIED"
+                    for stock in row.related_stocks
+                ),
+                "invalid stock rationale or verification status",
+            )
         if record["status"] in ("failed", "disabled"):
             require(not row.related_stocks, "stocks without analysis")
-        else:
-            candidates = SearchRow(event_id=row.event_id, candidates=record["candidates"])
-            validated, _ = select(candidates, set(record["sources"]))
-            require(validated == row.related_stocks, "invalid stock mapping or evidence")
+        elif current_schema:
+            SearchRow(event_id=row.event_id, candidates=record["candidates"])
     require(
         audit["statistics"]["input_events"] == len(expected)
         and audit["statistics"]["extracted_stock_relations"]

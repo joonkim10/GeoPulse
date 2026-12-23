@@ -1,0 +1,26 @@
+{
+  "row": {
+    "event_id": "156834671a0136d6",
+    "candidates": [
+      {
+        "company_name": "NVIDIA Corporation",
+        "ticker": "NVDA",
+        "exchange": "NASDAQ",
+        "country_code": "US",
+        "relationship_type": "SUPPLIER",
+        "relevance_score": 0.88,
+        "reason": "NVIDIA GPUs were present in servers originally sold to Aperia Cloud Services, an alias of listed Aperia International; the Entity List action restricts exports to Aperia and other named firms, potentially limiting access to NVIDIA-chip systems. The chip/server link is reported by CNA and Bloomberg; the restriction is documented by the Federal Register.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "NVIDIA Corporation common stock is registered on the Nasdaq Global Select Market under ticker NVDA.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "event_urls": [
+          "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841",
+          "https://news.bloomberglaw.com/tariff-news/company-founded-by-alice-huang-got-banned-nvidia-chips-in-china",
+          "https://public-inspection.federalregister.gov/2026-26009.pdf"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T07:40:05+00:00"
+}

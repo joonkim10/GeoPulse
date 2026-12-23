@@ -185,7 +185,6 @@ class AnalysisPipelineTests(unittest.TestCase):
         prompt = kwargs["input"]
         self.stock_inputs = json.loads(prompt.split("\nEvents:\n")[1])
         source = "https://wire.example/port"
-        listing = "https://www.nasdaq.com/issuer/xamp"
         stock = {
             "company_name": "Example Components",
             "ticker": "XAMP",
@@ -194,9 +193,6 @@ class AnalysisPipelineTests(unittest.TestCase):
             "relationship_type": "DIRECT",
             "relevance_score": 0.9,
             "reason": "The company operates the affected port.",
-            "listing_status": "ACTIVE",
-            "listing_fact": "Example Components NASDAQ XAMP",
-            "listing_url": listing,
             "event_urls": [source],
         }
         rows = [
@@ -279,6 +275,12 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.assertEqual(self.stock_inputs[0]["primary_location"], events[0]["primary_location"])
         self.assertEqual(
             ctx.read_json("event_stock_relations.json")[0]["related_stocks"][0]["ticker"], "XAMP"
+        )
+        self.assertEqual(
+            ctx.read_json("event_stock_relations.json")[0]["related_stocks"][0][
+                "selection_reason"
+            ],
+            "The company operates the affected port.",
         )
         self.assertEqual(self.legacy.read_text(), "deliberately invalid legacy file")
         self.assertEqual(list(self.legacy.parent.iterdir()), [self.legacy])

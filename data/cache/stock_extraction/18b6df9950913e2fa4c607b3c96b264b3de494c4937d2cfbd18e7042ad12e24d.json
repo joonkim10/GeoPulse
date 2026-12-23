@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "e7c815f67d2ddb2e",
+    "candidates": [
+      {
+        "company_name": "Digital Realty Trust, Inc.",
+        "ticker": "DLR",
+        "exchange": "NYSE",
+        "country_code": "US",
+        "relationship_type": "INDIRECT",
+        "relevance_score": 0.46,
+        "reason": "Digital Realty acquired a 9.9% interest in NEXTDC, the company named in the investor lawsuit. That equity stake creates a direct investment link to the issuer whose disclosures and share-price collapse are at issue; this does not establish that Digital Realty is itself a claimant.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Digital Realty Trust, Inc. common stock is listed on the New York Stock Exchange under ticker DLR.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1494877/000110465926015365/dlr-20251231x10k.htm",
+        "event_urls": [
+          "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231",
+          "https://www.goodman.com/investor-centre/announcements-media/2026/digital-realty-and-goodman-acquisition-of-interest-in-nextdc"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T07:40:30+00:00"
+}

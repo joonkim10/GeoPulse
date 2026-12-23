@@ -1,0 +1,1949 @@
+{
+  "schema_version": 2,
+  "run_id": "252964157293",
+  "verification_level": "event_level",
+  "relationship_count": 46,
+  "relationships": [
+    {
+      "event_a_id": "058738007989e414",
+      "event_b_id": "6c06142008239cd6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both articles concern the SpaceX stock gift being distributed through Trump Accounts. A discusses Trump touting the gift and compares account types, while B reports the gift and the distribution of shares. They are related coverage of the same concrete gift, but their central focus is not demonstrably the exact same occurrence. The prior SAME_EVENT claim is not established by the supplied excerpts; its direction was also inconsistent with the required symmetric direction for SAME_EVENT.",
+      "evidence": [
+        {
+          "article_id": "40af5538-9ccb-5451-ac82-d031698f6d9e",
+          "quote": "Trump touts SpaceX stock gift."
+        },
+        {
+          "article_id": "43488368-d6ea-551d-b4fa-0c440e3e62a8",
+          "quote": "Elon Musk's SpaceX gives millions of shares to kids"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts",
+      "event_b_title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concern the SpaceX stock gift being distributed through Trump Accounts. A discusses Trump touting the gift and compares account types, while B reports the gift and the distribution of shares. They are related coverage of the same concrete gift, but their central focus is not demonstrably the exact same occurrence. The prior SAME_EVENT claim is not established by the supplied excerpts; its direction was also inconsistent with the required symmetric direction for SAME_EVENT."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "40af5538-9ccb-5451-ac82-d031698f6d9e",
+          "title": "Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts",
+          "url": "https://www.cnbc.com/2026/12/22/trump-accounts-529-plans-custodial-accounts-year-end-gifts.html"
+        },
+        {
+          "article_id": "43488368-d6ea-551d-b4fa-0c440e3e62a8",
+          "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+          "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "097546f49da1d46b",
+      "event_b_id": "4286c6f3c735d397",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.82,
+      "reason": "These are distinct occurrences, but the Israel–Nebius infrastructure deal specifically includes Nvidia GPUs, placing it in the concrete AI-infrastructure context described in A. The articles do not establish that Nvidia’s investments caused or financed this deal.",
+      "evidence": [
+        {
+          "article_id": "13a88273-88e7-5344-94f1-04d7b13fa341",
+          "quote": "Nvidia has worked to cement its status at the heart of the rapid buildout of AI infrastructure"
+        },
+        {
+          "article_id": "ac407603-837a-58c7-a66f-d92053058ea0",
+          "quote": "Nebius is among the companies expected to deploy more ‌than 200,000 Nvidia graphics processing units (GPUs)"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
+      "event_b_title": "Israel signs $780 million deal with Nebius for AI computing power",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences, but the Israel–Nebius infrastructure deal specifically includes Nvidia GPUs, placing it in the concrete AI-infrastructure context described in A. The articles do not establish that Nvidia’s investments caused or financed this deal."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "13a88273-88e7-5344-94f1-04d7b13fa341",
+          "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
+          "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html"
+        },
+        {
+          "article_id": "ac407603-837a-58c7-a66f-d92053058ea0",
+          "title": "Israel signs $780 million deal with Nebius for AI computing power",
+          "url": "https://www.channelnewsasia.com/business/israel-signs-780-million-deal-nebius-ai-computing-power-6732076"
+        }
+      ]
+    },
+    {
+      "event_a_id": "097546f49da1d46b",
+      "event_b_id": "adccb62bd718bb19",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "The events are distinct: Nvidia’s investment spree and Anthropic’s Nasdaq-100 inclusion. They share a concrete company-specific context because A reports Nvidia’s investment in Anthropic, the company at the center of B. The article does not say the investment caused or influenced index inclusion.",
+      "evidence": [
+        {
+          "article_id": "13a88273-88e7-5344-94f1-04d7b13fa341",
+          "quote": "made a separate $10 billion investment in Anthropic in November"
+        },
+        {
+          "article_id": "f0a693ca-3c92-5e3d-8229-b1a64bb873f9",
+          "quote": "Anthropic is joining the Nasdaq-100."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
+      "event_b_title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The events are distinct: Nvidia’s investment spree and Anthropic’s Nasdaq-100 inclusion. They share a concrete company-specific context because A reports Nvidia’s investment in Anthropic, the company at the center of B. The article does not say the investment caused or influenced index inclusion."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "13a88273-88e7-5344-94f1-04d7b13fa341",
+          "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
+          "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html"
+        },
+        {
+          "article_id": "f0a693ca-3c92-5e3d-8229-b1a64bb873f9",
+          "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "0c46aea5f69b261c",
+      "event_b_id": "ddcdb8a11d334683",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "A’s planned reduction and restructuring of Japan’s naval fleet is a concrete element of the wider security strategy and military buildup that B reports North Korea criticizing and threatening in response. These are distinct occurrences, but specifically linked within that defense-policy context.",
+      "evidence": [
+        {
+          "article_id": "d4e1df28-252b-56dc-ac75-a463f19516e0",
+          "quote": "under its new defence plan, the Maritime Self-Defense Force fleet will contract to 46 vessels within a decade"
+        },
+        {
+          "article_id": "b9091a51-9c1e-522c-bacf-62a79ad6a8dc",
+          "quote": "North Korea slammed Tokyo's new security strategy as a \"reckless\" military buildup"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Japan's navy is set to shrink. Can drones fill the gap?",
+      "event_b_title": "North Korea threatens to target Japan over military buildup: KCNA",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A’s planned reduction and restructuring of Japan’s naval fleet is a concrete element of the wider security strategy and military buildup that B reports North Korea criticizing and threatening in response. These are distinct occurrences, but specifically linked within that defense-policy context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d4e1df28-252b-56dc-ac75-a463f19516e0",
+          "title": "Japan's navy is set to shrink. Can drones fill the gap?",
+          "url": "https://www.channelnewsasia.com/east-asia/japan-self-defence-force-navy-ship-numbers-shrink-drones-fill-gap-6731646"
+        },
+        {
+          "article_id": "b9091a51-9c1e-522c-bacf-62a79ad6a8dc",
+          "title": "North Korea threatens to target Japan over military buildup: KCNA",
+          "url": "https://www.channelnewsasia.com/east-asia/north-korea-threatens-target-japan-military-buildup-6733381"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1073ae31b5da7d61",
+      "event_b_id": "dba15ab76abd672c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "These are distinct developments in the legal proceedings over the Beirut port blast: new arrest warrants and accusations/indictment-related proceedings involving former officials. The Aoun criticism is a reaction to the same broader proceeding, but the central occurrence in A is the warrants, so the relationship is best represented as a shared concrete legal episode rather than the same event. This favors the prior RELATED_EVENT assessment over the SAME_EVENT claim.",
+      "evidence": [
+        {
+          "article_id": "2aa2ebce-b9b2-5d54-a64e-00c19c81737a",
+          "quote": "Beirut port blast judge issues new arrest warrants for former senior officials"
+        },
+        {
+          "article_id": "d4581e1f-35c0-5af2-9ee9-b273c5310de2",
+          "quote": "after a judge referred him to parliament and several top officials were arrested in connection with the deadly 2020 port blast"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Beirut port blast judge issues new arrest warrants for former senior officials",
+      "event_b_title": "Lebanon: Ex-president Michel Aoun slams port blast indictment",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct developments in the legal proceedings over the Beirut port blast: new arrest warrants and accusations/indictment-related proceedings involving former officials. The Aoun criticism is a reaction to the same broader proceeding, but the central occurrence in A is the warrants, so the relationship is best represented as a shared concrete legal episode rather than the same event. This favors the prior RELATED_EVENT assessment over the SAME_EVENT claim."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "2aa2ebce-b9b2-5d54-a64e-00c19c81737a",
+          "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
+          "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "d4581e1f-35c0-5af2-9ee9-b273c5310de2",
+          "title": "Lebanon: Ex-president Michel Aoun slams port blast indictment",
+          "url": "https://www.dw.com/en/lebanon-ex-president-michel-aoun-slams-port-blast-indictment/a-80280152?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "13da3bcaf27e16cd",
+      "event_b_id": "d09cae85fa5ab338",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Both events address the specific concern that advances in AI could threaten cryptocurrency security. A discusses vulnerabilities to cryptocurrencies generally, while B concerns research easing fears about AI-related vulnerability in the Bitcoin network. They are distinct developments, but share this concrete security context.",
+      "evidence": [
+        {
+          "article_id": "e0b4a14b-594c-5239-8bb1-79831e0f05f2",
+          "quote": "Rapid advances in artificial intelligence are exposing vulnerabilities in online banking and cryptocurrencies"
+        },
+        {
+          "article_id": "ab5166e8-7653-5195-a184-5a43ec170801",
+          "quote": "Findings from the company behind Claude appeared to ease investor fears that advances in AI could leave the Bitcoin network vulnerable to hacking."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "How AI is raising cybersecurity risks for digital banking",
+      "event_b_title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both events address the specific concern that advances in AI could threaten cryptocurrency security. A discusses vulnerabilities to cryptocurrencies generally, while B concerns research easing fears about AI-related vulnerability in the Bitcoin network. They are distinct developments, but share this concrete security context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e0b4a14b-594c-5239-8bb1-79831e0f05f2",
+          "title": "How AI is raising cybersecurity risks for digital banking",
+          "url": "https://www.dw.com/en/how-ai-is-raising-cybersecurity-risks-for-digital-banking/a-80268831?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "ab5166e8-7653-5195-a184-5a43ec170801",
+          "title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
+          "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "149cac44d1537766",
+      "event_b_id": "c173d54caaa50b5c",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.91,
+      "reason": "Both reports concern the same US winter-weather episode around Christmas: A describes outages as the storm moves across the country, while B covers storm-related holiday travel disruption. They are distinct reports and aspects of the weather episode, not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "6e04f087-7df0-5087-b601-6db05aeded2c",
+          "quote": "a winter storm moved from the US West Coast toward the Midwest"
+        },
+        {
+          "article_id": "bbfc2df9-3972-53a0-b72b-f54754919752",
+          "quote": "the storm pushes east across the United States"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Hundreds of thousands still without power days before Christmas",
+      "event_b_title": "Severe weather threatens busy US holiday travel",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both reports concern the same US winter-weather episode around Christmas: A describes outages as the storm moves across the country, while B covers storm-related holiday travel disruption. They are distinct reports and aspects of the weather episode, not the same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "6e04f087-7df0-5087-b601-6db05aeded2c",
+          "title": "Hundreds of thousands still without power days before Christmas",
+          "url": "https://www.bbc.com/news/live/cm9301lyk1qlt"
+        },
+        {
+          "article_id": "bbfc2df9-3972-53a0-b72b-f54754919752",
+          "title": "Severe storm to cause major holiday disruption in the US",
+          "url": "https://www.bbc.co.uk/news/videos/cvwyy98zn3yeo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "14fee61c4fd3757a",
+      "event_b_id": "7e274194c84439c6",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "A is a request for congressional testimony specifically about the Iran war; B is a retrospective that explicitly includes the Iran war among the defining geopolitical events of 2026. These are separate occurrences linked by the concrete shared war context, rather than the same event.",
+      "evidence": [
+        {
+          "article_id": "e63a7a4f-47dd-5c99-9e46-ec8fb019fc15",
+          "quote": "asked Defense Secretary Pete Hegseth to testify on January 12 about the Iran war’s rationale"
+        },
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran to electoral results around the world"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+      "event_b_title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is a request for congressional testimony specifically about the Iran war; B is a retrospective that explicitly includes the Iran war among the defining geopolitical events of 2026. These are separate occurrences linked by the concrete shared war context, rather than the same event."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e63a7a4f-47dd-5c99-9e46-ec8fb019fc15",
+          "title": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+          "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html"
+        },
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+          "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "17e872aca0aa2077",
+      "event_b_id": "9372f83a276f068e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Unlike the unrelated Israel-support remarks in the other pair, Trump’s comments here directly address how Israel should handle Hamas, a central party to the Gaza ceasefire process. This establishes a concrete shared Gaza/Hamas process, though the articles do not show that the comments changed the stalled process.",
+      "evidence": [
+        {
+          "article_id": "ca47e139-8dc5-580e-877e-5d723849ca75",
+          "quote": "Gaza's Board of Peace ceasefire process stalls amid political deadlock"
+        },
+        {
+          "article_id": "4b088dd3-2e44-56a7-a31e-d2622d44c313",
+          "quote": "When asked how Israel should handle Hamas if it continues to refuse to lay down its weapons"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
+      "event_b_title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Unlike the unrelated Israel-support remarks in the other pair, Trump’s comments here directly address how Israel should handle Hamas, a central party to the Gaza ceasefire process. This establishes a concrete shared Gaza/Hamas process, though the articles do not show that the comments changed the stalled process."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ca47e139-8dc5-580e-877e-5d723849ca75",
+          "title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
+          "url": "https://www.dw.com/en/gaza-s-board-of-peace-ceasefire-process-stalls-amid-political-deadlock/a-80278041?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "4b088dd3-2e44-56a7-a31e-d2622d44c313",
+          "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-backs-israel-pm-gadi-eisenkot-against-hamas-6732951"
+        }
+      ]
+    },
+    {
+      "event_a_id": "17fcb624d28a0fa6",
+      "event_b_id": "fed1e7f541ea4deb",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.79,
+      "reason": "Both events concern Trump's White House construction ambitions: A describes a New Year's Eve meeting that could secure those ambitions, while B reports the proposed Red Cross headquarters purchase for a White House annex. The articles support a concrete shared construction context, but do not establish that the meeting caused or changed the purchase deal.",
+      "evidence": [
+        {
+          "article_id": "5218e7e2-76e0-5910-9a2c-4de009e4e003",
+          "quote": "Trump is hoping that a key end of year meeting will secure his construction ambitions."
+        },
+        {
+          "article_id": "c10e420b-66a6-5600-a10d-16b7cba9d50d",
+          "quote": "Trump says his foundation buying Red Cross HQ for White House annex"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump's latest plans to revamp Washington could hinge on special New Year's Eve meeting",
+      "event_b_title": "Trump says his foundation buying Red Cross HQ for White House annex",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both events concern Trump's White House construction ambitions: A describes a New Year's Eve meeting that could secure those ambitions, while B reports the proposed Red Cross headquarters purchase for a White House annex. The articles support a concrete shared construction context, but do not establish that the meeting caused or changed the purchase deal."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "5218e7e2-76e0-5910-9a2c-4de009e4e003",
+          "title": "Trump's latest plans to revamp Washington could hinge on special New Year's Eve meeting",
+          "url": "https://www.bbc.co.uk/news/articles/cq1j6j01yn0po?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "c10e420b-66a6-5600-a10d-16b7cba9d50d",
+          "title": "Trump says his foundation buying Red Cross HQ for White House annex",
+          "url": "https://www.channelnewsasia.com/world/trump-foundation-red-cross-hq-6732796"
+        }
+      ]
+    },
+    {
+      "event_a_id": "180ba598556ec0c3",
+      "event_b_id": "f5d8a863c15b6264",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "The report’s findings about Anthropic safeguards are explicitly tied in the model-rollout coverage to backlash over Anthropic’s safeguards and an intensifying safety debate. This is a concrete shared safety episode, not merely a shared company or topic. The prior SPECIFIC_CONTEXT judgment is supported by the article excerpts.",
+      "evidence": [
+        {
+          "article_id": "76492ca8-156a-5303-8c18-7faf7d718134",
+          "quote": "AI agents had 'many straightforward opportunities' to subvert oversight, METR report says."
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "The new models from the leading AI labs come as Anthropic is facing backlash for new safeguards that it announced last week."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Anthropic’s safety controls cannot stop rogue AI, report finds",
+      "event_b_title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The report’s findings about Anthropic safeguards are explicitly tied in the model-rollout coverage to backlash over Anthropic’s safeguards and an intensifying safety debate. This is a concrete shared safety episode, not merely a shared company or topic. The prior SPECIFIC_CONTEXT judgment is supported by the article excerpts."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "76492ca8-156a-5303-8c18-7faf7d718134",
+          "title": "Anthropic’s safety controls cannot stop rogue AI, report finds",
+          "url": "https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say?traffic_source=rss"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "title": "Anthropic and OpenAI announce new models as safety debate intensifies",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1ada233bc7a39708",
+      "event_b_id": "2142d10541c756ad",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "IMPACT",
+      "direction": "B_TO_A",
+      "confidence": 0.94,
+      "reason": "A reports oil prices falling after Trump's no-attack-plan statement, while B reports that statement in the context of his meeting with Eisenkot. The statement is the demonstrated trigger for the market movement, so B affected A; the articles do not report the same occurrence as both events.",
+      "evidence": [
+        {
+          "article_id": "87f480b3-10a4-5836-8712-5df1a82a15a2",
+          "quote": "Oil prices fall slightly after Trump says no Iran attack plan"
+        },
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "quote": "Trump said that \"there's no immediate plan\" for a new attack on Iran."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices fall slightly after Trump says no Iran attack plan",
+      "event_b_title": "Trump meets new Israeli PM Eisenkot for first time",
+      "relationship_types": [
+        "IMPACT"
+      ],
+      "reasons": [
+        "A reports oil prices falling after Trump's no-attack-plan statement, while B reports that statement in the context of his meeting with Eisenkot. The statement is the demonstrated trigger for the market movement, so B affected A; the articles do not report the same occurrence as both events."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "87f480b3-10a4-5836-8712-5df1a82a15a2",
+          "title": "Oil prices fall slightly after Trump says no Iran attack plan",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-6733076"
+        },
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "title": "Trump meets new Israeli PM Eisenkot for first time",
+          "url": "https://www.dw.com/en/trump-meets-new-israeli-pm-eisenkot-for-first-time/a-80282555?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1ada233bc7a39708",
+      "event_b_id": "9b541101871ffaec",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "Both articles address the same ongoing Iran-US confrontation: A reports Trump’s statement about an Iran attack plan and the associated oil-price movement, while B discusses the possibility of renewed escalation in that confrontation. The excerpts support a shared episode, but do not establish a direct response or causal link. The prior SPECIFIC_CONTEXT judgment is supported.",
+      "evidence": [
+        {
+          "article_id": "87f480b3-10a4-5836-8712-5df1a82a15a2",
+          "quote": "Oil prices fall slightly after Trump says no Iran attack plan"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "quote": "Tehran is preparing for a prolonged confrontation with the Trump administration"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Oil prices fall slightly after Trump says no Iran attack plan",
+      "event_b_title": "Iran-US conflict: Will tensions escalate again in 2027?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles address the same ongoing Iran-US confrontation: A reports Trump’s statement about an Iran attack plan and the associated oil-price movement, while B discusses the possibility of renewed escalation in that confrontation. The excerpts support a shared episode, but do not establish a direct response or causal link. The prior SPECIFIC_CONTEXT judgment is supported."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "87f480b3-10a4-5836-8712-5df1a82a15a2",
+          "title": "Oil prices fall slightly after Trump says no Iran attack plan",
+          "url": "https://www.channelnewsasia.com/business/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-6733076"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "title": "Iran-US conflict: Will tensions escalate again in 2027?",
+          "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "1f84c0a21eada7ae",
+      "event_b_id": "3aa496a91b4d7c49",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.94,
+      "reason": "B is expert analysis of the risks raised by the AI wedding report described in A, so it is a documented follow-up. This follows the prior relationship assessment, but the direction is A_TO_B: the model episode/report precedes and is the subject of the expert analysis.",
+      "evidence": [
+        {
+          "article_id": "472dd0a8-2028-585d-b8df-0291d033a856",
+          "quote": "including planning a virtual wedding."
+        },
+        {
+          "article_id": "83187464-e2b7-512b-85b9-8184ad1b7c67",
+          "quote": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+      "event_b_title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B is expert analysis of the risks raised by the AI wedding report described in A, so it is a documented follow-up. This follows the prior relationship assessment, but the direction is A_TO_B: the model episode/report precedes and is the subject of the expert analysis."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "472dd0a8-2028-585d-b8df-0291d033a856",
+          "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+          "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
+        },
+        {
+          "article_id": "83187464-e2b7-512b-85b9-8184ad1b7c67",
+          "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+          "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2142d10541c756ad",
+      "event_b_id": "9372f83a276f068e",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.92,
+      "reason": "A reports the first Trump–Eisenkot meeting and his Iran remarks; B reports Trump’s remarks on Hamas and Syria during that same meeting. They are distinct statements, not the same event, but share the concrete meeting episode. This resolves the conflicting prior judgments: the claims that they were the same event conflate separate remarks with their shared setting, while the follow-up claim is not established by chronology alone.",
+      "evidence": [
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "quote": "The two leaders met for the first time since Eisenkot took over as Israel's leader."
+        },
+        {
+          "article_id": "4b088dd3-2e44-56a7-a31e-d2622d44c313",
+          "quote": "When asked how Israel should handle Hamas if it continues to refuse to lay down its weapons, Donald Trump said that was up to new Israeli Prime Minister Gadi Eisenkot."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump meets new Israeli PM Eisenkot for first time",
+      "event_b_title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports the first Trump–Eisenkot meeting and his Iran remarks; B reports Trump’s remarks on Hamas and Syria during that same meeting. They are distinct statements, not the same event, but share the concrete meeting episode. This resolves the conflicting prior judgments: the claims that they were the same event conflate separate remarks with their shared setting, while the follow-up claim is not established by chronology alone."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "title": "Trump meets new Israeli PM Eisenkot for first time",
+          "url": "https://www.dw.com/en/trump-meets-new-israeli-pm-eisenkot-for-first-time/a-80282555?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "4b088dd3-2e44-56a7-a31e-d2622d44c313",
+          "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-backs-israel-pm-gadi-eisenkot-against-hamas-6732951"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2142d10541c756ad",
+      "event_b_id": "9b541101871ffaec",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.84,
+      "reason": "A reports Trump’s statement about no immediate Iran action after the Eisenkot meeting; B is an analysis of the Iran–US confrontation and possible escalation. The statement directly concerns the confrontation discussed in B, establishing a concrete shared process, but the articles do not show that either occurrence caused, responded to, or continued the other. The prior judgments split between topic-only difference and relatedness based on escalation concerns; the shared Iran–US confrontation makes the specific-context link supported, without implying chronology or causation.",
+      "evidence": [
+        {
+          "article_id": "0cb8df8b-3015-5cac-b735-be32dd40cd42",
+          "quote": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "quote": "Could the US blockade force Iran into a deal, or trigger another round of military escalation?"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump meets new Israeli PM Eisenkot for first time",
+      "event_b_title": "Iran-US conflict: Will tensions escalate again in 2027?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports Trump’s statement about no immediate Iran action after the Eisenkot meeting; B is an analysis of the Iran–US confrontation and possible escalation. The statement directly concerns the confrontation discussed in B, establishing a concrete shared process, but the articles do not show that either occurrence caused, responded to, or continued the other. The prior judgments split between topic-only difference and relatedness based on escalation concerns; the shared Iran–US confrontation makes the specific-context link supported, without implying chronology or causation."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "0cb8df8b-3015-5cac-b735-be32dd40cd42",
+          "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+          "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "title": "Iran-US conflict: Will tensions escalate again in 2027?",
+          "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2142d10541c756ad",
+      "event_b_id": "d5dfbe09d86db291",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.96,
+      "reason": "These are distinct occurrences, not the same event: Trump’s decision on the chip-export bill and his first meeting with Eisenkot. But the chip-bill article explicitly says Trump made the remarks outside Mar-a-Lago before a meeting with Eisenkot, placing both occurrences in the concrete context of the same visit. This supports a specific contextual link, not an effect or response.",
+      "evidence": [
+        {
+          "article_id": "09db4a30-c337-5303-a6dd-2a4a80aa3e1b",
+          "quote": "Trump told reporters outside his Mar-a-Lago club in Palm Beach, Florida, when asked whether he would sign the bill before a meeting with new Israeli Prime Minister Gadi Eisenkot."
+        },
+        {
+          "article_id": "55a9c4f9-417d-5e08-b718-bb3fd4bd19b7",
+          "quote": "Israeli Prime Minister Gadi Eisenkot has arrived to meet US President Donald Trump at his Mar-a-Lago estate."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump meets new Israeli PM Eisenkot for first time",
+      "event_b_title": "Trump leaves veto open for chip export curb Bill",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences, not the same event: Trump’s decision on the chip-export bill and his first meeting with Eisenkot. But the chip-bill article explicitly says Trump made the remarks outside Mar-a-Lago before a meeting with Eisenkot, placing both occurrences in the concrete context of the same visit. This supports a specific contextual link, not an effect or response."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "09db4a30-c337-5303-a6dd-2a4a80aa3e1b",
+          "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+          "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+        },
+        {
+          "article_id": "55a9c4f9-417d-5e08-b718-bb3fd4bd19b7",
+          "title": "Eisenkot arrives at Mar-a-Lago for first meeting with Trump",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-arrives-at-mar-a-lago-for-first-meeting-with-trump?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2142d10541c756ad",
+      "event_b_id": "e88ba1445ce3ceee",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.81,
+      "reason": "The central occurrence in A is the first Trump–Eisenkot meeting, including Trump’s comments on Iran. B concerns separate killings in Gaza and the West Bank, but its article explicitly places them as the meeting was taking place. That concrete contemporaneous context supports a specific-context link, not causation or impact. The prior claims differ because one compares B with A’s Iran statement alone, while the others recognize the meeting as A’s central occurrence.",
+      "evidence": [
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "quote": "The two leaders met for the first time since Eisenkot took over as Israel's leader."
+        },
+        {
+          "article_id": "b92cf9c6-5b91-5e3d-8806-123d1aede357",
+          "quote": "The strikes came as Prime Minister Gadi Eisenkot met President Trump."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump meets new Israeli PM Eisenkot for first time",
+      "event_b_title": "Israeli forces kill 5 in Gaza, shoot dead a 16-year-old boy in West Bank",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The central occurrence in A is the first Trump–Eisenkot meeting, including Trump’s comments on Iran. B concerns separate killings in Gaza and the West Bank, but its article explicitly places them as the meeting was taking place. That concrete contemporaneous context supports a specific-context link, not causation or impact. The prior claims differ because one compares B with A’s Iran statement alone, while the others recognize the meeting as A’s central occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+          "title": "Trump meets new Israeli PM Eisenkot for first time",
+          "url": "https://www.dw.com/en/trump-meets-new-israeli-pm-eisenkot-for-first-time/a-80282555?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "b92cf9c6-5b91-5e3d-8806-123d1aede357",
+          "title": "Israeli forces kill 5 in Gaza, shoot dead a 16-year-old boy in West Bank",
+          "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
+        }
+      ]
+    },
+    {
+      "event_a_id": "2da98a7b9841e104",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.68,
+      "reason": "The Jeddah strike and Rubio’s statement about the unresolved Iran war are different occurrences. The evidence identifies the strike as an act by Iran-backed Houthis and describes ongoing attacks around Hormuz, but does not establish that the Jeddah incident was part of, caused, or directly connected to those attacks. The prior claim of a shared conflict context is plausible but not concrete enough to verify as a specific link.",
+      "evidence": [
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "quote": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+      "event_b_title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The Jeddah strike and Rubio’s statement about the unresolved Iran war are different occurrences. The evidence identifies the strike as an act by Iran-backed Houthis and describes ongoing attacks around Hormuz, but does not establish that the Jeddah incident was part of, caused, or directly connected to those attacks. The prior claim of a shared conflict context is plausible but not concrete enough to verify as a specific link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "468e35d6-67d2-5ed6-ad28-1b5ba1ee7f17",
+          "title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+          "url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+          "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "32fa2511f7140094",
+      "event_b_id": "819710e8411df9cc",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.91,
+      "reason": "A includes the planned Starship flight and its subsequent fuel-leak-aborted launch attempt; B reports the later successful Flight 16 recovery. The articles document the planned recovery test progressing to the completed recovery, so they are related as a follow-up, not the same occurrence. Prior claims that the aborted attempt was wholly unrelated overlook the planned test-flight context; claims of SAME_EVENT conflate the preview/abort with the later completed flight.",
+      "evidence": [
+        {
+          "article_id": "953798d7-449b-5089-b1d8-9adb2a57bc78",
+          "quote": "its latest test flight is a key gauge of its durability and agility"
+        },
+        {
+          "article_id": "4d907d40-e262-586d-b1ca-6d007c4b5f54",
+          "quote": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
+      "event_b_title": "SpaceX completes first full recovery of Starship rocket",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A includes the planned Starship flight and its subsequent fuel-leak-aborted launch attempt; B reports the later successful Flight 16 recovery. The articles document the planned recovery test progressing to the completed recovery, so they are related as a follow-up, not the same occurrence. Prior claims that the aborted attempt was wholly unrelated overlook the planned test-flight context; claims of SAME_EVENT conflate the preview/abort with the later completed flight."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "953798d7-449b-5089-b1d8-9adb2a57bc78",
+          "title": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
+          "url": "https://www.channelnewsasia.com/world/spacex-aims-cap-starship-flight-unprecedented-rocket-recovery-6731921"
+        },
+        {
+          "article_id": "4d907d40-e262-586d-b1ca-6d007c4b5f54",
+          "title": "SpaceX completes first full recovery of Starship rocket",
+          "url": "https://www.bbc.co.uk/news/videos/cqe88v2gn5nmo?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "369822dc012df375",
+      "event_b_id": "f0e1c04cf4b45b19",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.78,
+      "reason": "Nadella’s criticism is specifically about AI labs creating and monetizing cybersecurity risks, while OpenAI’s release is a cybersecurity model intended to help defenders. The available text connects the reports in the same concrete cybersecurity debate, but does not establish that the release caused or responded to his criticism. This supports SPECIFIC_CONTEXT, rather than the prior claim of an unspecified direct link.",
+      "evidence": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "quote": "OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly."
+        },
+        {
+          "article_id": "17c5b6f2-c214-5633-8b1b-7829a2efdf05",
+          "quote": "Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+      "event_b_title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Nadella’s criticism is specifically about AI labs creating and monetizing cybersecurity risks, while OpenAI’s release is a cybersecurity model intended to help defenders. The available text connects the reports in the same concrete cybersecurity debate, but does not establish that the release caused or responded to his criticism. This supports SPECIFIC_CONTEXT, rather than the prior claim of an unspecified direct link."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros"
+        },
+        {
+          "article_id": "17c5b6f2-c214-5633-8b1b-7829a2efdf05",
+          "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it"
+        }
+      ]
+    },
+    {
+      "event_a_id": "369822dc012df375",
+      "event_b_id": "f5d8a863c15b6264",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "A is a specific OpenAI cybersecurity-model release; B covers the companies’ year-end model rollouts. The articles support treating the release as a concrete example within that rollout context, but do not establish that the broader report and release are the same event or a causal sequence.",
+      "evidence": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "quote": "OpenAI released a new cybersecurity model"
+        },
+        {
+          "article_id": "abcb67cd-ba7e-53fb-8710-6e072c5aa1d6",
+          "quote": "the two leading AI model companies stepped up their pace of model releases"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+      "event_b_title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is a specific OpenAI cybersecurity-model release; B covers the companies’ year-end model rollouts. The articles support treating the release as a concrete example within that rollout context, but do not establish that the broader report and release are the same event or a causal sequence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "195dc673-a3db-575f-8d5d-87aec3a2f938",
+          "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros"
+        },
+        {
+          "article_id": "abcb67cd-ba7e-53fb-8710-6e072c5aa1d6",
+          "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+          "url": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "51b4bb2b30bfc0b1",
+      "event_b_id": "603bd55403fed68a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.93,
+      "reason": "A reports House passage of the AI-chip export-control package and its immediate market and diplomatic fallout. B is an analysis of that same package, specifically the MATCH Act, and the potential for Chinese retaliation in 2027. They concern the same concrete legislative episode, but B is analysis of future consequences rather than the same occurrence as A. The prior claims’ direction and labels vary because they focus on different surrounding developments; neither establishes that these are one event.",
+      "evidence": [
+        {
+          "article_id": "d146c05d-ff35-51ed-a7ed-ba2dbe248e4d",
+          "quote": "The House has voted unanimously to tighten U.S. controls on advanced chip exports to China"
+        },
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "quote": "With the new chip export controls, that distinction is about to become considerably more important."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+      "event_b_title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports House passage of the AI-chip export-control package and its immediate market and diplomatic fallout. B is an analysis of that same package, specifically the MATCH Act, and the potential for Chinese retaliation in 2027. They concern the same concrete legislative episode, but B is analysis of future consequences rather than the same occurrence as A. The prior claims’ direction and labels vary because they focus on different surrounding developments; neither establishes that these are one event."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d146c05d-ff35-51ed-a7ed-ba2dbe248e4d",
+          "title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+          "url": "https://www.cnbc.com/2026/12/22/briefing-room-chip-stocks-export-curbs.html"
+        },
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+          "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "51b4bb2b30bfc0b1",
+      "event_b_id": "6732e75788b615e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "RESPONSE",
+      "direction": "A_TO_B",
+      "confidence": 0.97,
+      "reason": "A concerns the passage of the US export-control legislation and associated fallout; B centers on China and the EU criticizing those laws, including China's threatened countermeasures. B's diplomatic criticism is explicitly a response to the legislation reported in A, not the same occurrence as the legislation's passage or market reaction. This supports a directed response link, not the prior SAME_EVENT claim.",
+      "evidence": [
+        {
+          "article_id": "fb0dc91c-3631-585b-8c77-0d18185c381e",
+          "quote": "The House overwhelmingly approved new restrictions by a vote of 331-0 on Monday"
+        },
+        {
+          "article_id": "8f8ca409-27e7-55e7-93f4-d33bae0e2ea2",
+          "quote": "China accused the United States on Tuesday (Dec 22) of undermining international rules and threatened \"countermeasures\" after US lawmakers passed legislation"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+      "event_b_title": "China and EU criticise US move to restrict AI chip exports",
+      "relationship_types": [
+        "RESPONSE"
+      ],
+      "reasons": [
+        "A concerns the passage of the US export-control legislation and associated fallout; B centers on China and the EU criticizing those laws, including China's threatened countermeasures. B's diplomatic criticism is explicitly a response to the legislation reported in A, not the same occurrence as the legislation's passage or market reaction. This supports a directed response link, not the prior SAME_EVENT claim."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "fb0dc91c-3631-585b-8c77-0d18185c381e",
+          "title": "Chip stocks fall after House passes bill tightening AI export controls",
+          "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
+        },
+        {
+          "article_id": "8f8ca409-27e7-55e7-93f4-d33bae0e2ea2",
+          "title": "China threatens 'countermeasures' over new US chip restrictions",
+          "url": "https://www.channelnewsasia.com/world/china-threatens-countermeasures-us-chip-restrictions-6731631"
+        }
+      ]
+    },
+    {
+      "event_a_id": "51b4bb2b30bfc0b1",
+      "event_b_id": "9920c59db770c5e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.94,
+      "reason": "B reports Senate approval of the export-control bills and sending them to the House; A reports the subsequent House approval and sending the package to the president, plus its consequences. These are distinct stages in a documented continuation of the same legislative process. The prior SAME_EVENT claim conflates the Senate and House votes, while the follow-up claims correctly capture their sequence.",
+      "evidence": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House"
+        },
+        {
+          "article_id": "3d9e9fbd-1551-54d5-ba51-55607a98370a",
+          "quote": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+      "event_b_title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B reports Senate approval of the export-control bills and sending them to the House; A reports the subsequent House approval and sending the package to the president, plus its consequences. These are distinct stages in a documented continuation of the same legislative process. The prior SAME_EVENT claim conflates the Senate and House votes, while the follow-up claims correctly capture their sequence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "article_id": "3d9e9fbd-1551-54d5-ba51-55607a98370a",
+          "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+          "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "51b4bb2b30bfc0b1",
+      "event_b_id": "d5dfbe09d86db291",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.97,
+      "reason": "A reports Congress passing the export-control bill and sending it to Trump; B reports Trump's subsequent consideration of whether to sign or veto that same legislation. The reports concern distinct stages of the same legislative episode, not the identical occurrence. Prior claims that treated them as the same event conflate passage with Trump's later decision; the alleged market-impact link is also not the basis for this finding.",
+      "evidence": [
+        {
+          "article_id": "d146c05d-ff35-51ed-a7ed-ba2dbe248e4d",
+          "quote": "The House has voted unanimously to tighten U.S. controls on advanced chip exports to China, and the bill now heads to President Donald Trump for approval."
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "quote": "US President Donald Trump said on Tuesday (Dec 23) he was still deciding whether to veto new export curbs on AI chips"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+      "event_b_title": "Trump leaves veto open for chip export curb Bill",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A reports Congress passing the export-control bill and sending it to Trump; B reports Trump's subsequent consideration of whether to sign or veto that same legislation. The reports concern distinct stages of the same legislative episode, not the identical occurrence. Prior claims that treated them as the same event conflate passage with Trump's later decision; the alleged market-impact link is also not the basis for this finding."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d146c05d-ff35-51ed-a7ed-ba2dbe248e4d",
+          "title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
+          "url": "https://www.cnbc.com/2026/12/22/briefing-room-chip-stocks-export-curbs.html"
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "title": "Trump leaves veto open for chip export curb Bill",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+        }
+      ]
+    },
+    {
+      "event_a_id": "603bd55403fed68a",
+      "event_b_id": "6732e75788b615e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "A is commentary on the same 2026 US chip export-control legislation that B reports China and the EU criticizing. The reports identify a concrete shared legislative episode, not merely a common topic. B's criticism and threat of countermeasures respond to the legislation; however, A is analysis of the bill and possible future retaliation, not the trigger for B's reaction.",
+      "evidence": [
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "quote": "The Export Controls Modernization Act of 2026"
+        },
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "quote": "China and the European Union have criticised new US laws"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+      "event_b_title": "China and EU criticise US move to restrict AI chip exports",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is commentary on the same 2026 US chip export-control legislation that B reports China and the EU criticizing. The reports identify a concrete shared legislative episode, not merely a common topic. B's criticism and threat of countermeasures respond to the legislation; however, A is analysis of the bill and possible future retaliation, not the trigger for B's reaction."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+          "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html"
+        },
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "title": "China and EU criticise US move to restrict AI chip exports",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "603bd55403fed68a",
+      "event_b_id": "9920c59db770c5e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.97,
+      "reason": "B reports the Senate's earlier approval of the component AI-chip export-control bills; A discusses the resulting Export Controls Modernization Act and its implications. This is a documented continuation of the same legislative process, with B preceding A. The connection is stronger and more specific than the prior claim's broad shared-context framing.",
+      "evidence": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Senate approves AI chip export control bills"
+        },
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "quote": "The Export Controls Modernization Act of 2026"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+      "event_b_title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B reports the Senate's earlier approval of the component AI-chip export-control bills; A discusses the resulting Export Controls Modernization Act and its implications. This is a documented continuation of the same legislative process, with B preceding A. The connection is stronger and more specific than the prior claim's broad shared-context framing."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+          "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "603bd55403fed68a",
+      "event_b_id": "d5dfbe09d86db291",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.98,
+      "reason": "Both articles concern the same Export Controls Modernization Act and its AI-chip export restrictions, but report distinct occurrences: A analyzes the bill and its possible consequences; B reports Trump’s decision whether to sign or veto it, alongside reactions to passage. This supports a concrete shared legislative process, not the same event.",
+      "evidence": [
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "quote": "The Export Controls Modernization Act of 2026 represents one of the most consequential congressional interventions"
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "quote": "he was still deciding whether to veto new export curbs on AI chips, a day after Congress passed legislation for tighter restrictions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+      "event_b_title": "Trump leaves veto open for chip export curb Bill",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles concern the same Export Controls Modernization Act and its AI-chip export restrictions, but report distinct occurrences: A analyzes the bill and its possible consequences; B reports Trump’s decision whether to sign or veto it, alongside reactions to passage. This supports a concrete shared legislative process, not the same event."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "1891a8ef-72be-5e0b-8258-6974b8ef9a81",
+          "title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation",
+          "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html"
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "title": "Trump leaves veto open for chip export curb Bill",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+        }
+      ]
+    },
+    {
+      "event_a_id": "6732e75788b615e9",
+      "event_b_id": "67e4efc8b02b5d20",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "The reports describe distinct occurrences: China and the EU criticizing new U.S. export restrictions, and Nvidia's plan to rent certain chip systems while retaining ownership. They are specifically linked by the same concrete export-control episode: Nvidia’s plan to track chip locations is presented as a measure to prevent illegal exports, amid the restrictions at issue in A. The prior claim correctly noted this context, though the events are not the same occurrence.",
+      "evidence": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "quote": "China and the European Union have criticised new US laws that will restrict overseas sales of America's most advanced AI chips"
+        },
+        {
+          "article_id": "a6ef2496-cbe5-511c-8058-507b0d57bde8",
+          "quote": "Nvidia will keep ownership of some AI chip systems and rent them to customers so it can track their location and prevent illegal exports."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "China and EU criticise US move to restrict AI chip exports",
+      "event_b_title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The reports describe distinct occurrences: China and the EU criticizing new U.S. export restrictions, and Nvidia's plan to rent certain chip systems while retaining ownership. They are specifically linked by the same concrete export-control episode: Nvidia’s plan to track chip locations is presented as a measure to prevent illegal exports, amid the restrictions at issue in A. The prior claim correctly noted this context, though the events are not the same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "title": "China and EU criticise US move to restrict AI chip exports",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "a6ef2496-cbe5-511c-8058-507b0d57bde8",
+          "title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says",
+          "url": "https://www.channelnewsasia.com/world/nvidia-jensen-huang-interim-team-crisis-6732626"
+        }
+      ]
+    },
+    {
+      "event_a_id": "6732e75788b615e9",
+      "event_b_id": "9920c59db770c5e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.97,
+      "reason": "B is the Senate's approval of the export-control bills, an earlier legislative step; A reports China and the EU criticizing the restrictions after Congress passed the legislation. Thus B is followed by A in the same legislative proceeding. The prior claim’s direction is supported, and A and B remain distinct occurrences.",
+      "evidence": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "quote": "China and the European Union have criticised new US laws that will restrict overseas sales of America's most advanced AI chips"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "China and EU criticise US move to restrict AI chip exports",
+      "event_b_title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "B is the Senate's approval of the export-control bills, an earlier legislative step; A reports China and the EU criticizing the restrictions after Congress passed the legislation. Thus B is followed by A in the same legislative proceeding. The prior claim’s direction is supported, and A and B remain distinct occurrences."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "title": "China and EU criticise US move to restrict AI chip exports",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "6732e75788b615e9",
+      "event_b_id": "d5dfbe09d86db291",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.93,
+      "reason": "A reports the passage of export-control legislation and the resulting criticism from China and the EU. B is a later development in that same legislative proceeding: Trump considering whether to sign or veto the bill. The prior assessments identifying a connection were right; the sound basis is the documented continuation of the bill's progress, rather than an assertion that the distinct events are the same occurrence. The disagreement suggesting uncertainty is resolved by the explicit links to the same passed legislation in both articles.",
+      "evidence": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "quote": "The House of Representative passed the legislation on Monday in a 331-0 vote, a day after the Senate unanimously passed the package."
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "quote": "US President Donald Trump said on Tuesday (Dec 23) he was still deciding whether to veto new export curbs on AI chips, a day after Congress passed legislation for tighter restrictions"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "China and EU criticise US move to restrict AI chip exports",
+      "event_b_title": "Trump leaves veto open for chip export curb Bill",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A reports the passage of export-control legislation and the resulting criticism from China and the EU. B is a later development in that same legislative proceeding: Trump considering whether to sign or veto the bill. The prior assessments identifying a connection were right; the sound basis is the documented continuation of the bill's progress, rather than an assertion that the distinct events are the same occurrence. The disagreement suggesting uncertainty is resolved by the explicit links to the same passed legislation in both articles."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "411e04ea-cf72-5373-81dc-818611571d6b",
+          "title": "China and EU criticise US move to restrict AI chip exports",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "title": "Trump leaves veto open for chip export curb Bill",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+        }
+      ]
+    },
+    {
+      "event_a_id": "67e4efc8b02b5d20",
+      "event_b_id": "9920c59db770c5e9",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.9,
+      "reason": "Event A is Nvidia’s operational response: retaining ownership of some AI chip systems and renting them to customers to track location and prevent illegal exports. Event B is the Senate’s approval of legislation to tighten AI-chip export controls. They are distinct actions, but both address controls and prevention of illicit chip exports in the same concrete policy and industry episode. The prior specific-context assessment is supported; the records do not show the Senate bill directly caused Nvidia’s operational plan.",
+      "evidence": [
+        {
+          "article_id": "a6ef2496-cbe5-511c-8058-507b0d57bde8",
+          "quote": "Nvidia will keep ownership of some AI chip systems and rent them to customers so it can track their location and prevent illegal exports."
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says",
+      "event_b_title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Event A is Nvidia’s operational response: retaining ownership of some AI chip systems and renting them to customers to track location and prevent illegal exports. Event B is the Senate’s approval of legislation to tighten AI-chip export controls. They are distinct actions, but both address controls and prevention of illicit chip exports in the same concrete policy and industry episode. The prior specific-context assessment is supported; the records do not show the Senate bill directly caused Nvidia’s operational plan."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "a6ef2496-cbe5-511c-8058-507b0d57bde8",
+          "title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says",
+          "url": "https://www.channelnewsasia.com/world/nvidia-jensen-huang-interim-team-crisis-6732626"
+        },
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "7a6da0f4ecfa85ae",
+      "event_b_id": "f5d8a863c15b6264",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "A is Anthropic's restriction on using Claude to pretrain models. B describes model rollouts and explicitly says Anthropic was facing backlash over recently announced safeguards, tying the events to the same specific safeguards-and-safety episode.",
+      "evidence": [
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "quote": "Anthropic to block Claude from being used to pretrain new AI models"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "quote": "Anthropic is facing backlash for new safeguards that it announced last week"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "event_b_title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A is Anthropic's restriction on using Claude to pretrain models. B describes model rollouts and explicitly says Anthropic was facing backlash over recently announced safeguards, tying the events to the same specific safeguards-and-safety episode."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+        },
+        {
+          "article_id": "dfb52778-7b26-5a1c-9dfb-a7de44443af7",
+          "title": "Anthropic and OpenAI announce new models as safety debate intensifies",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "9b541101871ffaec",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "A retrospective identifies the 2026 war in Iran, while B discusses the Iran-US conflict and possible renewed escalation, which is a concrete continuation/context of that same conflict rather than merely a shared topic.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "quote": "Iran-US conflict: Will tensions escalate again in 2027?"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+      "event_b_title": "Iran-US conflict: Will tensions escalate again in 2027?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A retrospective identifies the 2026 war in Iran, while B discusses the Iran-US conflict and possible renewed escalation, which is a concrete continuation/context of that same conflict rather than merely a shared topic."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+          "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html"
+        },
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "title": "Iran-US conflict: Will tensions escalate again in 2027?",
+          "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "7e274194c84439c6",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.89,
+      "reason": "Both articles refer to the Iran war: A identifies it as a defining geopolitical event of 2026, while B reports on the U.S. position regarding its resolution and ongoing attacks. The link is the specific shared war, not merely a shared country. The prior claim’s characterization is consistent with the article text.",
+      "evidence": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "quote": "From the war in Iran"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+      "event_b_title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both articles refer to the Iran war: A identifies it as a defining geopolitical event of 2026, while B reports on the U.S. position regarding its resolution and ongoing attacks. The link is the specific shared war, not merely a shared country. The prior claim’s characterization is consistent with the article text."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "86ce9d18-7d4d-5e0f-a235-4b91535da56a",
+          "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+          "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+          "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "9920c59db770c5e9",
+      "event_b_id": "d5dfbe09d86db291",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "A_TO_B",
+      "confidence": 0.98,
+      "reason": "A reports Senate approval of the AI-chip export-control legislation. B reports Trump considering whether to sign that legislation after Congress passed it. B is a documented continuation of the same legislative process, not the same occurrence as the Senate vote. The prior claims’ relationship is sound, but their directions conflict; A_TO_B follows the chronology and legislative stages.",
+      "evidence": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "quote": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House"
+        },
+        {
+          "article_id": "09db4a30-c337-5303-a6dd-2a4a80aa3e1b",
+          "quote": "The House passed the Export Controls Modernization Act 331-0 Monday after the Senate approved it unanimously on Sunday."
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "quote": "he was still deciding whether to veto new export curbs on AI chips"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "event_b_title": "Trump leaves veto open for chip export curb Bill",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "A reports Senate approval of the AI-chip export-control legislation. B reports Trump considering whether to sign that legislation after Congress passed it. B is a documented continuation of the same legislative process, not the same occurrence as the Senate vote. The prior claims’ relationship is sound, but their directions conflict; A_TO_B follows the chronology and legislative stages."
+      ],
+      "evidence_count": 3,
+      "supporting_articles": [
+        {
+          "article_id": "ba7f829d-818b-5e86-8db3-716a87e214cd",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "article_id": "09db4a30-c337-5303-a6dd-2a4a80aa3e1b",
+          "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+          "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+        },
+        {
+          "article_id": "4410beb3-27ae-51d1-87a7-b66265fc3fdf",
+          "title": "Trump leaves veto open for chip export curb Bill",
+          "url": "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+        }
+      ]
+    },
+    {
+      "event_a_id": "99737e9db4129068",
+      "event_b_id": "e88ba1445ce3ceee",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.95,
+      "reason": "A reports Gaza casualty figures amid a rise in attacks; B reports specific Israeli attacks in Gaza and the West Bank that day. They are distinct reports of related attacks in the same concrete episode, while the shared Eisenkot-Trump meeting is merely context.",
+      "evidence": [
+        {
+          "article_id": "935ca20f-9a5a-5010-b134-a838b2b17884",
+          "quote": "Gaza’s Health Ministry reported at least nine people killed in the latest 24 hours"
+        },
+        {
+          "article_id": "b92cf9c6-5b91-5e3d-8806-123d1aede357",
+          "quote": "Israeli forces killed five Palestinians in attacks across Gaza"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US",
+      "event_b_title": "Israeli forces kill 5 in Gaza, shoot dead a 16-year-old boy in West Bank",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "A reports Gaza casualty figures amid a rise in attacks; B reports specific Israeli attacks in Gaza and the West Bank that day. They are distinct reports of related attacks in the same concrete episode, while the shared Eisenkot-Trump meeting is merely context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "935ca20f-9a5a-5010-b134-a838b2b17884",
+          "title": "Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US",
+          "url": "https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us"
+        },
+        {
+          "article_id": "b92cf9c6-5b91-5e3d-8806-123d1aede357",
+          "title": "Israeli forces kill 5 in Gaza, shoot dead a 16-year-old boy in West Bank",
+          "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
+        }
+      ]
+    },
+    {
+      "event_a_id": "9b541101871ffaec",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.76,
+      "reason": "Both events concern the same ongoing Iran-US conflict: A discusses the prospect of escalation, while B reports Rubio's remarks on whether that conflict is near resolution. They are distinct occurrences, and the articles do not establish that one caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "quote": "Could the US blockade force Iran into a deal, or trigger another round of military escalation?"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Iran-US conflict: Will tensions escalate again in 2027?",
+      "event_b_title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "Both events concern the same ongoing Iran-US conflict: A discusses the prospect of escalation, while B reports Rubio's remarks on whether that conflict is near resolution. They are distinct occurrences, and the articles do not establish that one caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "e89b6d07-1cb7-5d97-8104-cd4b406cf759",
+          "title": "Iran-US conflict: Will tensions escalate again in 2027?",
+          "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+          "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "a43480230c969415",
+      "event_b_id": "aeabd91ef5a262df",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "These are distinct occurrences—Trump’s reaction to a Senate defense-bill vote and Rubio’s remarks about prospects for resolving the Iran war—but both are explicitly situated in the Iran conflict and US policy around it. This supports a shared specific context, not a claim that either statement caused or responded to the other.",
+      "evidence": [
+        {
+          "article_id": "d06c8da3-a46e-5156-9966-42b45b3db9ae",
+          "quote": "limits on further strikes against Iran"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "quote": "Rubio confirms U.S. is not close to resolving Iran war"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
+      "event_b_title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct occurrences—Trump’s reaction to a Senate defense-bill vote and Rubio’s remarks about prospects for resolving the Iran war—but both are explicitly situated in the Iran conflict and US policy around it. This supports a shared specific context, not a claim that either statement caused or responded to the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "d06c8da3-a46e-5156-9966-42b45b3db9ae",
+          "title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
+          "url": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
+        },
+        {
+          "article_id": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+          "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+          "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "b38ed617dc403a68",
+      "event_b_id": "f5d8a863c15b6264",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.88,
+      "reason": "GPT-Ada’s partner-testing effort is a particular OpenAI model activity within the broader wave of model rollouts described by B. The reports describe separate occurrences, but the specific model activity belongs to that rollout context.",
+      "evidence": [
+        {
+          "article_id": "c378c9b8-dd30-56d1-97de-b6a9bf41b640",
+          "quote": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model"
+        },
+        {
+          "article_id": "abcb67cd-ba7e-53fb-8710-6e072c5aa1d6",
+          "quote": "OpenAI and Anthropic end year with dizzying number of model rollouts"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "event_b_title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "GPT-Ada’s partner-testing effort is a particular OpenAI model activity within the broader wave of model rollouts described by B. The reports describe separate occurrences, but the specific model activity belongs to that rollout context."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "c378c9b8-dd30-56d1-97de-b6a9bf41b640",
+          "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+          "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model"
+        },
+        {
+          "article_id": "abcb67cd-ba7e-53fb-8710-6e072c5aa1d6",
+          "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+          "url": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "b973e56e5bc013de",
+      "event_b_id": "c4aeed663252a12a",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.87,
+      "reason": "The attacks and the ceasefire discussion are distinct events, but the ceasefire under discussion is the specific Christmas pause immediately approaching when the attacks occurred. Earlier DIFFERENT_EVENT judgments correctly distinguish the attack from the truce analysis but overlook this concrete shared episode context; the RELATED_EVENT claim is supported on that narrower basis.",
+      "evidence": [
+        {
+          "article_id": "4127fc61-5be7-50f4-b208-d6391b4a25c7",
+          "quote": "Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire"
+        },
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "quote": "A ceasefire between Russia and Ukraine over Christmas, New Year and Orthodox Christmas would bring three brief pauses in fighting."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Ukraine: Russia strikes Kyiv ahead of Christmas ceasefire",
+      "event_b_title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The attacks and the ceasefire discussion are distinct events, but the ceasefire under discussion is the specific Christmas pause immediately approaching when the attacks occurred. Earlier DIFFERENT_EVENT judgments correctly distinguish the attack from the truce analysis but overlook this concrete shared episode context; the RELATED_EVENT claim is supported on that narrower basis."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "4127fc61-5be7-50f4-b208-d6391b4a25c7",
+          "title": "Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire",
+          "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_campaign=rss&at_medium=RSS"
+        },
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+          "url": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c0627139c65e9a7e",
+      "event_b_id": "f8a45bce1aafe5c1",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "FOLLOW_UP",
+      "direction": "B_TO_A",
+      "confidence": 0.97,
+      "reason": "Both reports track the 10-year Treasury yield crossing or remaining above 5% around the same inflation-data outlook; B reports the earlier retaking of 5%, and A is the subsequent update. This is a documented continuation, rather than evidence that the reports are the exact same occurrence.",
+      "evidence": [
+        {
+          "article_id": "bf5de8f9-b6bf-5b3c-9ae0-9d73a30c31fd",
+          "quote": "10-year Treasury yield retakes 5%."
+        },
+        {
+          "article_id": "d4e5ed02-3548-50d1-b8ce-748ecafe2bf1",
+          "quote": "10-year note just above 5%"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+      "event_b_title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+      "relationship_types": [
+        "FOLLOW_UP"
+      ],
+      "reasons": [
+        "Both reports track the 10-year Treasury yield crossing or remaining above 5% around the same inflation-data outlook; B reports the earlier retaking of 5%, and A is the subsequent update. This is a documented continuation, rather than evidence that the reports are the exact same occurrence."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "bf5de8f9-b6bf-5b3c-9ae0-9d73a30c31fd",
+          "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+          "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html"
+        },
+        {
+          "article_id": "d4e5ed02-3548-50d1-b8ce-748ecafe2bf1",
+          "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+          "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c4aeed663252a12a",
+      "event_b_id": "e02c6faa897cef63",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.86,
+      "reason": "The holiday truce proposal and the reported Crimean Bridge strikes are distinct occurrences, but both are concrete developments in the Russia-Ukraine fighting. The articles support a shared conflict context, not a direct causal or response relationship. The prior specific-context judgment is supported; shared countries alone would not suffice, but the truce and strikes are explicitly located in the ongoing conflict.",
+      "evidence": [
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "quote": "A ceasefire between Russia and Ukraine"
+        },
+        {
+          "article_id": "b1b7af52-2263-54b1-8185-8dcb0b884ba5",
+          "quote": "latest attacks have fully cut transport links"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+      "event_b_title": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The holiday truce proposal and the reported Crimean Bridge strikes are distinct occurrences, but both are concrete developments in the Russia-Ukraine fighting. The articles support a shared conflict context, not a direct causal or response relationship. The prior specific-context judgment is supported; shared countries alone would not suffice, but the truce and strikes are explicitly located in the ongoing conflict."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+          "url": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "b1b7af52-2263-54b1-8185-8dcb0b884ba5",
+          "title": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+          "url": "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-all-1573-xml-mrss"
+        }
+      ]
+    },
+    {
+      "event_a_id": "c4aeed663252a12a",
+      "event_b_id": "fcd99c37761e4665",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.83,
+      "reason": "The proposed holiday truce and the deadly Russian strikes in Zaporizhzhia are separate developments but occur within the same ongoing Russia-Ukraine conflict. The excerpts do not establish that those particular strikes prompted the truce, so the prior RESPONSE classification overstates the evidence; the concrete shared conflict context supports SPECIFIC_CONTEXT.",
+      "evidence": [
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "quote": "A ceasefire between Russia and Ukraine"
+        },
+        {
+          "article_id": "625fa6d6-ae61-5291-8d2e-7455c35dc9f3",
+          "quote": "sharp increase in deadly attacks"
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+      "event_b_title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "The proposed holiday truce and the deadly Russian strikes in Zaporizhzhia are separate developments but occur within the same ongoing Russia-Ukraine conflict. The excerpts do not establish that those particular strikes prompted the truce, so the prior RESPONSE classification overstates the evidence; the concrete shared conflict context supports SPECIFIC_CONTEXT."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "af45d356-ff23-5e9c-93ef-d4b9dd343749",
+          "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+          "url": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-all-1573-xml-mrss"
+        },
+        {
+          "article_id": "625fa6d6-ae61-5291-8d2e-7455c35dc9f3",
+          "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+          "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_campaign=rss&at_medium=RSS"
+        }
+      ]
+    },
+    {
+      "event_a_id": "daf73da7f4691e3f",
+      "event_b_id": "f8a45bce1aafe5c1",
+      "relation": "RELATED_EVENT",
+      "relationship_type": "SPECIFIC_CONTEXT",
+      "direction": "SYMMETRIC",
+      "confidence": 0.75,
+      "reason": "These are distinct market movements in different assets and on different dates, but both are explicitly framed around investors looking ahead to the same upcoming inflation reading and holiday-shortened trading conditions. The shared inflation-data context is concrete; neither article establishes that one market move caused the other.",
+      "evidence": [
+        {
+          "article_id": "24014a90-c960-5311-a229-7e2777f514ab",
+          "quote": "ahead of Wednesday’s US inflation report for November"
+        },
+        {
+          "article_id": "bf5de8f9-b6bf-5b3c-9ae0-9d73a30c31fd",
+          "quote": "investors looked ahead to a key inflation reading and a holiday-shortened trading week."
+        }
+      ],
+      "verification_level": "event_level",
+      "event_level_verified": true,
+      "event_a_title": "Dollar slips ahead of PCE inflation data",
+      "event_b_title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+      "relationship_types": [
+        "SPECIFIC_CONTEXT"
+      ],
+      "reasons": [
+        "These are distinct market movements in different assets and on different dates, but both are explicitly framed around investors looking ahead to the same upcoming inflation reading and holiday-shortened trading conditions. The shared inflation-data context is concrete; neither article establishes that one market move caused the other."
+      ],
+      "evidence_count": 2,
+      "supporting_articles": [
+        {
+          "article_id": "24014a90-c960-5311-a229-7e2777f514ab",
+          "title": "Dollar slips ahead of PCE inflation data",
+          "url": "https://www.channelnewsasia.com/business/dollar-slips-ahead-pce-inflation-data-6730941"
+        },
+        {
+          "article_id": "bf5de8f9-b6bf-5b3c-9ae0-9d73a30c31fd",
+          "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+          "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html"
+        }
+      ]
+    }
+  ]
+}

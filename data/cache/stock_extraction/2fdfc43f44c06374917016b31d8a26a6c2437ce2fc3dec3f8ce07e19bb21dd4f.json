@@ -1,0 +1,25 @@
+{
+  "row": {
+    "event_id": "0c62a285d88e09fe",
+    "candidates": [
+      {
+        "company_name": "Pembina Pipeline Corporation",
+        "ticker": "PBA",
+        "exchange": "NYSE",
+        "country_code": "CA",
+        "relationship_type": "DIRECT",
+        "relevance_score": 0.9,
+        "reason": "Named project participant in Pacific Link, with a non-binding agreement to participate in its development; the company’s involvement links it directly to the pipeline event.",
+        "listing_status": "ACTIVE",
+        "listing_fact": "Pembina Pipeline Corporation common shares trade on the NYSE under ticker PBA.",
+        "listing_url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000081/q32026pressrelease.htm",
+        "event_urls": [
+          "https://www.alberta.ca/pacific-link",
+          "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000081/q32026pressrelease.htm"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "searched_at": "2026-12-23T07:39:41+00:00"
+}

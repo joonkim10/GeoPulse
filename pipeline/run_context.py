@@ -105,8 +105,8 @@ ANALYSIS_ARTIFACTS = tuple(
         ("event_merge_review", "사건 재통합 검토 후보", 2),
         ("event_relationship_verification_audit", "사건 관계 검증 감사 기록", 1),
         ("cluster_reconciliation_audit", "사건 재통합 감사 기록", 1),
-        ("event_stock_relations", "사건별 관련주", 1),
-        ("stock_extraction_audit", "관련주 추출 감사 기록", 1),
+        ("event_stock_relations", "사건별 관련주", 2),
+        ("stock_extraction_audit", "관련주 추출 감사 기록", 2),
     )
 )
 

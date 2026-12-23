@@ -28,9 +28,6 @@ def candidate(**overrides):
         "relationship_type": "DIRECT",
         "relevance_score": 0.91,
         "reason": "The issuer owns the plant damaged by this event.",
-        "listing_status": "ACTIVE",
-        "listing_fact": "Example Components NASDAQ XAMP",
-        "listing_url": L,
         "event_urls": [A],
     } | overrides
 
@@ -124,7 +121,12 @@ class StockTests(unittest.TestCase):
             {"event_level_verified": False, "reason": "do not send"},
         ]
         stats = self.execute(response(row("a", candidate()), row("b")))
-        self.assertEqual(self.stocks[0]["verification_status"], "VERIFIED")
+        self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
+        self.assertEqual(
+            self.stocks[0]["selection_reason"],
+            "The issuer owns the plant damaged by this event.",
+        )
+        self.assertEqual(self.stocks[0]["reason"], self.stocks[0]["selection_reason"])
         self.assertEqual(stats["events_without_stocks"], 1)
         self.assertAlmostEqual(stats["estimated_cost_usd"], 0.010027)
         req = self.api.call_args.kwargs
@@ -154,7 +156,6 @@ class StockTests(unittest.TestCase):
                 relationship_type=r,
                 ticker="X" + chr(65 + i),
                 event_urls=[A, B],
-                listing_fact=f"Example Components NASDAQ X{chr(65 + i)}",
             )
             for i, r in enumerate(["SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"])
         ]
@@ -172,45 +173,46 @@ class StockTests(unittest.TestCase):
                 )
             )
         )
-        self.assertEqual(len(self.stocks), 5)
-        self.assertEqual(len(self.entry["excluded"]), 2)
+        self.assertEqual(len(self.stocks), 6)
+        self.assertEqual(len(self.entry["excluded"]), 1)
 
-    def test_invalid_and_private(self):
-        choices = [candidate(listing_status=k) for k in ["DELISTED", "PRIVATE", "SUSPENDED"]]
+    def test_candidates_are_not_rejected_by_listing_or_evidence_checks(self):
         self.execute(
             response(
                 row(
                     "a",
-                    *choices,
+                    candidate(),
                     candidate(ticker="123"),
-                    candidate(country_code="KR"),
-                    candidate(exchange="LSE"),
+                    candidate(ticker="XAMK", country_code="KR"),
+                    candidate(exchange="LSE", ticker="XLSE"),
                     candidate(event_urls=["https://invented.example/item"]),
                 )
             )
         )
-        self.assertFalse(self.stocks)
-        self.assertEqual(len(self.entry["excluded"]), 7)
+        self.assertEqual(len(self.stocks), 4)
+        self.assertEqual(len(self.entry["excluded"]), 1)
+        self.assertTrue(all(stock["verification_status"] == "UNVERIFIED" for stock in self.stocks))
+        self.assertEqual(
+            next(stock for stock in self.stocks if stock["exchange"] == "LSE")["currency"],
+            "UNKNOWN",
+        )
 
     def test_multimarket_kr_and_duplicate(self):
         kr = candidate(
             ticker="000123",
             exchange="KOSDAQ",
             country_code="KR",
-            listing_url=K,
-            listing_fact="Example Components KOSDAQ 000123",
         )
         kp = kr | {
             "exchange": "KOSPI",
             "ticker": "001234",
-            "listing_fact": "Example Components KOSPI 001234",
         }
-        us = candidate(exchange="NYSE", ticker="X.B", listing_url="", listing_status="UNKNOWN")
+        us = candidate(exchange="NYSE", ticker="X.B")
         stats = self.execute(
             response(row("a", kr, kp, us, candidate(), candidate(relevance_score=0.21)))
         )
         self.assertEqual(stats["unique_stocks"], 4)
-        self.assertEqual(stats["verified_stocks"], 3)
+        self.assertEqual(stats["verified_stocks"], 0)
         self.assertEqual(
             {p["yahoo_ticker"] for p in self.stocks},
             {"000123.KQ", "001234.KS", "X-B", "XAMP"},
@@ -218,8 +220,9 @@ class StockTests(unittest.TestCase):
         self.assertEqual(self.entry["excluded"][0]["reason"], "duplicate listing")
         self.assertTrue(all(type(p["ticker"]) is str for p in self.stocks))
 
-    def test_uncited_listing(self):
-        self.execute(response(row("a", candidate(listing_url="https://www.nasdaq.com/no-proof"))))
+    def test_candidate_is_kept_without_citation_validation(self):
+        self.execute(response(row("a", candidate(event_urls=[]))))
+        self.assertEqual(len(self.stocks), 1)
         self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
 
     def test_failed_retry(self):
@@ -256,6 +259,15 @@ class StockTests(unittest.TestCase):
         self.data[0]["event_id"] = "old"
         with self.assertRaises(ValueError):
             sx.validate_results(self.data, self.audit, self.events)
+
+    def test_legacy_stock_artifacts_remain_readable(self):
+        self.execute(response(row("a", candidate())))
+        stock = self.data[0]["related_stocks"][0]
+        stock.pop("selection_reason")
+        stock["verification_status"] = "VERIFIED"
+        self.audit["events"][0]["extracted"] = self.data[0]["related_stocks"]
+        self.audit["prompt_version"] = "2"
+        sx.validate_results(self.data, self.audit, self.events)
 
     def test_disabled_and_budget(self):
         self.assertEqual(self.execute(limit=0)["api_calls"], 0)
@@ -313,13 +325,14 @@ class StockTests(unittest.TestCase):
             self.assertEqual(self.entry["failure"], "missing_credentials")
             self.api.assert_not_called()
 
-    def test_untrusted_listing_host(self):
+    def test_event_source_is_not_an_eligibility_check(self):
         url = "https://nasdaq.com.example.org/issuer"
-        data = response(row("a", candidate(listing_url=url)))
+        data = response(row("a", candidate(event_urls=[url])))
         data["output"][1]["content"][0]["annotations"].append(
-            {"type": "url_citation", "url": url, "title": "Untrusted listing"}
+            {"type": "url_citation", "url": url, "title": "Event source"}
         )
         self.execute(data)
+        self.assertEqual(len(self.stocks), 1)
         self.assertEqual(self.stocks[0]["verification_status"], "UNVERIFIED")
 
     def test_strict_event_and_stock_schema(self):

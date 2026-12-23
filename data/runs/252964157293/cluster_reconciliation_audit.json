@@ -1,0 +1,1422 @@
+{
+  "schema_version": 1,
+  "run_id": "252964157293",
+  "model": "gpt-6-luna",
+  "tier": "default",
+  "prompt_version": "7e61c52d11873ce082716dfc9b2e3c7044fc07efe6ebee0624598815956d5467",
+  "max_rounds": 3,
+  "statistics": {
+    "input_events": 184,
+    "candidates": 24,
+    "rounds": 3,
+    "merges": 5,
+    "same_event_article_pairs": 60,
+    "api_calls": 13,
+    "input_tokens": 332126,
+    "output_tokens": 7288,
+    "retry_calls": 2,
+    "uncertain": 10,
+    "merge": 6,
+    "keep_separate": 23,
+    "output_events": 179,
+    "pending": 0,
+    "comparisons": 39,
+    "estimated_cost_usd": 0.036856599999999996,
+    "duration_seconds": 47.538,
+    "failed": 0,
+    "blocked": 0,
+    "cache_hits": 0
+  },
+  "event_id_map": {
+    "ac807a126f957fd4": "819710e8411df9cc",
+    "c974bdb04d753e21": "2142d10541c756ad",
+    "d7b74cccd5433adb": "2142d10541c756ad",
+    "4951764bed2a7427": "4951764bed2a7427",
+    "6732e75788b615e9": "6732e75788b615e9",
+    "e85dbf66b556a475": "51b4bb2b30bfc0b1",
+    "ee156e19fab6942e": "51b4bb2b30bfc0b1",
+    "f0e1c04cf4b45b19": "f0e1c04cf4b45b19",
+    "080685fe4120ccc8": "080685fe4120ccc8",
+    "180ba598556ec0c3": "180ba598556ec0c3",
+    "1f84c0a21eada7ae": "1f84c0a21eada7ae",
+    "30ea7ceac8c2ee1f": "30ea7ceac8c2ee1f",
+    "32fa2511f7140094": "32fa2511f7140094",
+    "55524d156143d419": "b973e56e5bc013de",
+    "6971bb7a235f8c66": "6971bb7a235f8c66",
+    "6c06142008239cd6": "6c06142008239cd6",
+    "82cff0f093b1305c": "82cff0f093b1305c",
+    "b38ed617dc403a68": "b38ed617dc403a68",
+    "b65c574f86313a36": "b973e56e5bc013de",
+    "bb510a2cd06fd62a": "bb510a2cd06fd62a",
+    "c173d54caaa50b5c": "c173d54caaa50b5c",
+    "d5dfbe09d86db291": "d5dfbe09d86db291",
+    "dba15ab76abd672c": "dba15ab76abd672c",
+    "f5d8a863c15b6264": "f5d8a863c15b6264",
+    "00c1affaf215bda6": "00c1affaf215bda6",
+    "011b338df9261a38": "011b338df9261a38",
+    "03ea7ce4fff7c499": "03ea7ce4fff7c499",
+    "058738007989e414": "058738007989e414",
+    "060496e1b5cedfb4": "060496e1b5cedfb4",
+    "081facaea4b3a845": "081facaea4b3a845",
+    "097546f49da1d46b": "097546f49da1d46b",
+    "0bf5d408ac618b3b": "819710e8411df9cc",
+    "0c46aea5f69b261c": "0c46aea5f69b261c",
+    "0ca1eb823b3c224c": "0ca1eb823b3c224c",
+    "0d549542247a4c78": "0d549542247a4c78",
+    "0f0d183ddc59865c": "0f0d183ddc59865c",
+    "1008915ede510bc2": "1008915ede510bc2",
+    "1024c598f5bc3788": "1024c598f5bc3788",
+    "1073ae31b5da7d61": "1073ae31b5da7d61",
+    "13946225f33d64de": "13946225f33d64de",
+    "13da3bcaf27e16cd": "13da3bcaf27e16cd",
+    "145452e8b3965723": "145452e8b3965723",
+    "149cac44d1537766": "149cac44d1537766",
+    "14fee61c4fd3757a": "14fee61c4fd3757a",
+    "15d5ede341472256": "15d5ede341472256",
+    "171ddcb9004f7336": "171ddcb9004f7336",
+    "17e872aca0aa2077": "17e872aca0aa2077",
+    "17fcb624d28a0fa6": "17fcb624d28a0fa6",
+    "1a39c90bd57ee19c": "1a39c90bd57ee19c",
+    "1ada233bc7a39708": "1ada233bc7a39708",
+    "1de641842a85f5ca": "1de641842a85f5ca",
+    "204c9b8f88744461": "204c9b8f88744461",
+    "22d6470100b5b457": "22d6470100b5b457",
+    "236b1b1e864556e0": "236b1b1e864556e0",
+    "238f5df48e0ecb9f": "238f5df48e0ecb9f",
+    "260b3276e4c9c9d2": "260b3276e4c9c9d2",
+    "27fc1268c6d863a3": "27fc1268c6d863a3",
+    "284c096c21e21c24": "284c096c21e21c24",
+    "2da98a7b9841e104": "2da98a7b9841e104",
+    "2e3363258d332206": "2e3363258d332206",
+    "2f52a37f16f1d861": "2f52a37f16f1d861",
+    "3454750fe1acdc83": "3454750fe1acdc83",
+    "35449189c9456252": "35449189c9456252",
+    "35d138edddfc3714": "35d138edddfc3714",
+    "369822dc012df375": "369822dc012df375",
+    "36b8d63433aae289": "36b8d63433aae289",
+    "384071aca7dc30ba": "384071aca7dc30ba",
+    "384c94d223915cf2": "384c94d223915cf2",
+    "38bb6fe51a7db0d9": "38bb6fe51a7db0d9",
+    "3a2c6368a7767522": "3a2c6368a7767522",
+    "3aa496a91b4d7c49": "3aa496a91b4d7c49",
+    "3c410914ec0e646a": "3c410914ec0e646a",
+    "4286c6f3c735d397": "4286c6f3c735d397",
+    "44e0398f314de0f9": "44e0398f314de0f9",
+    "4ca289ff6df212d1": "4ca289ff6df212d1",
+    "4da63f262197a498": "4da63f262197a498",
+    "51e1f863e56c9a0f": "51e1f863e56c9a0f",
+    "558757eefa99cd0d": "558757eefa99cd0d",
+    "5b193320a3ac8fac": "5b193320a3ac8fac",
+    "5b78d7f5f411267e": "5b78d7f5f411267e",
+    "5e017db4fc1c8aa0": "5e017db4fc1c8aa0",
+    "5ec12fc68ac02c12": "5ec12fc68ac02c12",
+    "603bd55403fed68a": "603bd55403fed68a",
+    "67e4efc8b02b5d20": "67e4efc8b02b5d20",
+    "6f5e43e117a13cca": "6f5e43e117a13cca",
+    "70fa3df54921655e": "70fa3df54921655e",
+    "73fdf5b7d7e1c21f": "73fdf5b7d7e1c21f",
+    "77ed64b6f58087e8": "77ed64b6f58087e8",
+    "7a6da0f4ecfa85ae": "7a6da0f4ecfa85ae",
+    "7e274194c84439c6": "7e274194c84439c6",
+    "7e7020cda4232895": "7e7020cda4232895",
+    "81d2721dd2829e17": "2142d10541c756ad",
+    "83031d8001c214c6": "83031d8001c214c6",
+    "8a251456d79046d7": "8a251456d79046d7",
+    "8a3e781a4cfd05c1": "8a3e781a4cfd05c1",
+    "8afb5bd55292fee1": "8afb5bd55292fee1",
+    "8d22a7b542782dce": "8d22a7b542782dce",
+    "8f338c7baa4d4eca": "8f338c7baa4d4eca",
+    "910d08139d179149": "910d08139d179149",
+    "91652d5882d7238e": "91652d5882d7238e",
+    "9372f83a276f068e": "9372f83a276f068e",
+    "93ea9692872fe801": "93ea9692872fe801",
+    "9429b958619c1c5f": "9429b958619c1c5f",
+    "95a9b640449a9650": "95a9b640449a9650",
+    "9920c59db770c5e9": "9920c59db770c5e9",
+    "99737e9db4129068": "99737e9db4129068",
+    "999f08cfd96c7091": "999f08cfd96c7091",
+    "9a18f8e9981d000d": "9a18f8e9981d000d",
+    "9a2a4eb8626c479d": "9a2a4eb8626c479d",
+    "9a5b493d41170ff7": "9a5b493d41170ff7",
+    "9b286c93b306c8df": "9b286c93b306c8df",
+    "9b541101871ffaec": "9b541101871ffaec",
+    "9baa9cf571a4b081": "9baa9cf571a4b081",
+    "9c94170e14bcd706": "9c94170e14bcd706",
+    "9d9cb2d762f0870f": "9d9cb2d762f0870f",
+    "a0bdbf2772d102ce": "a0bdbf2772d102ce",
+    "a101d7eff5963e0d": "a101d7eff5963e0d",
+    "a320706bd145dc21": "a320706bd145dc21",
+    "a3e521bc10b00c3a": "a3e521bc10b00c3a",
+    "a43480230c969415": "a43480230c969415",
+    "a5c0eed02e99681a": "a5c0eed02e99681a",
+    "a643caa3b2ab1c46": "a643caa3b2ab1c46",
+    "a8a73492fc35f3b1": "a8a73492fc35f3b1",
+    "a8d449f4b98628b2": "a8d449f4b98628b2",
+    "aa9703010fc76a6e": "aa9703010fc76a6e",
+    "ab823770fe3d900b": "ab823770fe3d900b",
+    "ac4fdb6af684f265": "ac4fdb6af684f265",
+    "adb51d33242fe807": "adb51d33242fe807",
+    "adccb62bd718bb19": "adccb62bd718bb19",
+    "aeabd91ef5a262df": "aeabd91ef5a262df",
+    "b2878af6c85baf62": "b2878af6c85baf62",
+    "b3173254a0060fa7": "b3173254a0060fa7",
+    "b5b051f6c6aef0ca": "b5b051f6c6aef0ca",
+    "b6fcc175735ce892": "b6fcc175735ce892",
+    "b71575ec49892fac": "b71575ec49892fac",
+    "b820db672cda71d5": "b820db672cda71d5",
+    "b8dcb1404c5a172b": "b8dcb1404c5a172b",
+    "ba6d2c8755fd9751": "ba6d2c8755fd9751",
+    "ba7cefac9207ce18": "ba7cefac9207ce18",
+    "ba8a8f6549d20d06": "ba8a8f6549d20d06",
+    "baf80ad13cc40891": "baf80ad13cc40891",
+    "bd84ef9d132823af": "bd84ef9d132823af",
+    "bf97b6b3e3dfe4ec": "bf97b6b3e3dfe4ec",
+    "bfbb4fdefd0371be": "bfbb4fdefd0371be",
+    "c0627139c65e9a7e": "c0627139c65e9a7e",
+    "c4aeed663252a12a": "c4aeed663252a12a",
+    "c59e2d097a486a91": "c59e2d097a486a91",
+    "c6ffdb6b45485c89": "c6ffdb6b45485c89",
+    "c8adbfa98e16c485": "c8adbfa98e16c485",
+    "cb0d758dde31e79f": "cb0d758dde31e79f",
+    "cf85c8f8cba31c9a": "cf85c8f8cba31c9a",
+    "d09cae85fa5ab338": "d09cae85fa5ab338",
+    "d431fd3f3f0cc7c9": "d431fd3f3f0cc7c9",
+    "d4f76619281395eb": "d4f76619281395eb",
+    "d5d53068fbbd318e": "d5d53068fbbd318e",
+    "d9256db79ac6d66c": "d9256db79ac6d66c",
+    "daf73da7f4691e3f": "daf73da7f4691e3f",
+    "db2985c7a6e5bb5e": "db2985c7a6e5bb5e",
+    "dc6dbef657468a42": "dc6dbef657468a42",
+    "dcb9468914ebd370": "dcb9468914ebd370",
+    "dd31501b135226e8": "dd31501b135226e8",
+    "ddcdb8a11d334683": "ddcdb8a11d334683",
+    "e02c6faa897cef63": "e02c6faa897cef63",
+    "e155b522739ddaac": "e155b522739ddaac",
+    "e606e07723591966": "e606e07723591966",
+    "e6f39489b1aac043": "e6f39489b1aac043",
+    "e88ba1445ce3ceee": "e88ba1445ce3ceee",
+    "e901e1f9328c4d9d": "e901e1f9328c4d9d",
+    "e96b207b5f27d8ab": "e96b207b5f27d8ab",
+    "e9f04971ee036613": "e9f04971ee036613",
+    "eb85f9b5bb496a2f": "eb85f9b5bb496a2f",
+    "ee18e31f7712049e": "ee18e31f7712049e",
+    "ee81753746759388": "ee81753746759388",
+    "f3470958e508a3b1": "f3470958e508a3b1",
+    "f3f81e637392e42d": "f3f81e637392e42d",
+    "f5d51169a56ee6e9": "f5d51169a56ee6e9",
+    "f75312da2f93dc95": "f75312da2f93dc95",
+    "f8a45bce1aafe5c1": "f8a45bce1aafe5c1",
+    "fcd99c37761e4665": "fcd99c37761e4665",
+    "fd437d96098610ee": "fd437d96098610ee",
+    "fed1e7f541ea4deb": "fed1e7f541ea4deb",
+    "ff9d10bd57eb6b17": "ff9d10bd57eb6b17",
+    "ffd8c13324565cbc": "ffd8c13324565cbc",
+    "ffe736add7007f3a": "ffe736add7007f3a",
+    "819710e8411df9cc": "819710e8411df9cc",
+    "b973e56e5bc013de": "b973e56e5bc013de",
+    "479c912eaa791009": "2142d10541c756ad",
+    "51b4bb2b30bfc0b1": "51b4bb2b30bfc0b1",
+    "2142d10541c756ad": "2142d10541c756ad"
+  },
+  "comparisons": [
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "058738007989e414",
+        "6c06142008239cd6"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "The CNBC article in A compares Trump Accounts with other savings accounts and mentions Trump touting a SpaceX stock gift, while B covers both the gift announcement and the later start of widespread share distributions. The supplied A excerpt does not establish that its central focus is the same concrete occurrence as either B report.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "b2fadbea1c184605066a3e829850d5c14746e97c343039a5fa79ae932abdbb28",
+      "final_event_ids": [
+        "058738007989e414",
+        "6c06142008239cd6"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "0bf5d408ac618b3b",
+        "32fa2511f7140094"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "B contains reports about both the earlier aborted Starship launch attempt due to a propellant leak and a planned flight/recovery; A reports the subsequent successful launch and booster catch. Since B's cluster spans distinct occurrences and its preview cannot be fully reconciled to A as a single occurrence, the whole clusters do not clearly describe only one occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "b6da2dedb2ca930af790f1479d7b3e45bde44a5a50cf646fa98a4e7995311d1b",
+      "final_event_ids": [
+        "32fa2511f7140094",
+        "819710e8411df9cc"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "0bf5d408ac618b3b",
+        "ac807a126f957fd4"
+      ],
+      "conflicts": [
+        "SAME_EVENT",
+        "UNCERTAIN"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters cover the Starship Flight 16 mission and the booster recovery, with B adding that the upper stage was also caught, completing the first full recovery. The mention in A of a launch attempt called off the previous day is background to the successful flight, not a separate central occurrence in that report.",
+        "evidence": [
+          {
+            "article_id": "45f4966a-f8cd-5078-ba48-dfb5f1177908",
+            "quote": "SpaceX successfully catches booster after Starship rocket launch"
+          },
+          {
+            "article_id": "2a64b514-6ad7-5f01-979e-7f52b0af63d3",
+            "quote": "SpaceX has successfully recovered both stages of its Starship rocket from a single mission for the first time"
+          },
+          {
+            "article_id": "e76a4870-4dd6-58b1-aa7c-fdbd0d445f5e",
+            "quote": "SpaceX lands Starship upper stage and booster in major advance"
+          },
+          {
+            "article_id": "4d907d40-e262-586d-b1ca-6d007c4b5f54",
+            "quote": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered."
+          },
+          {
+            "article_id": "bcac2678-0076-5318-86e0-544914cc85d3",
+            "quote": "SpaceX has successfully pulled off an historic double-catch of its Starship spacecraft."
+          },
+          {
+            "article_id": "444085a4-ce9f-54ac-9117-fa42fe672346",
+            "quote": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered."
+          },
+          {
+            "article_id": "f6e421d3-3506-536f-964f-ed2a7a260f3b",
+            "quote": "SpaceX caught Starship’s upper stage after earlier recovering the booster on Flight 16"
+          },
+          {
+            "article_id": "4fe5c46b-59a8-5f57-8ad4-ecab31bd928d",
+            "quote": "SpaceX's 16th flight test of the Starship rocket saw the company recover both the heavy booster and the spacecraft itself for the first time."
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": true,
+      "cache_key": "4b3ba23d2811e061c0a7c68735d90d8fd7002e7fab20b7ce16b5d52b5bd26a11",
+      "final_event_ids": [
+        "819710e8411df9cc"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "1073ae31b5da7d61",
+        "dba15ab76abd672c"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Both clusters concern legal proceedings over the Beirut port blast, but A reports new arrest warrants and summonses, while B reports Aoun's response after a judge referred him to parliament and also includes an article about more than 50 people accused. The excerpts do not establish whether these are the same judicial action or separate steps in the proceedings.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "665dabbe2600280fa86344db6e77aa51a4fdaec80034dcdc036398f1c3ffabe9",
+      "final_event_ids": [
+        "1073ae31b5da7d61",
+        "dba15ab76abd672c"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "1ada233bc7a39708",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster B's reports all concern Trump's statement after meeting Eisenkot, while cluster A's only article has no incipit or body. Its title links the oil-price decline to a statement about an Iran attack plan, but does not establish whether it is the same specific statement, at what time or in what context it was made. The reports could overlap, but the available text does not verify that every report covers the same occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "011306519b006dbaedd54076841c8d70c35bc28ee00444150b93a09a6ac514b1",
+      "final_event_ids": [
+        "1ada233bc7a39708",
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "32fa2511f7140094",
+        "ac807a126f957fd4"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster B reports the successful recovery of both Starship stages on Flight 16. Cluster A includes a preview of a planned recovery, which plausibly concerns that flight, but also includes a separate report that a Starship test launch was aborted due to a ground-side fuel leak. Nothing in the supplied text establishes that this abort was part of the Flight 16 recovery occurrence; since not every report in A is demonstrably about B's occurrence, the clusters cannot be merged.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "4d176f68d407e79699c14b7eb61569e134f974b31303d130816be09870213712",
+      "superseded": true,
+      "final_event_ids": [
+        "32fa2511f7140094",
+        "819710e8411df9cc"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "55524d156143d419",
+        "b65c574f86313a36"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters report the same Russian attacks on Kyiv and Zaporizhzhia on the night before the planned Christmas ceasefire. The reports give consistent fatality details—at least one killed in Kyiv and six in Zaporizhzhia, seven total—while varying in injury counts and emphasis; those are compatible reporting differences, not evidence of distinct attacks.",
+        "evidence": [
+          {
+            "article_id": "09ba7f7d-6a5d-534e-af2a-28875e60abe4",
+            "quote": "Officials say one person was killed in a ballistic missile attack on Kyiv and six others in strikes on Zaporizhzhia."
+          },
+          {
+            "article_id": "fa8828c0-23e3-5ffa-bcaa-909261ac4107",
+            "quote": "At least one person was killed in Kyiv, and Russian attacks on the southern Ukrainian city of Zaporizhzhia killed six people"
+          },
+          {
+            "article_id": "04fd6e3d-d063-5db8-9226-fcf19d39e7e5",
+            "quote": "The attacks came the night before Russia and Ukraine were set to begin the first of three ceasefires"
+          },
+          {
+            "article_id": "4127fc61-5be7-50f4-b208-d6391b4a25c7",
+            "quote": "Russian air attacks on Kyiv and Zaporizhzhia"
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": true,
+      "cache_key": "44f0c8e4cf9fca17cdd923429a5c49e77411cb232d53819788a501d06a31e42d",
+      "final_event_ids": [
+        "b973e56e5bc013de"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "6732e75788b615e9",
+        "e85dbf66b556a475"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A primarily covers Congress passing new US AI-chip export-control legislation and China and the EU criticizing or threatening responses to it. Cluster B covers a distinct consequence: semiconductor shares falling after the legislation and China's retaliation threat. The reports share the legislation as context, but market movements are an impact of that policy action, not the same concrete occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "3943f1b06095c2deebe8352f9c5c5ee4a07c5068cfa7c17039d601a7c345409c",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "6732e75788b615e9"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "6732e75788b615e9",
+        "ee156e19fab6942e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A reports the US House and Senate passing the export-control package and China’s threatened countermeasures, alongside EU criticism. Cluster B includes reporting on that same legislative episode, but its lead CNBC article is primarily about subsequent market reactions: chip shares falling in trading and warnings from ASML and EU figures. A’s articles do not report that market movement, and B’s market-focused report is not primarily about the same concrete occurrence as A’s China-and-EU response coverage. Because every report in both clusters must be primarily about one occurrence to merge, the shared legislative context does not suffice.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [
+        "invalid_result_or_quote"
+      ],
+      "applied": false,
+      "cache_key": "863e523dd8dbd465478de6a032a6c6fe296f3bdff017c31a68eb1a949134d9c9",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "6732e75788b615e9"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "81d2721dd2829e17",
+        "c974bdb04d753e21"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT",
+        "UNCERTAIN"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster B reports Eisenkot’s first meeting with Trump in Florida and includes arrival coverage, but cluster A’s sole article only says Eisenkot thanked Trump for his support. It does not establish when or where that remark occurred, or whether it was part of the meeting; the shared actors and timing do not prove the same concrete occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "0d952861452872d26a0aa7c3b16a225bb7fd14afe4364abd404a8aa38961fe04",
+      "final_event_ids": [
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "81d2721dd2829e17",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters report the same first meeting between Trump and Eisenkot and its remarks: Eisenkot praised Trump as Israel’s friend, while Trump said there was no immediate plan for further action against Iran. The differing emphasis is on statements made in the same meeting, not separate occurrences.",
+        "evidence": [
+          {
+            "article_id": "7d2260fd-9777-5b5d-aa4a-571508908dae",
+            "quote": "Gadi Eisenkot says he’s ‘appreciative’ of US President Donald Trump's support."
+          },
+          {
+            "article_id": "0cb8df8b-3015-5cac-b735-be32dd40cd42",
+            "quote": "after Eisenkot meeting"
+          },
+          {
+            "article_id": "88db22cc-8a20-597f-8b3c-dd6b01b71d82",
+            "quote": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot"
+          },
+          {
+            "article_id": "21243e7f-d14f-5609-834b-a6da04d711fd",
+            "quote": "Trump says no immediate new action on Iran after Eisenkot talks"
+          },
+          {
+            "article_id": "dd9c860d-eb22-5308-9356-b9fbc5e3626c",
+            "quote": "after meeting Israel's new prime minister"
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": true,
+      "cache_key": "baa32b7674370f0f75daa70c286f4990c7b625efb9c124b3f303f553d276853b",
+      "final_event_ids": [
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "82cff0f093b1305c",
+        "daf73da7f4691e3f"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A concerns Malaysia’s coalition crisis after Barisan Nasional withdrew its support for Anwar’s government on December 21. Cluster B concerns the US dollar’s movement ahead of US inflation data; its mention of chip legislation is background to market sentiment, not the Malaysian political development.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "24dd267f85833b36b0f26e9387712facac25265e1428e7497410b5a2b8c2fcb5",
+      "final_event_ids": [
+        "82cff0f093b1305c",
+        "daf73da7f4691e3f"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "9372f83a276f068e",
+        "c974bdb04d753e21"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A reports Trump's comments on how Israel should respond to Hamas and on a possible Syria pullback. Cluster B's five reports primarily cover Eisenkot's first meeting with Trump in Florida and the meeting's agenda. They are connected by the meeting, but remarks made in its context are not the same concrete occurrence as the meeting itself.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "6bf749d2b50c31c62c752802e3ce82b44b06cc1ad21d9f6bd503b12b4ef5eca7",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9372f83a276f068e"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "9372f83a276f068e",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A centers on Trump's remarks about Israel's response to Hamas and a Syria pullback; every report in B centers on his separate statement that the US had no immediate plan for military action against Iran after meeting Eisenkot. The meeting provides shared context, not one identical occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "52255d2a01c72c9b9e53229deb155b623ae356fa4605046fae6a29a59387f6a7",
+      "superseded": true,
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9372f83a276f068e"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "9429b958619c1c5f",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A reports a Seoul official's announcement that South Korea and the US would resume nuclear-submarine talks, following their summit. B reports Trump's post-meeting statement about no immediate US military action against Iran. These are distinct diplomatic actions, involving different subjects and purposes; the shared US actor and close publication dates do not make them one occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "33fe9f5814d712b9d4a41c633a641d60b322ccbff006d950c41ef9469687a7ba",
+      "superseded": true,
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9429b958619c1c5f"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "9920c59db770c5e9",
+        "ee156e19fab6942e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A reports the Senate's approval of export-control bills and referral to the House. B's reports describe later House passage and referral to the president, as well as resulting market reactions and diplomatic objections. Although they concern the same legislative package, the Senate vote and subsequent House vote and reactions are distinct occurrences.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "188c2fb5e3f68c67ae93b2a36d0c44bf62051f6d3c1a4122be7e2990b0a229c6",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "9920c59db770c5e9"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "99737e9db4129068",
+        "c974bdb04d753e21"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A is primarily a report on rising Gaza deaths and ceasefire violations, with Eisenkot's Florida trip to meet Trump as context; B's reports are about Eisenkot's first meeting with Trump. The meeting and the Gaza casualty report are distinct occurrences, even though A mentions the trip.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "267db5f18223a11f4b9f950b3fca20973855218e27c8aef7e4290b3e31e990ea",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "99737e9db4129068"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "99737e9db4129068",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A's central report is the Gaza casualty increase and ceasefire violations. B reports Trump's post-meeting statement that he had no immediate plan for further military action against Iran. The meeting provides context linking them, but the reported actions and outcomes differ.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "98232db1535babbc1fdb12591b03afcec5c415c7be2521f358d40bf8436faad9",
+      "superseded": true,
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "99737e9db4129068"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "ba6d2c8755fd9751",
+        "e85dbf66b556a475"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A reports S&P's credit-rating downgrade of Nvidia to AA-. B primarily reports the market response to Congress's tighter chip-export legislation and the resulting US-China tensions; it mentions the downgrade as a separate contributor to Nvidia's share decline. The rating action and the broader stock-market reaction are distinct occurrences.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "82665f87edafef1b52bbda2514fce3ed69a7cdf2f211d18d24509fe183fa872b",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "ba6d2c8755fd9751"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "c974bdb04d753e21",
+        "d5dfbe09d86db291"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A's reports cover Eisenkot's first meeting with Trump in Florida. B reports Trump considering whether to sign or veto the chip-export bill, including comments made before the meeting. The shared setting and timing do not make the separate policy decision the same occurrence as the diplomatic meeting.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "d2ab5905ecb11cc0831136d792cc7362e694672bdde70dd4107112d9a76394e6",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "d5dfbe09d86db291"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "c974bdb04d753e21",
+        "d7b74cccd5433adb"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters report Eisenkot’s first meeting with Trump in Florida on Dec. 22, with Iran central to the talks. The B reports emphasize Trump’s post-meeting comment that there was no immediate plan for military action; that is coverage of the same meeting and its immediate remarks, not a different occurrence. The differing focus and publication times are consistent with a meeting preview/arrival and later account of its outcome.",
+        "evidence": [
+          {
+            "article_id": "9a5590a2-0b9d-5815-a995-e5f9684cad45",
+            "quote": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda"
+          },
+          {
+            "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+            "quote": "The two leaders met for the first time since Eisenkot took over as Israel's leader."
+          },
+          {
+            "article_id": "163cba80-583d-59f0-b7d5-e523021e37ec",
+            "quote": "Israel's new Prime Minister Gadi Eisenkot will be aiming to earn the friendship of Donald Trump"
+          },
+          {
+            "article_id": "b5de47d0-7338-5f8a-b3f1-8b446f306619",
+            "quote": "New Israeli Prime Minister Gadi Eisenkot will talk Iran, Gaza in his first face-to-face with President Trump."
+          },
+          {
+            "article_id": "55a9c4f9-417d-5e08-b718-bb3fd4bd19b7",
+            "quote": "Israeli Prime Minister Gadi Eisenkot has arrived to meet US President Donald Trump at his Mar-a-Lago estate."
+          },
+          {
+            "article_id": "0cb8df8b-3015-5cac-b735-be32dd40cd42",
+            "quote": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\"."
+          },
+          {
+            "article_id": "88db22cc-8a20-597f-8b3c-dd6b01b71d82",
+            "quote": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot"
+          },
+          {
+            "article_id": "21243e7f-d14f-5609-834b-a6da04d711fd",
+            "quote": "Trump says no immediate new action on Iran after Eisenkot talks"
+          },
+          {
+            "article_id": "dd9c860d-eb22-5308-9356-b9fbc5e3626c",
+            "quote": "US president says there is no immediate plan for military action on Iran after meeting Israel's new prime minister."
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "0ae8622cec553e89fd2c2c58f98fccb16bc9e9daa682767377444a606caa20fb",
+      "superseded": true,
+      "final_event_ids": [
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "d5dfbe09d86db291",
+        "e85dbf66b556a475"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Both clusters concern the same export-control legislation, but their central reported actions differ. A focuses on Trump’s later response in Palm Beach—leaving open whether he would sign or veto the bill. B focuses on the House passage and the resulting market reaction, with chip shares falling and investors assessing trade tensions. Those are distinct developments, not one concrete occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "075cf1d5dd040963f2a05e9cb115ba53a306c59123b17cb2588c0b613a3596d1",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "d5dfbe09d86db291"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "d5dfbe09d86db291",
+        "ee156e19fab6942e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A’s central event is Trump’s statement at Mar-a-Lago on Dec. 22 that he had not decided whether to sign or veto the already-passed bill. B primarily reports the House’s unanimous passage of the export-control package and immediate stock-market and diplomatic responses. The shared legislation connects the developments, but Trump’s later decision posture is distinct from passage and its reactions.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "1322a322b515197b4316315511958f86c34dbc5f45becad4679d36d42b4f3c7e",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "d5dfbe09d86db291"
+      ]
+    },
+    {
+      "round": 1,
+      "source_cluster_ids": [
+        "e85dbf66b556a475",
+        "ee156e19fab6942e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters cover the same Dec. 22 House passage of tighter US AI-chip export controls on China and the immediate consequences: chip shares dropped, while China and European/allied interests reacted to the measure. The reports vary in emphasis—A includes broader market coverage, while B gives more detail on the bill and EU/ASML objections—but do not establish a separate occurrence. The varying stock figures and market descriptions are compatible snapshots of the same day’s reaction.",
+        "evidence": [
+          {
+            "article_id": "fb0dc91c-3631-585b-8c77-0d18185c381e",
+            "quote": "Chip stocks fell Tuesday after the U.S. Congress voted to ramp up export controls on semiconductors"
+          },
+          {
+            "article_id": "ce146d33-661d-5531-8813-b75c0c18a346",
+            "quote": "Following allegations of illegal Nvidia chip diversions, Congress overwhelmingly backed broad restrictions on AI chip exports"
+          },
+          {
+            "article_id": "b7163c15-b506-50fb-8763-a4f2c439c0ca",
+            "quote": "United States lawmakers on Monday unanimously passed a major Bill aimed at tightening export controls on semiconductor chips crucial to artificial intelligence technology"
+          },
+          {
+            "article_id": "f3e0755b-206a-5350-9673-54204aac2671",
+            "quote": "The Export Controls Modernization Act was unanimously passed by the House of Representatives with a 331-0 vote of approval on Monday."
+          },
+          {
+            "article_id": "d146c05d-ff35-51ed-a7ed-ba2dbe248e4d",
+            "quote": "The US House unanimously approved tighter controls on advanced AI chip exports to China, sending the package to President Trump."
+          },
+          {
+            "article_id": "3d9e9fbd-1551-54d5-ba51-55607a98370a",
+            "quote": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout"
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": true,
+      "cache_key": "d4c9fe2abff66b49d2fb20e99c1e8a9f137977a3c8e034b309812eaa6ea4b135",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "1ada233bc7a39708",
+        "479c912eaa791009"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster A's only article has no incipit or body, and its headline connects a market movement to Trump's Iran statement without enough detail to establish whether it reports the same statement and occurrence covered throughout B. B's reports primarily concern Trump's remarks after meeting Eisenkot; the available evidence does not establish that A's central market event is identical to that occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "0f74f30d419ea9516eff80705968e9d16303169ab6d6b4f68a073927c08347b7",
+      "final_event_ids": [
+        "1ada233bc7a39708",
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "32fa2511f7140094",
+        "819710e8411df9cc"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "A is mixed: it includes a preview of the planned recovery flight and an aborted launch attempt due to a fuel leak. B's reports concern the successful Flight 16 recovery of both stages. The preview appears to concern that successful flight, but the abort is a distinct occurrence, so the entire clusters do not consistently describe one occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "010e5a4dce1dc28ffdc77804fc2aba0aef38e9ddf685b79e2f20c1ed0a6421a4",
+      "final_event_ids": [
+        "32fa2511f7140094",
+        "819710e8411df9cc"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "479c912eaa791009",
+        "9372f83a276f068e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A primarily reports Trump's statement that the US had no immediate plan for further military action against Iran after meeting Eisenkot. B reports his separate comments on how Israel should handle Hamas and an expected Israeli pullback from Syria. They may have been made in the same broader meeting or news availability, but they are distinct statements and actions.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "ac4a14fcdd1c51a830aaa7748de57f0d16160f5f4ffd8cf66f79656e92980ae8",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9372f83a276f068e"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "479c912eaa791009",
+        "9429b958619c1c5f"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A concerns Trump's Iran remarks after meeting Israel's prime minister. B concerns a South Korean official's announcement that South Korea and the US would resume nuclear-submarine talks after a summit. These are separate diplomatic matters, with different actors and purposes.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "a36bc2be3a04d1dcf37e8a9d7aeb82c9da7ac02f9526df04ad2c0f13f511cee2",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9429b958619c1c5f"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "479c912eaa791009",
+        "99737e9db4129068"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "A’s reports center on the completed Trump–Eisenkot meeting and Trump’s subsequent remarks that there was no immediate Iran action plan. B’s sole report is primarily about Israeli attacks and Gaza casualties in the 24 hours before Eisenkot was due to meet Trump; the meeting is anticipatory context, not the occurrence being reported.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "3dfb91815d5d0eee2832bfb595978b1c6f177ab0408dfe68137c195509b245c1",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "99737e9db4129068"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "479c912eaa791009",
+        "c974bdb04d753e21"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT",
+        "UNCERTAIN"
+      ],
+      "after": {
+        "decision": "MERGE",
+        "reason": "Both clusters report the same concrete occurrence: Eisenkot’s first face-to-face meeting with Trump at Mar-a-Lago in Florida on December 22, with Iran among the agenda items. Cluster A emphasizes Trump’s remarks after the meeting that there was no immediate plan for further military action; cluster B includes reports published before and around the meeting, including the arrival and the meeting itself. These are complementary perspectives on the same visit and meeting, not a separate subsequent action.",
+        "evidence": [
+          {
+            "article_id": "0cb8df8b-3015-5cac-b735-be32dd40cd42",
+            "quote": "after Eisenkot meeting"
+          },
+          {
+            "article_id": "88db22cc-8a20-597f-8b3c-dd6b01b71d82",
+            "quote": "Trump spoke after his first meeting with Israeli Prime Minister Gadi Eisenkot"
+          },
+          {
+            "article_id": "dd9c860d-eb22-5308-9356-b9fbc5e3626c",
+            "quote": "after meeting Israel's new prime minister"
+          },
+          {
+            "article_id": "21243e7f-d14f-5609-834b-a6da04d711fd",
+            "quote": "after Eisenkot talks"
+          },
+          {
+            "article_id": "7d2260fd-9777-5b5d-aa4a-571508908dae",
+            "quote": "Israel's new Prime Minister Gadi Eisenkot says he’s ‘appreciative’ of US President Donald Trump's support."
+          },
+          {
+            "article_id": "9a5590a2-0b9d-5815-a995-e5f9684cad45",
+            "quote": "New Israeli PM Eisenkot meets Trump for first time"
+          },
+          {
+            "article_id": "a7bc190d-6b66-5bfe-804d-e803106d4703",
+            "quote": "The two leaders met for the first time since Eisenkot took over as Israel's leader."
+          },
+          {
+            "article_id": "163cba80-583d-59f0-b7d5-e523021e37ec",
+            "quote": "New Israel PM meets Trump as Iran looms"
+          },
+          {
+            "article_id": "b5de47d0-7338-5f8a-b3f1-8b446f306619",
+            "quote": "Israel's Eisenkot lands in Florida for first meeting with Trump"
+          },
+          {
+            "article_id": "55a9c4f9-417d-5e08-b718-bb3fd4bd19b7",
+            "quote": "Israeli Prime Minister Gadi Eisenkot has arrived to meet US President Donald Trump at his Mar-a-Lago estate."
+          }
+        ]
+      },
+      "status": "verified",
+      "errors": [
+        "invalid_result_or_quote"
+      ],
+      "applied": true,
+      "cache_key": "142fd2fc7be6fca0c9f27a8519bd035a0724e762ce88f1d7aa687b3390a77578",
+      "final_event_ids": [
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "51b4bb2b30bfc0b1",
+        "6732e75788b615e9"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "The clusters share the same newly passed U.S. AI-chip export-control package, but their primary reported actions differ: A combines the legislation’s market effects and allied diplomatic objections, while B focuses on China’s threatened countermeasures and EU criticism. Since these are distinct reactions to the legislative passage, not necessarily the same concrete occurrence, the full clusters do not clearly satisfy the one-occurrence merge standard.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "ffb77092e38632cd1c506738d0a85326824622c9bef659b5b9f73b36497f0655",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "6732e75788b615e9"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "51b4bb2b30bfc0b1",
+        "9920c59db770c5e9"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "B reports the Senate’s earlier approval of the chip-export bills and their referral to the House. A reports the subsequent House passage and package being sent to President Trump, along with later market and diplomatic reactions. These are successive, distinct legislative acts, even though they concern the same package.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "f8109ec2a13de48c05d9e9425d6efb444d6d4497f89b8aa936ba962780dce08f",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "9920c59db770c5e9"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "51b4bb2b30bfc0b1",
+        "ba6d2c8755fd9751"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A’s reports primarily cover the House’s passage of AI export-control legislation and its market and diplomatic fallout. Cluster B’s sole report is about a separate subsequent action: S&P Global lowering Nvidia’s credit rating to AA-. Although some A reports mention the downgrade as another factor weighing on Nvidia shares, that market context does not make the rating decision the same occurrence as the congressional vote and its fallout.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "b4852f1d87a852c61cd3ddd05571a906fee732ba66ceaf0b8f23b1d76a6d114a",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "ba6d2c8755fd9751"
+      ]
+    },
+    {
+      "round": 2,
+      "source_cluster_ids": [
+        "51b4bb2b30bfc0b1",
+        "d5dfbe09d86db291"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A reports the House’s passage of the export-control bill and resulting stock-market and diplomatic reactions. Cluster B reports Trump’s later response in Palm Beach on whether he would sign or veto that already-passed bill. The shared bill links the events, but passage and the president’s subsequent consideration are distinct actions.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "b45bc7f98709996c4c6b4b117df2e5ff4d5f133e92cbd88d9e480aaa6b8947aa",
+      "final_event_ids": [
+        "51b4bb2b30bfc0b1",
+        "d5dfbe09d86db291"
+      ]
+    },
+    {
+      "round": 3,
+      "source_cluster_ids": [
+        "1ada233bc7a39708",
+        "2142d10541c756ad"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "UNCERTAIN",
+        "reason": "Cluster A’s only article has a headline about oil-price movement after Trump’s Iran statement, but provides no incipit or body to establish the statement’s precise context. Cluster B covers Eisenkot and Trump’s first meeting and includes Trump’s Iran remarks. The available details suggest a connection, but do not establish that the oil-market reaction is the same concrete occurrence as the meeting and remarks.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "feefe7c6f78262bd121d039f7b89890a96280e140d47f8c549598999928a8a68",
+      "final_event_ids": [
+        "1ada233bc7a39708",
+        "2142d10541c756ad"
+      ]
+    },
+    {
+      "round": 3,
+      "source_cluster_ids": [
+        "2142d10541c756ad",
+        "9372f83a276f068e"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Both reports concern the same Trump–Eisenkot meeting in Florida, but the cluster B article’s central action is Trump’s comments about Hamas and an expected Israeli pullback from Syria. Cluster A centers on the meeting and Trump’s statement about no immediate military action against Iran. Shared meeting context does not make these distinct remarks the same occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "e2ea556b2d2f9da2d83bf3b839ba65157f95fece723ccdc0853e9c5c90aa9938",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9372f83a276f068e"
+      ]
+    },
+    {
+      "round": 3,
+      "source_cluster_ids": [
+        "2142d10541c756ad",
+        "9429b958619c1c5f"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A covers Trump and Eisenkot’s first meeting and Trump’s Iran comments. Cluster B reports that South Korea and the United States will resume nuclear-submarine talks after a summit, a separate diplomatic development involving different actors and subject matter.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "bd550a295074c88ffed4cb7c90275bc53187e438609a62b2d829de76177e78c0",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "9429b958619c1c5f"
+      ]
+    },
+    {
+      "round": 3,
+      "source_cluster_ids": [
+        "2142d10541c756ad",
+        "99737e9db4129068"
+      ],
+      "conflicts": [
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A primarily covers the Trump–Eisenkot meeting and Trump’s Iran remarks. Cluster B primarily reports rising Gaza deaths and ceasefire violations; Eisenkot’s trip to meet Trump is context for that report, not its central occurrence. The shared trip does not make the Gaza attacks and meeting one event.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "6482b89ead2b44b556b8c8b80a14b4d1ceb690e65d0d905796a2e5febb46f18b",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "99737e9db4129068"
+      ]
+    },
+    {
+      "round": 3,
+      "source_cluster_ids": [
+        "2142d10541c756ad",
+        "d5dfbe09d86db291"
+      ],
+      "conflicts": [
+        "DIFFERENT_EVENT",
+        "RELATED_EVENT",
+        "SAME_EVENT"
+      ],
+      "after": {
+        "decision": "KEEP_SEPARATE",
+        "reason": "Cluster A reports Trump’s first meeting with Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago in Florida and Trump’s comments on possible military action against Iran. Cluster B reports Trump’s separate decision on whether to sign or veto legislation restricting AI-chip exports to China, discussed with reporters at Mar-a-Lago before the meeting. The shared setting, date, and Trump do not make these distinct actions the same occurrence.",
+        "evidence": []
+      },
+      "status": "verified",
+      "errors": [],
+      "applied": false,
+      "cache_key": "621498120d7e758b74704acda6d901c8584bf4454d1fc93f5e2834d3e5949610",
+      "final_event_ids": [
+        "2142d10541c756ad",
+        "d5dfbe09d86db291"
+      ]
+    }
+  ],
+  "relationship_rechecks": [
+    {
+      "previous_statistics": {
+        "candidates": 146,
+        "api_calls": 36,
+        "cache_hits": 6,
+        "retry_calls": 1,
+        "unchanged": 0,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 69,
+        "uncertain": 7,
+        "input_tokens": 646777,
+        "output_tokens": 26785,
+        "reclassified": 112,
+        "verified": 65,
+        "merge_review": 5,
+        "estimated_cost_usd": 0.0780702,
+        "duration_seconds": 60.764
+      },
+      "statistics": {
+        "candidates": 132,
+        "api_calls": 7,
+        "cache_hits": 0,
+        "retry_calls": 0,
+        "unchanged": 105,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 71,
+        "uncertain": 7,
+        "input_tokens": 290924,
+        "output_tokens": 5255,
+        "reclassified": 101,
+        "verified": 53,
+        "merge_review": 1,
+        "estimated_cost_usd": 0.0317199,
+        "duration_seconds": 13.439
+      },
+      "affected": 27
+    },
+    {
+      "previous_statistics": {
+        "candidates": 132,
+        "api_calls": 7,
+        "cache_hits": 0,
+        "retry_calls": 0,
+        "unchanged": 105,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 71,
+        "uncertain": 7,
+        "input_tokens": 290924,
+        "output_tokens": 5255,
+        "reclassified": 101,
+        "verified": 53,
+        "merge_review": 1,
+        "estimated_cost_usd": 0.0317199,
+        "duration_seconds": 13.439
+      },
+      "statistics": {
+        "candidates": 124,
+        "api_calls": 4,
+        "cache_hits": 0,
+        "retry_calls": 0,
+        "unchanged": 111,
+        "failed": 0,
+        "disabled": 0,
+        "rejected": 70,
+        "uncertain": 7,
+        "input_tokens": 79730,
+        "output_tokens": 2444,
+        "reclassified": 96,
+        "verified": 46,
+        "merge_review": 1,
+        "estimated_cost_usd": 0.009195,
+        "duration_seconds": 6.529
+      },
+      "affected": 13
+    }
+  ],
+  "pending": []
+}
