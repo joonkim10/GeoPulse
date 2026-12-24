@@ -36,6 +36,10 @@ waitForPort = 5000
 [userenv.shared]
 
 [[ports]]
+localPort = 4179
+externalPort = 3000
+
+[[ports]]
 localPort = 5000
 externalPort = 80
 
