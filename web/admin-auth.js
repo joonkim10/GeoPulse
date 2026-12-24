@@ -6,6 +6,13 @@
   const callbackPath = "/admin-auth/callback";
   const passwordLoginPath = "/api/admin/auth/password/login";
   const passwordLogoutPath = "/api/admin/auth/password/logout";
+  const pageScripts = {
+    "/admin": ["/admin-runpod.js", "/admin.js"],
+    "/files": ["/files.js"],
+    "/logs": ["/logs.js"],
+    "/code": ["/code.js"],
+    "/runpod-setup": ["/runpod-setup.js"],
+  };
   let authClient = null;
   let authMode = "pending";
   let required = true;
@@ -161,6 +168,19 @@
     topbar.append(button);
   }
 
+  async function loadPageScripts() {
+    const route = window.location.pathname.replace(/\/+$/, "") || "/";
+    for (const source of pageScripts[route] || []) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = source;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("관리자 화면을 불러오지 못했습니다."));
+        document.body.append(script);
+      });
+    }
+  }
+
   async function initializeAuth0(config) {
     await loadAuthSdk();
     authClient = await window.auth0.createAuth0Client({
@@ -213,6 +233,7 @@
       if (session.status >= 500) {
         document.documentElement.dataset.adminBackend = "offline";
         revealDashboard();
+        await loadPageScripts();
         return;
       }
       let message = "이 계정에는 관리자 권한이 없습니다.";
@@ -226,6 +247,7 @@
     authMode = "auth0";
     revealDashboard();
     addLogoutButton();
+    await loadPageScripts();
   }
 
   async function initializePassword(config) {
@@ -241,6 +263,7 @@
       authMode = "password";
       revealDashboard();
       addLogoutButton();
+      await loadPageScripts();
       return;
     }
     if (session.status >= 500) {
@@ -274,6 +297,7 @@
       if (!required) {
         authMode = "none";
         revealDashboard();
+        await loadPageScripts();
         return;
       }
       if (config.password_only) {
