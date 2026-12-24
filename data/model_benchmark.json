@@ -1,0 +1,87 @@
+{
+  "dataset_pairs": 600,
+  "train_pairs": 479,
+  "test_pairs": 121,
+  "label_source": "historical GPT-verified cluster_pair_audit.json",
+  "models": {
+    "BAAI/bge-large-en-v1.5": {
+      "elapsed_seconds": 162.3287,
+      "pairs_per_second": 3.7,
+      "vram": {
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0
+      }
+    },
+    "all-MiniLM-L6-v2": {
+      "elapsed_seconds": 4.0831,
+      "pairs_per_second": 146.95,
+      "vram": {
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0
+      }
+    }
+  },
+  "thresholds": {
+    "BAAI/bge-large-en-v1.5": {
+      "threshold": 0.765,
+      "minimum_precision": 0.9,
+      "train": {
+        "accuracy": 0.9812,
+        "precision": 1.0,
+        "recall": 0.4706,
+        "f1": 0.64,
+        "count": 479
+      },
+      "holdout": {
+        "accuracy": 0.9917,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "count": 121
+      }
+    },
+    "all-MiniLM-L6-v2": {
+      "threshold": 0.77,
+      "minimum_precision": 0.9,
+      "train": {
+        "accuracy": 0.977,
+        "precision": 1.0,
+        "recall": 0.3529,
+        "f1": 0.5217,
+        "count": 479
+      },
+      "holdout": {
+        "accuracy": 0.9669,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "count": 121
+      }
+    }
+  },
+  "modernbert": {
+    "model": "Juanillaberia/articles-pairs-event-detection",
+    "available": false,
+    "error": "OSError: Juanillaberia/articles-pairs-event-detection is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'\nIf this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`",
+    "elapsed_seconds": 1.3519,
+    "vram": {
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "peak_allocated_bytes": 0
+    }
+  },
+  "vram_before": {
+    "allocated_bytes": 0,
+    "reserved_bytes": 0,
+    "peak_allocated_bytes": 0
+  },
+  "written_threshold_file": "/home/runner/workspace/data/models/event_similarity_calibration.json",
+  "device": "cpu",
+  "cuda_available": false,
+  "not_evaluated": {
+    "Qwen3.5-9B": "generation and VRAM measurement require the deployment-compatible local inference server",
+    "GLiNER Large News v2.1": "no independently labeled location extraction set is available in the existing audits"
+  }
+}

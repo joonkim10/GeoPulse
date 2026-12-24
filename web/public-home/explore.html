@@ -149,5 +149,57 @@
       </div>
     </main>
   </div>
+
+  <section class="loading-screen" id="loading-screen" hidden role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="loading-title" aria-describedby="loading-message" aria-live="polite" aria-busy="true">
+    <div class="loading-atmosphere" aria-hidden="true">
+      <div class="loading-map-grid"></div>
+      <div class="loading-contours"></div>
+      <span class="loading-node node-one"></span>
+      <span class="loading-node node-two"></span>
+      <span class="loading-node node-three"></span>
+      <span class="loading-link link-one"></span>
+      <span class="loading-link link-two"></span>
+    </div>
+    <div class="loading-content">
+      <div class="loading-brandline">
+        <span class="brand-mark loading-brand-mark" aria-hidden="true">
+          <span class="brand-ring"></span>
+          <span class="brand-dot"></span>
+        </span>
+        <span class="brand-text">Geo<span>Pulse</span></span>
+        <span class="loading-context">GLOBAL EVENT MAP</span>
+      </div>
+
+      <div class="loading-orbit" aria-hidden="true">
+        <span class="orbit-track orbit-track-a"></span>
+        <span class="orbit-track orbit-track-b"></span>
+        <span class="orbit-center"></span>
+        <span class="orbit-satellite"></span>
+      </div>
+
+      <p class="loading-eyebrow"><span class="loading-live-dot" aria-hidden="true"></span><span id="loading-phase">데이터 준비 중</span></p>
+      <h1 id="loading-title">사건 데이터를<br><em>불러오고 있습니다</em></h1>
+      <p class="loading-copy" id="loading-message">잠시만 기다려 주세요. 지도와 사건 목록을 준비하고 있습니다.</p>
+
+      <div class="loading-progress-wrap" id="loading-progress-wrap">
+        <div class="loading-progress-track" role="progressbar" id="loading-progress" aria-label="사건 데이터 불러오기 진행률" aria-valuemin="0" aria-valuemax="100">
+          <span class="loading-progress-fill" id="loading-progress-fill"></span>
+        </div>
+        <span class="loading-progress-value" id="loading-progress-value">진행 상황 확인 중</span>
+      </div>
+
+      <div class="loading-error" id="loading-error" hidden>
+        <span class="loading-error-mark" aria-hidden="true">!</span>
+        <p id="loading-error-message"></p>
+      </div>
+
+      <div class="loading-foot">
+        <span class="loading-foot-rule"></span>
+        <span id="loading-footnote">분석을 실행하는 중이 아닙니다. 이벤트 데이터를 준비하고 있습니다.</span>
+      </div>
+      <button class="loading-dismiss" id="loading-dismiss" type="button" hidden>데모 지도 보기</button>
+      <span class="loading-preview-label" id="loading-preview-label" hidden>로딩 화면 미리보기</span>
+    </div>
+  </section>
 </body>
 </html>

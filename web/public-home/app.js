@@ -240,6 +240,19 @@
   const visibleCountElement = document.getElementById("visible-count");
   const tourButton = document.getElementById("tour-toggle");
   const tourLabel = document.getElementById("tour-label");
+  const loadingScreen = document.getElementById("loading-screen");
+  const loadingPhase = document.getElementById("loading-phase");
+  const loadingMessage = document.getElementById("loading-message");
+  const loadingProgress = document.getElementById("loading-progress");
+  const loadingProgressFill = document.getElementById("loading-progress-fill");
+  const loadingProgressValue = document.getElementById("loading-progress-value");
+  const loadingError = document.getElementById("loading-error");
+  const loadingErrorMessage = document.getElementById("loading-error-message");
+  const loadingDismiss = document.getElementById("loading-dismiss");
+  const loadingPreviewLabel = document.getElementById("loading-preview-label");
+  const loadingPhaseTitle = document.getElementById("loading-title");
+  const loadingFootnote = document.getElementById("loading-footnote");
+  const appViewport = document.querySelector(".app-viewport");
 
   const markers = new Map();
   let map = null;
@@ -247,6 +260,97 @@
   let activeFilter = "all";
   let selectedId = null;
   let tourTimer = null;
+  let loadingPreview = false;
+  let loadingIsVisible = false;
+  let loadingReturnFocus = null;
+  let inertBeforeLoading = [];
+
+  function setLoadingVisible(visible) {
+    if (loadingIsVisible === visible) return;
+    loadingIsVisible = visible;
+    loadingScreen.hidden = !visible;
+    appViewport.setAttribute("aria-busy", String(visible));
+    const coveredRegions = [document.querySelector(".event-sidebar"), document.querySelector(".map-stage")];
+    if (visible) {
+      loadingReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      inertBeforeLoading = coveredRegions.map((region) => region.inert);
+      coveredRegions.forEach((region) => { region.inert = true; });
+      loadingScreen.focus({ preventScroll: true });
+    } else {
+      coveredRegions.forEach((region, index) => { region.inert = inertBeforeLoading[index] || false; });
+      inertBeforeLoading = [];
+      if (loadingReturnFocus && loadingReturnFocus.isConnected && !loadingReturnFocus.inert) {
+        loadingReturnFocus.focus({ preventScroll: true });
+      }
+      loadingReturnFocus = null;
+    }
+  }
+
+  function setLoadingState(options = {}) {
+    const phase = typeof options.phase === "string" && options.phase.trim()
+      ? options.phase.trim()
+      : "데이터 준비 중";
+    const message = typeof options.message === "string" && options.message.trim()
+      ? options.message.trim()
+      : "잠시만 기다려 주세요. 지도와 사건 목록을 준비하고 있습니다.";
+    const progress = typeof options.progress === "number" && Number.isFinite(options.progress)
+      ? Math.max(0, Math.min(100, options.progress))
+      : null;
+
+    loadingPhase.textContent = phase;
+    loadingMessage.textContent = message;
+    loadingError.hidden = true;
+    loadingDismiss.hidden = true;
+    loadingScreen.classList.toggle("is-indeterminate", progress === null);
+
+    if (progress === null) {
+      loadingProgress.removeAttribute("aria-valuenow");
+      loadingProgressFill.style.width = "";
+      loadingProgressValue.textContent = "진행 상황 확인 중";
+    } else {
+      loadingProgress.setAttribute("aria-valuenow", String(Math.round(progress)));
+      loadingProgressFill.style.width = `${progress}%`;
+      loadingProgressValue.textContent = `${Math.round(progress)}%`;
+    }
+    loadingPhaseTitle.innerHTML = "사건 데이터를<br><em>불러오고 있습니다</em>";
+    loadingFootnote.textContent = "분석을 실행하는 중이 아닙니다. 이벤트 데이터를 준비하고 있습니다.";
+    loadingDismiss.textContent = loadingPreview ? "미리보기 닫기" : "화면으로 돌아가기";
+    loadingPreviewLabel.hidden = !loadingPreview;
+  }
+
+  window.GeoPulseLoading = {
+    show(options = {}) {
+      loadingPreview = false;
+      setLoadingState(options);
+      setLoadingVisible(true);
+    },
+    hide() {
+      setLoadingVisible(false);
+      loadingPreview = false;
+      loadingPreviewLabel.hidden = true;
+    },
+    fail(message) {
+      loadingPreview = false;
+      loadingPhase.textContent = "데이터를 불러오지 못했습니다";
+      loadingMessage.textContent = "이벤트 데이터를 준비하는 동안 문제가 발생했습니다.";
+      loadingProgressValue.textContent = "";
+      loadingProgress.removeAttribute("aria-valuenow");
+      loadingProgressFill.style.width = "0";
+      loadingScreen.classList.remove("is-indeterminate");
+      loadingErrorMessage.textContent = typeof message === "string" && message.trim()
+        ? message.trim()
+        : "잠시 후 다시 시도해 주세요.";
+      loadingError.hidden = false;
+      loadingDismiss.hidden = false;
+      loadingDismiss.textContent = "화면으로 돌아가기";
+      loadingPreviewLabel.hidden = true;
+      loadingPhaseTitle.innerHTML = "데이터를<br><em>준비하지 못했습니다</em>";
+      loadingFootnote.textContent = "데이터 조회가 실패했습니다. 서버 연결 상태를 확인한 뒤 다시 시도해 주세요.";
+      setLoadingVisible(true);
+    }
+  };
+
+  loadingDismiss.addEventListener("click", () => window.GeoPulseLoading.hide());
 
   function filteredEvents() {
     if (activeFilter === "all") return events;
@@ -695,5 +799,19 @@
   renderList();
   if (window.innerWidth > 960) {
     selectEvent(events[0].id, false);
+  }
+
+  if (new URLSearchParams(window.location.search).get("loading") === "preview") {
+    loadingPreview = true;
+    setLoadingState({
+      phase: "데이터 준비 중",
+      message: "이 화면은 실제 요청이 아닌 로딩 화면 미리보기입니다. 분석은 실행되지 않습니다.",
+      progress: null
+    });
+    loadingFootnote.textContent = "미리보기 상태 · 로컬 데모 이벤트와 지도는 변경되지 않았습니다.";
+    loadingDismiss.hidden = false;
+    loadingDismiss.textContent = "미리보기 닫기";
+    loadingPreviewLabel.hidden = false;
+    setLoadingVisible(true);
   }
 })();

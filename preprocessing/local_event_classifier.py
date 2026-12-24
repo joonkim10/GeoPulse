@@ -63,3 +63,14 @@ def predict_pairs(articles, pairs, *, model_bundle=None):
         (p, DIFFERENT_THRESHOLD < p < SAME_THRESHOLD)
         for p in probabilities
     ]
+
+
+def release_model():
+    """Evict the stage model so the next GPU stage can claim its VRAM."""
+    from preprocessing import local_model_runtime as runtime
+
+    if not _load_model.cache_info().currsize:
+        return
+    bundle = _load_model()
+    _load_model.cache_clear()
+    runtime.release(bundle[1])

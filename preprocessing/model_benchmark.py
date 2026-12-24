@@ -114,7 +114,13 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
 
     output = {"dataset_pairs": len(rows), "train_pairs": len(train_ix), "test_pairs": len(test_ix),
               "label_source": "historical GPT-verified cluster_pair_audit.json",
-              "models": model_rows, "thresholds": {}}
+              "device": device,
+              "cuda_available": device == "cuda",
+              "models": model_rows, "thresholds": {},
+              "not_evaluated": {
+                  "Qwen3.5-9B": "generation and VRAM measurement require the deployment-compatible local inference server",
+                  "GLiNER Large News v2.1": "no independently labeled location extraction set is available in the existing audits",
+              }}
     for name, sims in all_similarities.items():
         threshold, train_metrics = calibrate_threshold([labels[i] for i in train_ix], sims[train_ix], minimum_precision)
         if threshold is None:

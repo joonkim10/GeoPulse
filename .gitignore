@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 /data/logs/
+/data/models/huggingface/
+/data/models/sentence-transformers/

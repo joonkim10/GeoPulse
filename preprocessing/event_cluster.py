@@ -279,7 +279,10 @@ def cache_key(article_a, article_b):
 
     text = "|".join([
         LLM_MODEL,
-        "local-event-v1" if not LEGACY_EVENT_CLASSIFIER else PROMPT_VERSION,
+        (
+            os.getenv("GEOPULSE_EVENT_MODEL", "Juanillaberia/articles-pairs-event-detection")
+            if not LEGACY_EVENT_CLASSIFIER else PROMPT_VERSION
+        ),
         hashes[0],
         hashes[1]
     ])
@@ -601,8 +604,8 @@ def create_embeddings(articles, model):
 
 def _load_embedding_model(model_name):
     """Prefer the configured local model and retain a legacy fallback switch."""
-    from sentence_transformers import SentenceTransformer
     from preprocessing import local_model_runtime as runtime
+    from sentence_transformers import SentenceTransformer
 
     if (not runtime.enabled()
             or os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {"1", "true", "yes"}):
@@ -736,9 +739,7 @@ def classify_pairs(
     # GPT-6 Luna is called only for scores inside the configured gray band.
     if pending and not LEGACY_EVENT_CLASSIFIER and os.getenv("GEOPULSE_LOCAL_MODELS", "1").lower() not in {"0", "false", "no", "off"}:
         try:
-            from preprocessing.local_event_classifier import MODEL_ID, predict_pairs
-            from preprocessing import local_model_runtime as runtime
-
+            from preprocessing.local_event_classifier import predict_pairs, release_model
             torch = None
             try:
                 import torch as _torch
@@ -747,18 +748,11 @@ def classify_pairs(
                     torch.cuda.reset_peak_memory_stats()
             except (ImportError, RuntimeError):
                 pass
-            local_started = time.perf_counter()
             predictions = predict_pairs(articles, pending)
-            statistics["local_event_model"] = MODEL_ID
-            statistics["local_event_elapsed_seconds"] = round(time.perf_counter() - local_started, 4)
-            statistics["local_event_vram"] = runtime.memory_snapshot()
-            statistics.setdefault("local_event_pairs", 0)
-            statistics.setdefault("local_event_uncertain_pairs", 0)
+            release_model()
             unresolved = []
             for (i, j), (same_probability, uncertain) in zip(pending, predictions):
-                statistics["local_event_pairs"] += 1
                 if uncertain:
-                    statistics["local_event_uncertain_pairs"] += 1
                     unresolved.append((i, j))
                     continue
                 relation = "SAME_EVENT" if same_probability >= 0.5 else "DIFFERENT_EVENT"
@@ -777,8 +771,11 @@ def classify_pairs(
                 }
                 write_cache(connection, cache_key(articles[i], articles[j]), result)
             pending = unresolved
-            statistics["gpt_fallback_pairs"] = statistics.get("gpt_fallback_pairs", 0) + len(unresolved)
         except Exception as exc:
+            try:
+                release_model()
+            except Exception:
+                pass
             # A missing local checkpoint or unsupported host preserves the
             # existing GPT-only behavior and output contract.
             print(f"[WARNING] ModernBERT unavailable, using GPT verification: {exc}")
@@ -1481,8 +1478,9 @@ def cluster_events(
     selected_model_name = model_name
     if model is None:
         model, selected_model_name = _load_embedding_model(model_name)
+    if selected_model_name != model_name:
+        similarity_threshold = SIMILARITY_THRESHOLD
     model_name = selected_model_name
-    statistics["embedding_model"] = model_name
 
     dates = [
         parse_date(
