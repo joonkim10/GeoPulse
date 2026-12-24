@@ -95,7 +95,10 @@ class DashboardTests(unittest.TestCase):
                 page = response.read().decode("utf-8")
         self.assertEqual(response.status, 200)
         self.assertIn("운영 대시보드", page)
-        self.assertIn('src="/admin.js"', page)
+        self.assertNotIn('src="/admin.js"', page)
+        with urlopen(f"{self.base}/admin-auth.js", timeout=3) as response:
+            auth_script = response.read().decode("utf-8")
+        self.assertIn('"/admin": ["/admin-runpod.js", "/admin.js"]', auth_script)
 
     def test_runpod_controls_script_is_served_with_the_dashboard(self):
         with urlopen(f"{self.base}/admin-runpod.js", timeout=3) as response:
@@ -110,9 +113,13 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertIn("RunPod 연결 설정", page)
         self.assertIn('href="/runpod-setup.css"', page)
-        self.assertIn('src="/runpod-setup.js"', page)
+        self.assertNotIn('src="/runpod-setup.js"', page)
         self.assertNotIn('type="password"', page)
         self.assertNotIn('name="api_key"', page)
+
+        with urlopen(f"{self.base}/admin-auth.js", timeout=3) as response:
+            auth_script = response.read().decode("utf-8")
+        self.assertIn('"/runpod-setup": ["/runpod-setup.js"]', auth_script)
 
         with urlopen(f"{self.base}/runpod-setup.js", timeout=3) as response:
             script = response.read().decode("utf-8")

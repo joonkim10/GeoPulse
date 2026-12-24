@@ -410,7 +410,10 @@ class CombinedAdminRunPodRouteTests(unittest.TestCase):
             page = response.read().decode("utf-8")
         self.assertIn("RunPod 연결 설정", page)
         self.assertIn('href="/runpod-setup.css"', page)
-        self.assertIn('src="/runpod-setup.js"', page)
+        self.assertNotIn('src="/runpod-setup.js"', page)
+        with urlopen(f"{self.base}/admin-auth.js", timeout=3) as response:
+            auth_script = response.read().decode("utf-8")
+        self.assertIn('"/runpod-setup": ["/runpod-setup.js"]', auth_script)
 
         with patch(
             "admin_server.admin_auth.verify_admin_token",
