@@ -5,3 +5,4 @@ __pycache__/
 /data/logs/
 /data/models/huggingface/
 /data/models/sentence-transformers/
+/generated-artifacts/

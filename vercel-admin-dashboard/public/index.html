@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f0">
+  <title>GeoPulse · 운영 대시보드</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin-auth.js" defer></script>
+  <script src="/admin-runpod.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="GeoPulse">
+      <a class="brand" href="/admin" aria-label="GeoPulse 운영 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Geo<span>Pulse</span></span>
+      </a>
+      <div class="rail-caption">운영 관리</div>
+      <nav class="rail-nav" aria-label="주요 메뉴">
+        <a href="/admin" class="nav-item active" aria-current="page">
+          <span class="nav-icon grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>파이프라인 개요</span>
+        </a>
+        <a href="/runpod-setup" class="nav-item">
+          <span class="nav-icon server-icon" aria-hidden="true"></span>
+          <span>RunPod 연결</span>
+        </a>
+        <a href="/files" class="nav-item">
+          <span class="nav-icon file-icon" aria-hidden="true"></span>
+          <span>JSON 다운로드</span>
+        </a>
+        <a href="/logs" class="nav-item">
+          <span class="nav-icon log-icon" aria-hidden="true">≡</span>
+          <span>로그 다운로드</span>
+        </a>
+        <a href="/code" class="nav-item">
+          <span class="nav-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span>소스 코드</span>
+        </a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="rail-status"><span class="status-dot" id="rail-status-dot"></span><span id="rail-status-text">연결 중</span></div>
+        <div class="rail-version">GEOPULSE / 운영</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>GeoPulse</span><span class="crumb-slash">/</span><strong>운영</strong></div>
+        <div class="topbar-right">
+          <span class="live-indicator"><span class="live-dot"></span>실시간 모니터링</span>
+          <span class="topbar-divider"></span>
+          <span class="clock" id="local-clock">—</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> 수집 및 분석</div>
+            <h1>파이프라인 <span>개요</span></h1>
+            <p class="page-subtitle">뉴스 수집 상태, 이벤트 분석 결과, 실행 현황을 한눈에 확인합니다.</p>
+          </div>
+          <div class="updated-block">
+            <span class="updated-label">마지막 갱신</span>
+            <span id="updated-at" class="updated-value">연결 대기 중</span>
+            <button id="refresh-button" class="icon-button" type="button" aria-label="대시보드 새로고침" title="지금 새로고침">
+              <span class="refresh-glyph" aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="global-alert" class="alert-banner" role="status" hidden>
+          <span class="alert-symbol" aria-hidden="true">!</span>
+          <span id="global-alert-message"></span>
+          <button id="dismiss-alert" class="alert-dismiss" type="button" aria-label="알림 닫기">×</button>
+        </div>
+
+        <section class="run-strip" aria-label="현재 실행">
+          <div class="run-strip-main">
+            <div class="run-orbit" id="run-orbit" aria-hidden="true"><span></span></div>
+            <div>
+              <div class="run-title-line">
+                <span class="run-label">현재 실행</span>
+                <span id="run-status" class="status-pill status-unknown">상태 확인 중</span>
+              </div>
+              <div id="run-description" class="run-description">파이프라인 상태에 연결하는 중…</div>
+            </div>
+          </div>
+          <div class="run-strip-actions">
+            <div class="run-meta">
+              <div><span class="meta-label">실행 ID</span><span class="meta-value mono" id="run-id">—</span></div>
+              <div><span class="meta-label" id="run-feed-label">선택 피드</span><span class="meta-value" id="run-feed-count">—</span></div>
+            </div>
+            <button id="force-stop" class="run-stop-button" type="button" hidden disabled>
+              강제 종료
+            </button>
+          </div>
+        </section>
+
+        <section class="panel runpod-panel" aria-labelledby="runpod-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">00</span>
+              <h2 id="runpod-heading">RunPod 서버</h2>
+            </div>
+            <div class="runpod-status-line">
+              <span id="runpod-status-dot" class="status-dot offline" aria-hidden="true"></span>
+              <strong id="runpod-status-label">상태 확인 중</strong>
+              <button id="runpod-refresh" class="text-button" type="button">새로고침</button>
+            </div>
+          </div>
+          <div class="runpod-grid">
+            <div class="runpod-info">
+              <span class="usage-label">Pod 상태</span>
+              <strong id="runpod-state">확인 중</strong>
+            </div>
+            <div class="runpod-info">
+              <span class="usage-label">GPU</span>
+              <strong id="runpod-gpu">—</strong>
+            </div>
+            <div class="runpod-info">
+              <span class="usage-label">가동 시간</span>
+              <strong id="runpod-uptime">—</strong>
+            </div>
+            <div class="runpod-info">
+              <span class="usage-label">백엔드 연결</span>
+              <strong id="runpod-backend">확인 중</strong>
+            </div>
+          </div>
+          <p id="runpod-message" class="runpod-message" role="status">RunPod 연결 상태를 확인하고 있습니다.</p>
+          <div class="runpod-actions">
+            <button id="runpod-start" class="primary-button" type="button" disabled>Pod 시작</button>
+            <button id="runpod-stop" class="runpod-secondary-button" type="button" disabled>Pod 중지</button>
+            <button id="runpod-restart" class="runpod-secondary-button" type="button" disabled>Pod 재시작</button>
+          </div>
+        </section>
+
+        <section class="analysis-flow" aria-labelledby="analysis-heading">
+          <div class="analysis-heading">
+            <h2 id="analysis-heading">분석 진행 상황</h2>
+            <span id="analysis-summary" role="status">실행 기록 확인 중</span>
+          </div>
+          <div class="analysis-lanes">
+            <div class="analysis-lane">
+              <svg class="lane-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.8"/>
+              </svg>
+              <div class="analysis-step" data-stage="location">
+                <strong>위치 추출</strong><span>대기</span>
+              </div>
+              <span class="lane-arrow" aria-hidden="true">→</span>
+              <div class="analysis-step" data-stage="map_localization">
+                <strong>지도 문구 생성</strong><span>대기</span>
+              </div>
+            </div>
+            <div class="analysis-lane">
+              <svg class="lane-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/>
+              </svg>
+              <div class="analysis-step" data-stage="stock_extraction">
+                <strong>Luna 관련주 추출</strong><span>대기</span>
+              </div>
+              <span class="lane-arrow" aria-hidden="true">→</span>
+              <div class="analysis-step" data-stage="prices">
+                <strong>주가 조회</strong><span>대기</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="metrics-section" aria-labelledby="metrics-heading">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">01</span>
+              <h2 id="metrics-heading">파이프라인 지표</h2>
+            </div>
+            <span class="section-note" id="metrics-scope-caption">지표 범위를 확인하는 중입니다.</span>
+          </div>
+          <div class="metric-grid" id="metric-grid">
+            <article class="metric-card featured" data-metric="articles">
+              <span class="metric-kicker">수집</span>
+              <strong class="metric-value" id="metric-articles">—</strong>
+              <span class="metric-caption">수집 기사</span>
+              <span class="metric-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </article>
+            <article class="metric-card" data-metric="passed">
+              <span class="metric-kicker">필터 통과</span>
+              <strong class="metric-value" id="metric-passed">—</strong>
+              <span class="metric-caption">통과 기사</span>
+              <span class="metric-rule"></span>
+            </article>
+            <article class="metric-card" data-metric="review">
+              <span class="metric-kicker">검토 필요</span>
+              <strong class="metric-value" id="metric-review">—</strong>
+              <span class="metric-caption">검토 대기</span>
+              <span class="metric-rule tone-amber"></span>
+            </article>
+            <article class="metric-card" data-metric="dropped">
+              <span class="metric-kicker">필터 제외</span>
+              <strong class="metric-value" id="metric-dropped">—</strong>
+              <span class="metric-caption">제외 기사</span>
+              <span class="metric-rule tone-muted"></span>
+            </article>
+            <article class="metric-card" data-metric="candidates">
+              <span class="metric-kicker">이벤트 분석 입력</span>
+              <strong class="metric-value" id="metric-candidates">—</strong>
+              <span class="metric-caption">분석 후보</span>
+              <span class="metric-rule"></span>
+            </article>
+            <article class="metric-card" data-metric="events">
+              <span class="metric-kicker">분석 결과</span>
+              <strong class="metric-value" id="metric-events">—</strong>
+              <span class="metric-caption">생성 이벤트</span>
+              <span class="metric-rule tone-coral"></span>
+            </article>
+            <article class="metric-card" data-metric="merged_articles">
+              <span class="metric-kicker">통합</span>
+              <strong class="metric-value" id="metric-merged_articles">—</strong>
+              <span class="metric-caption">병합 기사</span>
+              <span class="metric-rule tone-coral"></span>
+            </article>
+            <article class="metric-card" data-metric="api_calls">
+              <span class="metric-kicker">API 사용</span>
+              <strong class="metric-value" id="metric-api_calls">—</strong>
+              <span class="metric-caption">API 호출 횟수</span>
+              <span class="metric-rule tone-coral"></span>
+            </article>
+          </div>
+          <div class="metrics-empty" id="metrics-empty" hidden>
+            <span class="empty-marker">—</span>
+            <div><strong>아직 실행 지표가 없습니다</strong><p>첫 파이프라인 실행 후 지표가 여기에 표시됩니다.</p></div>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel feed-panel" aria-labelledby="feeds-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="section-index">02</span>
+                <h2 id="feeds-heading">수집 실행</h2>
+              </div>
+              <span class="panel-count" id="feed-count">—개 피드</span>
+            </div>
+            <p class="panel-intro">전체 파이프라인을 실행하거나, 최신 완료 실행의 저장 결과를 이용해 특정 분석 단계부터 다시 실행할 수 있습니다.</p>
+            <label class="checkpoint-field" for="pipeline-checkpoint">
+              <span>시작 지점</span>
+              <select id="pipeline-checkpoint" aria-describedby="checkpoint-help">
+                <option value="collection">처음부터 · 뉴스 수집</option>
+                <option value="clustering" disabled>이벤트 클러스터링부터</option>
+                <option value="location" disabled>위치 · 관련주 병렬 분석부터</option>
+                <option value="stock_extraction" disabled>관련주 추출부터 · 위치 재사용</option>
+                <option value="map_localization" disabled>제목·설명 생성부터</option>
+              </select>
+              <small id="checkpoint-help">체크포인트 실행은 완료된 실행이 있어야 사용할 수 있습니다.</small>
+            </label>
+            <label class="grok-option">
+              <span class="grok-option-copy">
+                <strong>Grok 사용</strong>
+                <span id="grok-search-help">뉴스 웹 검색과 사건 위치 보완에 Grok을 사용합니다. 관련주 분석은 GPT-6 Luna를 별도로 사용합니다.</span>
+              </span>
+              <span class="grok-switch">
+                <input id="grok-search-enabled" type="checkbox" checked aria-label="Grok 사용" aria-describedby="grok-search-help">
+                <span class="grok-switch-track" aria-hidden="true"></span>
+                <span id="grok-switch-status" class="grok-switch-status">켜짐</span>
+              </span>
+            </label>
+            <label class="grok-option">
+              <span class="grok-option-copy">
+                <strong>지도용 한국어 문구 생성</strong>
+                <span id="map-localization-help">위치가 검증된 사건의 제목과 설명을 GPT-6 Luna로 생성합니다. 끄면 새 호출 없이 캐시된 문구만 사용합니다.</span>
+              </span>
+              <span class="grok-switch">
+                <input id="map-localization-enabled" type="checkbox" checked aria-label="지도용 한국어 문구 생성" aria-describedby="map-localization-help">
+                <span class="grok-switch-track" aria-hidden="true"></span>
+                <span id="map-localization-status" class="grok-switch-status">켜짐</span>
+              </span>
+            </label>
+            <div id="rss-picker">
+              <div class="feed-toolbar">
+                <label class="search-wrap">
+                  <span class="search-icon" aria-hidden="true"></span>
+                  <input id="feed-search" type="search" placeholder="언론사 또는 분류 검색" autocomplete="off" aria-label="피드 검색">
+                </label>
+                <button id="select-visible" class="text-button" type="button">표시 항목 선택</button>
+              </div>
+              <div id="feeds-state" class="feeds-state">
+                <div class="skeleton-feed"></div><div class="skeleton-feed"></div><div class="skeleton-feed"></div>
+              </div>
+              <div id="feed-list" class="feed-list" aria-label="사용 가능한 RSS 피드" hidden></div>
+              <div id="feeds-error" class="inline-error" hidden>
+                <span>피드 목록을 불러올 수 없습니다.</span>
+                <button id="retry-feeds" type="button" class="text-button">다시 시도</button>
+              </div>
+            </div>
+            <div class="feed-footer">
+              <span id="selection-count">0개 선택</span>
+              <button id="start-run" class="primary-button" type="button" disabled>
+                <span class="button-pulse" aria-hidden="true"></span>
+                <span>파이프라인 실행</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel activity-panel" aria-labelledby="activity-heading">
+            <div class="panel-heading activity-heading">
+              <div>
+                <span class="section-index">03</span>
+                <h2 id="activity-heading">실행 로그</h2>
+              </div>
+              <div class="log-controls">
+                <span class="log-live"><span class="live-dot"></span>실시간 수신</span>
+                <button id="copy-logs" class="text-button" type="button" disabled>복사</button>
+              </div>
+            </div>
+            <div class="log-meta"><span id="log-path">로그 경로를 확인할 수 없습니다</span><span id="log-line-count">0줄</span></div>
+            <div id="logs-state" class="logs-state">
+              <div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div>
+            </div>
+            <pre id="log-output" class="log-output" aria-live="polite" aria-label="파이프라인 로그 출력" hidden></pre>
+            <div id="logs-empty" class="log-empty" hidden>
+              <span class="empty-log-glyph">∅</span>
+              <strong>기록된 활동이 없습니다</strong>
+              <span>실행 중 파이프라인 출력이 여기에 표시됩니다.</span>
+            </div>
+            <div id="logs-error" class="log-empty" hidden>
+              <strong>로그를 불러올 수 없습니다</strong>
+              <span id="logs-error-message">로그 서버에 연결할 수 없습니다.</span>
+              <button id="retry-logs" type="button" class="text-button">로그 다시 시도</button>
+            </div>
+            <div class="log-footer"><span class="log-footer-dot"></span><span id="log-poll-state">로그 연결 중</span><span class="log-poll-interval">자동 갱신</span></div>
+          </section>
+        </div>
+
+        <section class="usage-panel" aria-label="분석 사용량">
+          <div class="usage-heading">
+            <span class="section-index">04</span>
+            <div><h2>분석 사용량</h2><p>현재 지표 범위의 LLM 호출 및 관계 판정</p></div>
+          </div>
+          <div class="usage-data">
+            <div class="usage-cell"><span class="usage-label">LLM 비교 쌍</span><strong id="metric-llm_pairs">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">캐시 적중</span><strong id="metric-cache_hits">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">입력 토큰</span><strong id="metric-input_tokens">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">캐시 입력 토큰</span><strong id="metric-cached_input_tokens">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">출력 토큰</span><strong id="metric-output_tokens">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">재시도 호출</span><strong id="metric-retry_api_calls">—</strong></div>
+            <div class="usage-cell"><span class="usage-label">미검증 후보</span><strong id="metric-unverified_candidates">—</strong></div>
+            <div class="usage-cell cost-cell"><span class="usage-label">예상 비용</span><strong id="metric-estimated_cost_usd">—</strong></div>
+          </div>
+          <div class="relation-row">
+            <span class="usage-label">관계 판정 수</span>
+            <div id="relation-counts" class="relation-counts"><span class="no-relation-data">관계 데이터 없음</span></div>
+          </div>
+        </section>
+
+        <section class="panel ops-panel" aria-labelledby="relationships-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">05</span>
+              <h2 id="relationships-heading">사건 간 관계 데이터</h2>
+            </div>
+            <div class="ops-meta">
+              <span id="relationships-verification-badge" class="ops-badge">기사 쌍 기준 · 사건 단위 미검증</span>
+              <a href="/files" class="text-button">JSON 다운로드 ↗</a>
+            </div>
+          </div>
+          <p id="relationships-summary" class="panel-intro">사건 쌍별 관계 유형, 방향, 판단 근거, 근거 기사 수와 상반된 판정 여부를 불러오는 중입니다.</p>
+          <div id="relationships-list" class="ops-list">
+            <div class="ops-empty">사건 간 관계 데이터를 불러오는 중…</div>
+          </div>
+        </section>
+
+        <section class="panel ops-panel" aria-labelledby="review-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">06</span>
+              <h2 id="review-heading">검토 대기 기사 선별</h2>
+            </div>
+            <span class="panel-count" id="review-summary-count">검토 대상 —건</span>
+          </div>
+          <p class="panel-intro">검토(REVIEW) 기사는 자동으로 통과되지 않습니다. 원본 분류와 판단 근거를 확인한 뒤 다음 실행에 포함할 기사를 명시적으로 승인하거나 제외하세요.</p>
+          <div id="review-list" class="ops-list">
+            <div class="ops-empty">검토 대기 기사 목록을 불러오는 중…</div>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>GEOPULSE 운영 콘솔</span><span>서버 제어 · 실행 전 확인 필요</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <form method="dialog" id="confirm-form">
+      <div class="dialog-overline"><span class="dialog-warning-mark">!</span> 실행 전 확인이 필요합니다</div>
+      <h2>새 파이프라인을 실행할까요?</h2>
+      <p id="confirm-run-description">선택한 <strong id="confirm-feed-count">피드 0개</strong>에서 RSS 뉴스를 수집하고 분석합니다.</p>
+      <p id="confirm-grok-setting" class="dialog-grok-setting"></p>
+      <p id="confirm-map-localization-setting" class="dialog-grok-setting"></p>
+      <p id="confirm-run-note" class="dialog-note">새 실행 결과를 별도 폴더에 만들고, 검증에 성공한 경우에만 최신 결과로 게시합니다.</p>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel" type="submit">돌아가기</button>
+        <button id="confirm-start" class="primary-button dialog-primary" value="confirm" type="submit">확인 후 실행 <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="stop-dialog" class="confirm-dialog force-stop-dialog">
+    <form method="dialog" id="stop-form">
+      <div class="dialog-overline"><span class="dialog-warning-mark">!</span> 실행을 중단합니다</div>
+      <h2>현재 파이프라인을 강제 종료할까요?</h2>
+      <p>실행 중인 파이프라인만 종료하며 관리자 대시보드는 계속 사용할 수 있습니다.</p>
+      <p class="dialog-note">현재 run_id <strong id="stop-run-id">—</strong>만 대상으로 합니다. 종료 신호 후 2초 안에 멈추지 않으면 강제 종료합니다. 이 실행은 완료 결과로 배포되지 않습니다.</p>
+      <label class="stop-confirm-label" for="stop-word">계속하려면 <strong>STOP</strong>을 입력하세요.</label>
+      <input id="stop-word" class="stop-confirm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="stop-word-help">
+      <span id="stop-word-help" class="stop-word-help">대문자 STOP을 정확히 입력해야 버튼이 활성화됩니다.</span>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel" type="submit">돌아가기</button>
+        <button id="confirm-stop-pipeline" class="danger-button" value="confirm" type="submit" disabled>파이프라인 종료</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="runpod-action-dialog" class="confirm-dialog">
+    <form method="dialog" id="runpod-action-form">
+      <div class="dialog-overline"><span class="dialog-warning-mark">!</span> RunPod Pod 제어</div>
+      <h2 id="runpod-dialog-title">Pod를 시작할까요?</h2>
+      <p id="runpod-dialog-description"></p>
+      <p id="runpod-dialog-warning" class="dialog-note"></p>
+      <label id="runpod-confirm-label" class="stop-confirm-label" for="runpod-confirm-word" hidden>
+        계속하려면 <strong>STOP</strong>을 입력하세요.
+      </label>
+      <input id="runpod-confirm-word" class="stop-confirm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+      <span id="runpod-confirm-help" class="stop-word-help" hidden>대문자 STOP을 정확히 입력해야 합니다.</span>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel" type="submit">취소</button>
+        <button id="runpod-action-confirm" class="primary-button dialog-primary" value="confirm" type="submit">요청 보내기</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "AeafYG7iFGWzWsmO3bIEv"
+uri = "file://generated-artifacts/geopulse-admin-dashboard-vercel.zip"
+type = "unspecified"
+title = "GeoPulse Vercel 관리자 대시보드"
+description = "독립 Vercel 프로젝트용 HTML/CSS/JS, Node.js Functions, Auth0·RunPod 서버 측 인증/프록시 코드, 배포 README와 모의 테스트를 담은 ZIP입니다."
+logical_id = "84cf0852-01c7-47f1-9add-b7c0e273b327"
+content_hash = "sha256:9adc6c22945164e873d1e1041940765db083eaa5faf6e6e2fef270f6198717b1"
+size = 82121
+mtime_ms = 1798074109276
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b25d57b7-625e-4ec0-bced-6a0b13b77cd0/84cf0852-01c7-47f1-9add-b7c0e273b327/e51c7922-5200-419f-97a5-179a938bacd9"
+storage_version_token = "1798074135713374"
+content_type = "application/octet-stream"

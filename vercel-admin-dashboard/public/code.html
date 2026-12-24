@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f0">
+  <title>GeoPulse · 소스 코드</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/code.css">
+  <script src="/admin-auth.js" defer></script>
+  <script src="/code.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="GeoPulse">
+      <a class="brand" href="/admin" aria-label="GeoPulse 운영 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Geo<span>Pulse</span></span>
+      </a>
+      <div class="rail-caption">운영 관리</div>
+      <nav class="rail-nav" aria-label="주요 메뉴">
+        <a href="/admin" class="nav-item"><span class="nav-icon grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>파이프라인 개요</span></a>
+        <a href="/runpod-setup" class="nav-item"><span class="nav-icon server-icon" aria-hidden="true"></span><span>RunPod 연결</span></a>
+        <a href="/files" class="nav-item"><span class="nav-icon file-icon" aria-hidden="true"></span><span>JSON 다운로드</span></a>
+        <a href="/logs" class="nav-item"><span class="nav-icon log-icon" aria-hidden="true">≡</span><span>로그 다운로드</span></a>
+        <a href="/code" class="nav-item active" aria-current="page"><span class="nav-icon code-icon" aria-hidden="true">&lt;/&gt;</span><span>소스 코드</span></a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="rail-status"><span class="status-dot" id="rail-status-dot"></span><span id="rail-status-text">연결 중</span></div>
+        <div class="rail-version">GEOPULSE / 읽기 전용</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>GeoPulse</span><span class="crumb-slash">/</span><strong>소스 코드</strong></div>
+        <div class="topbar-right"><span class="read-only-top"><span class="lock-mark" aria-hidden="true"></span>읽기 전용</span><span class="topbar-divider"></span><span class="clock" id="local-clock">—</span></div>
+      </header>
+
+      <div class="content-wrap code-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> 운영 투명성</div>
+            <h1>소스 <span>코드</span></h1>
+            <p class="page-subtitle">허용된 프로젝트 파일을 확인합니다. 이 화면에서는 내용을 수정할 수 없습니다.</p>
+          </div>
+          <div class="code-heading-tools">
+            <a class="source-zip-button" href="/api/admin/code/download.zip" download aria-label="허용된 전체 소스 ZIP 다운로드" title="허용 목록의 소스 파일만 ZIP으로 받습니다">전체 소스 ZIP</a>
+            <div class="updated-block">
+              <span class="updated-label">마지막 확인</span>
+              <span id="updated-at" class="updated-value">불러오는 중</span>
+              <button id="refresh-button" class="icon-button" type="button" aria-label="파일 목록 새로고침" title="지금 새로고침"><span class="refresh-glyph" aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+        </section>
+
+        <div class="code-assurance" role="note">
+          <span class="assurance-lock" aria-hidden="true"></span>
+          <div><strong>읽기 전용 소스 뷰어</strong><span>서버가 허용한 파일만 열람합니다. 이 URL에 접근할 수 있는 사용자는 표시된 코드를 볼 수 있습니다.</span></div>
+          <span class="assurance-tag">READ ONLY</span>
+        </div>
+
+        <section class="source-workspace" aria-label="소스 파일 뷰어">
+          <aside class="source-sidebar">
+            <div class="source-sidebar-head">
+              <div><span class="section-index">01</span><h2>허용된 파일</h2></div>
+              <span id="source-count" class="source-count">—</span>
+            </div>
+            <label class="search-wrap source-search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="file-search" type="search" placeholder="파일 검색" autocomplete="off" aria-label="소스 파일 검색">
+            </label>
+            <div id="list-loading" class="source-list-state" aria-label="파일 목록 불러오는 중">
+              <div class="source-skeleton"><i></i><span></span></div><div class="source-skeleton"><i></i><span></span></div><div class="source-skeleton"><i></i><span></span></div>
+            </div>
+            <div id="file-list" class="source-file-list" aria-label="허용된 소스 파일" hidden></div>
+            <div id="list-empty" class="source-list-message" hidden><span class="empty-source-mark" aria-hidden="true"></span><strong>표시할 파일이 없습니다</strong><span>검색어를 바꾸거나 파일 목록을 새로고침하세요.</span></div>
+            <div id="list-error" class="source-list-message error-message" role="alert" hidden><strong>파일 목록을 불러오지 못했습니다</strong><span id="list-error-message">연결 상태를 확인한 뒤 다시 시도하세요.</span><button id="retry-list" type="button" class="text-button">다시 시도</button></div>
+            <div class="source-sidebar-foot"><span class="allowlist-mark" aria-hidden="true"></span>서버 허용 목록 기반</div>
+          </aside>
+
+          <section class="source-viewer" aria-label="선택한 파일 내용">
+            <div id="viewer-empty" class="viewer-empty">
+              <div class="empty-code-symbol" aria-hidden="true"><span></span><span></span></div>
+              <span class="viewer-overline">SOURCE INSPECTOR</span>
+              <h2>확인할 파일을 선택하세요</h2>
+              <p>파일 이름과 경로를 확인한 뒤 안전하게 내용을 열람할 수 있습니다.</p>
+              <span class="viewer-readonly"><span class="lock-mark" aria-hidden="true"></span>읽기 전용 · 편집 불가</span>
+            </div>
+            <div id="detail-loading" class="detail-loading" hidden aria-label="소스 불러오는 중">
+              <div class="detail-skeleton-head"><i></i><span></span><b></b></div>
+              <div class="detail-skeleton-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div id="detail-error" class="detail-message" role="alert" hidden>
+              <span class="message-mark">!</span><strong>소스 파일을 불러오지 못했습니다</strong>
+              <p id="detail-error-message">요청을 완료할 수 없습니다.</p>
+              <button id="retry-detail" class="secondary-button" type="button">다시 시도</button>
+            </div>
+            <div id="detail-unavailable" class="detail-message unavailable-message" hidden>
+              <span class="unavailable-mark" aria-hidden="true"></span><strong>이 파일은 현재 사용할 수 없습니다</strong>
+              <p>목록에서 사용 가능 상태를 확인한 뒤 다른 파일을 선택하세요.</p>
+            </div>
+            <div id="source-detail" class="source-detail" hidden>
+              <header class="source-header">
+                <div class="source-file-identity">
+                  <div class="source-file-type" id="source-type">SRC</div>
+                  <div class="source-title-stack">
+                    <div class="source-title-line"><h2 id="source-label">—</h2><span id="source-language" class="language-badge">—</span></div>
+                    <code id="source-path" class="source-path">—</code>
+                  </div>
+                </div>
+                <div class="readonly-badge"><span class="lock-mark" aria-hidden="true"></span>읽기 전용</div>
+              </header>
+              <div class="source-meta">
+                <span id="source-category">분류 —</span><i aria-hidden="true"></i><span id="source-size">크기 —</span><i aria-hidden="true"></i><span id="source-modified">수정 —</span><span class="source-meta-spacer"></span><span id="source-line-count">—줄</span>
+              </div>
+              <div class="code-frame">
+                <div class="code-frame-bar">
+                  <span class="code-frame-caption"><span class="file-indicator" aria-hidden="true"></span><span id="frame-filename">파일 내용</span></span>
+                  <div class="code-frame-actions">
+                    <span class="frame-state">열람 중 · 편집 불가</span>
+                    <span id="code-action-feedback" class="code-action-feedback" role="status" aria-live="polite"></span>
+                    <button id="download-code-button" class="copy-code-button download-code-button" type="button" aria-label="선택한 소스 코드 다운로드">다운로드</button>
+                    <button id="copy-code-button" class="copy-code-button" type="button" aria-label="소스 코드 복사">복사</button>
+                  </div>
+                </div>
+                <div class="code-scroll" id="code-scroll">
+                  <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+                  <pre class="source-code"><code id="source-content" tabindex="0" aria-label="읽기 전용 소스 코드"></code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+        <footer class="page-footer"><span>GEOPULSE 운영 콘솔</span><span>허용 목록 파일만 표시 · 소스 수정 불가</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
