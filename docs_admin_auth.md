@@ -30,9 +30,10 @@ Client ID와 audience는 로그인 구성에 필요한 공개 식별자이며 �
 
 ## Vercel 관리자용 공용 비밀번호
 
-독립 Vercel 관리자 대시보드는 Auth0 대신 공용 비밀번호로도 로그인할 수
-있습니다. Auth0 검증은 그대로 유지됩니다. 비밀번호 원문과 scrypt 해시는
-Vercel에만 두고, GeoPulse 백엔드는 같은
+독립 Vercel 관리자 대시보드는 공용 비밀번호만 사용하며 Auth0 설정을
+요구하지 않습니다. Python으로 호스팅하는 기존 관리자 화면의 Auth0 검증은
+그대로 유지됩니다. 비밀번호 원문과 scrypt 해시는 Vercel에만 두고,
+GeoPulse 백엔드는 같은
 `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET`으로 Vercel이 발급한 60초 서명
 assertion만 검증합니다. 이 흐름은 백엔드 API에서 Auth0 권한 검사를 우회하지
 않으며, pipeline 처리 코드는 변경하지 않습니다.

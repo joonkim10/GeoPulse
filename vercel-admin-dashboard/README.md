@@ -7,11 +7,11 @@ not import the GeoPulse pipeline, read the source project's files or data, or
 require Python on Vercel.
 
 The browser talks only to same-origin `/api/admin/*` endpoints. Vercel Functions
-validate Auth0 administrator tokens or a signed shared-password session, proxy
-analysis requests to the backend, and perform RunPod controls server-side.
-Password sessions use an HttpOnly, Secure, SameSite=Strict cookie and a
-short-lived signed assertion that the GeoPulse backend verifies. RunPod
-credentials are never sent to the browser or GeoPulse backend.
+verify the shared administrator password, then use an HttpOnly, Secure,
+SameSite=Strict session cookie and short-lived signed assertions for backend
+requests. This Vercel dashboard does not require Auth0. The Python-hosted
+dashboard may continue using Auth0 independently. RunPod credentials are never
+sent to the browser or GeoPulse backend.
 
 ## Deploy
 
@@ -19,17 +19,11 @@ credentials are never sent to the browser or GeoPulse backend.
 2. Create a Vercel project from this folder, or run `npx vercel` from this
    directory to link and deploy it.
 3. Add the environment variables below in Vercel Project Settings → Environment
-   Variables. Add the same Auth0 settings to the GeoPulse backend. If shared
-   password access is enabled, add `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` to
-   both Vercel and the backend; add the password hash only to Vercel. Add the
-   backend's public HTTPS base URL to `GEOPULSE_BACKEND_URL`.
-4. In Auth0, add `https://<your-vercel-domain>/admin-auth/callback` to Allowed
-   Callback URLs, `https://<your-vercel-domain>/` to Allowed Logout URLs and Web
-   Origins, and grant the `geopulse:admin` permission to authorized admins.
-5. Deploy with `npx vercel --prod` from this folder.
+   Variables. Put the password hash only in Vercel and set the same session
+   signing secret in Vercel and the GeoPulse backend. Add the backend's public
+   HTTPS base URL to `GEOPULSE_BACKEND_URL`.
+4. Deploy with `npx vercel --prod` from this folder.
 
-Preview deployments use their own Vercel hostname. Add that hostname to the
-Auth0 callback, logout, and web-origin lists if you intend to sign in there.
 Do not place any secret in a `NEXT_PUBLIC_*` or other browser-exposed variable.
 
 ## Environment variables
@@ -39,17 +33,13 @@ Required on Vercel:
 | Variable | Purpose |
 | --- | --- |
 | `GEOPULSE_BACKEND_URL` | HTTPS base URL of the GeoPulse analysis backend |
-| `AUTH0_ISSUER_URL` | Auth0 issuer URL, including the final `/` |
-| `GEOPULSE_ADMIN_AUDIENCE` | HTTPS audience configured for the admin API |
-| `GEOPULSE_ADMIN_CLIENT_ID` | Auth0 single-page application client ID |
-| `GEOPULSE_ADMIN_SUBJECTS` | Comma-separated allowlist of admin `sub` claims |
-| `GEOPULSE_ADMIN_PASSWORD_HASH` | Optional scrypt hash for the shared-password login |
-| `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` | Optional 32-byte-or-longer signing secret; the same value is required on Vercel and the backend |
+| `GEOPULSE_ADMIN_PASSWORD_HASH` | scrypt hash for the shared administrator password |
+| `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` | 32-byte-or-longer signing secret; use the same value on Vercel and the backend |
 
 `GEOPULSE_ADMIN_PASSWORD_HASH` is needed only on Vercel. The backend needs
 `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` to verify short-lived requests from the
-Vercel gateway; it never receives the password or its hash. Auth0 remains
-available when both login methods are configured.
+Vercel gateway; it never receives the password or its hash. Auth0 environment
+variables are not required by this Vercel dashboard.
 
 ### Configure the shared password
 
@@ -94,18 +84,17 @@ backend to be online; Stop and Restart require typing `STOP`.
 
 ## API and security behavior
 
-- `GET /api/admin/auth/config` exposes public login-mode flags and, when
-  configured, only the browser-safe Auth0 SPA settings.
-- `GET /api/admin/auth/session` accepts either the existing Auth0 checks
-  (signature, issuer, audience, client, permission, expiry, and subject
-  allowlist) or a valid shared-password session cookie.
+- `GET /api/admin/auth/config` reports whether password authentication is
+  configured; it does not expose the password hash or signing secret.
+- `GET /api/admin/auth/session` accepts only a valid shared-password session
+  cookie. Auth0 bearer tokens do not log in to this Vercel dashboard.
 - Password login is verified by Vercel using scrypt. The browser receives only
   an HttpOnly cookie; Vercel signs a separate 60-second assertion for backend
   requests. The backend verifies that assertion using the shared session
   secret. The original password and its hash never go to the backend.
-- Auth0 API requests continue to carry their Auth0 bearer token. Password-based
-  requests use the signed assertion; neither method bypasses the backend's
-  authorization check.
+- The backend continues to validate its existing Auth0 flow for the Python-hosted
+  dashboard. Vercel requests use the signed assertion and cannot bypass backend
+  authorization checks.
 - RunPod status calls the RunPod Pod GET endpoint and checks the backend
   `/healthz`; Pod actions use only Start, Stop, and Restart. No Terminate route
   exists. Provider response bodies and secret values are not returned.

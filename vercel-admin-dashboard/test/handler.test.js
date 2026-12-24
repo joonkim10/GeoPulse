@@ -4,15 +4,11 @@ import test from "node:test";
 
 import { handleAdminRequest } from "../lib/handler.js";
 import { getRunPodControlStatus } from "../lib/runpod.js";
-import { createPasswordSessionCookie } from "../lib/password-auth.js";
+import {
+  createBackendAdminAssertion,
+  createPasswordSessionCookie,
+} from "../lib/password-auth.js";
 
-const authEnv = {
-  AUTH0_ISSUER_URL: "https://geopulse-test.auth0.com/",
-  GEOPULSE_ADMIN_AUDIENCE: "https://api.example.test/admin",
-  GEOPULSE_ADMIN_CLIENT_ID: "admin-client",
-  GEOPULSE_ADMIN_SUBJECTS: "auth0|admin",
-};
-const claims = { sub: "auth0|admin" };
 const sharedPassword = "test-only-shared-admin-password";
 const passwordSecret = "test-only-session-secret-that-is-32-bytes-minimum";
 const passwordSalt = Buffer.from("admin-test-salt!");
@@ -60,34 +56,45 @@ function jsonBody(res) {
   return JSON.parse(res.body.toString("utf8"));
 }
 
-const tokenVerifier = async (token) => {
-  if (token !== "signed-admin-token") {
-    const error = new Error("Sign in to access the administrator.");
-    error.status = 401;
-    throw error;
-  }
-  return claims;
-};
+const sessionCookie = () => `geopulse_admin_session=${createPasswordSessionCookie(passwordEnv)}`;
 
-test("Auth0 config works with the backend offline and omits secrets", async () => {
+test("password-only config works with the backend offline and omits secrets", async () => {
   const res = response();
   await handleAdminRequest(
     request("/api/admin/auth/config"),
     res,
-    { env: authEnv, fetchImpl: async () => { throw new Error("must not call network"); } },
+    { env: passwordEnv, fetchImpl: async () => { throw new Error("must not call network"); } },
   );
   assert.equal(res.statusCode, 200);
   assert.equal(jsonBody(res).required, true);
-  assert.equal(jsonBody(res).auth0_enabled, true);
-  assert.equal(jsonBody(res).password_enabled, false);
+  assert.deepEqual(jsonBody(res), { required: true, password_enabled: true });
   assert.equal(JSON.stringify(jsonBody(res)).includes("RUNPOD_API_KEY"), false);
 });
 
-test("protected admin routes reject missing tokens", async () => {
+test("Auth0 settings alone cannot enable Vercel dashboard access", async () => {
   const res = response();
-  await handleAdminRequest(request("/api/admin/runpod/config"), res, {
-    env: { ...authEnv, RUNPOD_API_KEY: "private-test-key" },
-    tokenVerifier,
+  await handleAdminRequest(
+    request("/api/admin/auth/config"),
+    res,
+    {
+      env: {
+        AUTH0_ISSUER_URL: "https://unused.example/",
+        GEOPULSE_ADMIN_AUDIENCE: "https://unused.example/admin",
+        GEOPULSE_ADMIN_CLIENT_ID: "unused-client",
+        GEOPULSE_ADMIN_SUBJECTS: "auth0|unused",
+      },
+    },
+  );
+  assert.equal(res.statusCode, 503);
+  assert.equal(jsonBody(res).password_enabled, undefined);
+});
+
+test("protected routes reject missing cookies and Auth0 bearer tokens", async () => {
+  const res = response();
+  await handleAdminRequest(request("/api/admin/runpod/config", {
+    headers: { authorization: "Bearer legacy-auth0-token" },
+  }), res, {
+    env: { ...passwordEnv, RUNPOD_API_KEY: "private-test-key" },
   });
   assert.equal(res.statusCode, 401);
 });
@@ -96,12 +103,11 @@ test("RunPod config returns only presence flags after authentication", async () 
   const res = response();
   await handleAdminRequest(
     request("/api/admin/runpod/config", {
-      headers: { authorization: "Bearer signed-admin-token" },
+      headers: { cookie: sessionCookie() },
     }),
     res,
     {
-      env: { ...authEnv, RUNPOD_API_KEY: "private-test-key", RUNPOD_POD_ID: "pod-test-123" },
-      tokenVerifier,
+      env: { ...passwordEnv, RUNPOD_API_KEY: "private-test-key", RUNPOD_POD_ID: "pod-test-123" },
     },
   );
   const payload = jsonBody(res);
@@ -116,12 +122,12 @@ test("RunPod config returns only presence flags after authentication", async () 
 test("RunPod status checks the Pod and backend without returning credentials", async () => {
   const status = await getRunPodControlStatus({
     env: {
-      ...authEnv,
+      ...passwordEnv,
       RUNPOD_API_KEY: "private-test-key",
       RUNPOD_POD_ID: "pod-test-123",
       GEOPULSE_BACKEND_URL: "https://backend.example.test",
     },
-    token: "signed-admin-token",
+    backendAssertion: createBackendAdminAssertion(passwordEnv),
     fetchImpl: async (url, options) => {
       if (String(url) === "https://rest.runpod.io/v1/pods/pod-test-123") {
         assert.equal(options.headers.Authorization, "Bearer private-test-key");
@@ -142,7 +148,7 @@ test("RunPod status checks the Pod and backend without returning credentials", a
         });
       }
       if (String(url) === "https://backend.example.test/api/admin/state") {
-        assert.equal(options.headers.Authorization, "Bearer signed-admin-token");
+        assert.ok(options.headers["X-GeoPulse-Admin-Session"]);
         return new Response(JSON.stringify({ run: { status: "idle" } }), { status: 200 });
       }
       throw new Error("unexpected mock request");
@@ -162,12 +168,11 @@ test("proxy forwards same-origin authenticated API calls to the configured backe
   const res = response();
   await handleAdminRequest(
     request("/api/admin/state?detail=1", {
-      headers: { authorization: "Bearer signed-admin-token" },
+      headers: { cookie: sessionCookie() },
     }),
     res,
     {
-      env: { ...authEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test/base" },
-      tokenVerifier,
+      env: { ...passwordEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test/base" },
       fetchImpl: async (url, options) => {
         seenUrl = String(url);
         seenOptions = options;
@@ -179,13 +184,13 @@ test("proxy forwards same-origin authenticated API calls to the configured backe
     },
   );
   assert.equal(seenUrl, "https://backend.example.test/base/api/admin/state?detail=1");
-  assert.equal(seenOptions.headers.get("authorization"), "Bearer signed-admin-token");
+  assert.ok(seenOptions.headers.get("x-geopulse-admin-session"));
   assert.deepEqual(jsonBody(res), { run: { status: "idle" } });
 });
 
 test("write proxy requires same-origin and sends backend-matching Origin", async () => {
   const headers = {
-    authorization: "Bearer signed-admin-token",
+    cookie: sessionCookie(),
     origin: "https://dashboard.example.test",
     host: "dashboard.example.test",
     "x-forwarded-proto": "https",
@@ -201,8 +206,7 @@ test("write proxy requires same-origin and sends backend-matching Origin", async
     }),
     res,
     {
-      env: { ...authEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test" },
-      tokenVerifier,
+      env: { ...passwordEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test" },
       fetchImpl: async (_url, options) => {
         seenOptions = options;
         return new Response(JSON.stringify({ accepted: true }), { status: 202 });
@@ -221,8 +225,7 @@ test("write proxy requires same-origin and sends backend-matching Origin", async
     }),
     blocked,
     {
-      env: { ...authEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test" },
-      tokenVerifier,
+      env: { ...passwordEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test" },
       fetchImpl: async () => { throw new Error("must not call backend"); },
     },
   );
@@ -231,12 +234,12 @@ test("write proxy requires same-origin and sends backend-matching Origin", async
 
 test("RunPod stop requires exact STOP and calls only the Pod stop route", async () => {
   const env = {
-    ...authEnv,
+    ...passwordEnv,
     RUNPOD_API_KEY: "private-test-key",
     RUNPOD_POD_ID: "pod-test-123",
   };
   const headers = {
-    authorization: "Bearer signed-admin-token",
+    cookie: sessionCookie(),
     origin: "https://dashboard.example.test",
     host: "dashboard.example.test",
     "x-forwarded-proto": "https",
@@ -261,7 +264,7 @@ test("RunPod stop requires exact STOP and calls only the Pod stop route", async 
       body: JSON.stringify({ confirmation: "stop" }),
     }),
     blocked,
-    { env, tokenVerifier, fetchImpl },
+    { env, fetchImpl },
   );
   assert.equal(blocked.statusCode, 400);
   assert.equal(callCount, 0);
@@ -274,7 +277,7 @@ test("RunPod stop requires exact STOP and calls only the Pod stop route", async 
       body: JSON.stringify({ confirmation: "STOP" }),
     }),
     accepted,
-    { env, tokenVerifier, fetchImpl },
+    { env, fetchImpl },
   );
   assert.equal(accepted.statusCode, 202);
   assert.equal(jsonBody(accepted).action, "stop");
@@ -292,46 +295,10 @@ test("password-only configuration exposes no password hash or signing secret", a
   assert.equal(res.statusCode, 200);
   assert.deepEqual(jsonBody(res), {
     required: true,
-    auth0_enabled: false,
     password_enabled: true,
   });
   assert.equal(res.body.toString("utf8").includes(passwordSecret), false);
   assert.equal(res.body.toString("utf8").includes(passwordHash), false);
-});
-
-test("working password login remains available if optional Auth0 settings are incomplete", async () => {
-  const res = response();
-  await handleAdminRequest(
-    request("/api/admin/auth/config"),
-    res,
-    {
-      env: {
-        ...passwordEnv,
-        AUTH0_ISSUER_URL: "incomplete-auth0-setting",
-      },
-    },
-  );
-  assert.equal(res.statusCode, 200);
-  assert.equal(jsonBody(res).auth0_enabled, false);
-  assert.equal(jsonBody(res).password_enabled, true);
-});
-
-test("valid Auth0 login remains available if optional password settings are invalid", async () => {
-  const res = response();
-  await handleAdminRequest(
-    request("/api/admin/auth/config"),
-    res,
-    {
-      env: {
-        ...authEnv,
-        GEOPULSE_ADMIN_PASSWORD_HASH: "not-a-valid-scrypt-hash",
-        GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET: passwordSecret,
-      },
-    },
-  );
-  assert.equal(res.statusCode, 200);
-  assert.equal(jsonBody(res).auth0_enabled, true);
-  assert.equal(jsonBody(res).password_enabled, false);
 });
 
 test("password login issues an HttpOnly secure cookie and authenticates the session", async () => {
@@ -366,10 +333,7 @@ test("password login issues an HttpOnly secure cookie and authenticates the sess
       headers: { cookie },
     }),
     session,
-    {
-      env: passwordEnv,
-      tokenVerifier: async () => { throw new Error("Auth0 should not be checked"); },
-    },
+    { env: passwordEnv },
   );
   assert.deepEqual(jsonBody(session), {
     authenticated: true,

@@ -482,17 +482,3 @@ html.auth-pending::after {
   color: #8a3022 !important;
   font-size: 13px;
 }
-.admin-auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink-soft);
-  font-size: 12px;
-}
-.admin-auth-divider::before,
-.admin-auth-divider::after {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-  content: "";
-}

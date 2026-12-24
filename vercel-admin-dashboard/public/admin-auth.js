@@ -6,18 +6,12 @@
   const sessionPath = "/api/admin/auth/session";
   const passwordLoginPath = "/api/admin/auth/password/login";
   const passwordLogoutPath = "/api/admin/auth/password/logout";
-  const callbackPath = "/admin-auth/callback";
-  let authClient = null;
   let required = true;
-  let authMode = null;
+  let authenticated = false;
   let loginConfig = null;
   let ready;
 
   document.documentElement.classList.add("auth-pending");
-
-  function returnPath() {
-    return `${window.location.pathname}${window.location.search}${window.location.hash}`;
-  }
 
   function showAuthError(message) {
     document.documentElement.classList.remove("auth-pending");
@@ -45,11 +39,7 @@
     const title = document.createElement("h1");
     title.textContent = "관리자 로그인";
     const description = document.createElement("p");
-    description.textContent = loginConfig?.auth0_enabled && loginConfig?.password_enabled
-      ? "Auth0 또는 관리자 공용 비밀번호로 로그인하세요."
-      : loginConfig?.password_enabled
-        ? "관리자 공용 비밀번호를 입력하세요."
-        : "Auth0 계정으로 관리자 권한을 확인하세요.";
+    description.textContent = "관리자 공용 비밀번호를 입력하세요.";
     card.append(title, description);
 
     if (message) {
@@ -60,32 +50,7 @@
       card.append(error);
     }
 
-    if (loginConfig?.auth0_enabled && authClient) {
-      const auth0Button = document.createElement("button");
-      auth0Button.type = "button";
-      auth0Button.className = "admin-auth-primary";
-      auth0Button.textContent = "Auth0로 로그인";
-      auth0Button.addEventListener("click", async () => {
-        auth0Button.disabled = true;
-        try {
-          await authClient.loginWithRedirect({
-            appState: { returnTo: returnPath() },
-          });
-        } catch {
-          auth0Button.disabled = false;
-          showLogin("Auth0 로그인을 시작하지 못했습니다.");
-        }
-      });
-      card.append(auth0Button);
-    }
-
     if (loginConfig?.password_enabled) {
-      if (loginConfig.auth0_enabled) {
-        const divider = document.createElement("div");
-        divider.className = "admin-auth-divider";
-        divider.textContent = "또는 공용 비밀번호";
-        card.append(divider);
-      }
       const form = document.createElement("form");
       form.className = "admin-auth-password-form";
       const username = document.createElement("input");
@@ -148,17 +113,6 @@
     document.body.append(panel);
   }
 
-  function loadAuthSdk() {
-    if (window.auth0) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://cdn.auth0.com/js/auth0-spa-js/2.3/auth0-spa-js.production.js";
-      script.onload = resolve;
-      script.onerror = () => reject(new Error("Auth0 로그인 라이브러리를 불러오지 못했습니다."));
-      document.head.append(script);
-    });
-  }
-
   function addLogoutButton() {
     const topbar = document.querySelector(".topbar-right");
     if (!topbar || topbar.querySelector(".admin-auth-logout")) return;
@@ -177,20 +131,14 @@
           body: "{}",
         });
       } finally {
-        if (authClient) {
-          await authClient.logout({
-            logoutParams: { returnTo: `${window.location.origin}/` },
-          });
-        } else {
-          window.location.replace("/admin");
-        }
+        window.location.replace("/admin");
       }
     });
     topbar.append(button);
   }
 
-  function showAuthenticatedDashboard(method) {
-    authMode = method;
+  function showAuthenticatedDashboard() {
+    authenticated = true;
     document.documentElement.classList.remove("auth-pending");
     addLogoutButton();
   }
@@ -207,51 +155,12 @@
       }
       required = Boolean(config.required);
       loginConfig = config;
+      if (!config.password_enabled) {
+        throw new Error("공용 비밀번호 로그인이 설정되지 않았습니다.");
+      }
       if (!required) {
         document.documentElement.classList.remove("auth-pending");
         return;
-      }
-
-      if (config.auth0_enabled) {
-        await loadAuthSdk();
-        authClient = await window.auth0.createAuth0Client({
-          domain: config.domain,
-          clientId: config.client_id,
-          cacheLocation: "memory",
-          authorizationParams: {
-            audience: config.audience,
-            scope: config.scope,
-            redirect_uri: `${window.location.origin}${config.redirect_uri}`,
-          },
-        });
-      }
-
-      if (authClient && window.location.pathname === callbackPath) {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has("error")) {
-          showLogin(
-            params.get("error_description")
-            || "Auth0에서 로그인을 완료하지 못했습니다.",
-          );
-          return;
-        }
-        if (params.has("code")) {
-          try {
-            const result = await authClient.handleRedirectCallback();
-            const returnTo = result.appState && result.appState.returnTo;
-            const safePath = typeof returnTo === "string"
-              && returnTo.startsWith("/")
-              && !returnTo.startsWith("//")
-              && !returnTo.includes("\\")
-              ? returnTo
-              : "/admin";
-            window.location.replace(safePath);
-            return;
-          } catch {
-            showLogin("Auth0 콜백을 확인하지 못했습니다.");
-            return;
-          }
-        }
       }
 
       const cookieSession = await originalFetch(sessionPath, {
@@ -259,26 +168,11 @@
         credentials: "same-origin",
       });
       if (cookieSession.ok) {
-        const session = await cookieSession.json();
-        if (session.auth_method === "password") {
-          showAuthenticatedDashboard("password");
+        const session = await cookieSession.json().catch(() => ({}));
+        if (session.authenticated) {
+          showAuthenticatedDashboard();
           return;
         }
-      }
-
-      if (authClient && await authClient.isAuthenticated()) {
-        const token = await authClient.getTokenSilently();
-        const auth0Session = await originalFetch(sessionPath, {
-          cache: "no-store",
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (auth0Session.ok) {
-          showAuthenticatedDashboard("auth0");
-          return;
-        }
-        const result = await auth0Session.json().catch(() => ({}));
-        showLogin(result.error || "이 계정에는 관리자 권한이 없습니다.");
-        return;
       }
 
       showLogin();
@@ -317,27 +211,15 @@
 
     await ready;
     if (!required) return originalFetch(input, init);
-    if (authMode === "password") {
+    if (authenticated) {
       return originalFetch(input, {
         ...init,
         credentials: init.credentials || "same-origin",
       });
     }
-    if (!authClient || authMode !== "auth0") {
-      return new Response(JSON.stringify({ error: "Sign in to access the administrator." }), {
-        status: 401,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-      });
-    }
-    const token = await authClient.getTokenSilently();
-    const headers = new Headers(
-      init.headers || (input instanceof Request ? input.headers : undefined),
-    );
-    headers.set("Authorization", `Bearer ${token}`);
-    return originalFetch(input, {
-      ...init,
-      credentials: init.credentials || "same-origin",
-      headers,
+    return new Response(JSON.stringify({ error: "Sign in to access the administrator." }), {
+      status: 401,
+      headers: { "Content-Type": "application/json; charset=utf-8" },
     });
   };
 

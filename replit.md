@@ -66,8 +66,8 @@ It reads the deployment port from `PORT` and keeps the Replit preview on port
 5000 by default. For independent dashboard and RunPod deployment, follow the
 service-specific instructions in `README.md`. Dashboard hosts use Auth0 with
 the `geopulse:admin` permission, an authorized SPA client, and an explicit
-subject allowlist. The independent Vercel dashboard also supports a shared
-password: keep its scrypt hash in Vercel and set the same
+subject allowlist. The independent Vercel dashboard uses a shared password
+instead: keep its scrypt hash in Vercel and set the same
 `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` in Vercel and the analysis backend.
 The Python-hosted dashboard continues to use Auth0. Independent dashboard hosts
 may also set `RUNPOD_API_KEY` and `RUNPOD_POD_ID` to manage an existing Pod;

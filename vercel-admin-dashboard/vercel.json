@@ -11,7 +11,6 @@
     { "source": "/code/", "destination": "/code.html" },
     { "source": "/runpod-setup", "destination": "/runpod-setup.html" },
     { "source": "/runpod-setup/", "destination": "/runpod-setup.html" },
-    { "source": "/admin-auth/callback", "destination": "/admin-auth-callback.html" },
     { "source": "/static/admin.css", "destination": "/admin.css" },
     { "source": "/static/admin.js", "destination": "/admin.js" }
   ],
@@ -24,7 +23,7 @@
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://cdn.auth0.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.auth0.com; frame-src https://*.auth0.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; frame-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     }

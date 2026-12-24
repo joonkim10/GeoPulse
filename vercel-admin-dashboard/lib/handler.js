@@ -1,10 +1,4 @@
 import {
-  AdminAuthError,
-  getBearerToken,
-  publicAuthConfig,
-  verifyAdminToken,
-} from "./auth.js";
-import {
   PasswordAuthError,
   createBackendAdminAssertion,
   createPasswordSessionCookie,
@@ -27,6 +21,13 @@ const PROXY_TIMEOUT_MS = 15_000;
 const PASSWORD_LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const PASSWORD_LOGIN_ATTEMPT_LIMIT = 5;
 const passwordLoginAttempts = new Map();
+class AdminAuthError extends Error {
+  constructor(message, status = 401) {
+    super(message);
+    this.name = "AdminAuthError";
+    this.status = status;
+  }
+}
 const FORWARDED_RESPONSE_HEADERS = [
   "cache-control",
   "content-disposition",
@@ -190,7 +191,7 @@ async function streamResponse(res, upstream) {
   }
 }
 
-async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body, session }) {
+async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body }) {
   const base = getBackendBase(env);
   if (!base) {
     sendJson(res, 503, { error: "GeoPulse backend is not configured." });
@@ -199,11 +200,7 @@ async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body, sessio
   const headers = new Headers({
     Accept: req.headers?.accept || "application/json",
   });
-  if (session.method === "auth0") {
-    headers.set("Authorization", `Bearer ${session.token}`);
-  } else {
-    headers.set("X-GeoPulse-Admin-Session", createBackendAdminAssertion(env));
-  }
+  headers.set("X-GeoPulse-Admin-Session", createBackendAdminAssertion(env));
   const contentType = req.headers?.["content-type"];
   if (typeof contentType === "string") headers.set("Content-Type", contentType);
   const range = req.headers?.range;
@@ -235,12 +232,7 @@ async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body, sessio
   await streamResponse(res, upstream);
 }
 
-async function requireAdmin(req, { env, fetchImpl, tokenVerifier }) {
-  const token = getBearerToken(req.headers?.authorization);
-  if (token) {
-    const claims = await tokenVerifier(token, { env, fetchImpl });
-    return { method: "auth0", token, claims };
-  }
+function requireAdmin(req, env) {
   try {
     const claims = verifyDashboardCookie(req, env);
     if (claims) return { method: "password", claims };
@@ -253,41 +245,13 @@ async function requireAdmin(req, { env, fetchImpl, tokenVerifier }) {
   throw new AdminAuthError("Sign in to access the administrator.");
 }
 
-function hasAuth0Config(env) {
-  return [
-    "AUTH0_ISSUER_URL",
-    "GEOPULSE_ADMIN_AUDIENCE",
-    "GEOPULSE_ADMIN_CLIENT_ID",
-    "GEOPULSE_ADMIN_SUBJECTS",
-  ].some((key) => (env[key] || "").trim());
-}
-
 function publicLoginConfig(env) {
-  let auth0 = null;
-  let auth0Error = null;
-  if (hasAuth0Config(env)) {
-    try {
-      auth0 = publicAuthConfig(env);
-    } catch (error) {
-      auth0Error = error;
-    }
-  }
-  let password = null;
-  let passwordError = null;
-  try {
-    password = getPasswordAuthConfig(env);
-  } catch (error) {
-    passwordError = error;
-  }
-  if (!password && !auth0) {
-    throw passwordError || auth0Error
-      || new AdminAuthError("Admin authentication is not configured.", 503);
+  if (!getPasswordAuthConfig(env)) {
+    throw new PasswordAuthError("Password authentication is not configured.", 503);
   }
   return {
     required: true,
-    auth0_enabled: Boolean(auth0),
-    password_enabled: Boolean(password),
-    ...(auth0 || {}),
+    password_enabled: true,
   };
 }
 
@@ -330,7 +294,6 @@ function recordPasswordLoginFailure(req, now = Date.now()) {
 export async function handleAdminRequest(req, res, options = {}) {
   const env = options.env || process.env;
   const fetchImpl = options.fetchImpl || fetch;
-  const tokenVerifier = options.tokenVerifier || verifyAdminToken;
   const requestUrl = parseRequestUrl(req);
   if (!requestUrl) {
     sendJson(res, 404, { error: "Not found." });
@@ -452,7 +415,7 @@ export async function handleAdminRequest(req, res, options = {}) {
 
   let session;
   try {
-    session = await requireAdmin(req, { env, fetchImpl, tokenVerifier });
+    session = requireAdmin(req, env);
   } catch (error) {
     sendJson(
       res,
@@ -474,10 +437,7 @@ export async function handleAdminRequest(req, res, options = {}) {
     const status = await getRunPodControlStatus({
       env,
       fetchImpl,
-      token: session.token,
-      backendAssertion: session.method === "password"
-        ? createBackendAdminAssertion(env)
-        : null,
+      backendAssertion: createBackendAdminAssertion(env),
     });
     sendJson(res, 200, status);
     return;
@@ -548,5 +508,5 @@ export async function handleAdminRequest(req, res, options = {}) {
       return;
     }
   }
-  await proxyBackend(req, res, requestUrl, { env, fetchImpl, body, session });
+  await proxyBackend(req, res, requestUrl, { env, fetchImpl, body });
 }
