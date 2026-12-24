@@ -1,9 +1,14 @@
-"""Auth0 access-token validation for the GeoPulse admin web surface."""
+"""Auth0 token and Vercel password-assertion checks for GeoPulse admin APIs."""
 
 from dataclasses import dataclass
 from functools import lru_cache
+import base64
+import hashlib
+import hmac
+import json
 import os
 import re
+import time
 from urllib.parse import urlsplit
 
 import jwt
@@ -13,6 +18,9 @@ from jwt.exceptions import PyJWKClientError, PyJWTError
 
 ADMIN_SCOPE = "geopulse:admin"
 MAX_TOKEN_LENGTH = 16_384
+MAX_PASSWORD_ASSERTION_LENGTH = 4096
+PASSWORD_ASSERTION_PURPOSE = b"geopulse-backend-assertion-v1\n"
+PASSWORD_ASSERTION_MAX_LIFETIME_SECONDS = 120
 
 
 class AdminAuthError(ValueError):
@@ -150,8 +158,85 @@ def bearer_token(header):
     return match.group(1) if match else None
 
 
+def _decode_base64url(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", value):
+        return None
+    try:
+        return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+    except (ValueError, TypeError):
+        return None
+
+
+def verify_password_proxy_assertion(assertion, *, env=None, now_seconds=None):
+    """Verify a short-lived assertion signed by the Vercel admin gateway."""
+    env = os.environ if env is None else env
+    secret = env.get("GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET", "").strip()
+    if len(secret.encode("utf-8")) < 32:
+        raise AdminAuthError("Password authentication is not configured", 503)
+    if (
+        not isinstance(assertion, str)
+        or not assertion
+        or len(assertion) > MAX_PASSWORD_ASSERTION_LENGTH
+    ):
+        raise AdminAuthError("Sign in to access the administrator.")
+
+    parts = assertion.split(".")
+    if len(parts) != 2:
+        raise AdminAuthError("Sign in to access the administrator.")
+    encoded_payload, encoded_signature = parts
+    supplied_signature = _decode_base64url(encoded_signature)
+    payload_bytes = _decode_base64url(encoded_payload)
+    if (
+        supplied_signature is None
+        or len(supplied_signature) != hashlib.sha256().digest_size
+        or payload_bytes is None
+        or len(payload_bytes) > 2048
+    ):
+        raise AdminAuthError("Sign in to access the administrator.")
+
+    expected_signature = hmac.new(
+        secret.encode("utf-8"),
+        PASSWORD_ASSERTION_PURPOSE + encoded_payload.encode("ascii"),
+        hashlib.sha256,
+    ).digest()
+    if not hmac.compare_digest(supplied_signature, expected_signature):
+        raise AdminAuthError("Sign in to access the administrator.")
+
+    try:
+        payload = json.loads(payload_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise AdminAuthError("Sign in to access the administrator.") from None
+    if not isinstance(payload, dict):
+        raise AdminAuthError("Sign in to access the administrator.")
+
+    now = int(time.time()) if now_seconds is None else int(now_seconds)
+    issued_at = payload.get("iat")
+    expires_at = payload.get("exp")
+    version = payload.get("v")
+    if (
+        not isinstance(version, int)
+        or isinstance(version, bool)
+        or version != 1
+        or payload.get("sub") != "shared-password-admin"
+        or payload.get("aud") != "geopulse-admin-backend"
+        or not isinstance(issued_at, int)
+        or isinstance(issued_at, bool)
+        or not isinstance(expires_at, int)
+        or isinstance(expires_at, bool)
+        or not isinstance(payload.get("nonce"), str)
+        or not payload["nonce"]
+        or len(payload["nonce"]) > 128
+        or issued_at > now + 30
+        or expires_at <= now
+        or expires_at <= issued_at
+        or expires_at - issued_at > PASSWORD_ASSERTION_MAX_LIFETIME_SECONDS
+    ):
+        raise AdminAuthError("Sign in to access the administrator.")
+    return payload
+
+
 def auth_required(env=None):
-    """Require Auth0 for backend-only deployments and when explicitly requested."""
+    """Require administrator authentication for protected backend deployments."""
     env = os.environ if env is None else env
     backend_only = env.get("GEOPULSE_BACKEND_API_ONLY", "").strip().lower()
     if backend_only in {"1", "true", "yes", "on"}:
@@ -159,4 +244,6 @@ def auth_required(env=None):
     explicit = env.get("GEOPULSE_ADMIN_AUTH_REQUIRED")
     if explicit is not None:
         return explicit.strip().lower() in {"1", "true", "yes", "on"}
+    if env.get("GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET", "").strip():
+        return True
     return bool(env.get("K_SERVICE"))
