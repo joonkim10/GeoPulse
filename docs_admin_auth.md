@@ -28,6 +28,28 @@
 
 Client ID와 audience는 로그인 구성에 필요한 공개 식별자이며 비밀 키가 아닙니다. 서버는 서명, issuer, audience, 승인된 client, `geopulse:admin` 권한, `sub` 허용 목록을 확인합니다. 설정이 빠지면 공개 서비스는 동작할 수 있지만 관리자 API는 닫힌 상태로 응답합니다.
 
+## Vercel 관리자용 공용 비밀번호
+
+독립 Vercel 관리자 대시보드는 Auth0 대신 공용 비밀번호로도 로그인할 수
+있습니다. Auth0 검증은 그대로 유지됩니다. 비밀번호 원문과 scrypt 해시는
+Vercel에만 두고, GeoPulse 백엔드는 같은
+`GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET`으로 Vercel이 발급한 60초 서명
+assertion만 검증합니다. 이 흐름은 백엔드 API에서 Auth0 권한 검사를 우회하지
+않으며, pipeline 처리 코드는 변경하지 않습니다.
+
+백엔드 환경변수:
+
+| 변수 | 용도 |
+| --- | --- |
+| `GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` | Vercel과 백엔드에 동일하게 설정하는 32바이트 이상의 비밀 서명 키 |
+| `GEOPULSE_ADMIN_AUTH_REQUIRED` | `1`; Auth0 bearer 또는 유효한 Vercel 서명 assertion을 요구합니다. |
+
+`GEOPULSE_ADMIN_PASSWORD_HASH`는 Vercel 서버 환경변수에만 추가합니다. 해시
+생성 방법과 Vercel 설정 절차는 `vercel-admin-dashboard/README.md`를
+참고하세요. 실제 비밀번호, 해시, 서명 키를 GitHub나 로그에 넣지 마세요.
+공용 비밀번호 로그인은 Vercel 관리자 대시보드에만 적용되며
+`admin_dashboard/server.py`의 별도 Python UI는 기존 Auth0 로그인만 사용합니다.
+
 ## RunPod Pod 관리
 
 RunPod 제어 요청은 분석 백엔드가 아니라 독립 관리자 서버가 RunPod REST API에 직접 보냅니다. 다음 값은 관리자 서버의 환경변수로만 설정합니다.

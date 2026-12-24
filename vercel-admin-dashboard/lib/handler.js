@@ -5,6 +5,15 @@ import {
   verifyAdminToken,
 } from "./auth.js";
 import {
+  PasswordAuthError,
+  createBackendAdminAssertion,
+  createPasswordSessionCookie,
+  getPasswordAuthConfig,
+  passwordCookieHeader,
+  verifyAdminPassword,
+  verifyDashboardCookie,
+} from "./password-auth.js";
+import {
   getRunPodConnectionConfig,
   getRunPodControlStatus,
   performRunPodAction,
@@ -13,7 +22,11 @@ import {
 
 const MAX_REQUEST_BYTES = 50 * 1024 * 1024;
 const MAX_RUNPOD_ACTION_BYTES = 4096;
+const MAX_PASSWORD_LOGIN_BYTES = 4096;
 const PROXY_TIMEOUT_MS = 15_000;
+const PASSWORD_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const PASSWORD_LOGIN_ATTEMPT_LIMIT = 5;
+const passwordLoginAttempts = new Map();
 const FORWARDED_RESPONSE_HEADERS = [
   "cache-control",
   "content-disposition",
@@ -177,7 +190,7 @@ async function streamResponse(res, upstream) {
   }
 }
 
-async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body }) {
+async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body, session }) {
   const base = getBackendBase(env);
   if (!base) {
     sendJson(res, 503, { error: "GeoPulse backend is not configured." });
@@ -186,8 +199,11 @@ async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body }) {
   const headers = new Headers({
     Accept: req.headers?.accept || "application/json",
   });
-  const authorization = req.headers?.authorization;
-  if (typeof authorization === "string") headers.set("Authorization", authorization);
+  if (session.method === "auth0") {
+    headers.set("Authorization", `Bearer ${session.token}`);
+  } else {
+    headers.set("X-GeoPulse-Admin-Session", createBackendAdminAssertion(env));
+  }
   const contentType = req.headers?.["content-type"];
   if (typeof contentType === "string") headers.set("Content-Type", contentType);
   const range = req.headers?.range;
@@ -221,9 +237,94 @@ async function proxyBackend(req, res, requestUrl, { env, fetchImpl, body }) {
 
 async function requireAdmin(req, { env, fetchImpl, tokenVerifier }) {
   const token = getBearerToken(req.headers?.authorization);
-  if (!token) throw new AdminAuthError("Sign in to access the administrator.");
-  const claims = await tokenVerifier(token, { env, fetchImpl });
-  return { token, claims };
+  if (token) {
+    const claims = await tokenVerifier(token, { env, fetchImpl });
+    return { method: "auth0", token, claims };
+  }
+  try {
+    const claims = verifyDashboardCookie(req, env);
+    if (claims) return { method: "password", claims };
+  } catch (error) {
+    if (error instanceof PasswordAuthError) {
+      throw new AdminAuthError(error.message, error.status);
+    }
+    throw error;
+  }
+  throw new AdminAuthError("Sign in to access the administrator.");
+}
+
+function hasAuth0Config(env) {
+  return [
+    "AUTH0_ISSUER_URL",
+    "GEOPULSE_ADMIN_AUDIENCE",
+    "GEOPULSE_ADMIN_CLIENT_ID",
+    "GEOPULSE_ADMIN_SUBJECTS",
+  ].some((key) => (env[key] || "").trim());
+}
+
+function publicLoginConfig(env) {
+  let auth0 = null;
+  let auth0Error = null;
+  if (hasAuth0Config(env)) {
+    try {
+      auth0 = publicAuthConfig(env);
+    } catch (error) {
+      auth0Error = error;
+    }
+  }
+  let password = null;
+  let passwordError = null;
+  try {
+    password = getPasswordAuthConfig(env);
+  } catch (error) {
+    passwordError = error;
+  }
+  if (!password && !auth0) {
+    throw passwordError || auth0Error
+      || new AdminAuthError("Admin authentication is not configured.", 503);
+  }
+  return {
+    required: true,
+    auth0_enabled: Boolean(auth0),
+    password_enabled: Boolean(password),
+    ...(auth0 || {}),
+  };
+}
+
+function passwordLoginKey(req) {
+  const forwarded = req.headers?.["x-forwarded-for"];
+  const candidate = typeof forwarded === "string"
+    ? forwarded.split(",")[0].trim()
+    : req.socket?.remoteAddress || "unknown";
+  return candidate.slice(0, 96) || "unknown";
+}
+
+function checkPasswordLoginLimit(req, now = Date.now()) {
+  for (const [key, state] of passwordLoginAttempts) {
+    if (state.resetAt <= now) passwordLoginAttempts.delete(key);
+  }
+  const state = passwordLoginAttempts.get(passwordLoginKey(req));
+  if (state && state.resetAt > now && state.count >= PASSWORD_LOGIN_ATTEMPT_LIMIT) {
+    return Math.max(1, Math.ceil((state.resetAt - now) / 1000));
+  }
+  return 0;
+}
+
+function recordPasswordLoginFailure(req, now = Date.now()) {
+  const key = passwordLoginKey(req);
+  let state = passwordLoginAttempts.get(key);
+  if (!state || state.resetAt <= now) {
+    if (passwordLoginAttempts.size >= 2048) {
+      const oldestKey = passwordLoginAttempts.keys().next().value;
+      if (oldestKey !== undefined) passwordLoginAttempts.delete(oldestKey);
+    }
+    state = { count: 0, resetAt: now + PASSWORD_LOGIN_WINDOW_MS };
+  }
+  state.count += 1;
+  passwordLoginAttempts.set(key, state);
+  return state.count >= PASSWORD_LOGIN_ATTEMPT_LIMIT
+    ? Math.max(1, Math.ceil((state.resetAt - now) / 1000))
+    : 0;
 }
 
 export async function handleAdminRequest(req, res, options = {}) {
@@ -245,12 +346,105 @@ export async function handleAdminRequest(req, res, options = {}) {
   }
   if (route === "/api/admin/auth/config" && method === "GET") {
     try {
-      sendJson(res, 200, publicAuthConfig(env));
+      sendJson(res, 200, publicLoginConfig(env));
     } catch (error) {
       sendJson(
         res,
-        error instanceof AdminAuthError ? error.status : 503,
-        { error: error instanceof AdminAuthError ? error.message : "Admin authentication is not configured." },
+        error instanceof AdminAuthError || error instanceof PasswordAuthError
+          ? error.status
+          : 503,
+        {
+          error: error instanceof AdminAuthError || error instanceof PasswordAuthError
+            ? error.message
+            : "Admin authentication is not configured.",
+        },
+      );
+    }
+    return;
+  }
+
+  const passwordLoginRoute = "/api/admin/auth/password/login";
+  const passwordLogoutRoute = "/api/admin/auth/password/logout";
+  if (route === passwordLoginRoute || route === passwordLogoutRoute) {
+    if (method !== "POST") {
+      res.setHeader("Allow", "POST");
+      sendJson(res, 405, { error: "Method not allowed." });
+      return;
+    }
+    if (!requestIsSameOrigin(req)) {
+      sendJson(res, 403, { error: "Request must come from this dashboard." });
+      return;
+    }
+    if (!String(req.headers?.["content-type"] || "").toLowerCase().startsWith("application/json")) {
+      sendJson(res, 415, { error: "Expected application/json." });
+      return;
+    }
+    if (route === passwordLogoutRoute) {
+      const forwardedProto = String(req.headers?.["x-forwarded-proto"] || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+      res.setHeader("Set-Cookie", passwordCookieHeader("", {
+        secure: env.NODE_ENV === "production" || forwardedProto === "https",
+        clear: true,
+      }));
+      sendJson(res, 200, { authenticated: false });
+      return;
+    }
+    const retryAfter = checkPasswordLoginLimit(req);
+    if (retryAfter) {
+      res.setHeader("Retry-After", String(retryAfter));
+      sendJson(res, 429, { error: "Too many password attempts. Try again later." });
+      return;
+    }
+    let body;
+    try {
+      body = await readRequestBody(req, MAX_PASSWORD_LOGIN_BYTES);
+    } catch (error) {
+      sendJson(res, error.status || 400, { error: error.message || "Invalid login request." });
+      return;
+    }
+    let payload;
+    try {
+      payload = JSON.parse(body.toString("utf8"));
+    } catch {
+      sendJson(res, 400, { error: "Invalid login request." });
+      return;
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      sendJson(res, 400, { error: "Invalid login request." });
+      return;
+    }
+    try {
+      if (!await verifyAdminPassword(payload.password, env)) {
+        const blockedFor = recordPasswordLoginFailure(req);
+        if (blockedFor) {
+          res.setHeader("Retry-After", String(blockedFor));
+          sendJson(res, 429, { error: "Too many password attempts. Try again later." });
+        } else {
+          sendJson(res, 401, { error: "Incorrect administrator password." });
+        }
+        return;
+      }
+      passwordLoginAttempts.delete(passwordLoginKey(req));
+      const forwardedProto = String(req.headers?.["x-forwarded-proto"] || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+      res.setHeader("Set-Cookie", passwordCookieHeader(
+        createPasswordSessionCookie(env),
+        { secure: env.NODE_ENV === "production" || forwardedProto === "https" },
+      ));
+      sendJson(res, 200, { authenticated: true, auth_method: "password" });
+    } catch (error) {
+      sendJson(
+        res,
+        error instanceof PasswordAuthError ? error.status : 503,
+        {
+          error: error instanceof PasswordAuthError
+            ? error.message
+            : "Password authentication is not configured.",
+        },
       );
     }
     return;
@@ -269,7 +463,7 @@ export async function handleAdminRequest(req, res, options = {}) {
   }
 
   if (route === "/api/admin/auth/session" && method === "GET") {
-    sendJson(res, 200, { authenticated: true });
+    sendJson(res, 200, { authenticated: true, auth_method: session.method });
     return;
   }
   if (route === "/api/admin/runpod/config" && method === "GET") {
@@ -281,6 +475,9 @@ export async function handleAdminRequest(req, res, options = {}) {
       env,
       fetchImpl,
       token: session.token,
+      backendAssertion: session.method === "password"
+        ? createBackendAdminAssertion(env)
+        : null,
     });
     sendJson(res, 200, status);
     return;
@@ -351,5 +548,5 @@ export async function handleAdminRequest(req, res, options = {}) {
       return;
     }
   }
-  await proxyBackend(req, res, requestUrl, { env, fetchImpl, body });
+  await proxyBackend(req, res, requestUrl, { env, fetchImpl, body, session });
 }

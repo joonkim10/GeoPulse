@@ -1,6 +1,9 @@
 """Offline Auth0 admin authorization and endpoint tests."""
 
 from contextlib import contextmanager
+import base64
+import hashlib
+import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
@@ -20,6 +23,7 @@ from geopulse_mcp.admin_auth import (
     AdminAuthError,
     auth_required,
     verify_admin_token,
+    verify_password_proxy_assertion,
 )
 
 
@@ -27,6 +31,30 @@ ISSUER = "https://geopulse-admin-test.us.auth0.com/"
 AUDIENCE = "https://geopulse.example/admin-api"
 CLIENT_ID = "admin-client-test"
 SUBJECT = "auth0|admin-test"
+PASSWORD_SESSION_SECRET = "test-only-session-secret-that-is-at-least-32-bytes"
+
+
+def password_assertion(secret=PASSWORD_SESSION_SECRET, **changes):
+    now = int(__import__("time").time())
+    payload = {
+        "v": 1,
+        "sub": "shared-password-admin",
+        "aud": "geopulse-admin-backend",
+        "iat": now,
+        "exp": now + 60,
+        "nonce": "test-nonce",
+    }
+    payload.update(changes)
+    encoded = base64.urlsafe_b64encode(
+        json.dumps(payload, separators=(",", ":")).encode()
+    ).decode().rstrip("=")
+    signature = hmac.new(
+        secret.encode(),
+        b"geopulse-backend-assertion-v1\n" + encoded.encode(),
+        hashlib.sha256,
+    ).digest()
+    encoded_signature = base64.urlsafe_b64encode(signature).decode().rstrip("=")
+    return f"{encoded}.{encoded_signature}"
 
 
 class AdminAuthTests(unittest.TestCase):
@@ -125,6 +153,42 @@ class AdminAuthTests(unittest.TestCase):
             "GEOPULSE_ADMIN_AUTH_REQUIRED": "0",
         }))
 
+    def test_password_proxy_assertion_requires_valid_signature_audience_and_short_expiry(self):
+        env = {"GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET}
+        now = int(__import__("time").time())
+        valid = password_assertion(iat=now, exp=now + 60)
+        self.assertEqual(
+            verify_password_proxy_assertion(valid, env=env, now_seconds=now)["sub"],
+            "shared-password-admin",
+        )
+        with self.assertRaises(AdminAuthError):
+            verify_password_proxy_assertion(
+                password_assertion(aud="another-service"), env=env, now_seconds=now
+            )
+        with self.assertRaises(AdminAuthError):
+            verify_password_proxy_assertion(
+                password_assertion(v=True), env=env, now_seconds=now
+            )
+        with self.assertRaises(AdminAuthError):
+            verify_password_proxy_assertion(
+                password_assertion(exp=now - 1), env=env, now_seconds=now
+            )
+        with self.assertRaises(AdminAuthError):
+            verify_password_proxy_assertion(
+                password_assertion(exp=now + 121), env=env, now_seconds=now
+            )
+        with self.assertRaises(AdminAuthError):
+            verify_password_proxy_assertion(valid + "tampered", env=env, now_seconds=now)
+
+    def test_password_session_secret_enables_backend_authentication(self):
+        self.assertTrue(auth_required({
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+        }))
+        self.assertFalse(auth_required({
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+            "GEOPULSE_ADMIN_AUTH_REQUIRED": "0",
+        }))
+
 
 class AdminHTTPAuthTests(unittest.TestCase):
     @contextmanager
@@ -182,6 +246,55 @@ class AdminHTTPAuthTests(unittest.TestCase):
                 self.assertEqual(config["audience"], AUDIENCE)
                 self.assertNotIn("GEOPULSE_ADMIN_SUBJECTS", config)
                 verify.assert_not_called()
+
+    def test_backend_accepts_only_a_valid_vercel_password_assertion(self):
+        env = {
+            "GEOPULSE_ADMIN_AUTH_REQUIRED": "1",
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+        }
+        with patch.dict("os.environ", env, clear=True), patch(
+            "admin_server.admin_auth.verify_admin_token"
+        ) as verify_auth0:
+            with self.server() as base:
+                with self.assertRaises(HTTPError) as denied:
+                    urlopen(f"{base}/api/admin/auth/session", timeout=3)
+                self.assertEqual(denied.exception.code, 401)
+
+                response = urlopen(Request(
+                    f"{base}/api/admin/auth/session",
+                    headers={
+                        "X-GeoPulse-Admin-Session": password_assertion(),
+                    },
+                ), timeout=3)
+                self.assertEqual(json.load(response), {"authenticated": True})
+                verify_auth0.assert_not_called()
+
+                with patch(
+                    "admin_server.perform_pod_action",
+                    return_value={"action": "start"},
+                ) as pod_action:
+                    write_response = urlopen(Request(
+                        f"{base}/api/admin/runpod/start",
+                        data=b"{}",
+                        headers={
+                            "Content-Type": "application/json",
+                            "Origin": base,
+                            "X-GeoPulse-Admin-Session": password_assertion(),
+                        },
+                    ), timeout=3)
+                    self.assertEqual(write_response.status, 202)
+                    self.assertEqual(json.load(write_response), {"action": "start"})
+                    pod_action.assert_called_once_with("start")
+
+                with self.assertRaises(HTTPError) as forged:
+                    urlopen(Request(
+                        f"{base}/api/admin/auth/session",
+                        headers={
+                            "X-GeoPulse-Admin-Session": password_assertion()
+                            + "tampered",
+                        },
+                    ), timeout=3)
+                self.assertEqual(forged.exception.code, 401)
 
 
 if __name__ == "__main__":

@@ -438,3 +438,61 @@ html.auth-pending::after {
 .admin-auth-message h1 { margin: 0; font-size: 24px; }
 .admin-auth-message p { max-width: 480px; margin: 0; color: var(--ink-soft); line-height: 1.6; }
 .admin-auth-message a { color: var(--forest); }
+.admin-auth-card {
+  display: grid;
+  gap: 16px;
+  width: min(420px, calc(100vw - 40px));
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 56px rgb(20 44 30 / 10%);
+  text-align: left;
+}
+.admin-auth-card h1 { margin: 0; font-size: 24px; }
+.admin-auth-card > p { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+.admin-auth-password-form { display: grid; gap: 10px; }
+.admin-auth-password-form label { font-size: 13px; font-weight: 650; color: var(--ink); }
+.admin-auth-password-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  font: inherit;
+}
+.admin-auth-primary {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--forest);
+  border-radius: 7px;
+  background: var(--forest);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.admin-auth-primary:hover { background: #173d2b; }
+.admin-auth-primary:disabled { opacity: .65; cursor: wait; }
+.admin-auth-error {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #fff0ed;
+  color: #8a3022 !important;
+  font-size: 13px;
+}
+.admin-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.admin-auth-divider::before,
+.admin-auth-divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}

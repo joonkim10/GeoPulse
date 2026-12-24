@@ -1653,16 +1653,19 @@ class AdminHandler(BaseHTTPRequestHandler):
     def _send_error_json(self, message, status):
         self._send_json({"error": message}, status)
 
-    def _admin_auth_failure(self, header):
+    def _admin_auth_failure(self, header, password_assertion=None):
         if not admin_auth.auth_required():
             return None
         try:
-            token = admin_auth.bearer_token(header)
-            if token is None:
-                raise admin_auth.AdminAuthError(
-                    "Sign in to access the administrator.", 401
-                )
-            admin_auth.verify_admin_token(token)
+            if password_assertion is not None:
+                admin_auth.verify_password_proxy_assertion(password_assertion)
+            else:
+                token = admin_auth.bearer_token(header)
+                if token is None:
+                    raise admin_auth.AdminAuthError(
+                        "Sign in to access the administrator.", 401
+                    )
+                admin_auth.verify_admin_token(token)
         except admin_auth.AdminAuthError as error:
             self.send_response(error.status)
             if error.status == 401:
@@ -1741,7 +1744,8 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         if path.startswith("/api/admin/") and self._admin_auth_failure(
-            self.headers.get("Authorization")
+            self.headers.get("Authorization"),
+            self.headers.get("X-GeoPulse-Admin-Session"),
         ):
             return
 
@@ -2135,7 +2139,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_error_json("Not found", 404)
             return
 
-        if self._admin_auth_failure(self.headers.get("Authorization")):
+        if self._admin_auth_failure(
+            self.headers.get("Authorization"),
+            self.headers.get("X-GeoPulse-Admin-Session"),
+        ):
             return
 
         origin = self.headers.get("Origin")

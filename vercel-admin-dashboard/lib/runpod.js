@@ -259,18 +259,18 @@ async function probeBackend(env, fetchImpl) {
   return { healthy: false, status: "not_ready" };
 }
 
-async function getPipelineActive(env, token, fetchImpl) {
+async function getPipelineActive(env, { token, backendAssertion }, fetchImpl) {
   const base = backendUrl(env);
-  if (!base || !token) return null;
+  if (!base || (!token && !backendAssertion)) return null;
   const prefix = base.pathname.replace(/\/+$/, "");
   const stateUrl = new URL(`${prefix}/api/admin/state`, base.origin);
+  const headers = { Accept: "application/json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (backendAssertion) headers["X-GeoPulse-Admin-Session"] = backendAssertion;
   let response;
   try {
     response = await fetchImpl(stateUrl, {
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${token}`,
-      },
+      headers,
       signal: AbortSignal.timeout(5000),
       redirect: "error",
     });
@@ -300,6 +300,7 @@ export async function getRunPodControlStatus({
   env = process.env,
   fetchImpl = fetch,
   token = null,
+  backendAssertion = null,
 } = {}) {
   const configured = Boolean(
     (env.RUNPOD_API_KEY || "").trim()
@@ -326,7 +327,7 @@ export async function getRunPodControlStatus({
     ? { healthy: false, status: "pod_stopped" }
     : await probeBackend(env, fetchImpl);
   const pipelineActive = backend.healthy
-    ? await getPipelineActive(env, token, fetchImpl)
+    ? await getPipelineActive(env, { token, backendAssertion }, fetchImpl)
     : null;
   return {
     configured,

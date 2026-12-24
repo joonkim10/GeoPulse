@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { createHmac, scryptSync } from "node:crypto";
 import test from "node:test";
 
 import { handleAdminRequest } from "../lib/handler.js";
 import { getRunPodControlStatus } from "../lib/runpod.js";
+import { createPasswordSessionCookie } from "../lib/password-auth.js";
 
 const authEnv = {
   AUTH0_ISSUER_URL: "https://geopulse-test.auth0.com/",
@@ -11,6 +13,19 @@ const authEnv = {
   GEOPULSE_ADMIN_SUBJECTS: "auth0|admin",
 };
 const claims = { sub: "auth0|admin" };
+const sharedPassword = "test-only-shared-admin-password";
+const passwordSecret = "test-only-session-secret-that-is-32-bytes-minimum";
+const passwordSalt = Buffer.from("admin-test-salt!");
+const passwordHash = scryptSync(sharedPassword, passwordSalt, 64, {
+  N: 32_768,
+  r: 8,
+  p: 1,
+  maxmem: 64 * 1024 * 1024,
+}).toString("base64url");
+const passwordEnv = {
+  GEOPULSE_ADMIN_PASSWORD_HASH: `scrypt$32768$8$1$${passwordSalt.toString("base64url")}$${passwordHash}$v1`,
+  GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET: passwordSecret,
+};
 
 function request(url, {
   method = "GET",
@@ -63,6 +78,8 @@ test("Auth0 config works with the backend offline and omits secrets", async () =
   );
   assert.equal(res.statusCode, 200);
   assert.equal(jsonBody(res).required, true);
+  assert.equal(jsonBody(res).auth0_enabled, true);
+  assert.equal(jsonBody(res).password_enabled, false);
   assert.equal(JSON.stringify(jsonBody(res)).includes("RUNPOD_API_KEY"), false);
 });
 
@@ -263,4 +280,187 @@ test("RunPod stop requires exact STOP and calls only the Pod stop route", async 
   assert.equal(jsonBody(accepted).action, "stop");
   assert.equal(callCount, 1);
   assert.equal(accepted.body.toString("utf8").includes("private-test-key"), false);
+});
+
+test("password-only configuration exposes no password hash or signing secret", async () => {
+  const res = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/config"),
+    res,
+    { env: passwordEnv },
+  );
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(jsonBody(res), {
+    required: true,
+    auth0_enabled: false,
+    password_enabled: true,
+  });
+  assert.equal(res.body.toString("utf8").includes(passwordSecret), false);
+  assert.equal(res.body.toString("utf8").includes(passwordHash), false);
+});
+
+test("working password login remains available if optional Auth0 settings are incomplete", async () => {
+  const res = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/config"),
+    res,
+    {
+      env: {
+        ...passwordEnv,
+        AUTH0_ISSUER_URL: "incomplete-auth0-setting",
+      },
+    },
+  );
+  assert.equal(res.statusCode, 200);
+  assert.equal(jsonBody(res).auth0_enabled, false);
+  assert.equal(jsonBody(res).password_enabled, true);
+});
+
+test("valid Auth0 login remains available if optional password settings are invalid", async () => {
+  const res = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/config"),
+    res,
+    {
+      env: {
+        ...authEnv,
+        GEOPULSE_ADMIN_PASSWORD_HASH: "not-a-valid-scrypt-hash",
+        GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET: passwordSecret,
+      },
+    },
+  );
+  assert.equal(res.statusCode, 200);
+  assert.equal(jsonBody(res).auth0_enabled, true);
+  assert.equal(jsonBody(res).password_enabled, false);
+});
+
+test("password login issues an HttpOnly secure cookie and authenticates the session", async () => {
+  const headers = {
+    origin: "https://dashboard.example.test",
+    host: "dashboard.example.test",
+    "x-forwarded-proto": "https",
+    "x-forwarded-for": "192.0.2.10",
+    "content-type": "application/json",
+  };
+  const login = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/password/login", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ password: sharedPassword }),
+    }),
+    login,
+    { env: passwordEnv },
+  );
+  assert.equal(login.statusCode, 200);
+  assert.match(login.headers["set-cookie"], /HttpOnly/);
+  assert.match(login.headers["set-cookie"], /Secure/);
+  assert.match(login.headers["set-cookie"], /SameSite=Strict/);
+  assert.equal(login.body.toString("utf8").includes(passwordSecret), false);
+  assert.equal(login.body.toString("utf8").includes(sharedPassword), false);
+
+  const cookie = login.headers["set-cookie"].split(";", 1)[0];
+  const session = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/session", {
+      headers: { cookie },
+    }),
+    session,
+    {
+      env: passwordEnv,
+      tokenVerifier: async () => { throw new Error("Auth0 should not be checked"); },
+    },
+  );
+  assert.deepEqual(jsonBody(session), {
+    authenticated: true,
+    auth_method: "password",
+  });
+});
+
+test("password login applies a per-instance failed-attempt limit", async () => {
+  const headers = {
+    origin: "https://dashboard.example.test",
+    host: "dashboard.example.test",
+    "x-forwarded-proto": "https",
+    "x-forwarded-for": "192.0.2.77",
+    "content-type": "application/json",
+  };
+  let lastResponse;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    lastResponse = response();
+    await handleAdminRequest(
+      request("/api/admin/auth/password/login", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ password: "incorrect test password" }),
+      }),
+      lastResponse,
+      { env: passwordEnv },
+    );
+  }
+  assert.equal(lastResponse.statusCode, 429);
+  assert.ok(lastResponse.headers["retry-after"]);
+});
+
+test("password sessions proxy a short-lived signed assertion to the backend", async () => {
+  const cookie = `geopulse_admin_session=${createPasswordSessionCookie(passwordEnv)}`;
+  let upstreamHeaders;
+  const res = response();
+  await handleAdminRequest(
+    request("/api/admin/state", { headers: { cookie } }),
+    res,
+    {
+      env: { ...passwordEnv, GEOPULSE_BACKEND_URL: "https://backend.example.test" },
+      fetchImpl: async (_url, options) => {
+        upstreamHeaders = options.headers;
+        return new Response(JSON.stringify({ run: { status: "idle" } }), { status: 200 });
+      },
+    },
+  );
+  assert.equal(res.statusCode, 200);
+  assert.equal(upstreamHeaders.get("authorization"), null);
+  const assertion = upstreamHeaders.get("x-geopulse-admin-session");
+  assert.ok(assertion);
+  const [payloadPart, signature] = assertion.split(".");
+  const expected = createHmac("sha256", passwordSecret)
+    .update(`geopulse-backend-assertion-v1\n${payloadPart}`)
+    .digest("base64url");
+  assert.equal(signature, expected);
+  assert.equal(JSON.parse(Buffer.from(payloadPart, "base64url").toString()).aud, "geopulse-admin-backend");
+});
+
+test("password login enforces same-origin and clears its cookie on logout", async () => {
+  const blocked = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/password/login", {
+      method: "POST",
+      headers: {
+        origin: "https://attacker.example",
+        host: "dashboard.example.test",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ password: sharedPassword }),
+    }),
+    blocked,
+    { env: passwordEnv },
+  );
+  assert.equal(blocked.statusCode, 403);
+
+  const logout = response();
+  await handleAdminRequest(
+    request("/api/admin/auth/password/logout", {
+      method: "POST",
+      headers: {
+        origin: "https://dashboard.example.test",
+        host: "dashboard.example.test",
+        "x-forwarded-proto": "https",
+        "content-type": "application/json",
+      },
+      body: "{}",
+    }),
+    logout,
+    { env: passwordEnv },
+  );
+  assert.equal(logout.statusCode, 200);
+  assert.match(logout.headers["set-cookie"], /Max-Age=0/);
 });
