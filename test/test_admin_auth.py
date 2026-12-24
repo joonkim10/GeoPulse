@@ -22,7 +22,11 @@ from geopulse_mcp.admin_auth import (
     AdminAuthConfig,
     AdminAuthError,
     auth_required,
+    create_password_dashboard_cookie,
+    password_auth_configured,
+    verify_admin_password,
     verify_admin_token,
+    verify_password_dashboard_cookie,
     verify_password_proxy_assertion,
 )
 
@@ -32,6 +36,24 @@ AUDIENCE = "https://geopulse.example/admin-api"
 CLIENT_ID = "admin-client-test"
 SUBJECT = "auth0|admin-test"
 PASSWORD_SESSION_SECRET = "test-only-session-secret-that-is-at-least-32-bytes"
+ADMIN_PASSWORD = "test-only-admin-password"
+
+
+def password_hash(password=ADMIN_PASSWORD, salt=b"test-salt-123456"):
+    digest = hashlib.scrypt(
+        password.encode(),
+        salt=salt,
+        n=32_768,
+        r=8,
+        p=1,
+        dklen=64,
+        maxmem=64 * 1024 * 1024,
+    )
+    encode = lambda value: base64.urlsafe_b64encode(value).decode().rstrip("=")
+    return f"scrypt$32768$8$1${encode(salt)}${encode(digest)}$v1"
+
+
+PASSWORD_HASH = password_hash()
 
 
 def password_assertion(secret=PASSWORD_SESSION_SECRET, **changes):
@@ -189,6 +211,48 @@ class AdminAuthTests(unittest.TestCase):
             "GEOPULSE_ADMIN_AUTH_REQUIRED": "0",
         }))
 
+    def test_password_hash_verification_and_signed_dashboard_cookie(self):
+        env = {
+            "GEOPULSE_ADMIN_PASSWORD_HASH": PASSWORD_HASH,
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+        }
+        now = int(__import__("time").time())
+        self.assertTrue(password_auth_configured(env))
+        self.assertTrue(verify_admin_password(ADMIN_PASSWORD, env=env))
+        self.assertFalse(verify_admin_password("incorrect", env=env))
+        cookie = create_password_dashboard_cookie(
+            ADMIN_PASSWORD, env=env, now_seconds=now
+        )
+        self.assertEqual(
+            verify_password_dashboard_cookie(cookie, env=env, now_seconds=now)["aud"],
+            "geopulse-dashboard",
+        )
+        with self.assertRaises(AdminAuthError):
+            verify_password_dashboard_cookie(
+                cookie + "tampered", env=env, now_seconds=now
+            )
+        with self.assertRaises(AdminAuthError):
+            create_password_dashboard_cookie("incorrect", env=env, now_seconds=now)
+
+    def test_password_auth_rejects_partial_or_unsupported_hash_configuration(self):
+        with self.assertRaises(AdminAuthError):
+            verify_admin_password(ADMIN_PASSWORD, env={
+                "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+            })
+        with self.assertRaises(AdminAuthError):
+            verify_admin_password(ADMIN_PASSWORD, env={
+                "GEOPULSE_ADMIN_PASSWORD_HASH": PASSWORD_HASH,
+            })
+        with self.assertRaises(AdminAuthError):
+            verify_admin_password(ADMIN_PASSWORD, env={
+                "GEOPULSE_ADMIN_PASSWORD_HASH": "scrypt$1$1$1$bad$bad$v1",
+                "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+            })
+
+    def test_admin_auth_is_required_by_default_and_can_be_explicitly_disabled(self):
+        self.assertTrue(auth_required({}))
+        self.assertFalse(auth_required({"GEOPULSE_ADMIN_AUTH_REQUIRED": "0"}))
+
 
 class AdminHTTPAuthTests(unittest.TestCase):
     @contextmanager
@@ -225,16 +289,17 @@ class AdminHTTPAuthTests(unittest.TestCase):
                     f"{base}/api/admin/auth/session",
                     headers={"Authorization": "Bearer test-access-token"},
                 ), timeout=3)
-                self.assertEqual(json.load(response), {"authenticated": True})
+                self.assertEqual(
+                    json.load(response),
+                    {"authenticated": True, "auth_method": "auth0"},
+                )
                 verify.assert_called_once_with("test-access-token")
 
     def test_public_auth_config_does_not_require_a_bearer_token(self):
         env = {
             "GEOPULSE_ADMIN_AUTH_REQUIRED": "1",
-            "AUTH0_ISSUER_URL": ISSUER,
-            "GEOPULSE_ADMIN_AUDIENCE": AUDIENCE,
-            "GEOPULSE_ADMIN_CLIENT_ID": CLIENT_ID,
-            "GEOPULSE_ADMIN_SUBJECTS": SUBJECT,
+            "GEOPULSE_ADMIN_PASSWORD_HASH": PASSWORD_HASH,
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
         }
         with patch.dict("os.environ", env), patch(
             "admin_server.admin_auth.verify_admin_token"
@@ -242,10 +307,63 @@ class AdminHTTPAuthTests(unittest.TestCase):
             with self.server() as base:
                 response = urlopen(f"{base}/api/admin/auth/config", timeout=3)
                 config = json.load(response)
-                self.assertTrue(config["required"])
-                self.assertEqual(config["audience"], AUDIENCE)
-                self.assertNotIn("GEOPULSE_ADMIN_SUBJECTS", config)
+                self.assertEqual(config, {
+                    "required": True,
+                    "password_only": True,
+                    "password_enabled": True,
+                })
                 verify.assert_not_called()
+
+    def test_password_login_sets_http_only_cookie_for_protected_admin_api(self):
+        env = {
+            "GEOPULSE_ADMIN_AUTH_REQUIRED": "1",
+            "GEOPULSE_ADMIN_PASSWORD_HASH": PASSWORD_HASH,
+            "GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET": PASSWORD_SESSION_SECRET,
+        }
+        with patch.dict("os.environ", env, clear=True), patch(
+            "admin_server.admin_auth.verify_admin_token"
+        ) as verify_auth0:
+            with self.server() as base:
+                login_url = f"{base}/api/admin/auth/password/login"
+                wrong = Request(
+                    login_url,
+                    data=json.dumps({"password": "wrong"}).encode(),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Origin": base,
+                    },
+                )
+                with self.assertRaises(HTTPError) as denied_login:
+                    urlopen(wrong, timeout=5)
+                self.assertEqual(denied_login.exception.code, 401)
+
+                request = Request(
+                    login_url,
+                    data=json.dumps({"password": ADMIN_PASSWORD}).encode(),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Origin": base,
+                    },
+                )
+                with urlopen(request, timeout=5) as response:
+                    self.assertEqual(json.load(response), {
+                        "authenticated": True,
+                        "auth_method": "password",
+                    })
+                    cookie_header = response.headers.get("Set-Cookie", "")
+                    self.assertIn("HttpOnly", cookie_header)
+                    self.assertIn("SameSite=Strict", cookie_header)
+                    cookie = cookie_header.split(";", 1)[0]
+
+                session = urlopen(Request(
+                    f"{base}/api/admin/auth/session",
+                    headers={"Cookie": cookie},
+                ), timeout=3)
+                self.assertEqual(json.load(session), {
+                    "authenticated": True,
+                    "auth_method": "password",
+                })
+                verify_auth0.assert_not_called()
 
     def test_backend_accepts_only_a_valid_vercel_password_assertion(self):
         env = {
@@ -266,7 +384,10 @@ class AdminHTTPAuthTests(unittest.TestCase):
                         "X-GeoPulse-Admin-Session": password_assertion(),
                     },
                 ), timeout=3)
-                self.assertEqual(json.load(response), {"authenticated": True})
+                self.assertEqual(json.load(response), {
+                    "authenticated": True,
+                    "auth_method": "password-proxy",
+                })
                 verify_auth0.assert_not_called()
 
                 with patch(

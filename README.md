@@ -148,14 +148,23 @@ authenticated endpoints include:
 | `POST` | `/api/admin/runpod/restart` | Restart the Pod; request body must include `"confirmation":"STOP"` |
 | `GET` | `/api/admin/logs?limit=500` | Redacted live/current run log tail |
 | `GET` | `/api/admin/feeds` | Available RSS feed selection |
+| `GET` | `/api/admin/auth/config` | Public auth mode and password readiness; never returns hash or key |
+| `POST` | `/api/admin/auth/password/login` | Verify shared password and issue an HttpOnly session cookie |
+| `POST` | `/api/admin/auth/password/logout` | Clear the password session cookie |
 | `POST` | `/api/admin/runs` | Start a run or checkpoint using the existing validated options |
 | `POST` | `/api/admin/runs/stop` | Stop only the requested active run after exact `STOP` confirmation |
 | `GET` | `/api/admin/files...`, `/api/admin/log-files...`, `/api/admin/code...` | Existing JSON, log, and allowlisted source browsing/download features |
 | `GET` | `/healthz` | Backend process health, without exposing runtime configuration |
 
-All `/api/admin/*` endpoints except the public OAuth configuration endpoint
-require a valid administrator bearer token. Protected APIs also fail closed if
-Auth0 is not fully configured.
+Protected `/api/admin/*` endpoints require a verified administrator credential.
+The Replit combined `/admin` screen uses the shared-password session cookie;
+the API also retains Auth0 bearer and short-lived Vercel assertion verification
+for supported deployments. The password login endpoint is same-origin only,
+limits request size and failed attempts, and never returns or logs the password.
+Set `GEOPULSE_ADMIN_PASSWORD_HASH` and
+`GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` in Replit Secrets to use password login
+in the combined dashboard. Authentication is required by default; an explicit
+`GEOPULSE_ADMIN_AUTH_REQUIRED=0` disables it only for trusted local development.
 
 Usage estimates are aggregated from artifacts belonging to one `run_id`.
 `cost_status` and `cost_complete` indicate whether all call-producing stages
@@ -180,6 +189,10 @@ GEOPULSE_BACKEND_URL=http://127.0.0.1:8000 PORT=8080 \
 
 For local Auth0 testing, set the same Auth0 variables on the backend and register
 the dashboard's local callback URL and origin in Auth0.
+For the combined Replit `/admin` dashboard, configure the password hash and
+session secret in Replit Secrets instead. Use the hash generation instructions
+in `vercel-admin-dashboard/README.md`; never paste the password itself into
+project files or chat.
 Do not use a real RunPod key for local mock tests.
 
 Run the regression tests from the repository root:

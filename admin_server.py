@@ -13,6 +13,7 @@ import time
 import uuid
 import zipfile
 from datetime import datetime, timezone
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -71,8 +72,13 @@ BACKEND_API_ONLY = os.environ.get("GEOPULSE_BACKEND_API_ONLY", "").strip().lower
     "1", "true", "yes", "on",
 }
 MAX_REQUEST_BYTES = 16 * 1024
+MAX_PASSWORD_LOGIN_BYTES = 4 * 1024
 MAX_DOWNLOAD_SIZE_BYTES = 50 * 1024 * 1024
 MAX_JSON_ARCHIVE_BYTES = 50 * 1024 * 1024
+PASSWORD_LOGIN_RATE_WINDOW_SECONDS = 15 * 60
+PASSWORD_LOGIN_RATE_LIMIT = 5
+PASSWORD_LOGIN_FAILURES = {}
+PASSWORD_LOGIN_LOCK = threading.Lock()
 MAX_LOG_FILE_BYTES = 6 * 1024 * 1024
 MAX_LOG_ARCHIVE_BYTES = 35 * 1024 * 1024
 MAX_JSON_PREVIEW_BYTES = 2 * 1024 * 1024
@@ -1605,13 +1611,15 @@ class AdminHandler(BaseHTTPRequestHandler):
     def log_message(self, message_format, *args):
         LOGGER.info("%s - %s", self.address_string(), message_format % args)
 
-    def _send_bytes(self, body, content_type, status=200):
+    def _send_bytes(self, body, content_type, status=200, extra_headers=None):
         try:
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            for header_name, header_value in extra_headers or ():
+                self.send_header(header_name, header_value)
             path = urlsplit(self.path).path
             if path in {
                 "/", "/home.css", "/home.js", "/explore", "/explore/",
@@ -1642,30 +1650,56 @@ class AdminHandler(BaseHTTPRequestHandler):
             # The browser can leave a page while a polling response is in flight.
             return
 
-    def _send_json(self, payload, status=200):
+    def _send_json(self, payload, status=200, extra_headers=None):
         body = json.dumps(
             payload,
             ensure_ascii=False,
             separators=(",", ":"),
         ).encode("utf-8")
-        self._send_bytes(body, "application/json; charset=utf-8", status)
+        self._send_bytes(
+            body,
+            "application/json; charset=utf-8",
+            status,
+            extra_headers=extra_headers,
+        )
 
     def _send_error_json(self, message, status):
         self._send_json({"error": message}, status)
 
-    def _admin_auth_failure(self, header, password_assertion=None):
+    def _password_session_cookie(self):
+        cookie = SimpleCookie()
+        try:
+            cookie.load(self.headers.get("Cookie", ""))
+        except Exception:
+            return None
+        morsel = cookie.get(admin_auth.PASSWORD_DASHBOARD_COOKIE)
+        return morsel.value if morsel else None
+
+    def _admin_auth_failure(
+        self,
+        header,
+        password_assertion=None,
+        password_cookie=None,
+    ):
         if not admin_auth.auth_required():
+            self._admin_auth_method = "disabled"
             return None
         try:
             if password_assertion is not None:
                 admin_auth.verify_password_proxy_assertion(password_assertion)
+                self._admin_auth_method = "password-proxy"
             else:
                 token = admin_auth.bearer_token(header)
-                if token is None:
+                if token is not None:
+                    admin_auth.verify_admin_token(token)
+                    self._admin_auth_method = "auth0"
+                elif password_cookie is not None:
+                    admin_auth.verify_password_dashboard_cookie(password_cookie)
+                    self._admin_auth_method = "password"
+                else:
                     raise admin_auth.AdminAuthError(
                         "Sign in to access the administrator.", 401
                     )
-                admin_auth.verify_admin_token(token)
         except admin_auth.AdminAuthError as error:
             self.send_response(error.status)
             if error.status == 401:
@@ -1735,22 +1769,25 @@ class AdminHandler(BaseHTTPRequestHandler):
             if not admin_auth.auth_required():
                 self._send_json({"required": False})
                 return
-            try:
-                config = admin_auth.AdminAuthConfig.from_env()
-            except admin_auth.AdminAuthError as error:
-                self._send_error_json(str(error), error.status)
-                return
-            self._send_json({"required": True, **config.public_client_config()})
+            self._send_json({
+                "required": True,
+                "password_only": True,
+                "password_enabled": admin_auth.password_auth_configured(),
+            })
             return
 
         if path.startswith("/api/admin/") and self._admin_auth_failure(
             self.headers.get("Authorization"),
             self.headers.get("X-GeoPulse-Admin-Session"),
+            self._password_session_cookie(),
         ):
             return
 
         if path == "/api/admin/auth/session":
-            self._send_json({"authenticated": True})
+            self._send_json({
+                "authenticated": True,
+                "auth_method": getattr(self, "_admin_auth_method", "unknown"),
+            })
             return
 
         if path == "/api/admin/runpod/status":
@@ -2126,8 +2163,133 @@ class AdminHandler(BaseHTTPRequestHandler):
 
         self._send_error_json("Not found", 404)
 
+    def _same_origin_request(self):
+        origin = self.headers.get("Origin")
+        host = self.headers.get("Host", "")
+        try:
+            return bool(origin) and urlsplit(origin).netloc.casefold() == host.casefold()
+        except ValueError:
+            return False
+
+    def _password_login_rate_limited(self):
+        now = time.monotonic()
+        client = self.client_address[0]
+        with PASSWORD_LOGIN_LOCK:
+            attempts = [
+                timestamp
+                for timestamp in PASSWORD_LOGIN_FAILURES.get(client, [])
+                if now - timestamp < PASSWORD_LOGIN_RATE_WINDOW_SECONDS
+            ]
+            PASSWORD_LOGIN_FAILURES[client] = attempts
+            return len(attempts) >= PASSWORD_LOGIN_RATE_LIMIT
+
+    def _record_password_login_failure(self):
+        now = time.monotonic()
+        client = self.client_address[0]
+        with PASSWORD_LOGIN_LOCK:
+            attempts = [
+                timestamp
+                for timestamp in PASSWORD_LOGIN_FAILURES.get(client, [])
+                if now - timestamp < PASSWORD_LOGIN_RATE_WINDOW_SECONDS
+            ]
+            attempts.append(now)
+            PASSWORD_LOGIN_FAILURES[client] = attempts
+
+    def _clear_password_login_failures(self):
+        with PASSWORD_LOGIN_LOCK:
+            PASSWORD_LOGIN_FAILURES.pop(self.client_address[0], None)
+
+    def _handle_password_login(self):
+        if not self._same_origin_request():
+            self._send_error_json("Request must come from this dashboard", 403)
+            return
+        if not admin_auth.password_auth_configured():
+            self._send_error_json(
+                "Password authentication is not configured on the server.", 503
+            )
+            return
+        if self._password_login_rate_limited():
+            self._send_error_json(
+                "Too many failed sign-in attempts. Try again later.", 429
+            )
+            return
+        if self.headers.get_content_type() != "application/json":
+            self._send_error_json("Expected application/json", 415)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._send_error_json("Invalid request length", 400)
+            return
+        if length < 1 or length > MAX_PASSWORD_LOGIN_BYTES:
+            self._send_error_json("Invalid request size", 413)
+            return
+        try:
+            request = json.loads(self.rfile.read(length))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_error_json("Invalid JSON body", 400)
+            return
+        if not isinstance(request, dict) or not isinstance(request.get("password"), str):
+            self._send_error_json("Password is required", 400)
+            return
+
+        try:
+            token = admin_auth.create_password_dashboard_cookie(request["password"])
+        except admin_auth.AdminAuthError as error:
+            if error.status == 401:
+                self._record_password_login_failure()
+            self._send_error_json(str(error), error.status)
+            return
+
+        self._clear_password_login_failures()
+        forwarded_proto = self.headers.get("X-Forwarded-Proto", "").split(",", 1)[0]
+        host_name = self.headers.get("Host", "").split(":", 1)[0].casefold()
+        secure = forwarded_proto.strip().casefold() == "https" or host_name not in {
+            "localhost",
+            "127.0.0.1",
+            "::1",
+        }
+        cookie = (
+            f"{admin_auth.PASSWORD_DASHBOARD_COOKIE}={token}; Path=/; "
+            f"Max-Age={admin_auth.PASSWORD_DASHBOARD_COOKIE_SECONDS}; "
+            "HttpOnly; SameSite=Strict"
+        )
+        if secure:
+            cookie += "; Secure"
+        self._send_json(
+            {"authenticated": True, "auth_method": "password"},
+            extra_headers=(("Set-Cookie", cookie),),
+        )
+
+    def _handle_password_logout(self):
+        if not self._same_origin_request():
+            self._send_error_json("Request must come from this dashboard", 403)
+            return
+        host_name = self.headers.get("Host", "").split(":", 1)[0].casefold()
+        secure = (
+            self.headers.get("X-Forwarded-Proto", "").split(",", 1)[0].strip().casefold()
+            == "https"
+            or host_name not in {"localhost", "127.0.0.1", "::1"}
+        )
+        cookie = (
+            f"{admin_auth.PASSWORD_DASHBOARD_COOKIE}=; Path=/; Max-Age=0; "
+            "HttpOnly; SameSite=Strict"
+        )
+        if secure:
+            cookie += "; Secure"
+        self._send_json(
+            {"authenticated": False},
+            extra_headers=(("Set-Cookie", cookie),),
+        )
+
     def do_POST(self):
         route_path = urlsplit(self.path).path
+        if route_path == "/api/admin/auth/password/login":
+            self._handle_password_login()
+            return
+        if route_path == "/api/admin/auth/password/logout":
+            self._handle_password_logout()
+            return
         if route_path not in {
             "/api/admin/runs",
             "/api/admin/runs/stop",
@@ -2142,6 +2304,7 @@ class AdminHandler(BaseHTTPRequestHandler):
         if self._admin_auth_failure(
             self.headers.get("Authorization"),
             self.headers.get("X-GeoPulse-Admin-Session"),
+            self._password_session_cookie(),
         ):
             return
 

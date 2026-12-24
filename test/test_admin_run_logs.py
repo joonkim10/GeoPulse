@@ -32,7 +32,7 @@ class AdminRunLogsTests(unittest.TestCase):
             handler.path = "/api/admin/logs?limit=200"
             handler.headers = {"Authorization": ""}
             handler.response = None
-            handler._admin_auth_failure = lambda _header: None
+            handler._admin_auth_failure = lambda *_args: None
             handler._send_json = lambda payload, status=200: setattr(
                 handler, "response", (status, payload)
             )

@@ -63,19 +63,21 @@ the source run ID before execution.
 
 The combined development server serves the public demo and operations dashboard.
 It reads the deployment port from `PORT` and keeps the Replit preview on port
-5000 by default. For independent dashboard and RunPod deployment, follow the
-service-specific instructions in `README.md`. Dashboard hosts use Auth0 with
-the `geopulse:admin` permission, an authorized SPA client, and an explicit
-subject allowlist. The independent Vercel dashboard uses a shared password
-instead: keep its scrypt hash in Vercel and set the same
-`GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` in Vercel and the analysis backend.
-The Python-hosted dashboard continues to use Auth0. Independent dashboard hosts
-may also set `RUNPOD_API_KEY` and `RUNPOD_POD_ID` to manage an existing Pod;
-never put the API key in client code or logs. Pod stop and restart require
-typing `STOP`, and pipeline execution remains disabled until the backend Health
-Check succeeds. See `docs_admin_auth.md` for authentication and Pod setup. Open
-`/runpod-setup` for server-side configuration presence and a read-only
-RunPod/backend connection check; credentials are never entered there.
+5000 by default. The `/admin` screen uses the shared-password login; configure
+`GEOPULSE_ADMIN_PASSWORD_HASH` and
+`GEOPULSE_ADMIN_PASSWORD_SESSION_SECRET` in Replit Secrets. Authentication is
+required by default; set `GEOPULSE_ADMIN_AUTH_REQUIRED=0` only for a trusted
+local development environment. The independent Vercel dashboard uses the same
+password hash in Vercel and the same session secret in Vercel and the analysis
+backend. The separate `admin_dashboard/server.py` service continues to use
+Auth0. For independent dashboard and RunPod deployment, follow the
+service-specific instructions in `README.md` and `docs_admin_auth.md`.
+Independent dashboard hosts may also set `RUNPOD_API_KEY` and `RUNPOD_POD_ID`
+to manage an existing Pod; never put the API key in client code or logs. Pod
+stop and restart require typing `STOP`, and pipeline execution remains disabled
+until the backend Health Check succeeds. Open `/runpod-setup` for server-side
+configuration presence and a read-only RunPod/backend connection check;
+credentials are never entered there.
 
 ## Event analysis
 

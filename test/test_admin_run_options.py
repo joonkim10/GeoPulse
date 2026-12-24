@@ -25,6 +25,7 @@ class FakeAdminHandler(admin_server.AdminHandler):
         })
         self.rfile = io.BytesIO(body)
         self.response = None
+        self._admin_auth_failure = lambda *_args: None
 
     def _send_json(self, payload, status=200):
         self.response = (status, payload)
