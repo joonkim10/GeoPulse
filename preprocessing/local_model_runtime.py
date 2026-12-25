@@ -6,16 +6,184 @@ pipeline stage starts and can be explicitly evicted between stages.
 """
 
 import gc
+import fcntl
+import json
 import os
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_CACHE_DIR = Path(os.getenv("GEOPULSE_MODEL_CACHE", ROOT / "data" / "models"))
 MODEL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+GPU_LOCK_PATH = MODEL_CACHE_DIR / "gpu-inference.lock"
 os.environ.setdefault("HF_HOME", str(MODEL_CACHE_DIR / "huggingface"))
 os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(Path(os.environ["HF_HOME"]) / "hub"))
 os.environ.setdefault("TRANSFORMERS_CACHE", str(Path(os.environ["HF_HOME"]) / "hub"))
+_SERVER_CONTROL_LOCK = threading.RLock()
+_LEASE_STATE_LOCK = threading.Lock()
+_ACTIVE_LOCAL_MODEL_LEASES = 0
+
+
+def local_llm_base_url():
+    return os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip().rstrip("/")
+
+
+def _gpu_management_enabled():
+    value = os.getenv("GEOPULSE_LOCAL_LLM_GPU_MANAGEMENT", "1").strip().lower()
+    return value not in {"0", "false", "no", "off"}
+
+
+def _control_root():
+    base = local_llm_base_url()
+    if not base:
+        return ""
+    parsed = urllib.parse.urlsplit(base)
+    path = parsed.path.rstrip("/")
+    if path.endswith("/v1"):
+        path = path[:-3]
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
+
+
+def _control_request(path, method="GET", *, timeout=20):
+    root = _control_root()
+    if not root:
+        return None
+    headers = {"Accept": "application/json"}
+    token = os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(
+        root + path,
+        data=b"" if method == "POST" else None,
+        headers=headers,
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            content = response.read(64 * 1024)
+            return json.loads(content) if content else {}
+    except urllib.error.HTTPError as exc:
+        # Never include the URL, request headers, or provider body in a log.
+        raise RuntimeError(f"local inference server control returned HTTP {exc.code}") from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError(
+            f"local inference server control failed ({type(exc).__name__})"
+        ) from None
+
+
+def _server_is_sleeping():
+    result = _control_request("/is_sleeping", timeout=10)
+    return bool(result.get("is_sleeping")) if isinstance(result, dict) else False
+
+
+def _ensure_server_sleeping():
+    if not local_llm_base_url() or not _gpu_management_enabled():
+        return
+    with _SERVER_CONTROL_LOCK:
+        if not _server_is_sleeping():
+            _control_request("/sleep?level=1", method="POST")
+
+
+def _ensure_server_awake():
+    if not local_llm_base_url() or not _gpu_management_enabled():
+        return
+    with _SERVER_CONTROL_LOCK:
+        if _server_is_sleeping():
+            _control_request("/wake_up", method="POST")
+
+
+class GPUModelLease:
+    """Exclusive local-GPU lease; sleep the optional vLLM server before use."""
+
+    def __init__(self, stage, *, device="cuda"):
+        self.stage = stage
+        self.device = device
+        self._lock_file = None
+        self._started_at = None
+
+    def __enter__(self):
+        global _ACTIVE_LOCAL_MODEL_LEASES
+        if self.device != "cuda":
+            return self
+        self._lock_file = GPU_LOCK_PATH.open("a+b")
+        fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_EX)
+        self._started_at = time.perf_counter()
+        try:
+            _ensure_server_sleeping()
+        except Exception:
+            self.__exit__(None, None, None)
+            raise
+        print(
+            "[GPU LEASE] "
+            + json.dumps(
+                {
+                    "stage": self.stage,
+                    "mode": "exclusive_local_model",
+                    "server_sleep_management": bool(
+                        local_llm_base_url() and _gpu_management_enabled()
+                    ),
+                },
+                ensure_ascii=False,
+            )
+        )
+        with _LEASE_STATE_LOCK:
+            _ACTIVE_LOCAL_MODEL_LEASES += 1
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        global _ACTIVE_LOCAL_MODEL_LEASES
+        if self._lock_file is not None:
+            with _LEASE_STATE_LOCK:
+                _ACTIVE_LOCAL_MODEL_LEASES = max(0, _ACTIVE_LOCAL_MODEL_LEASES - 1)
+            fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_UN)
+            self._lock_file.close()
+            self._lock_file = None
+        return False
+
+
+class LocalLLMLease:
+    """Shared request lease; concurrent requests are allowed for vLLM batching."""
+
+    def __init__(self):
+        self._lock_file = None
+
+    def __enter__(self):
+        if not local_llm_base_url():
+            return self
+        self._lock_file = GPU_LOCK_PATH.open("a+b")
+        fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_SH)
+        try:
+            _ensure_server_awake()
+        except Exception:
+            self.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        if self._lock_file is not None:
+            fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_UN)
+            self._lock_file.close()
+            self._lock_file = None
+        return False
+
+
+def gpu_model_lease(stage, *, device="cuda"):
+    return GPUModelLease(stage, device=device)
+
+
+def local_llm_lease():
+    return LocalLLMLease()
+
+
+def _current_process_has_model_lease():
+    with _LEASE_STATE_LOCK:
+        return _ACTIVE_LOCAL_MODEL_LEASES > 0
 
 
 def enabled():
@@ -35,6 +203,10 @@ def preferred_device():
 def release(model=None):
     if model is not None:
         del model
+    empty_gpu_cache()
+
+
+def empty_gpu_cache():
     gc.collect()
     try:
         import torch
@@ -44,6 +216,68 @@ def release(model=None):
             torch.cuda.ipc_collect()
     except (ImportError, RuntimeError):
         pass
+
+
+def is_cuda_oom(error):
+    try:
+        import torch
+
+        if isinstance(error, torch.cuda.OutOfMemoryError):
+            return True
+    except (ImportError, AttributeError):
+        pass
+    message = str(error).casefold()
+    return "out of memory" in message and ("cuda" in message or "gpu" in message)
+
+
+def log_gpu_stage(
+    *,
+    stage,
+    model,
+    load_seconds=0,
+    duration_seconds=0,
+    items=0,
+    retries=0,
+    batch_size=None,
+    extra=None,
+):
+    snapshot = memory_snapshot()
+    utilization = None
+    try:
+        result = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-gpu=utilization.gpu",
+                "--format=csv,noheader,nounits",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=1.5,
+        )
+        if result.returncode == 0:
+            first = result.stdout.strip().splitlines()[0]
+            utilization = int(first.strip())
+    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+        pass
+    payload = {
+        "stage": stage,
+        "model": model,
+        "device": preferred_device(),
+        "load_seconds": round(float(load_seconds or 0), 4),
+        "duration_seconds": round(float(duration_seconds or 0), 4),
+        "items": int(items or 0),
+        "items_per_second": round(
+            int(items or 0) / max(float(duration_seconds or 0), 1e-9), 2
+        ),
+        "batch_size": batch_size,
+        "oom_retries": int(retries or 0),
+        "gpu_utilization_percent": utilization,
+        "memory": snapshot,
+    }
+    if isinstance(extra, dict):
+        payload.update(extra)
+    print("[GPU STAGE] " + json.dumps(payload, ensure_ascii=False))
 
 
 def memory_snapshot():
@@ -58,3 +292,85 @@ def memory_snapshot():
     except (ImportError, RuntimeError):
         pass
     return {"allocated_bytes": 0, "reserved_bytes": 0, "peak_allocated_bytes": 0}
+
+
+def cosine_matrix(left, right=None, *, stage="cosine_similarity"):
+    """Compute normalized cosine matrices on CUDA when worthwhile, else NumPy."""
+    import numpy as np
+
+    left = np.asarray(left, dtype=np.float32)
+    right = left if right is None else np.asarray(right, dtype=np.float32)
+    if left.ndim != 2 or right.ndim != 2 or left.shape[1] != right.shape[1]:
+        raise ValueError("Cosine matrices require compatible rank-2 arrays")
+    if not len(left) or not len(right):
+        return np.empty((len(left), len(right)), dtype=np.float32)
+
+    operations = len(left) * len(right) * left.shape[1]
+    gpu_minimum = max(
+        0, int(os.getenv("GEOPULSE_SIMILARITY_GPU_MIN_OPERATIONS", "100000000"))
+    )
+    try:
+        import torch
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA unavailable")
+    except (ImportError, RuntimeError):
+        started = time.perf_counter()
+        result = left @ right.T
+        log_gpu_stage(
+            stage=stage,
+            model="none",
+            duration_seconds=time.perf_counter() - started,
+            items=len(left),
+            extra={"matrix_device": "cpu", "operation_count": operations},
+        )
+        return result
+
+    def gpu_compute():
+        a = torch.from_numpy(np.ascontiguousarray(left)).to("cuda")
+        b = a if right is left else torch.from_numpy(np.ascontiguousarray(right)).to("cuda")
+        torch.cuda.synchronize()
+        started = time.perf_counter()
+        result = (a @ b.T).float().cpu().numpy()
+        torch.cuda.synchronize()
+        elapsed = time.perf_counter() - started
+        del a, b
+        empty_gpu_cache()
+        return result, elapsed
+
+    lease = None
+    if not _current_process_has_model_lease():
+        lease = gpu_model_lease(stage, device="cuda")
+        lease.__enter__()
+    try:
+        if operations < gpu_minimum:
+            cpu_start = time.perf_counter()
+            cpu_result = left @ right.T
+            cpu_seconds = time.perf_counter() - cpu_start
+            gpu_result, gpu_seconds = gpu_compute()
+            use_gpu = gpu_seconds < cpu_seconds
+            result = gpu_result if use_gpu else cpu_result
+            elapsed = gpu_seconds if use_gpu else cpu_seconds
+            selected = "cuda" if use_gpu else "cpu"
+            comparison = {
+                "cpu_seconds": round(cpu_seconds, 6),
+                "gpu_seconds": round(gpu_seconds, 6),
+            }
+        else:
+            result, elapsed = gpu_compute()
+            selected = "cuda"
+            comparison = None
+        log_gpu_stage(
+            stage=stage,
+            model="none",
+            duration_seconds=elapsed,
+            items=len(left),
+            extra={
+                "matrix_device": selected,
+                "operation_count": operations,
+                "cpu_gpu_comparison": comparison,
+            },
+        )
+        return result
+    finally:
+        if lease is not None:
+            lease.__exit__(None, None, None)

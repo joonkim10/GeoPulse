@@ -14,14 +14,18 @@ v1 대비 주요 개선점
 import os
 import re
 from functools import lru_cache
+import json
+from pathlib import Path
 
 import numpy as np
+from preprocessing import local_model_runtime as runtime
+from preprocessing import qwen_embedding
 
 
 # 영어 기사 기준 기본값. 기사가 다국어면 아래 중 하나로 교체:
 #   "intfloat/multilingual-e5-base", "BAAI/bge-m3"
+MODEL_NAME = qwen_embedding.configured_model_id()
 BGE_BASE = "BAAI/bge-base-en-v1.5"
-MODEL_NAME = os.getenv("GEOPULSE_MODEL", BGE_BASE)
 BGE_MIN_MARGIN = 0.015
 DEFAULT_MIN_MARGIN = 0.02
 
@@ -226,9 +230,7 @@ KEYWORD_PATTERNS = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()
 # ---------------------------------------------------------------------------
 @lru_cache(maxsize=1)
 def load_engine():
-    from sentence_transformers import SentenceTransformer
-
-    model = SentenceTransformer(MODEL_NAME)
+    model = qwen_embedding.get_model()
 
     names, kinds, matrices = [], [], []
     for kind, groups in (("relevant", CATEGORIES), ("irrelevant", IRRELEVANT)):
@@ -236,9 +238,10 @@ def load_engine():
             names.append(name)
             kinds.append(kind)
             matrices.append(
-                model.encode(
+                qwen_embedding.encode_texts(
                     [TEXT_PREFIX + s for s in sentences],
-                    normalize_embeddings=True,
+                    task="importance_document",
+                    prompt_role="Document",
                 )
             )
 
@@ -247,12 +250,12 @@ def load_engine():
 
 
 def _encode(model, texts):
-    return model.encode(
-        [TEXT_PREFIX + t for t in texts],
-        batch_size=32,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
+    if model is qwen_embedding.peek_model():
+        return qwen_embedding.encode_texts(
+            [TEXT_PREFIX + t for t in texts],
+            task="importance_query",
+        )
+    return model.encode([TEXT_PREFIX + t for t in texts], normalize_embeddings=True)
 
 
 def _article_embeddings(model, articles):
@@ -277,7 +280,11 @@ def _class_scores(embeddings, matrices):
     weights = np.array(TOP_K_WEIGHTS)
     out = np.zeros((embeddings.shape[0], len(matrices)))
     for j, refs in enumerate(matrices):
-        sims = embeddings @ refs.T
+        sims = runtime.cosine_matrix(
+            embeddings,
+            refs,
+            stage="news_importance_similarity",
+        )
         k = min(len(weights), sims.shape[1])
         top = -np.sort(-sims, axis=1)[:, :k]
         w = weights[:k] / weights[:k].sum()
@@ -411,6 +418,7 @@ def analyze_news(
     show_all=True,      # PASS / REVIEW / DROP 목록을 모두 출력
     min_similarity=None,  # [호환용] v1 인자. 점수 체계가 달라져 무시됨
     review_margin=None,   # [호환용] v1 인자. 무시됨
+    calibration=None,
     **_ignored,
 ):
     if min_similarity is not None or review_margin is not None:
@@ -430,11 +438,30 @@ def analyze_news(
         f"pass_prob={pass_prob} drop_prob={drop_prob}"
     )
     scored = score_articles(articles)
+    calibration = calibration or load_calibration()
+    calibrated = calibration is not None
+    if calibrated:
+        thresholds = calibration["thresholds"]
+        pass_prob = thresholds["pass_prob"]
+        drop_prob = thresholds["drop_prob"]
+        min_margin = thresholds["min_margin"]
+        floor = thresholds["floor"]
+        min_peak = thresholds["min_peak"]
 
     for article, s in zip(articles, scored):
-        status, reason = decide(
-            s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
-        )
+        if calibrated:
+            status, reason = decide(
+                s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
+            )
+        elif MODEL_NAME != qwen_embedding.MODEL_ID:
+            status, reason = decide(
+                s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
+            )
+        else:
+            # Do not reuse the old BGE thresholds with Qwen vector scores.
+            # Until labeled calibration exists, route every article to bounded
+            # structured review instead of silently dropping it.
+            status, reason = "review", "Qwen importance thresholds are not calibrated"
         results[status].append(
             {
                 **article,
@@ -446,6 +473,8 @@ def analyze_news(
                 "semantic_score": round(s["semantic_score"], 4),
                 "category_margin": round(s["category_margin"], 4),
                 "classification_uncertain": s["category_margin"] < 0.02,
+                "importance_model": qwen_embedding.model_identity("importance_query")["model_id"],
+                "importance_calibrated": calibrated,
                 "irrelevant_category": s["irrelevant_category"],
                 "irrelevant_score": round(s["irrelevant_score"], 4),
                 "semantic_margin": round(s["semantic_margin"], 4),
@@ -484,6 +513,44 @@ def print_results(results):
                 f"peak={a['peak']:.3f}\n"
                 f"    사유={a['reason']}"
             )
+
+
+def load_calibration(path=None):
+    target = Path(
+        path
+        or os.getenv(
+            "GEOPULSE_SEMANTIC_CALIBRATION_PATH",
+            runtime.MODEL_CACHE_DIR / "semantic_filter_calibration.json",
+        )
+    )
+    try:
+        payload = json.loads(target.read_text(encoding="utf-8"))
+        expected = qwen_embedding.model_identity("importance_query")
+        if (
+            payload.get("identity") != expected
+            or payload.get("deployment_ready") is not True
+        ):
+            return None
+        thresholds = payload.get("thresholds")
+        required = {
+            "pass_prob",
+            "drop_prob",
+            "min_margin",
+            "floor",
+            "min_peak",
+            "min_title_words",
+        }
+        if not isinstance(thresholds, dict) or not required.issubset(thresholds):
+            return None
+        if any(
+            type(thresholds[key]) not in (float, int)
+            or not np.isfinite(thresholds[key])
+            for key in required
+        ):
+            return None
+        return {"identity": expected, "thresholds": thresholds}
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return None
 
 
 # 기존 semantic_filter 함수와의 호환성 유지

@@ -1,0 +1,194 @@
+"""Qwen3 cross-encoder reranking for hybrid event-candidate pairs."""
+
+import hashlib
+import json
+import os
+import time
+
+import numpy as np
+
+from preprocessing import local_model_runtime as runtime
+
+
+MODEL_ID = os.getenv("GEOPULSE_RERANKER_MODEL", "Qwen/Qwen3-Reranker-8B").strip()
+REVISION = os.getenv("GEOPULSE_RERANKER_REVISION", "main").strip() or "main"
+MAX_LENGTH = max(128, min(8192, int(os.getenv("GEOPULSE_RERANKER_MAX_LENGTH", "1024"))))
+INITIAL_BATCH_SIZE = max(
+    1, min(32, int(os.getenv("GEOPULSE_RERANKER_BATCH_SIZE", "1")))
+)
+INSTRUCTION = os.getenv(
+    "GEOPULSE_RERANKER_INSTRUCTION",
+    "Given two news reports, judge whether they describe the same specific "
+    "real-world event. Shared topics, people, or organizations alone are not "
+    "enough; focus on the concrete action, announcement, location, and time.",
+)
+
+_MODEL = None
+_MODEL_LEASE = None
+_LOAD_SECONDS = 0.0
+_ACTUAL_MODEL_ID = MODEL_ID
+_ACTUAL_REVISION = REVISION
+
+
+def identity():
+    return {
+        "model_id": _ACTUAL_MODEL_ID,
+        "revision": _ACTUAL_REVISION,
+        "precision": "bf16",
+        "max_length": MAX_LENGTH,
+        "instruction": INSTRUCTION,
+        "instruction_sha256": hashlib.sha256(INSTRUCTION.encode()).hexdigest(),
+    }
+
+
+def _load_model():
+    global _MODEL, _MODEL_LEASE, _LOAD_SECONDS, _ACTUAL_MODEL_ID, _ACTUAL_REVISION
+    if _MODEL is not None:
+        return _MODEL
+    import torch
+    from sentence_transformers import CrossEncoder
+
+    device = runtime.preferred_device()
+    if device != "cuda":
+        raise RuntimeError("Qwen3 reranker requires a CUDA device")
+    lease = runtime.gpu_model_lease("qwen_reranker", device=device)
+    lease.__enter__()
+    started = time.perf_counter()
+    try:
+        model = CrossEncoder(
+            MODEL_ID,
+            max_length=MAX_LENGTH,
+            device=device,
+            model_kwargs={
+                "torch_dtype": torch.bfloat16,
+            },
+            revision=REVISION,
+            prompts={"query": INSTRUCTION},
+        )
+    except Exception:
+        lease.__exit__(None, None, None)
+        raise
+    _MODEL = model
+    _MODEL_LEASE = lease
+    _LOAD_SECONDS = time.perf_counter() - started
+    _ACTUAL_MODEL_ID = MODEL_ID
+    try:
+        config = getattr(getattr(model, "model", None), "config", None)
+        _ACTUAL_REVISION = getattr(config, "_commit_hash", None) or REVISION
+    except (AttributeError, TypeError):
+        _ACTUAL_REVISION = REVISION
+    runtime.log_gpu_stage(
+        stage="model_load",
+        model=_ACTUAL_MODEL_ID,
+        load_seconds=_LOAD_SECONDS,
+        extra={"revision": _ACTUAL_REVISION, "precision": "bf16"},
+    )
+    return model
+
+
+def _text(article):
+    title = str(article.get("title") or "").strip()
+    body = str(
+        article.get("body")
+        or article.get("incipit")
+        or article.get("summary")
+        or article.get("lead")
+        or ""
+    ).strip()
+    body_limit = max(120, min(6000, int(os.getenv("GEOPULSE_RERANKER_BODY_CHARS", "1200"))))
+    return " ".join(part for part in (title[:500], body[:body_limit]) if part)
+
+
+def _score_output(values):
+    scores = np.asarray(values, dtype=np.float32)
+    if scores.ndim == 2:
+        if scores.shape[1] == 2:
+            scores = scores[:, 1] - scores[:, 0]
+        elif scores.shape[1] == 1:
+            scores = scores[:, 0]
+        else:
+            raise ValueError("Qwen reranker returned an unsupported score shape")
+    if scores.ndim != 1 or not np.isfinite(scores).all():
+        raise ValueError("Qwen reranker returned invalid scores")
+    return scores
+
+
+def rerank_pairs(articles, pairs, *, model=None):
+    """Return same-event relevance scores without making a merge decision."""
+    if not pairs:
+        return []
+    own_model = model is None
+    model = model or _load_model()
+    prepared = [
+        (_text(articles[a]), _text(articles[b]))
+        for a, b in pairs
+    ]
+    batch_size = INITIAL_BATCH_SIZE
+    scores = []
+    retries = 0
+    started = time.perf_counter()
+    try:
+        offset = 0
+        while offset < len(prepared):
+            current_size = min(batch_size, len(prepared) - offset)
+            rows = prepared[offset : offset + current_size]
+            while True:
+                try:
+                    output = model.predict(
+                        rows,
+                        batch_size=current_size,
+                        show_progress_bar=False,
+                        prompt_name="query",
+                    )
+                    values = _score_output(output)
+                    if len(values) != len(rows):
+                        raise ValueError("Qwen reranker returned the wrong number of scores")
+                    scores.extend(float(value) for value in values)
+                    offset += len(rows)
+                    break
+                except Exception as exc:
+                    if not runtime.is_cuda_oom(exc) or current_size <= 1:
+                        raise
+                    retries += 1
+                    current_size = max(1, current_size // 2)
+                    runtime.empty_gpu_cache()
+                    print(
+                        "[GPU OOM RETRY] "
+                        + json.dumps(
+                            {
+                                "stage": "qwen_reranker",
+                                "model": _ACTUAL_MODEL_ID,
+                                "retry": retries,
+                                "next_batch_size": current_size,
+                            },
+                            ensure_ascii=False,
+                        )
+                    )
+    finally:
+        if own_model:
+            runtime.log_gpu_stage(
+                stage="rerank",
+                model=_ACTUAL_MODEL_ID,
+                load_seconds=_LOAD_SECONDS,
+                duration_seconds=time.perf_counter() - started,
+                items=len(pairs),
+                retries=retries,
+                batch_size=batch_size,
+                extra={"revision": _ACTUAL_REVISION},
+            )
+            release_model()
+    return scores
+
+
+def release_model():
+    global _MODEL, _MODEL_LEASE, _LOAD_SECONDS
+    model = _MODEL
+    lease = _MODEL_LEASE
+    _MODEL = None
+    _MODEL_LEASE = None
+    _LOAD_SECONDS = 0.0
+    if model is not None:
+        del model
+    runtime.empty_gpu_cache()
+    if lease is not None:
+        lease.__exit__(None, None, None)
