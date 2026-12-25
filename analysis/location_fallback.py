@@ -915,10 +915,16 @@ class Stage:
 
     def identity(self):
         """이 단계의 식별 메타데이터 사전을 반환 (로그/캐시 키용)."""
+        provider = self.provider
+        model = self.model
+        if self.number == 2 and os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+            from analysis.local_llm import model_id
+            provider = "local_vllm"
+            model = model_id()
         return {
             "stage": self.number,
-            "provider": self.provider,
-            "model": self.model,
+            "provider": provider,
+            "model": model,
             "reasoning_effort": self.effort,
             "web_search": self.web,
         }
@@ -1902,6 +1908,12 @@ def _check(stage, item, raw, citations, pages):
 
 def _client(stage):
     """단계에 맞는 LLM 클라이언트(OpenAI 또는 xAI)를 생성한다."""
+    if stage.number == 2 and os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+        from analysis.local_llm import LocalResponsesClient
+        return LocalResponsesClient(
+            timeout=stage.timeout,
+            allow_cloud_fallback=None,
+        )
     from openai import OpenAI  # 지연 임포트
 
     name = "OPENAI_API_KEY" if stage.provider == "openai" else "XAI_API_KEY"
@@ -2051,6 +2063,17 @@ def _request(client, stage, batch, attempt, debug_dir=None):
         if capture:
             log["debug_settings_path"] = capture["relative_settings_path"]
         response = client.responses.create(**request)  # API 호출
+        actual_provider = _get(response, "geopulse_provider", None)
+        if actual_provider:
+            log["provider"] = actual_provider
+            log["model"] = _get(
+                response,
+                "geopulse_model",
+                log.get("model"),
+            )
+            fallback_reason = _get(response, "geopulse_fallback_reason", None)
+            if fallback_reason:
+                log["fallback_reason"] = fallback_reason
         if capture:
             response_path, response_id = _save_stage3_response(
                 debug_dir,
@@ -2418,6 +2441,8 @@ def _request(client, stage, batch, attempt, debug_dir=None):
             log["block"] = "bad_request" if status == 400 else "api_failure"
 
     _record_price(stage, log, usage)  # 비용 기록
+    if log.get("provider") == "local_vllm":
+        log.update(estimated_cost_usd=0.0, cost_basis="local_inference_no_provider_charge")
     log["duration_seconds"] = round(time.monotonic() - start, 3)  # 소요 시간
     return rows, log, citations
 

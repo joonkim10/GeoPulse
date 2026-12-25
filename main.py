@@ -1,7 +1,6 @@
 import argparse
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 
 from pipeline.analysis_progress import AnalysisProgress
@@ -105,7 +104,7 @@ def _checkpoint_candidates(ctx):
 
 
 def _run_final_analysis(events, ctx, *, use_grok, start_from="collection", location_status=None):
-    """Run location → map and Luna → prices, then join before validation."""
+    """Run GPU-owning analysis stages sequentially before publishing outputs."""
     from analysis.entity_extractor import save_entities
     from analysis.location_resolution import run as resolve_locations
     from analysis.map_localization import generate_map_display_events
@@ -118,34 +117,30 @@ def _run_final_analysis(events, ctx, *, use_grok, start_from="collection", locat
         progress.run("stock_extraction", extract_stocks, stock_events, ctx)
         progress.run("prices", extract_stock_prices, ctx)
 
-    def location_branch():
-        status = resolve_locations(
-            events,
-            audit_path=ctx.artifact_path("location_extraction_audit.json"),
-            cache=ctx.cache_dir / "geocoding.sqlite3",
-            run_id=ctx.run_id,
-            use_grok=use_grok,
-        )
-        save_entities(events, ctx.artifact_path("entity_enriched_events.json"))
-        return status
-
     if start_from in {"stock_extraction", "map_localization"}:
         if start_from == "stock_extraction":
             stock_branch(events)
         progress.run("map_localization", generate_map_display_events, events, ctx)
         return location_status
 
-    # Location resolution mutates nested records. Never send a partially updated
-    # event or the previous checkpoint's resolved location to Luna.
+    # GLiNER and local Qwen share the single RunPod GPU. Complete and release the
+    # location model before the stock stage can wake the local generation server.
+    location_status = progress.run(
+        "location",
+        resolve_locations,
+        events,
+        audit_path=ctx.artifact_path("location_extraction_audit.json"),
+        cache=ctx.cache_dir / "geocoding.sqlite3",
+        run_id=ctx.run_id,
+        use_grok=use_grok,
+    )
+    save_entities(events, ctx.artifact_path("entity_enriched_events.json"))
+
     stock_events = deepcopy(events)
     for event in stock_events:
         event.pop("primary_location", None)
-    print("\n===== PARALLEL LOCATION AND STOCK ANALYSIS =====")
-    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="luna") as executor:
-        stocks = executor.submit(stock_branch, stock_events)
-        location_status = progress.run("location", location_branch)
-        progress.run("map_localization", generate_map_display_events, events, ctx)
-        stocks.result()
+    stock_branch(stock_events)
+    progress.run("map_localization", generate_map_display_events, events, ctx)
     return location_status
 
 
@@ -267,6 +262,9 @@ def main(
         select_approved_review_articles,
     )
     from preprocessing.semantic_filter import analyze_news
+    from analysis.news_importance_verifier import verify_uncertain
+    from preprocessing import qwen_embedding
+    from preprocessing import semantic_filter as semantic_filter_module
 
     ctx = RunContext(run_id=configured_run_id, data_dir=data_dir)
     ctx.prepare()
@@ -293,6 +291,16 @@ def main(
     print("\n===== SEMANTIC FILTERING =====")
 
     results = analyze_news(articles, show_all=False)
+
+    # Warm both importance and event-retrieval vectors before the local
+    # generation server needs the GPU, then evict the embedding model.
+    qwen_embedding.precompute_event_embeddings(
+        results["passed"] + results["review"]
+    )
+    semantic_filter_module.load_engine.cache_clear()
+    qwen_embedding.release_model()
+    results, importance_audit = verify_uncertain(results, run_id=ctx.run_id)
+    ctx.write_json("news_importance_audit.json", importance_audit)
 
     filenames = {
         "passed": "semantic_filtered_news.json",
@@ -417,6 +425,14 @@ def main(
 
 def _publish_run(ctx, location_status):
     """Only a verified, published run can finish with warnings."""
+    from preprocessing import local_model_runtime
+    try:
+        local_model_runtime.sleep_local_inference_server()
+    except Exception as exc:
+        print(
+            "[WARNING] Local inference server could not release GPU memory: "
+            + type(exc).__name__
+        )
     # 11. 교차 산출물 무결성 및 SHA-256 검사
     print("\n===== INTEGRITY VALIDATION =====")
     try:

@@ -72,6 +72,9 @@ class AnalysisPipelineTests(unittest.TestCase):
         stack.enter_context(patch.object(ec, "RAW_DIR", raw))
         stack.enter_context(patch.object(ec, "MAX_API_CALLS", 50))
         stack.enter_context(patch.object(ec, "MAX_LLM_PAIRS", 50))
+        stack.enter_context(patch.object(ec, "MODEL_NAME", "BAAI/bge-large-en-v1.5"))
+        stack.enter_context(patch.object(ec, "RERANK_ENABLED", False))
+        stack.enter_context(patch.dict("os.environ", GEOPULSE_GPU_REQUIRED="0"))
         self.articles = [
             {
                 "uuid": key,
@@ -99,6 +102,9 @@ class AnalysisPipelineTests(unittest.TestCase):
         self.filtered = {"passed": self.articles, "review": [], "dropped": []}
         stack.enter_context(
             patch("preprocessing.semantic_filter.analyze_news", return_value=self.filtered)
+        )
+        stack.enter_context(
+            patch("preprocessing.qwen_embedding.precompute_event_embeddings")
         )
         stack.enter_context(patch("collectors.news.fetch_public_article_bodies"))
         stack.enter_context(

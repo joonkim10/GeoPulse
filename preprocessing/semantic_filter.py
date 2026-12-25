@@ -447,6 +447,7 @@ def analyze_news(
         min_margin = thresholds["min_margin"]
         floor = thresholds["floor"]
         min_peak = thresholds["min_peak"]
+        min_title_words = thresholds["min_title_words"]
 
     for article, s in zip(articles, scored):
         if calibrated:

@@ -87,7 +87,7 @@ def _ensure_server_sleeping():
         return
     with _SERVER_CONTROL_LOCK:
         if not _server_is_sleeping():
-            _control_request("/sleep?level=1", method="POST")
+            _control_request("/sleep?level=2", method="POST")
 
 
 def _ensure_server_awake():
@@ -179,6 +179,15 @@ def gpu_model_lease(stage, *, device="cuda"):
 
 def local_llm_lease():
     return LocalLLMLease()
+
+
+def sleep_local_inference_server():
+    """Wait for local requests to finish and release vLLM weights from the GPU."""
+    if not local_llm_base_url() or not _gpu_management_enabled():
+        return
+    lease = gpu_model_lease("local_llm_release", device="cuda")
+    lease.__enter__()
+    lease.__exit__(None, None, None)
 
 
 def _current_process_has_model_lease():

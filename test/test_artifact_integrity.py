@@ -186,6 +186,7 @@ def _run_mocked_pipeline(
         patch("collectors.news.fetch_news", side_effect=fake_fetch),
         patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
         patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze),
+        patch("preprocessing.qwen_embedding.precompute_event_embeddings"),
         patch("preprocessing.review_triage.DEFAULT_APPROVALS_PATH", approvals_path),
         patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster),
         patch("preprocessing.event_cluster.get_client", return_value=api),

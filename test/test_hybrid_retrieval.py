@@ -73,7 +73,16 @@ class HybridTests(unittest.TestCase):
         sim = np.eye(4)
         ent = [[{"normalized":"tesla","label":"ORG"}]] * 3 + [[]]
         details = {}
-        pairs = ec.find_candidate_pairs(sim, sim, self.dates, 72, self.articles, ent, details)
+        pairs = ec.find_candidate_pairs(
+            sim,
+            sim,
+            self.dates,
+            72,
+            self.articles,
+            ent,
+            details,
+            candidate_thresholds={"event_title": 0.5, "event_article": 0.5},
+        )
         self.assertIn((0,1), pairs)
         self.assertNotIn((0,2), pairs)
         self.assertEqual(set(details[0,1]["signals"]), {"bm25","entity"})

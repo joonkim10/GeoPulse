@@ -3,6 +3,7 @@
 import math
 import os
 import re
+import time
 from functools import lru_cache
 
 
@@ -11,6 +12,7 @@ LEGACY_MODEL_ID = "EmergentMethods/gliner_medium_news-v2.1"
 LABELS = ("location",)
 CHUNK_CHARS = 1200
 TEXT_FIELDS = ("title", "summary", "incipit", "lead", "body", "content")
+_MODEL_LEASE = None
 
 
 def _bounded_int(name, default, minimum, maximum):
@@ -23,20 +25,49 @@ def _bounded_int(name, default, minimum, maximum):
 
 @lru_cache(maxsize=1)
 def _load_model():
+    global _MODEL_LEASE
     from preprocessing import local_model_runtime as runtime
     from gliner import GLiNER
     selected = MODEL_ID if runtime.enabled() else LEGACY_MODEL_ID
+    device = runtime.preferred_device()
+    if device != "cuda" and os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }:
+        raise RuntimeError("CUDA is required for local GLiNER inference")
+    lease = runtime.gpu_model_lease("gliner_location", device=device)
+    lease.__enter__()
+    started = time.perf_counter()
     try:
         model = GLiNER.from_pretrained(selected)
     except Exception:
         if selected == LEGACY_MODEL_ID:
+            lease.__exit__(None, None, None)
             raise
         selected = LEGACY_MODEL_ID
-        model = GLiNER.from_pretrained(selected)
-    device = runtime.preferred_device()
-    if hasattr(model, "to"):
-        model = model.to(device)
+        try:
+            runtime.empty_gpu_cache()
+            model = GLiNER.from_pretrained(selected)
+        except Exception:
+            lease.__exit__(None, None, None)
+            raise
+    try:
+        if hasattr(model, "to"):
+            import torch
+            model = model.to(
+                device=device,
+                dtype=torch.bfloat16 if device == "cuda" else torch.float32,
+            )
+    except Exception:
+        lease.__exit__(None, None, None)
+        raise
     model._geopulse_model_id = selected
+    _MODEL_LEASE = lease
+    runtime.log_gpu_stage(
+        stage="model_load",
+        model=selected,
+        load_seconds=time.perf_counter() - started,
+        extra={"precision": "bf16" if device == "cuda" else "fp32"},
+    )
     return model
 
 
@@ -163,12 +194,15 @@ def extract_candidates(events, *, model=None):
                     if article_id and article_id not in candidate["article_ids"]:
                         candidate["article_ids"].append(article_id)
     finally:
-        if own_model and model is not None and os.getenv("GEOPULSE_KEEP_GLINER_LOADED", "0").lower() not in {"1", "true", "yes"}:
+        if own_model and model is not None:
             from preprocessing import local_model_runtime as runtime
-            model_ref = model
             model = None
             _load_model.cache_clear()
-            runtime.release(model_ref)
+            runtime.empty_gpu_cache()
+            lease = globals().get("_MODEL_LEASE")
+            globals()["_MODEL_LEASE"] = None
+            if lease is not None:
+                lease.__exit__(None, None, None)
 
     for row in results:
         row["error_types"] = sorted(set(row["error_types"]))

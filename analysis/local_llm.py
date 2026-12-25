@@ -112,8 +112,13 @@ def _cloud_fallback_enabled():
 
 
 class _Responses:
-    def __init__(self, timeout):
+    def __init__(self, timeout, *, allow_cloud_fallback=None):
         self.timeout = timeout
+        self.allow_cloud_fallback = (
+            _cloud_fallback_enabled()
+            if allow_cloud_fallback is None
+            else bool(allow_cloud_fallback)
+        )
         self._local = OpenAI(
             api_key=os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "local"),
             base_url=runtime.local_llm_base_url(),
@@ -167,7 +172,7 @@ class _Responses:
             return self._cloud_or_raise(request, exc)
 
     def _cloud_or_raise(self, request, error):
-        if not _cloud_fallback_enabled() or not os.getenv("OPENAI_API_KEY", "").strip():
+        if not self.allow_cloud_fallback or not os.getenv("OPENAI_API_KEY", "").strip():
             raise error
         try:
             response = _cloud_client(self.timeout).responses.create(**request)
@@ -179,9 +184,12 @@ class _Responses:
 class LocalResponsesClient:
     """A Responses-shaped adapter over vLLM's OpenAI chat-completions endpoint."""
 
-    def __init__(self, timeout=120):
+    def __init__(self, timeout=120, *, allow_cloud_fallback=None):
         self.base_url = runtime.local_llm_base_url()
-        self.responses = _Responses(timeout)
+        self.responses = _Responses(
+            timeout,
+            allow_cloud_fallback=allow_cloud_fallback,
+        )
 
 
 def responses_client(timeout=120):
@@ -198,11 +206,15 @@ def chat_json(
     name="geopulse_result",
     reasoning="none",
     timeout=120,
+    allow_cloud_fallback=None,
 ):
     """Run one strict local JSON-schema chat completion without provider tools."""
     if not configured():
         raise RuntimeError("GEOPULSE_LOCAL_LLM_BASE_URL is not configured")
-    response = _Responses(timeout).create(
+    response = _Responses(
+        timeout,
+        allow_cloud_fallback=allow_cloud_fallback,
+    ).create(
         instructions=system_prompt,
         input=_as_text(user_input),
         reasoning={"effort": reasoning},

@@ -45,6 +45,14 @@ TASK_INSTRUCTIONS = {
         "Represent this news article for retrieving other reports about the same "
         "specific real-world event, preserving the action, entities, place, and time."
     ),
+    "event_title": (
+        "Represent this news headline for retrieving reports about the same "
+        "specific real-world event."
+    ),
+    "event_article": (
+        "Represent this news article for retrieving reports about the same "
+        "specific real-world event, preserving the action, entities, place, and time."
+    ),
 }
 
 _MODEL = None
@@ -432,8 +440,8 @@ def precompute_event_embeddings(articles):
         f"{article.get('title') or ''}. {article.get('incipit') or ''}".strip()
         for article in articles
     ]
-    encode_texts(titles, task="event_retrieval")
-    encode_texts(combined, task="event_retrieval")
+    encode_texts(titles, task="event_title")
+    encode_texts(combined, task="event_article")
 
 
 def release_model():

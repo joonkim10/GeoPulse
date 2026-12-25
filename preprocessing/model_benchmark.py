@@ -62,6 +62,21 @@ def calibrate_threshold(y_true, similarities, minimum_precision=0.9):
     return threshold, metrics
 
 
+def calibrate_candidate_threshold(y_true, similarities, minimum_recall=0.95):
+    """Choose the most selective retrieval floor that preserves target recall."""
+    candidates = []
+    for threshold in np.arange(-1.0, 1.001, 0.005):
+        result = scores(y_true, similarities >= threshold)
+        if result["recall"] >= minimum_recall:
+            candidates.append(
+                (result["precision"], float(threshold), result["recall"], result)
+            )
+    if not candidates:
+        return None, None
+    _, threshold, _, metrics = max(candidates, key=lambda item: (item[1], item[0]))
+    return threshold, metrics
+
+
 def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_pairs=1200):
     if len(rows) < 20:
         raise ValueError(f"Need at least 20 labeled pairs, found {len(rows)}")
@@ -94,6 +109,8 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
     all_similarities = {}
     vram_before = runtime.memory_snapshot()
     for name in ("BAAI/bge-large-en-v1.5", old_name):
+        lease = runtime.gpu_model_lease("model_benchmark_" + name.replace("/", "_"), device=device)
+        lease.__enter__()
         model = SentenceTransformer(name, device=device,
                                     cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"))
         model.max_seq_length = min(model.max_seq_length, 128)
@@ -107,18 +124,110 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
         model_rows[name] = {"elapsed_seconds": round(elapsed, 4),
                             "pairs_per_second": round(len(rows) / max(elapsed, 1e-9), 2),
                             "vram": runtime.memory_snapshot()}
-        model_ref = model
         model = None
         del encoded
-        runtime.release(model_ref)
+        runtime.empty_gpu_cache()
+        lease.__exit__(None, None, None)
+
+    qwen_identities = {}
+    qwen_candidate_thresholds = {}
+    qwen_embedding_started = time.perf_counter()
+    qwen_embedding_status = {"available": False}
+    try:
+        from preprocessing import qwen_embedding
+        pair_count = len(rows)
+        for task in ("event_title", "event_article"):
+            encoded = qwen_embedding.encode_texts(
+                [row["article_a"] for row in rows]
+                + [row["article_b"] for row in rows],
+                task=task,
+                batch_size=int(__import__("os").getenv("GEOPULSE_EMBEDDING_BATCH_SIZE", "2")),
+            )
+            identity = qwen_embedding.model_identity(task)
+            qwen_identities[task] = identity
+            model_key = f"Qwen/Qwen3-Embedding-8B:{task}"
+            similarities = np.sum(
+                encoded[:pair_count] * encoded[pair_count:],
+                axis=1,
+            )
+            all_similarities[model_key] = similarities
+            qwen_embedding_status[task] = {
+                "identity": identity,
+                "elapsed_seconds": round(time.perf_counter() - qwen_embedding_started, 4),
+                "vram": runtime.memory_snapshot(),
+            }
+            del encoded
+        qwen_embedding_status["available"] = all(
+            identity["model_id"] == "Qwen/Qwen3-Embedding-8B"
+            for identity in qwen_identities.values()
+        )
+    except Exception as exc:
+        qwen_embedding_status.update(
+            error=f"{type(exc).__name__}",
+            fallback_reason=getattr(
+                __import__("preprocessing.qwen_embedding", fromlist=["_FALLBACK_REASON"]),
+                "_FALLBACK_REASON",
+                None,
+            ),
+        )
+    finally:
+        try:
+            from preprocessing import qwen_embedding
+            qwen_embedding.release_model()
+        except Exception:
+            pass
+    model_rows["Qwen/Qwen3-Embedding-8B"] = qwen_embedding_status
+
+    reranker_started = time.perf_counter()
+    try:
+        from preprocessing import qwen_reranker
+        pair_count = len(rows)
+        pair_articles = [
+            {"title": row["article_a"]} for row in rows
+        ] + [{"title": row["article_b"]} for row in rows]
+        pair_indices = [(i, i + pair_count) for i in range(pair_count)]
+        reranker_scores = np.asarray(
+            qwen_reranker.rerank_pairs(pair_articles, pair_indices),
+            dtype=np.float32,
+        )
+        qwen_reranker_metrics = {
+            "available": True,
+            "identity": qwen_reranker.identity(),
+            "elapsed_seconds": round(time.perf_counter() - reranker_started, 4),
+            "pairs_per_second": round(pair_count / max(time.perf_counter() - reranker_started, 1e-9), 2),
+            "vram": runtime.memory_snapshot(),
+            "holdout_positive_mean": float(
+                reranker_scores[test_ix][np.asarray([labels[i] for i in test_ix])].mean()
+            ),
+            "holdout_negative_mean": float(
+                reranker_scores[test_ix][~np.asarray([labels[i] for i in test_ix])].mean()
+            ),
+            "threshold_use": "ranking_only; no automatic merge threshold",
+        }
+    except Exception as exc:
+        qwen_reranker_metrics = {
+            "available": False,
+            "error": type(exc).__name__,
+            "elapsed_seconds": round(time.perf_counter() - reranker_started, 4),
+            "vram": runtime.memory_snapshot(),
+        }
+    finally:
+        try:
+            from preprocessing import qwen_reranker
+            qwen_reranker.release_model()
+        except Exception:
+            pass
 
     output = {"dataset_pairs": len(rows), "train_pairs": len(train_ix), "test_pairs": len(test_ix),
               "label_source": "historical GPT-verified cluster_pair_audit.json",
               "device": device,
               "cuda_available": device == "cuda",
               "models": model_rows, "thresholds": {},
+              "candidate_thresholds": {},
+              "qwen_reranker": qwen_reranker_metrics,
+              "minimum_candidate_recall": 0.95,
               "not_evaluated": {
-                  "Qwen3.5-9B": "generation and VRAM measurement require the deployment-compatible local inference server",
+                  "Qwen/Qwen3.5-27B-GPTQ-Int4": "generation and 4090 fit require the deployment-compatible local inference server",
                   "GLiNER Large News v2.1": "no independently labeled location extraction set is available in the existing audits",
               }}
     for name, sims in all_similarities.items():
@@ -130,6 +239,43 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
         output["thresholds"][name] = {"threshold": round(threshold, 4),
                                      "minimum_precision": minimum_precision,
                                      "train": train_metrics, "holdout": test_metrics}
+    if qwen_embedding_status.get("available"):
+        for task in ("event_title", "event_article"):
+            key = f"Qwen/Qwen3-Embedding-8B:{task}"
+            similarities = all_similarities.get(key)
+            if similarities is None:
+                continue
+            threshold, train_metrics = calibrate_candidate_threshold(
+                [labels[i] for i in train_ix],
+                similarities[train_ix],
+                minimum_recall=0.95,
+            )
+            if threshold is None:
+                output["candidate_thresholds"][task] = {
+                    "deployment_ready": False,
+                    "error": "no threshold preserved the requested training recall",
+                }
+                continue
+            holdout_metrics = scores(
+                [labels[i] for i in test_ix],
+                similarities[test_ix] >= threshold,
+            )
+            deployment_ready = holdout_metrics["recall"] >= 0.95
+            record = {
+                "identity": qwen_identities[task],
+                "candidate_threshold": float(threshold),
+                "minimum_recall": 0.95,
+                "deployment_ready": deployment_ready,
+                "train": train_metrics,
+                "holdout": holdout_metrics,
+                "label_source": "historical GPT-verified cluster_pair_audit.json",
+                "selection_bias_warning": (
+                    "Audited pairs were already selected by the previous retrieval pipeline."
+                ),
+            }
+            output["candidate_thresholds"][task] = record
+            if deployment_ready:
+                qwen_candidate_thresholds[task] = record
 
     # Evaluate the specialized ModernBERT classifier on the same held-out pairs.
     from preprocessing.local_event_classifier import MODEL_ID, predict_pairs
@@ -151,15 +297,24 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
     output["vram_before"] = vram_before
 
     if write_threshold:
-        calibrated = output["thresholds"].get("BAAI/bge-large-en-v1.5", {})
-        if "threshold" not in calibrated:
-            raise ValueError("BGE threshold could not be calibrated")
+        if not qwen_candidate_thresholds:
+            raise ValueError(
+                "No Qwen embedding candidate threshold passed holdout recall; no threshold file written"
+            )
         destination = runtime.MODEL_CACHE_DIR / "event_similarity_calibration.json"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps({"model": "BAAI/bge-large-en-v1.5",
-                                           "threshold": calibrated["threshold"],
-                                           "validation_pairs": len(train_ix),
-                                           "holdout": calibrated["holdout"]}, indent=2), encoding="utf-8")
+        destination.write_text(
+            json.dumps(
+                {
+                    "schema_version": 2,
+                    "minimum_candidate_recall": 0.95,
+                    "dataset_pairs": len(rows),
+                    "models": qwen_candidate_thresholds,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
         output["written_threshold_file"] = str(destination)
     return output
 

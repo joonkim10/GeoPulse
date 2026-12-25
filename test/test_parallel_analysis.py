@@ -25,33 +25,33 @@ class ParallelAnalysisTests(unittest.TestCase):
         self.map_copy = self.enterContext(patch("analysis.map_localization.generate_map_display_events"))
         self.events = [{"event_id": "a", "primary_location": "old", "entities": [{"name": "before"}]}]
 
-    def test_concurrent_start_and_independent_followups(self):
+    def test_gpu_stages_run_sequentially_and_keep_independent_checkpoints(self):
         for checkpoint in ("collection", "clustering", "location"):
             with self.subTest(checkpoint=checkpoint):
-                started = threading.Barrier(2, timeout=5)
-                prices_done = threading.Event()
+                trace = []
                 events = [{"event_id": "a", "primary_location": "old", "entities": [{"name": "before"}]}]
 
-                def location(rows, started=started, prices_done=prices_done, **kwargs):
+                def location(rows, **kwargs):
+                    trace.append("location_start")
                     rows[0]["primary_location"] = "new"
                     rows[0]["entities"][0]["name"] = "after"
-                    started.wait()
-                    self.assertTrue(prices_done.wait(5))
+                    trace.append("location_end")
                     return "partial_failure"
 
-                def stocks(rows, ctx, started=started):
-                    started.wait()
+                def stocks(rows, ctx):
+                    trace.append("stocks_start")
                     live = read_analysis_progress(self.logs, ctx.run_id, True)
-                    self.assertEqual(live["location"]["status"], "running")
+                    self.assertEqual(live["location"]["status"], "warning")
                     self.assertEqual(live["stock_extraction"]["status"], "running")
                     self.assertNotIn("primary_location", rows[0])
                     self.assertEqual(rows[0]["entities"][0]["name"], "before")
+                    trace.append("stocks_end")
                     return {"analyzed_events": 1}
 
-                def prices(ctx, prices_done=prices_done):
+                def prices(ctx):
+                    trace.append("prices")
                     live = read_analysis_progress(self.logs, ctx.run_id, True)
                     self.assertEqual(live["stock_extraction"]["status"], "completed")
-                    prices_done.set()
 
                 self.location.side_effect = location
                 self.stocks.side_effect = stocks
@@ -60,22 +60,25 @@ class ParallelAnalysisTests(unittest.TestCase):
                 status = main._run_final_analysis(events, self.ctx, use_grok=False, start_from=checkpoint)
                 self.assertEqual(status, "partial_failure")
                 self.map_copy.assert_called_once_with(events, self.ctx)
+                if checkpoint == "location":
+                    self.assertEqual(trace, ["location_start", "location_end", "stocks_start", "stocks_end", "prices"])
                 self.assertEqual(self.ctx.read_json("entity_enriched_events.json")[0]["primary_location"], "new")
                 final = read_analysis_progress(self.logs, self.ctx.run_id, False)
                 self.assertEqual(final["location"]["status"], "warning")
                 self.assertEqual(final["prices"]["status"], "completed")
 
-    def test_map_runs_without_waiting_for_stocks(self):
-        map_done = threading.Event()
+    def test_map_generation_runs_after_gpu_stock_stage(self):
+        trace = []
 
         def stocks(rows, ctx):
-            self.assertTrue(map_done.wait(5))
+            trace.append("stock")
             return {"failed_events": 1}
 
         self.stocks.side_effect = stocks
         self.location.return_value = "success"
-        self.map_copy.side_effect = lambda *args: map_done.set()
+        self.map_copy.side_effect = lambda *args: trace.append("map")
         main._run_final_analysis(self.events, self.ctx, use_grok=False)
+        self.assertEqual(trace, ["stock", "map"])
         final = read_analysis_progress(self.logs, self.ctx.run_id, False)
         self.assertEqual(final["stock_extraction"]["status"], "warning")
         self.assertEqual(final["map_localization"]["status"], "completed")

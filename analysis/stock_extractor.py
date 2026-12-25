@@ -25,10 +25,16 @@ try:
     )
 except OSError:
     PROMPT = ""
-VERSION = "3"
+VERSION = "4"
 MODEL = "gpt-6-luna"
 REASONING_EFFORT = "medium"
 WEB_SEARCH_TOOL = {"type": "web_search"}
+LOCAL_PROMPT_ADDENDUM = (
+    "LOCAL MODE: Do not use web search or make claims not supported by "
+    "the supplied event articles. event_urls must be exact URLs from those "
+    "articles. Return an empty candidates list when the supplied evidence "
+    "does not directly support a public company being affected."
+)
 WEB_SEARCH_COST_USD = 0.01
 INPUT_COST_PER_MILLION_USD = 0.10
 CACHED_INPUT_COST_PER_MILLION_USD = 0.01
@@ -129,6 +135,14 @@ def _client():
     if not api_key:
         return None
     return OpenAI(api_key=api_key, timeout=120.0, max_retries=0)
+
+
+def _integer_env(name, default, minimum, maximum):
+    try:
+        value = int(os.getenv(name, str(default)))
+    except ValueError:
+        value = default
+    return min(maximum, max(minimum, value))
 
 
 def contexts(events, links):
@@ -308,6 +322,88 @@ def request(batch, client):
     raise TypeError("Invalid OpenAI Responses API response")
 
 
+def local_request(batch, client):
+    from analysis.local_llm import model_id
+
+    local_prompt = (
+        PROMPT
+        + "\n"
+        + LOCAL_PROMPT_ADDENDUM
+        + "\nMarkets (exchange: country): "
+        + json.dumps({k: v.country for k, v in MARKETS.items()})
+        + "\nEvents:\n"
+        + json.dumps(batch, ensure_ascii=False)
+    )
+    response = client.responses.create(
+        model=model_id(),
+        reasoning={"effort": os.getenv("GEOPULSE_STOCK_LOCAL_REASONING", "none")},
+        max_output_tokens=max(4096, 2048 * len(batch)),
+        store=False,
+        instructions="Use only the supplied event evidence. Do not browse.",
+        input=local_prompt,
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "event_stocks",
+                "strict": True,
+                "schema": SCHEMA,
+            }
+        },
+    )
+    text = getattr(response, "output_text", "")
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("local stock model returned empty output")
+    usage = getattr(response, "usage", None)
+    payload = {
+        "status": "completed",
+        "output_text": text,
+        "output": [
+            {
+                "type": "message",
+                "content": [{"type": "output_text", "text": text}],
+            }
+        ],
+        "usage": {
+            "input_tokens": getattr(usage, "input_tokens", 0) or 0,
+            "output_tokens": getattr(usage, "output_tokens", 0) or 0,
+            "input_tokens_details": {
+                "cached_tokens": getattr(
+                    getattr(usage, "input_tokens_details", None),
+                    "cached_tokens",
+                    0,
+                )
+                or 0
+            },
+        },
+        "_geopulse_provider": getattr(response, "geopulse_provider", "local_vllm"),
+        "_geopulse_model": getattr(response, "geopulse_model", model_id()),
+        "_geopulse_fallback_reason": getattr(
+            response, "geopulse_fallback_reason", None
+        ),
+    }
+    return payload
+
+
+def request_with_local_fallback(
+    batch,
+    local_client,
+    cloud_client,
+    *,
+    allow_cloud_fallback,
+):
+    try:
+        return local_request(batch, local_client)
+    except Exception as local_error:
+        if cloud_client is None or not allow_cloud_fallback:
+            raise
+        payload = request(batch, cloud_client)
+        payload["_geopulse_provider"] = "openai_fallback"
+        payload["_geopulse_model"] = MODEL
+        payload["_geopulse_fallback_reason"] = type(local_error).__name__
+        payload["_geopulse_calls"] = 2
+        return payload
+
+
 def decode(payload, expected):
     if payload.get("status") != "completed":
         raise ValueError("incomplete")
@@ -331,14 +427,22 @@ def decode(payload, expected):
 
 
 def cache_path(directory, context):
+    from analysis import local_llm
+    local_mode = _local_stock_enabled()
+    selected_model = local_llm.model_id() if local_mode else MODEL
     key = json.dumps(
         [
             VERSION,
             PROMPT,
             SCHEMA,
-            MODEL,
-            REASONING_EFFORT,
-            WEB_SEARCH_TOOL,
+            "local_vllm" if local_mode else "openai_responses",
+            selected_model,
+            (
+                os.getenv("GEOPULSE_STOCK_LOCAL_REASONING", "none")
+                if local_mode
+                else REASONING_EFFORT
+            ),
+            LOCAL_PROMPT_ADDENDUM if local_mode else WEB_SEARCH_TOOL,
             sorted(MARKETS),
             context,
         ],
@@ -397,7 +501,8 @@ def _usage(payload):
         for item in payload.get("output", [])
         if isinstance(item, dict)
     )
-    estimate = (
+    provider = payload.get("_geopulse_provider")
+    estimate = 0.0 if provider == "local_vllm" else (
         uncached_tokens * INPUT_COST_PER_MILLION_USD
         + cached_tokens * CACHED_INPUT_COST_PER_MILLION_USD
         + cache_write_tokens * INPUT_CACHE_WRITE_COST_PER_MILLION_USD
@@ -416,8 +521,51 @@ def _usage(payload):
         "reasoning_tokens": reasoning_tokens,
         "web_search_calls": search_calls,
         "estimated_cost_usd": estimate,
-        "cost_basis": "estimated_openai_tokens_and_web_search",
+        "cost_basis": (
+            "local_inference_no_provider_charge"
+            if provider == "local_vllm"
+            else "estimated_openai_tokens_and_web_search"
+        ),
     }
+
+
+def _local_stock_enabled():
+    from analysis import local_llm
+    return (
+        local_llm.configured()
+        and os.getenv("GEOPULSE_STOCK_LOCAL_LLM", "1").strip().lower()
+        not in {"0", "false", "no", "off"}
+    )
+
+
+def _filter_local_rows(rows, contexts_by_id):
+    rejected = 0
+    for event_id, matches in rows.items():
+        context = contexts_by_id.get(event_id, {})
+        allowed = {
+            normalized(article.get("original_url") or "")
+            for article in context.get("articles", [])
+        } - {""}
+        for row in matches:
+            candidates = []
+            for candidate in row.get("candidates", []):
+                urls = candidate.get("event_urls")
+                normalized_urls = (
+                    [normalized(url) for url in urls]
+                    if isinstance(urls, list)
+                    else []
+                )
+                if (
+                    normalized_urls
+                    and all(normalized_urls)
+                    and set(normalized_urls).issubset(allowed)
+                ):
+                    candidate["event_urls"] = sorted(set(normalized_urls))
+                    candidates.append(candidate)
+                else:
+                    rejected += 1
+            row["candidates"] = candidates
+    return rejected
 
 
 def _search(inputs, audit, settings, cache, calls, client_factory=None):
@@ -433,12 +581,29 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             pending[key] = context
     if not pending:
         return
-    if not os.getenv("OPENAI_API_KEY", "").strip():
-        for key in pending:
-            audit[key].update(status="failed", failure="missing_credentials")
-        return
+    local_mode = _local_stock_enabled()
     try:
-        client = (client_factory or _client)()
+        if local_mode:
+            from analysis.local_llm import LocalResponsesClient
+            client = (client_factory or (
+                lambda: LocalResponsesClient(
+                    timeout=_integer_env("GEOPULSE_STOCK_LOCAL_TIMEOUT_SECONDS", 120, 10, 600),
+                    allow_cloud_fallback=False,
+                )
+            ))()
+            cloud_client = None
+            fallback_enabled = os.getenv(
+                "GEOPULSE_STOCK_CLOUD_FALLBACK", "1"
+            ).strip().lower() not in {"0", "false", "no", "off"}
+            if fallback_enabled and os.getenv("OPENAI_API_KEY", "").strip():
+                cloud_client = _client()
+        else:
+            if not os.getenv("OPENAI_API_KEY", "").strip():
+                for key in pending:
+                    audit[key].update(status="failed", failure="missing_credentials")
+                return
+            client = (client_factory or _client)()
+            cloud_client = None
     except Exception as exc:  # noqa: BLE001 - keep provider details out of the audit
         for key in pending:
             audit[key].update(status="failed", failure=type(exc).__name__)
@@ -448,7 +613,8 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             audit[key].update(status="failed", failure="client_unavailable")
         return
     retry_after = 0
-    with ThreadPoolExecutor(max_workers=settings.workers) as pool:
+    worker_count = 1 if local_mode else settings.workers
+    with ThreadPoolExecutor(max_workers=worker_count) as pool:
         for attempt in range(settings.retries + 1):
             if not pending:
                 break
@@ -465,20 +631,53 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                     del pending[key]
             batches = batches[: max(0, settings.limit - len(calls))]
             stop_reason = None
-            for offset in range(0, len(batches), settings.workers):
+            for offset in range(0, len(batches), worker_count):
+                if len(calls) >= settings.limit:
+                    for remaining_group in batches[offset:]:
+                        for key in remaining_group:
+                            audit[key].update(status="failed", failure="call_limit")
+                            pending.pop(key, None)
+                    break
                 # Do not queue the entire run before we know if the key is valid.
-                window = batches[offset : offset + settings.workers]
-                jobs = [
-                    pool.submit(request, [pending[k] for k in group], client)
-                    for group in window
-                ]
+                window = batches[offset : offset + worker_count]
+                jobs = []
+                for group in window:
+                    group_contexts = [pending[k] for k in group]
+                    if local_mode:
+                        allow_fallback = (
+                            cloud_client is not None
+                            and len(calls) + 1 < settings.limit
+                        )
+                        jobs.append(
+                            pool.submit(
+                                request_with_local_fallback,
+                                group_contexts,
+                                client,
+                                cloud_client,
+                                allow_cloud_fallback=allow_fallback,
+                            )
+                        )
+                    else:
+                        jobs.append(pool.submit(request, group_contexts, client))
                 for group, job in zip(window, jobs):
+                    provider = "local_vllm" if local_mode else "openai"
                     entry = {
                         "call_id": len(calls) + 1,
-                        "provider": "openai",
-                        "model": MODEL,
-                        "reasoning_effort": REASONING_EFFORT,
-                        "web_search_enabled": True,
+                        "provider": provider,
+                        "model": (
+                            os.getenv(
+                                "GEOPULSE_LOCAL_LLM_MODEL",
+                                "Qwen/Qwen3.5-27B-GPTQ-Int4",
+                            )
+                            if local_mode
+                            else MODEL
+                        ),
+                        "reasoning_effort": (
+                            os.getenv("GEOPULSE_STOCK_LOCAL_REASONING", "none")
+                            if local_mode
+                            else REASONING_EFFORT
+                        ),
+                        "web_search_enabled": not local_mode,
                         "event_ids": group,
                         "attempt": attempt + 1,
                         "input_tokens": 0,
@@ -487,20 +686,64 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                     }
                     calls.append(entry)
                     print(
-                        f"[API CALL] GPT-6 Luna stock batch={entry['call_id']} events={len(group)} attempt={attempt + 1}"
+                        f"[API CALL] stock batch={entry['call_id']} "
+                        f"provider={entry['provider']} events={len(group)} "
+                        f"attempt={attempt + 1}"
                     )
                     retry = True
                     rows = {}
                     sources = set()
+                    entry_call_ids = [entry["call_id"]]
                     try:
                         payload = job.result()
-                        entry.update(_usage(payload))
+                        fallback_used = payload.get("_geopulse_calls") == 2
+                        usage_entry = entry
+                        if fallback_used:
+                            entry.update(
+                                error="local_inference_failed",
+                                fallback_reason=payload.get(
+                                    "_geopulse_fallback_reason"
+                                ),
+                            )
+                            fallback_entry = {
+                                "call_id": len(calls) + 1,
+                                "provider": "openai_fallback",
+                                "model": payload.get("_geopulse_model", MODEL),
+                                "reasoning_effort": REASONING_EFFORT,
+                                "web_search_enabled": True,
+                                "event_ids": group,
+                                "attempt": attempt + 1,
+                                "input_tokens": 0,
+                                "output_tokens": 0,
+                                "estimated_cost_usd": None,
+                                "fallback_reason": payload.get(
+                                    "_geopulse_fallback_reason"
+                                ),
+                            }
+                            calls.append(fallback_entry)
+                            entry_call_ids.append(fallback_entry["call_id"])
+                            usage_entry = fallback_entry
+                        usage_entry.update(_usage(payload))
                         rows, sources = decode(payload, group)
-                        entry["sources"] = sorted(sources)
-                        entry["web_search"] = entry["web_search_calls"] > 0
-                        if not entry["web_search"]:
+                        usage_entry["sources"] = sorted(sources)
+                        if local_mode and not fallback_used:
+                            usage_entry["unsupported_source_candidates"] = (
+                                _filter_local_rows(
+                                    rows,
+                                    {k: pending[k] for k in group if k in pending},
+                                )
+                            )
+                            usage_entry["web_search"] = False
+                        else:
+                            usage_entry["web_search"] = (
+                                usage_entry["web_search_calls"] > 0
+                            )
+                        if (
+                            (not local_mode or fallback_used)
+                            and not usage_entry["web_search"]
+                        ):
                             rows = {}
-                            entry["error"] = "missing_web_search"
+                            usage_entry["error"] = "missing_web_search"
                     except Exception as exc:  # noqa: BLE001 - isolate provider and parsing failures
                         response = getattr(exc, "response", None)
                         code = getattr(exc, "status_code", None)
@@ -522,7 +765,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                                     stop_reason = f"HTTP {code} Retry-After cooldown"
                     for key in group:
                         record = audit[key]
-                        record["call_ids"].append(entry["call_id"])
+                        record["call_ids"].extend(entry_call_ids)
                         matches = rows.get(key, [])
                         error = entry.get("error", "missing_or_duplicate_result")
                         if len(matches) == 1:

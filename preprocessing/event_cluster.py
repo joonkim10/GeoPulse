@@ -31,30 +31,43 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 
 CACHE_PATH = CACHE_DIR / "event_cluster.sqlite3"
 
-LEGACY_MODEL_NAME = "all-MiniLM-L6-v2"
+LEGACY_MODEL_NAME = os.getenv(
+    "GEOPULSE_LEGACY_EVENT_EMBEDDING_MODEL", "all-MiniLM-L6-v2"
+)
 BGE_LARGE = "BAAI/bge-large-en-v1.5"
-MODEL_NAME = os.getenv("GEOPULSE_EMBEDDING_MODEL", BGE_LARGE)
-LEGACY_EVENT_CLASSIFIER = os.getenv("GEOPULSE_LEGACY_EVENT_CLASSIFIER", "0").lower() in {"1", "true", "yes"}
+MODEL_NAME = os.getenv("GEOPULSE_EMBEDDING_MODEL", "Qwen/Qwen3-Embedding-8B")
+_legacy_classifier_flag = os.getenv("GEOPULSE_LEGACY_EVENT_CLASSIFIER")
+USE_LOCAL_EVENT_CLASSIFIER = (
+    _legacy_classifier_flag.strip().lower() in {"0", "false", "no", "off"}
+    if _legacy_classifier_flag is not None
+    else os.getenv("GEOPULSE_USE_LOCAL_EVENT_CLASSIFIER", "0").strip().lower()
+    in {"1", "true", "yes", "on"}
+)
+LEGACY_EVENT_CLASSIFIER = not USE_LOCAL_EVENT_CLASSIFIER
 
-LLM_MODEL = "gpt-6-luna"
-SERVICE_TIER = "default"
+LLM_MODEL = os.getenv("GEOPULSE_CLUSTER_CLOUD_MODEL", "gpt-6-luna")
+SERVICE_TIER = os.getenv("GEOPULSE_CLUSTER_SERVICE_TIER", "default")
 
 SIMILARITY_THRESHOLD = 0.65  # 검증 순서에만 사용
 CANDIDATE_THRESHOLD = 0.30  # 모든 임베딩 후보에 적용하는 절대 하한
 BGE_CANDIDATE_THRESHOLD = 0.55
 BGE_MIN_NEIGHBORS = 2
+TOP_K = max(1, min(50, int(os.getenv("GEOPULSE_EVENT_TOP_K", "8"))))
+LEXICAL_TOP_K = max(1, min(50, int(os.getenv("GEOPULSE_EVENT_LEXICAL_TOP_K", "4"))))
+ENTITY_TOP_K = max(1, min(50, int(os.getenv("GEOPULSE_EVENT_ENTITY_TOP_K", "4"))))
+MAX_TIME_GAP_HOURS = max(
+    1, min(8760, int(os.getenv("GEOPULSE_EVENT_MAX_TIME_GAP_HOURS", "72")))
+)
 
-TOP_K = 8
-LEXICAL_TOP_K = 4
-ENTITY_TOP_K = 4
-MAX_TIME_GAP_HOURS = 72
-
-BATCH_SIZE = 32
-PAIR_BATCH_SIZE = 8
+BATCH_SIZE = max(1, min(64, int(os.getenv("GEOPULSE_EVENT_EMBEDDING_BATCH_SIZE", "2"))))
+PAIR_BATCH_SIZE = max(1, min(64, int(os.getenv("GEOPULSE_EVENT_PAIR_BATCH_SIZE", "8"))))
+RERANK_ENABLED = os.getenv("GEOPULSE_QWEN_RERANKER", "1").strip().lower() not in {
+    "0", "false", "no", "off",
+}
 
 MAX_API_CALLS = max(0, int(os.getenv("GEOPULSE_MAX_API_CALLS", "300")))
 MAX_LLM_PAIRS = max(0, int(os.getenv("GEOPULSE_MAX_LLM_PAIRS", "2000")))
-MAX_RETRIES = 2  # additional attempts after the initial request
+MAX_RETRIES = max(0, min(2, int(os.getenv("GEOPULSE_EVENT_LLM_RETRIES", "2"))))
 
 INPUT_PRICE = 0.10
 OUTPUT_PRICE = 0.50
@@ -80,6 +93,8 @@ DIRECTIONS = {"A_TO_B", "B_TO_A", "SYMMETRIC", "NONE"}
 
 
 client = None
+ACTIVE_EMBEDDING_IDENTITY = None
+_LEGACY_EMBEDDING_LEASE = None
 
 
 # ==========================================
@@ -171,22 +186,17 @@ def get_client():
 
 
 def get_generation_client():
-    """Use an OpenAI-compatible local Qwen server when configured."""
-    base_url = os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip()
-    if not base_url:
-        return get_client()
-    from openai import OpenAI
-    return OpenAI(
-        api_key=os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "local"),
-        base_url=base_url,
-        timeout=120.0,
-        max_retries=0,
-    )
+    """Route structured generation through local vLLM when available."""
+    if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+        from analysis.local_llm import responses_client
+        return responses_client(timeout=120.0)
+    return get_client()
 
 
 def generation_model():
     if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
-        return os.getenv("GEOPULSE_LOCAL_LLM_MODEL", "Qwen3.5-9B")
+        from analysis.local_llm import model_id
+        return model_id()
     return LLM_MODEL
 
 
@@ -280,15 +290,25 @@ def cache_key(article_a, article_b):
         article_hash(article_b)
     ])
 
-    text = "|".join([
-        LLM_MODEL,
-        (
-            os.getenv("GEOPULSE_EVENT_MODEL", "Juanillaberia/articles-pairs-event-detection")
-            if not LEGACY_EVENT_CLASSIFIER else PROMPT_VERSION
-        ),
-        hashes[0],
-        hashes[1]
-    ])
+    from analysis.local_llm import identity as llm_identity
+    from preprocessing import qwen_embedding, qwen_reranker
+    identity = {
+        "prompt_version": PROMPT_VERSION,
+        "llm": llm_identity(os.getenv("GEOPULSE_CLUSTER_REASONING", "none")),
+        "legacy_cloud_model": LLM_MODEL,
+        "service_tier": SERVICE_TIER,
+        "embedding": ACTIVE_EMBEDDING_IDENTITY
+        or qwen_embedding.model_identity("event_retrieval"),
+        "reranker": qwen_reranker.identity() if RERANK_ENABLED else None,
+        "local_classifier": USE_LOCAL_EVENT_CLASSIFIER,
+        "max_time_gap_hours": MAX_TIME_GAP_HOURS,
+    }
+    text = json.dumps(
+        [identity, hashes[0], hashes[1]],
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
 
     return hashlib.sha256(
         text.encode("utf-8")
@@ -400,7 +420,7 @@ def call_llm(pairs, statistics):
         return {}
 
     from openai import APIConnectionError, APIStatusError
-    api = get_client()
+    api = get_generation_client()
     pending = {pair["id"]: pair for pair in pairs}
     resolved = {}
     retried_ids = set()
@@ -409,6 +429,13 @@ def call_llm(pairs, statistics):
     statistics.setdefault("retry_pair_attempts", 0)
     statistics.setdefault("retry_input_tokens", 0)
     statistics.setdefault("retry_output_tokens", 0)
+    statistics.setdefault("provider_counts", {})
+    statistics.setdefault("model_counts", {})
+    statistics.setdefault("fallback_reasons", {})
+    statistics.setdefault("cloud_input_tokens", 0)
+    statistics.setdefault("cloud_output_tokens", 0)
+    statistics.setdefault("retry_cloud_input_tokens", 0)
+    statistics.setdefault("retry_cloud_output_tokens", 0)
 
     for attempt in range(MAX_RETRIES + 1):
         if not pending:
@@ -429,15 +456,22 @@ def call_llm(pairs, statistics):
             )
 
         statistics["api_calls"] += 1
-        print(f"[API CALL] {statistics['api_calls']}")
+        selected_model = generation_model()
+        print(
+            f"[API CALL] {statistics['api_calls']} "
+            f"provider={'local_vllm' if os.getenv('GEOPULSE_LOCAL_LLM_BASE_URL') else 'openai'} "
+            f"model={selected_model}"
+        )
         response = None
         retryable_error = False
 
         try:
             response = api.responses.create(
-                model=LLM_MODEL,
+                model=selected_model,
                 service_tier=SERVICE_TIER,
-                reasoning={"effort": "none"},
+                reasoning={
+                    "effort": os.getenv("GEOPULSE_CLUSTER_REASONING", "none")
+                },
                 store=False,
                 instructions=SYSTEM_PROMPT,
                 input=json.dumps(
@@ -477,12 +511,33 @@ def call_llm(pairs, statistics):
                 raise
 
         if response is not None:
+            provider = getattr(response, "geopulse_provider", "openai")
+            model_used = getattr(
+                response, "geopulse_model", getattr(response, "model", selected_model)
+            )
+            statistics["provider_counts"][provider] = (
+                statistics["provider_counts"].get(provider, 0) + 1
+            )
+            statistics["model_counts"][str(model_used)] = (
+                statistics["model_counts"].get(str(model_used), 0) + 1
+            )
+            fallback_reason = getattr(response, "geopulse_fallback_reason", None)
+            if fallback_reason:
+                statistics["fallback_reasons"][str(fallback_reason)] = (
+                    statistics["fallback_reasons"].get(str(fallback_reason), 0) + 1
+                )
             usage = getattr(response, "usage", None)
             if usage is not None:
                 input_tokens = getattr(usage, "input_tokens", 0) or 0
                 output_tokens = getattr(usage, "output_tokens", 0) or 0
                 statistics["input_tokens"] += input_tokens
                 statistics["output_tokens"] += output_tokens
+                if provider != "local_vllm":
+                    statistics["cloud_input_tokens"] += input_tokens
+                    statistics["cloud_output_tokens"] += output_tokens
+                    if is_retry:
+                        statistics["retry_cloud_input_tokens"] += input_tokens
+                        statistics["retry_cloud_output_tokens"] += output_tokens
                 if is_retry:
                     statistics["retry_input_tokens"] += input_tokens
                     statistics["retry_output_tokens"] += output_tokens
@@ -555,8 +610,8 @@ def call_llm(pairs, statistics):
     statistics["retry_pairs"] += len(retried_ids)
     statistics["retry_estimated_cost_usd"] = round(
         (
-            statistics["retry_input_tokens"] * INPUT_PRICE
-            + statistics["retry_output_tokens"] * OUTPUT_PRICE
+            statistics.get("retry_cloud_input_tokens", 0) * INPUT_PRICE
+            + statistics.get("retry_cloud_output_tokens", 0) * OUTPUT_PRICE
         ) / 1_000_000,
         8
     )
@@ -579,25 +634,33 @@ def create_embeddings(articles, model):
         for article in articles
     ]
 
-    print("[EMBEDDING] Encoding titles")
-
-    title_embeddings = model.encode(
-        titles,
-        batch_size=BATCH_SIZE,
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-        show_progress_bar=True
-    )
-
-    print("[EMBEDDING] Encoding articles")
-
-    combined_embeddings = model.encode(
-        combined,
-        batch_size=BATCH_SIZE,
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-        show_progress_bar=True
-    )
+    if model is None:
+        from preprocessing import qwen_embedding
+        title_embeddings = qwen_embedding.encode_texts(
+            titles,
+            task="event_title",
+            batch_size=BATCH_SIZE,
+        )
+        combined_embeddings = qwen_embedding.encode_texts(
+            combined,
+            task="event_article",
+            batch_size=BATCH_SIZE,
+        )
+    else:
+        title_embeddings = model.encode(
+            titles,
+            batch_size=BATCH_SIZE,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+            show_progress_bar=True
+        )
+        combined_embeddings = model.encode(
+            combined,
+            batch_size=BATCH_SIZE,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+            show_progress_bar=True
+        )
 
     return (
         title_embeddings,
@@ -607,30 +670,61 @@ def create_embeddings(articles, model):
 
 def _load_embedding_model(model_name):
     """Prefer the configured local model and retain a legacy fallback switch."""
+    global _LEGACY_EMBEDDING_LEASE
     from preprocessing import local_model_runtime as runtime
     from sentence_transformers import SentenceTransformer
 
-    if (not runtime.enabled()
-            or os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {"1", "true", "yes"}):
+    legacy_requested = os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").lower() in {
+        "1", "true", "yes",
+    }
+    if model_name.startswith("Qwen/Qwen3-Embedding") and runtime.enabled() and not legacy_requested:
+        return None, model_name
+    if not runtime.enabled() or legacy_requested:
         model_name = LEGACY_MODEL_NAME
     device = runtime.preferred_device()
+    if device != "cuda" and os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }:
+        raise RuntimeError(
+            "CUDA is required for local event embeddings; CPU inference is disabled"
+        )
+    lease = runtime.gpu_model_lease("legacy_event_embedding", device=device)
+    lease.__enter__()
     try:
         model = SentenceTransformer(
             model_name,
             device=device,
             cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
         )
+        _LEGACY_EMBEDDING_LEASE = lease
         return model, model_name
     except Exception as exc:
         if model_name == LEGACY_MODEL_NAME:
+            lease.__exit__(None, None, None)
             raise
         print(f"[WARNING] Embedding model {model_name} unavailable, using legacy model: {exc}")
-        model = SentenceTransformer(
-            LEGACY_MODEL_NAME,
-            device=device,
-            cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
-        )
-        return model, LEGACY_MODEL_NAME
+        try:
+            runtime.empty_gpu_cache()
+            model = SentenceTransformer(
+                LEGACY_MODEL_NAME,
+                device=device,
+                cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
+            )
+            _LEGACY_EMBEDDING_LEASE = lease
+            return model, LEGACY_MODEL_NAME
+        except Exception:
+            lease.__exit__(None, None, None)
+            raise
+
+
+def _release_legacy_embedding_model():
+    global _LEGACY_EMBEDDING_LEASE
+    from preprocessing import local_model_runtime as runtime
+    runtime.empty_gpu_cache()
+    lease = _LEGACY_EMBEDDING_LEASE
+    _LEGACY_EMBEDDING_LEASE = None
+    if lease is not None:
+        lease.__exit__(None, None, None)
 
 
 # ==========================================
@@ -641,20 +735,34 @@ def candidate_policy(model_name):
     """실제로 로드된 모델에 맞춰 검색 하한과 신호별 보존 순위를 선택한다."""
     if model_name == BGE_LARGE:
         return BGE_CANDIDATE_THRESHOLD, BGE_MIN_NEIGHBORS
-    return CANDIDATE_THRESHOLD, 0
+    return None, 0
 
 
 def find_candidate_pairs(
     title_sim, combined_sim, dates, max_hours, articles=None,
-    entity_rows=None, details_out=None, *, model_name=None
+    entity_rows=None, details_out=None, *, model_name=None, candidate_thresholds=None
 ):
     count = len(dates)
-    threshold, min_neighbors = candidate_policy(model_name)
+    model_threshold, min_neighbors = candidate_policy(model_name)
     def compatible(i, j):
         return time_compatible(dates[i], dates[j], max_hours)
     rankings = {}
     for signal, matrix in (("embedding_title", title_sim), ("embedding_combined", combined_sim)):
         rankings[signal] = {}
+        threshold_key = (
+            "event_title" if signal == "embedding_title" else "event_article"
+        )
+        calibrated_threshold = (candidate_thresholds or {}).get(threshold_key)
+        threshold = (
+            calibrated_threshold
+            if calibrated_threshold is not None
+            else model_threshold
+        )
+        absolute_floor = (
+            CANDIDATE_THRESHOLD
+            if model_name == BGE_LARGE and calibrated_threshold is None
+            else None
+        )
         for i in range(count):
             selected = []
             for j in np.argsort(-matrix[i], kind="stable"):
@@ -662,9 +770,12 @@ def find_candidate_pairs(
                 if i == j:
                     continue
                 score = float(matrix[i, j])
-                # 날짜 조건을 만족하는 이웃만 순위에 포함한다. BM25·개체 검색은 별도 유지.
-                if score < CANDIDATE_THRESHOLD or (
-                    score < threshold and len(selected) >= min_neighbors
+                # BGE 전용 하한은 다른 임베딩의 점수에 재사용하지 않는다.
+                if absolute_floor is not None and score < absolute_floor:
+                    break
+                if threshold is not None and score < threshold and (
+                    calibrated_threshold is not None
+                    or len(selected) >= min_neighbors
                 ):
                     break
                 if not compatible(i, j):
@@ -681,6 +792,37 @@ def find_candidate_pairs(
     if details_out is not None:
         details_out.update(fused)
     return set(fused)
+
+
+def _calibrated_candidate_thresholds():
+    """Load only thresholds matching the active embedding model/instruction."""
+    if not isinstance(ACTIVE_EMBEDDING_IDENTITY, dict):
+        return {}
+    from preprocessing import local_model_runtime as runtime
+    path = runtime.MODEL_CACHE_DIR / "event_similarity_calibration.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return {}
+    models = payload.get("models")
+    if not isinstance(models, dict):
+        return {}
+    output = {}
+    for task in ("event_title", "event_article"):
+        current = ACTIVE_EMBEDDING_IDENTITY.get(
+            "model" if task == "event_title" else "article"
+        )
+        record = models.get(task)
+        if not isinstance(current, dict) or not isinstance(record, dict):
+            continue
+        if record.get("identity") != current:
+            continue
+        if record.get("deployment_ready") is not True:
+            continue
+        threshold = record.get("candidate_threshold")
+        if type(threshold) in (float, int) and np.isfinite(threshold):
+            output[task] = float(threshold)
+    return output
 
 
 # ==========================================
@@ -1347,9 +1489,9 @@ class ClusterState:
 
 def cluster_events(
     articles,
-    similarity_threshold=SIMILARITY_THRESHOLD,
+    similarity_threshold=None,
     max_time_gap_hours=MAX_TIME_GAP_HOURS,
-    model_name=MODEL_NAME,
+    model_name=None,
     model=None,
     output_dir=None,
     run_id=None,
@@ -1357,18 +1499,7 @@ def cluster_events(
     return_state=False,
     cache_path=None,
 ):
-
-    # A benchmark-produced value is model-specific. Keep the historical
-    # threshold until a validation artifact is explicitly generated.
-    if similarity_threshold == SIMILARITY_THRESHOLD and model_name == MODEL_NAME:
-        from preprocessing import local_model_runtime as runtime
-        calibration_file = runtime.MODEL_CACHE_DIR / "event_similarity_calibration.json"
-        try:
-            calibration = json.loads(calibration_file.read_text(encoding="utf-8"))
-            if calibration.get("model") == model_name:
-                similarity_threshold = float(calibration["threshold"])
-        except (OSError, ValueError, TypeError, json.JSONDecodeError):
-            pass
+    model_name = model_name or MODEL_NAME
 
     if not articles:
         if output_dir is not None:
@@ -1393,6 +1524,8 @@ def cluster_events(
                 "merged_articles": 0,
                 "event_relationship_count": 0,
                 "event_relationship_conflict_count": 0,
+                "reranker_pairs": 0,
+                "reranker_fallback_reason": None,
             }
             save_event_relationships(
                 [],
@@ -1419,7 +1552,7 @@ def cluster_events(
 
     print(f"[EMBEDDING] Model: {model_name}")
 
-    print(f"[LLM] Model: {LLM_MODEL}")
+    print(f"[LLM] Model: {generation_model()}")
 
     print(f"[LLM] Service tier: {SERVICE_TIER}")
     print(f"[LLM] Prompt version: {PROMPT_VERSION}")
@@ -1436,6 +1569,15 @@ def cluster_events(
         "retry_pair_attempts": 0,
         "retry_input_tokens": 0,
         "retry_output_tokens": 0,
+        "cloud_input_tokens": 0,
+        "cloud_output_tokens": 0,
+        "retry_cloud_input_tokens": 0,
+        "retry_cloud_output_tokens": 0,
+        "provider_counts": {},
+        "model_counts": {},
+        "fallback_reasons": {},
+        "reranker_pairs": 0,
+        "reranker_fallback_reason": None,
     }
 
     decisions = {}
@@ -1444,11 +1586,11 @@ def cluster_events(
     # 1. MODEL LOADING
     # ======================================
 
+    global ACTIVE_EMBEDDING_IDENTITY
+    ACTIVE_EMBEDDING_IDENTITY = None
     selected_model_name = model_name
     if model is None:
         model, selected_model_name = _load_embedding_model(model_name)
-    if selected_model_name != model_name:
-        similarity_threshold = SIMILARITY_THRESHOLD
     model_name = selected_model_name
     threshold, min_neighbors = candidate_policy(model_name)
     statistics.update(
@@ -1480,24 +1622,39 @@ def cluster_events(
         articles,
         model
     )
-    if model is not None and model_name != LEGACY_MODEL_NAME and os.getenv("GEOPULSE_KEEP_EMBEDDER_LOADED", "0").lower() not in {"1", "true", "yes"}:
+    if model is None and model_name.startswith("Qwen/Qwen3-Embedding"):
+        from preprocessing import qwen_embedding
+        ACTIVE_EMBEDDING_IDENTITY = {
+            "model": qwen_embedding.model_identity("event_title"),
+            "article": qwen_embedding.model_identity("event_article"),
+        }
+        qwen_embedding.release_model()
+    else:
+        ACTIVE_EMBEDDING_IDENTITY = {
+            "model_id": model_name,
+            "revision": os.getenv("GEOPULSE_EVENT_EMBEDDING_REVISION", "main"),
+            "precision": "model_native",
+            "dimensions": int(title_embeddings.shape[1]),
+            "prompt_version": PROMPT_VERSION,
+        }
+    if model is not None:
         from preprocessing import local_model_runtime as runtime
-        model_ref = model
         model = None
-        runtime.release(model_ref)
+        runtime.empty_gpu_cache()
+        _release_legacy_embedding_model()
 
     # ======================================
     # 3. COSINE SIMILARITY
     # ======================================
 
-    title_sim = (
-        title_embeddings
-        @ title_embeddings.T
+    from preprocessing import local_model_runtime as runtime
+    title_sim = runtime.cosine_matrix(
+        title_embeddings,
+        stage="event_title_cosine",
     )
-
-    combined_sim = (
-        combined_embeddings
-        @ combined_embeddings.T
+    combined_sim = runtime.cosine_matrix(
+        combined_embeddings,
+        stage="event_article_cosine",
     )
 
     title_sim = np.clip(
@@ -1529,30 +1686,88 @@ def cluster_events(
     except (RuntimeError, ImportError) as exc:
         print(f"[WARNING] Entity retrieval unavailable; using lexical + embedding: {exc}")
     candidate_details = {}
+    candidate_thresholds = _calibrated_candidate_thresholds()
+    statistics["candidate_thresholds"] = candidate_thresholds
     candidate_pairs = find_candidate_pairs(
         title_sim, combined_sim, dates, max_time_gap_hours,
-        articles=articles, entity_rows=entity_rows, details_out=candidate_details,
+        articles=articles,
+        entity_rows=entity_rows,
+        details_out=candidate_details,
         model_name=model_name,
+        candidate_thresholds=candidate_thresholds,
     )
     statistics["candidate_signal_counts"] = dict(Counter(
         signal for item in candidate_details.values() for signal in item["signals"]
     ))
     statistics["entity_retrieval_available"] = entity_rows is not None
 
-    # 유사도가 높은 후보부터 분석
-    candidate_pairs = sorted(
-        candidate_pairs,
-        key=lambda p: (
-            -int(
-                similarities[p[0], p[1]]
-                >= similarity_threshold
+    # Qwen reranker prioritizes retrieved candidates only; it never removes a
+    # pair or independently authorizes a merge.
+    if candidate_pairs and RERANK_ENABLED:
+        from preprocessing import qwen_reranker
+        rerank_started = time.perf_counter()
+        try:
+            probe = open_cache(cache_path)
+            try:
+                uncached_pairs = [
+                    pair
+                    for pair in candidate_pairs
+                    if read_cache(
+                        probe,
+                        cache_key(articles[pair[0]], articles[pair[1]]),
+                    ) is None
+                ]
+            finally:
+                probe.close()
+            rerank_scores = qwen_reranker.rerank_pairs(articles, uncached_pairs)
+            for pair, score in zip(uncached_pairs, rerank_scores, strict=True):
+                candidate_details[pair]["reranker_score"] = float(score)
+            candidate_pairs = sorted(
+                candidate_pairs,
+                key=lambda pair: (
+                    -candidate_details[pair].get("reranker_score", float("-inf")),
+                    -candidate_details[pair]["rrf"],
+                    -float(similarities[pair[0], pair[1]]),
+                    pair[0],
+                    pair[1],
+                ),
+            )
+            statistics["reranker_pairs"] = len(rerank_scores)
+            statistics["reranker_model"] = qwen_reranker.identity()
+            statistics["reranker_duration_seconds"] = round(
+                time.perf_counter() - rerank_started, 4
+            )
+        except Exception as exc:
+            statistics["reranker_fallback_reason"] = type(exc).__name__
+            print(
+                "[MODEL FALLBACK] "
+                + json.dumps(
+                    {
+                        "stage": "event_reranker",
+                        "reason": type(exc).__name__,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            candidate_pairs = sorted(
+                candidate_pairs,
+                key=lambda pair: (
+                    -candidate_details[pair]["rrf"],
+                    -float(similarities[pair[0], pair[1]]),
+                    pair[0],
+                    pair[1],
+                ),
+            )
+    else:
+        candidate_pairs = sorted(
+            candidate_pairs,
+            key=lambda pair: (
+                -candidate_details[pair]["rrf"],
+                -float(similarities[pair[0], pair[1]]),
+                pair[0],
+                pair[1],
             ),
-            -candidate_details[p]["rrf"],
-            -float(similarities[p[0], p[1]]),
-            p[0],
-            p[1]
         )
-    )
 
     statistics["candidate_pairs"] = len(
         candidate_pairs
@@ -1729,10 +1944,10 @@ def cluster_events(
 
         statistics["estimated_cost_usd"] = round(
             (
-                statistics["input_tokens"]
+                statistics.get("cloud_input_tokens", statistics["input_tokens"])
                 * INPUT_PRICE
 
-                + statistics["output_tokens"]
+                + statistics.get("cloud_output_tokens", statistics["output_tokens"])
                 * OUTPUT_PRICE
 
             ) / 1_000_000,
@@ -1740,8 +1955,8 @@ def cluster_events(
         )
         statistics["retry_estimated_cost_usd"] = round(
             (
-                statistics["retry_input_tokens"] * INPUT_PRICE
-                + statistics["retry_output_tokens"] * OUTPUT_PRICE
+                statistics.get("retry_cloud_input_tokens", 0) * INPUT_PRICE
+                + statistics.get("retry_cloud_output_tokens", 0) * OUTPUT_PRICE
             ) / 1_000_000,
             8
         )
