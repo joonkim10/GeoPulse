@@ -749,51 +749,6 @@ def classify_pairs(
 
     pending = pending[:remaining]
 
-    # ModernBERT handles confident same/different classifications locally.
-    # GPT-6 Luna is called only for scores inside the configured gray band.
-    if pending and not LEGACY_EVENT_CLASSIFIER and os.getenv("GEOPULSE_LOCAL_MODELS", "1").lower() not in {"0", "false", "no", "off"}:
-        try:
-            from preprocessing.local_event_classifier import predict_pairs, release_model
-            torch = None
-            try:
-                import torch as _torch
-                torch = _torch
-                if torch.cuda.is_available():
-                    torch.cuda.reset_peak_memory_stats()
-            except (ImportError, RuntimeError):
-                pass
-            predictions = predict_pairs(articles, pending)
-            release_model()
-            unresolved = []
-            for (i, j), (same_probability, uncertain) in zip(pending, predictions):
-                if uncertain:
-                    unresolved.append((i, j))
-                    continue
-                relation = "SAME_EVENT" if same_probability >= 0.5 else "DIFFERENT_EVENT"
-                kind = "SAME_EVENT" if relation == "SAME_EVENT" else "NONE"
-                result = {
-                    "relation": relation,
-                    "relationship_type": kind,
-                    "direction": "NONE",
-                    "reason": f"ModernBERT same-event probability={same_probability:.4f}",
-                }
-                key = pair_key(i, j)
-                decisions[key] = {
-                    **result,
-                    "source": "local_modernbert",
-                    "similarity": float(similarities[i, j]),
-                }
-                write_cache(connection, cache_key(articles[i], articles[j]), result)
-            pending = unresolved
-        except Exception as exc:
-            try:
-                release_model()
-            except Exception:
-                pass
-            # A missing local checkpoint or unsupported host preserves the
-            # existing GPT-only behavior and output contract.
-            print(f"[WARNING] ModernBERT unavailable, using GPT verification: {exc}")
-
     if not pending:
         return
 
