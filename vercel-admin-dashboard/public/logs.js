@@ -3,7 +3,7 @@
 
   const $ = (selector) => document.querySelector(selector);
   const numberFormat = new Intl.NumberFormat("ko-KR");
-  const state = { files: [], loading: false };
+  const state = { files: [], loading: false, selectedRunId: "__all__" };
 
   function formatNumber(value) {
     return typeof value === "number" && Number.isFinite(value)
@@ -22,6 +22,87 @@
       hour: "2-digit",
       minute: "2-digit",
     }).format(date);
+  }
+
+  async function loadRunHistory() {
+    const selector = $("#logs-run-selector");
+    const previous = state.selectedRunId;
+    const response = await fetch("/api/admin/runs/history?limit=100", {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || `요청 실패 (${response.status})`);
+
+    const runs = Array.isArray(body.runs)
+      ? body.runs.filter((run) => run && run.id)
+      : [];
+    selector.replaceChildren();
+    const allOption = document.createElement("option");
+    allOption.value = "__all__";
+    allOption.textContent = "전체 로그 파일";
+    selector.append(allOption);
+
+    for (const run of runs) {
+      const option = document.createElement("option");
+      option.value = String(run.id);
+      const date = formatDate(run.started_at || run.published_at || run.finished_at);
+      option.textContent = `${date} · ${run.id} · ${run.status || "상태 미상"}`;
+      selector.append(option);
+    }
+
+    state.selectedRunId = runs.some((run) => run.id === previous)
+      ? previous
+      : runs.length ? String(runs[0].id) : "__all__";
+    selector.value = state.selectedRunId;
+  }
+
+  async function loadRunLog() {
+    const runId = state.selectedRunId;
+    const panel = $("#run-log-panel");
+    panel.hidden = runId === "__all__";
+    $("#logs-run-meta").textContent = runId === "__all__"
+      ? "전체 로그 묶음에서 파일을 선택하거나 실행 기록을 고르세요."
+      : `선택된 실행: ${runId}`;
+    if (runId === "__all__") return;
+
+    $("#run-log-id").textContent = runId;
+    $("#run-log-content").textContent = "해당 실행의 로그를 불러오는 중…";
+    $("#run-log-empty").hidden = true;
+    $("#run-log-analysis").hidden = true;
+    $("#download-run-log").disabled = true;
+    $("#download-run-log-zip").disabled = true;
+
+    try {
+      const response = await fetch(
+        `/api/admin/runs/${encodeURIComponent(runId)}/logs?limit=500`,
+        { cache: "no-store", headers: { Accept: "application/json" } },
+      );
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || `요청 실패 (${response.status})`);
+      const lines = Array.isArray(body.lines) ? body.lines : [];
+      $("#run-log-content").textContent = lines.length
+        ? lines.join("\n")
+        : "이 실행의 상세 로그가 아직 저장되지 않았습니다.";
+      $("#run-log-empty").hidden = Boolean(body.available);
+      $("#download-run-log").disabled = lines.length === 0;
+      $("#download-run-log-zip").disabled = !body.available;
+      const analysis = body.analysis && typeof body.analysis === "object"
+        ? Object.entries(body.analysis)
+        : [];
+      const analysisNode = $("#run-log-analysis");
+      analysisNode.replaceChildren();
+      for (const [name, stage] of analysis) {
+        const item = document.createElement("span");
+        item.textContent = `${name}: ${stage.status}${Number.isFinite(stage.seconds) ? ` · ${stage.seconds}s` : ""}`;
+        analysisNode.append(item);
+      }
+      analysisNode.hidden = analysis.length === 0;
+    } catch (error) {
+      $("#run-log-content").textContent = "";
+      $("#run-log-empty").hidden = false;
+      $("#logs-run-meta").textContent = error.message || "실행 로그를 불러오지 못했습니다.";
+    }
   }
 
   async function loadLogs() {
@@ -105,7 +186,6 @@
     state.files.forEach((file) => list.append(makeLogCard(file)));
   }
 
-  $("#refresh-button").addEventListener("click", loadLogs);
   $("#retry-logs").addEventListener("click", loadLogs);
   $("#download-all-logs").addEventListener("click", () => {
     if ($("#download-all-logs").disabled) return;
@@ -115,6 +195,37 @@
         : "로그 ZIP 다운로드에 실패했습니다.";
       $("#logs-error").hidden = false;
     });
+  });
+  $("#logs-run-selector").addEventListener("change", (event) => {
+    state.selectedRunId = event.target.value;
+    loadRunLog();
+  });
+  $("#download-run-log").addEventListener("click", () => {
+    if (!state.selectedRunId || state.selectedRunId === "__all__") return;
+    window.GeoPulseAdminAuth.download(
+      `/api/admin/runs/${encodeURIComponent(state.selectedRunId)}/logs/download`,
+    ).catch((error) => {
+      $("#logs-error-message").textContent = error.message || "실행 로그 다운로드에 실패했습니다.";
+      $("#logs-error").hidden = false;
+    });
+  });
+  $("#download-run-log-zip").addEventListener("click", () => {
+    if (!state.selectedRunId || state.selectedRunId === "__all__") return;
+    window.GeoPulseAdminAuth.download(
+      `/api/admin/runs/${encodeURIComponent(state.selectedRunId)}/logs/download.zip`,
+    ).catch((error) => {
+      $("#logs-error-message").textContent = error.message || "실행 기록 ZIP 다운로드에 실패했습니다.";
+      $("#logs-error").hidden = false;
+    });
+  });
+  $("#refresh-button").addEventListener("click", async () => {
+    try {
+      await loadRunHistory();
+      await loadLogs();
+      await loadRunLog();
+    } catch (error) {
+      $("#logs-run-meta").textContent = error.message || "실행 기록을 새로고침하지 못했습니다.";
+    }
   });
   $("#local-clock").textContent = new Intl.DateTimeFormat("ko-KR", {
     hour: "2-digit",
@@ -130,5 +241,9 @@
       hour12: false,
     }).format(new Date());
   }, 1000);
-  loadLogs();
+  Promise.all([loadRunHistory(), loadLogs()])
+    .then(loadRunLog)
+    .catch((error) => {
+      $("#logs-run-meta").textContent = error.message || "실행 기록을 불러오지 못했습니다.";
+    });
 })();

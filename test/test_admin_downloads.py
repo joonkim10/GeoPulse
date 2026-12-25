@@ -1,4 +1,5 @@
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -314,6 +315,71 @@ class AdminDownloadTests(unittest.TestCase):
         (self.raw_dir / "news.json").unlink()
         with self.assertRaises(FileNotFoundError):
             admin_server._build_json_archive()
+
+    def _write_published_run(self, run_id, articles):
+        run_dir = self.runs_dir / run_id
+        run_dir.mkdir(parents=True)
+        content = json.dumps(articles).encode("utf-8")
+        (run_dir / "news.json").write_bytes(content)
+        manifest = {
+            "schema_version": 1,
+            "run_id": run_id,
+            "integrity_verified": True,
+            "files": [{
+                "filename": "news.json",
+                "run_id": run_id,
+                "size_bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "record_count": len(articles),
+            }],
+        }
+        (run_dir / "manifest.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+
+    def test_run_id_selects_only_that_published_run_for_listing_preview_and_zip(self):
+        self._write_published_run("run-older", [{"title": "Older execution"}])
+        self._write_published_run("run-newer", [{"title": "Newer execution"}])
+
+        listing = admin_server._files_payload(run_id="run-older")
+        news = next(item for item in listing["files"] if item["id"] == "news")
+        entry, content = admin_server._load_download_file("news", run_id="run-older")
+        preview = admin_server._load_json_preview("news", run_id="run-older")
+        archive_bytes, manifest = admin_server._build_json_archive(run_id="run-older")
+
+        self.assertEqual(listing["selected_run_id"], "run-older")
+        self.assertEqual(news["run_id"], "run-older")
+        self.assertEqual(json.loads(content)[0]["title"], "Older execution")
+        self.assertEqual(entry["filename"], "news.json")
+        self.assertEqual(preview["content"][0]["title"], "Older execution")
+        self.assertEqual(manifest["snapshot_id"], "run-older")
+        with ZipFile(BytesIO(archive_bytes)) as archive:
+            self.assertEqual(
+                json.loads(archive.read("news.json"))[0]["title"],
+                "Older execution",
+            )
+
+    def test_run_id_json_lookup_rejects_unknown_and_modified_runs(self):
+        with self.assertRaises(FileNotFoundError):
+            admin_server._files_payload(run_id="../outside")
+
+        self._write_published_run("run-tampered", [{"title": "Original"}])
+        (self.runs_dir / "run-tampered" / "news.json").write_text(
+            '[{"title":"Changed"}]', encoding="utf-8"
+        )
+        with self.assertRaises(ValueError):
+            admin_server._files_payload(run_id="run-tampered")
+
+    def test_dashboard_file_and_log_pages_load_their_page_scripts(self):
+        root = Path(__file__).resolve().parents[1]
+        for html_path, script_path in (
+            (root / "web" / "files.html", '/files.js'),
+            (root / "web" / "logs.html", '/logs.js'),
+            (root / "vercel-admin-dashboard" / "public" / "files.html", '/files.js'),
+            (root / "vercel-admin-dashboard" / "public" / "logs.html", '/logs.js'),
+        ):
+            with self.subTest(html=html_path):
+                self.assertIn(f'<script src="{script_path}" defer></script>', html_path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

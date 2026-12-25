@@ -1,0 +1,91 @@
+diff --git a/api/admin/[...path].js b/api/admin-entry.js
+similarity index 72%
+rename from api/admin/[...path].js
+rename to api/admin-entry.js
+index 4eca2af..4817990 100644
+--- a/api/admin/[...path].js
++++ b/api/admin-entry.js
+@@ -1,4 +1,4 @@
+-import { handleAdminRequest } from "../../lib/handler.js";
++import { handleAdminRequest } from "../lib/handler.js";
+ 
+ export const config = {
+   api: {
+diff --git a/test/handler.test.js b/test/handler.test.js
+index 4ec81aa..55ea4e8 100644
+--- a/test/handler.test.js
++++ b/test/handler.test.js
+@@ -3,6 +3,7 @@ import { createHmac, scryptSync } from "node:crypto";
+ import test from "node:test";
+ 
+ import { handleAdminRequest } from "../lib/handler.js";
++import adminApi from "../api/admin-entry.js";
+ import { getRunPodControlStatus } from "../lib/runpod.js";
+ import {
+   createBackendAdminAssertion,
+@@ -58,6 +59,32 @@ function jsonBody(res) {
+ 
+ const sessionCookie = () => `geopulse_admin_session=${createPasswordSessionCookie(passwordEnv)}`;
+ 
++test("Vercel entry point forwards original URL and keeps admin routes protected", async () => {
++  const previous = Object.fromEntries(Object.keys(passwordEnv).map((key) => [key, process.env[key]]));
++  Object.assign(process.env, passwordEnv);
++  try {
++    const configReq = request("/api/admin/auth/config?from=test");
++    const configRes = response();
++    await adminApi(configReq, configRes);
++    assert.equal(configReq.url, "/api/admin/auth/config?from=test");
++    assert.equal(configRes.statusCode, 200);
++    assert.deepEqual(jsonBody(configRes), { required: true, password_enabled: true });
++
++    const protectedRes = response();
++    await adminApi(request("/api/admin/runpod/config"), protectedRes);
++    assert.equal(protectedRes.statusCode, 401);
++
++    const badPathRes = response();
++    await adminApi(request("/api/admin/%2e%2e/auth/config"), badPathRes);
++    assert.equal(badPathRes.statusCode, 404);
++  } finally {
++    for (const [key, value] of Object.entries(previous)) {
++      if (value === undefined) delete process.env[key];
++      else process.env[key] = value;
++    }
++  }
++});
++
+ test("password-only config works with the backend offline and omits secrets", async () => {
+   const res = response();
+   await handleAdminRequest(
+diff --git a/test/static.test.js b/test/static.test.js
+index d0698a6..1a11135 100644
+--- a/test/static.test.js
++++ b/test/static.test.js
+@@ -41,9 +41,15 @@ test("Vercel dashboard login has no Auth0 script or callback route", async () =>
+ 
+ test("server-only function code and tests stay outside the Vercel static directory", async () => {
+   const root = new URL("../", import.meta.url);
+-  await stat(join(root.pathname, "api/admin/[...path].js"));
++  await stat(join(root.pathname, "api/admin-entry.js"));
+   await stat(join(root.pathname, "lib/password-auth.js"));
+   await stat(join(root.pathname, "test/handler.test.js"));
+   await assert.rejects(stat(join(publicDir.pathname, "lib/password-auth.js")));
+   await assert.rejects(stat(join(publicDir.pathname, "test/handler.test.js")));
+ });
++
++test("admin API requests route to the root function", async () => {
++  const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
++  assert.ok(config.rewrites.some((rule) =>
++    rule.source === "/api/admin/:path*" && rule.destination === "/api/admin-entry"));
++});
+diff --git a/vercel.json b/vercel.json
+index a6ccfc6..70d7108 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -1,6 +1,7 @@
+ {
+   "outputDirectory": "public",
+   "rewrites": [
++    { "source": "/api/admin/:path*", "destination": "/api/admin-entry" },
+     { "source": "/admin", "destination": "/index.html" },
+     { "source": "/admin/", "destination": "/index.html" },
+     { "source": "/files", "destination": "/files.html" },

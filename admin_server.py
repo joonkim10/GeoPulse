@@ -35,6 +35,7 @@ from pipeline.integrity import (
 from pipeline.run_context import (
     ARTIFACT_CATALOG,
     resolve_published_run,
+    validate_run_id,
 )
 from preprocessing.review_triage import (
     DEFAULT_APPROVALS_PATH,
@@ -532,6 +533,7 @@ def _run_history_payload(limit=50):
         history = []
     history = [item for item in history if isinstance(item, dict)]
     by_id = {}
+    published_run_ids = set()
     try:
         run_dirs = list(RUNS_DIR.iterdir())
     except OSError:
@@ -546,6 +548,7 @@ def _run_history_payload(limit=50):
             or manifest.get("integrity_verified") is not True
         ):
             continue
+        published_run_ids.add(run_dir.name)
         summary = manifest.get("summary")
         summary = summary if isinstance(summary, dict) else {}
         published_at = manifest.get("created_at")
@@ -575,6 +578,8 @@ def _run_history_payload(limit=50):
         by_id[current["id"]] = current
     if current.get("id") and current["id"] in by_id:
         by_id[current["id"]].update(current)
+    for run_id, item in by_id.items():
+        item["artifacts_available"] = run_id in published_run_ids
     history = list(by_id.values())
     history.sort(
         key=lambda item: str(
@@ -599,8 +604,44 @@ def _safe_json(path):
         return None
 
 
-def _resolve_artifact_source():
-    """Return (kind, run_id, directory, manifest) for latest valid published run or legacy RAW_DIR."""
+def _resolve_artifact_source(run_id=None):
+    """Resolve one verified published run, or the latest/legacy artifact source."""
+    if run_id is not None:
+        try:
+            validate_run_id(run_id)
+        except ValueError:
+            raise FileNotFoundError from None
+
+        run_dir = RUNS_DIR / run_id
+        try:
+            resolved_runs = RUNS_DIR.resolve(strict=True)
+            resolved_dir = run_dir.resolve(strict=True)
+            resolved_dir.relative_to(resolved_runs)
+        except (OSError, ValueError):
+            raise FileNotFoundError from None
+        if (
+            run_dir.is_symlink()
+            or not resolved_dir.is_dir()
+            or resolved_dir.parent != resolved_runs
+        ):
+            raise FileNotFoundError
+
+        manifest_path = resolved_dir / "manifest.json"
+        if not manifest_path.is_file() or manifest_path.is_symlink():
+            raise FileNotFoundError
+        manifest = _safe_json(manifest_path)
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("run_id") != run_id
+            or manifest.get("integrity_verified") is not True
+        ):
+            raise FileNotFoundError
+        try:
+            verify_manifest_against_disk(resolved_dir, manifest)
+        except ArtifactIntegrityError as error:
+            raise ValueError(f"Run {run_id} failed manifest verification") from error
+        return "published", run_id, resolved_dir, manifest
+
     published = resolve_published_run(RUNS_DIR)
     if published is not None:
         run_id, run_dir, manifest = published
@@ -908,6 +949,141 @@ def _build_log_archive():
     return compressed
 
 
+def _read_run_log_lines(run_id):
+    """Return one run's redacted log section across the current log and backups."""
+    try:
+        validate_run_id(run_id)
+    except ValueError:
+        raise FileNotFoundError from None
+
+    lines = []
+    capturing = False
+    selected_bytes = 0
+    marker_pattern = re.compile(r"\[RUN\]\s+id=([A-Za-z0-9][A-Za-z0-9._-]{0,127})")
+
+    # Backup index increases toward older data, so reverse the catalog to read
+    # chronologically and stop at the next execution marker.
+    for entry in reversed(LOG_FILE_CATALOG):
+        try:
+            _, content = _read_redacted_log(entry)
+        except FileNotFoundError:
+            continue
+        for line in content.decode("utf-8", errors="replace").splitlines():
+            match = marker_pattern.search(line)
+            if match:
+                marker_run_id = match.group(1)
+                if capturing and marker_run_id != run_id:
+                    return lines
+                if marker_run_id == run_id:
+                    capturing = True
+            if capturing:
+                lines.append(line)
+                selected_bytes += len(line.encode("utf-8")) + 1
+                if selected_bytes > MAX_LOG_ARCHIVE_BYTES:
+                    raise OverflowError
+    return lines
+
+
+def _run_analysis_snapshot(run_id):
+    try:
+        validate_run_id(run_id)
+    except ValueError:
+        raise FileNotFoundError from None
+    path = LOG_DIR / "analysis" / f"{run_id}.json"
+    try:
+        root = LOG_DIR.resolve(strict=True)
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(root)
+    except (OSError, ValueError):
+        return None
+    if path.is_symlink() or not resolved.is_file() or resolved.parent != (root / "analysis"):
+        return None
+    if resolved.stat().st_size > MAX_LOG_FILE_BYTES:
+        raise OverflowError
+    content = resolved.read_bytes()
+    try:
+        payload = json.loads(content)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict) or payload.get("run_id") != run_id:
+        return None
+    return content
+
+
+def _run_log_payload(run_id, limit=500):
+    try:
+        limit = max(1, min(int(limit), 5000))
+    except (TypeError, ValueError):
+        limit = 500
+    lines = _read_run_log_lines(run_id)
+    with RUN_LOCK:
+        active = (
+            RUN_STATE.get("id") == run_id
+            and RUN_STATE.get("status") in ACTIVE_RUN_STATUSES
+        )
+    progress = read_analysis_progress(LOG_DIR, run_id, active)
+    return {
+        "run_id": run_id,
+        "lines": lines[-limit:],
+        "total_lines": len(lines),
+        "analysis": progress,
+        "available": bool(lines) or progress is not None,
+    }
+
+
+def _build_run_log_archive(run_id):
+    lines = _read_run_log_lines(run_id)
+    log_content = ("\n".join(lines) + ("\n" if lines else "")).encode("utf-8")
+    progress_content = _run_analysis_snapshot(run_id)
+    archive_files = []
+    if log_content:
+        archive_files.append({
+            "filename": f"geopulse-{run_id}.log",
+            "content": log_content,
+        })
+    if progress_content is not None:
+        archive_files.append({
+            "filename": "analysis-progress.json",
+            "content": progress_content,
+        })
+    if not archive_files:
+        raise FileNotFoundError
+    if sum(len(item["content"]) for item in archive_files) > MAX_LOG_ARCHIVE_BYTES:
+        raise OverflowError
+
+    manifest_files = [
+        {
+            "filename": item["filename"],
+            "size_bytes": len(item["content"]),
+            "sha256": hashlib.sha256(item["content"]).hexdigest(),
+        }
+        for item in archive_files
+    ]
+    manifest = {
+        "schema_version": 1,
+        "run_id": run_id,
+        "redacted": True,
+        "files": manifest_files,
+    }
+    output = io.BytesIO()
+    with zipfile.ZipFile(
+        output,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=6,
+    ) as archive:
+        for item in archive_files:
+            archive.writestr(item["filename"], item["content"])
+        archive.writestr(
+            "manifest.json",
+            json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+        )
+    compressed = output.getvalue()
+    if len(compressed) > MAX_LOG_ARCHIVE_BYTES:
+        raise OverflowError
+    return compressed
+
+
 def _relationships_payload(limit=50):
     _, _, artifact_dir, _ = _resolve_artifact_source()
     data = _safe_json(artifact_dir / "event_relationships.json")
@@ -984,7 +1160,7 @@ def _feed_list():
     ]
 
 
-def _files_payload():
+def _files_payload(run_id=None):
     with RUN_LOCK:
         run = {
             key: RUN_STATE.get(key)
@@ -997,7 +1173,7 @@ def _files_payload():
             )
         }
 
-    source_kind, published_run_id, artifact_dir, manifest = _resolve_artifact_source()
+    source_kind, selected_run_id, artifact_dir, manifest = _resolve_artifact_source(run_id)
     run_active = run["status"] in ACTIVE_RUN_STATUSES
     manifest_by_filename = {}
     if isinstance(manifest, dict) and isinstance(manifest.get("files"), list):
@@ -1044,20 +1220,25 @@ def _files_payload():
             "modified_at": modified_at,
             "download_url": (
                 f"/api/admin/files/{entry['id']}/download"
+                + (f"?run_id={selected_run_id}" if selected_run_id else "")
                 if available
                 else None
             ),
         }
-        if published_run_id is not None and entry["filename"] in manifest_by_filename:
+        if selected_run_id is not None:
+            record["run_id"] = selected_run_id
+        if selected_run_id is not None and entry["filename"] in manifest_by_filename:
             m_entry = manifest_by_filename[entry["filename"]]
-            record["run_id"] = m_entry.get("run_id")
             record["record_count"] = m_entry.get("record_count")
             record["sha256"] = m_entry.get("sha256")
         files.append(record)
 
     payload = {"run": run, "files": files}
-    if published_run_id is not None:
-        payload["published_run_id"] = published_run_id
+    if selected_run_id is not None:
+        payload["selected_run_id"] = selected_run_id
+        payload["published_run_id"] = selected_run_id
+    latest = resolve_published_run(RUNS_DIR)
+    payload["latest_published_run_id"] = latest[0] if latest else None
     return payload
 
 
@@ -1195,7 +1376,7 @@ def _build_source_archive():
     return compressed
 
 
-def _load_allowlisted_json(file_id, max_bytes):
+def _load_allowlisted_json(file_id, max_bytes, run_id=None):
     entry = JSON_FILES_BY_ID.get(file_id)
     if entry is None:
         raise FileNotFoundError
@@ -1204,7 +1385,7 @@ def _load_allowlisted_json(file_id, max_bytes):
         if RUN_STATE.get("status") in ACTIVE_RUN_STATUSES:
             raise RuntimeError("Pipeline is active")
 
-        source_kind, _, artifact_dir, manifest = _resolve_artifact_source()
+        source_kind, _, artifact_dir, manifest = _resolve_artifact_source(run_id)
         if source_kind == "published":
             allowed_names = {
                 item["filename"]
@@ -1236,15 +1417,16 @@ def _load_allowlisted_json(file_id, max_bytes):
     return entry, content, parsed
 
 
-def _load_download_file(file_id):
+def _load_download_file(file_id, run_id=None):
     entry, content, _ = _load_allowlisted_json(
         file_id,
         MAX_DOWNLOAD_SIZE_BYTES,
+        run_id=run_id,
     )
     return entry, content
 
 
-def _build_json_archive():
+def _build_json_archive(run_id=None):
     """Create one consistent ZIP strictly from one completed published run."""
     archive_files = []
     total_size = 0
@@ -1255,8 +1437,8 @@ def _build_json_archive():
         if run_status in ACTIVE_RUN_STATUSES:
             raise RuntimeError("Pipeline is active")
 
-        source_kind, published_run_id, artifact_dir, published_manifest = (
-            _resolve_artifact_source()
+        source_kind, selected_run_id, artifact_dir, published_manifest = (
+            _resolve_artifact_source(run_id)
         )
         if source_kind == "published":
             try:
@@ -1295,7 +1477,7 @@ def _build_json_archive():
                 raise FileNotFoundError
 
             manifest = dict(published_manifest)
-            manifest.setdefault("snapshot_id", published_run_id)
+            manifest.setdefault("snapshot_id", selected_run_id)
         else:
             if run_status in {"interrupted", "failed"}:
                 raise RuntimeError("Latest pipeline run did not complete")
@@ -1311,6 +1493,8 @@ def _build_json_archive():
             resolved_root = artifact_dir.resolve()
             created_at = _utc_now()
             snapshot_id = snapshot_run.get("id") or "latest-available"
+            if run_id is not None:
+                snapshot_id = run_id
             manifest_files = []
             for entry in JSON_FILE_CATALOG:
                 path = artifact_dir / entry["filename"]
@@ -1386,10 +1570,11 @@ def _build_json_archive():
     return compressed, manifest
 
 
-def _load_json_preview(file_id):
+def _load_json_preview(file_id, run_id=None):
     entry, _, content = _load_allowlisted_json(
         file_id,
         MAX_JSON_PREVIEW_BYTES,
+        run_id=run_id,
     )
     return {
         "id": entry["id"],
@@ -1927,11 +2112,87 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/admin/files":
-            self._send_json(_files_payload())
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            requested_run_id = query.get("run_id", [None])[0]
+            try:
+                self._send_json(_files_payload(run_id=requested_run_id))
+            except FileNotFoundError:
+                self._send_error_json("Published run is not available", 404)
+            except ValueError:
+                self._send_error_json("Published run failed integrity verification", 422)
             return
 
         if path == "/api/admin/log-files":
             self._send_json(_log_files_payload())
+            return
+
+        run_log_route = path.strip("/").split("/")
+        if (
+            len(run_log_route) == 5
+            and run_log_route[:3] == ["api", "admin", "runs"]
+            and run_log_route[4] == "logs"
+        ):
+            run_id = unquote(run_log_route[3])
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            try:
+                self._send_json(
+                    _run_log_payload(
+                        run_id,
+                        limit=query.get("limit", ["500"])[0],
+                    )
+                )
+            except FileNotFoundError:
+                self._send_error_json("Run logs are not available", 404)
+            except OverflowError:
+                self._send_error_json("Run log exceeds the download limit", 413)
+            return
+
+        if (
+            len(run_log_route) == 6
+            and run_log_route[:3] == ["api", "admin", "runs"]
+            and run_log_route[4] == "logs"
+            and run_log_route[5] == "download"
+        ):
+            run_id = unquote(run_log_route[3])
+            try:
+                lines = _read_run_log_lines(run_id)
+                if not lines:
+                    raise FileNotFoundError
+                content = ("\n".join(lines) + "\n").encode("utf-8")
+                if len(content) > MAX_LOG_ARCHIVE_BYTES:
+                    raise OverflowError
+                self._send_text_attachment(
+                    {"filename": f"geopulse-{run_id}.log"},
+                    content,
+                )
+            except FileNotFoundError:
+                self._send_error_json("Run log is not available", 404)
+            except OverflowError:
+                self._send_error_json("Run log exceeds the download limit", 413)
+            return
+
+        if (
+            len(run_log_route) == 6
+            and run_log_route[:3] == ["api", "admin", "runs"]
+            and run_log_route[4] == "logs"
+            and run_log_route[5] == "download.zip"
+        ):
+            run_id = unquote(run_log_route[3])
+            try:
+                archive = _build_run_log_archive(run_id)
+            except FileNotFoundError:
+                self._send_error_json("Run logs are not available", 404)
+                return
+            except OverflowError:
+                self._send_error_json("Run log archive exceeds the download limit", 413)
+                return
+            except ValueError:
+                self._send_error_json("Run log archive could not be created", 422)
+                return
+            self._send_zip_attachment(
+                archive,
+                filename=f"geopulse-run-{run_id}-logs.zip",
+            )
             return
 
         if path == "/api/admin/log-files/download.zip":
@@ -1968,8 +2229,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/admin/files/download.zip":
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            requested_run_id = query.get("run_id", [None])[0]
             try:
-                archive, manifest = _build_json_archive()
+                archive, manifest = _build_json_archive(run_id=requested_run_id)
             except FileNotFoundError:
                 self._send_error_json("No JSON results are available", 404)
                 return
@@ -2003,8 +2266,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             and file_route[4] == "download"
         ):
             file_id = unquote(file_route[3])
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            requested_run_id = query.get("run_id", [None])[0]
             try:
-                entry, content = _load_download_file(file_id)
+                entry, content = _load_download_file(file_id, run_id=requested_run_id)
             except FileNotFoundError:
                 self._send_error_json("JSON file is not available", 404)
                 return
@@ -2026,8 +2291,10 @@ class AdminHandler(BaseHTTPRequestHandler):
             and file_route[4] == "view"
         ):
             file_id = unquote(file_route[3])
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            requested_run_id = query.get("run_id", [None])[0]
             try:
-                self._send_json(_load_json_preview(file_id))
+                self._send_json(_load_json_preview(file_id, run_id=requested_run_id))
             except FileNotFoundError:
                 self._send_error_json("JSON file is not available", 404)
             except RuntimeError:
@@ -2148,15 +2415,28 @@ class AdminHandler(BaseHTTPRequestHandler):
             except (TypeError, ValueError):
                 limit = 200
             limit = max(1, min(limit, 500))
+            requested_run_id = query.get("run_id", [None])[0]
+            if requested_run_id is not None:
+                try:
+                    payload = _run_log_payload(requested_run_id, limit=limit)
+                except FileNotFoundError:
+                    self._send_error_json("Run logs are not available", 404)
+                    return
+                except OverflowError:
+                    self._send_error_json("Run log exceeds the query limit", 413)
+                    return
+                self._send_json(payload)
+                return
             with RUN_LOCK:
-                run_id = RUN_STATE.get("id")
+                current_run_id = RUN_STATE.get("id")
             lines = (
-                _read_run_tail(PIPELINE_LOG, limit, run_id)
-                if isinstance(run_id, str) and run_id
+                _read_run_tail(PIPELINE_LOG, limit, current_run_id)
+                if isinstance(current_run_id, str) and current_run_id
                 else _read_tail(PIPELINE_LOG, limit)
             )
             self._send_json({
                 "lines": lines,
+                "run_id": current_run_id,
                 "log_path": str(PIPELINE_LOG.relative_to(ROOT_DIR)),
             })
             return

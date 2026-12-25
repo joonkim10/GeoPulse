@@ -4,7 +4,7 @@
   const $ = (selector) => document.querySelector(selector);
   const activeStatuses = new Set(["starting", "running", "queued", "pending", "in_progress"]);
   const numberFormat = new Intl.NumberFormat("ko-KR");
-  const state = { files: [], run: null, loaded: false, loading: false, query: "", previewFile: null, previewController: null };
+  const state = { files: [], run: null, loaded: false, loading: false, query: "", selectedRunId: "", previewFile: null, previewController: null };
 
   function formatNumber(value) {
     return typeof value === "number" && Number.isFinite(value) ? numberFormat.format(value) : "—";
@@ -29,8 +29,52 @@
     return isActiveRun() || status === "interrupted" || status === "failed";
   }
 
-  async function requestFiles() {
-    const response = await fetch("/api/admin/files", {
+  async function requestRunHistory() {
+    const response = await fetch("/api/admin/runs/history?limit=100", {
+      cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || `요청에 실패했습니다 (${response.status})`);
+    return Array.isArray(body.runs) ? body.runs : [];
+  }
+
+  async function loadRunOptions() {
+    const selector = $("#run-selector");
+    const previous = state.selectedRunId;
+    let runs = [];
+    try {
+      runs = (await requestRunHistory()).filter((run) => run && run.id && run.artifacts_available);
+    } catch (error) {
+      console.warn("실행 기록 목록을 불러오지 못했습니다.", error);
+    }
+
+    selector.replaceChildren();
+    if (!runs.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "최신 결과";
+      selector.append(option);
+      state.selectedRunId = "";
+      return;
+    }
+
+    for (const run of runs) {
+      const option = document.createElement("option");
+      option.value = String(run.id);
+      const date = formatDate(run.published_at || run.finished_at || run.started_at);
+      option.textContent = `${date} · ${run.id}`;
+      selector.append(option);
+    }
+    state.selectedRunId = runs.some((run) => run.id === previous)
+      ? previous
+      : String(runs[0].id);
+    selector.value = state.selectedRunId;
+  }
+
+  async function requestFiles(runId = "") {
+    const query = runId ? `?run_id=${encodeURIComponent(runId)}` : "";
+    const response = await fetch(`/api/admin/files${query}`, {
       cache: "no-store",
       headers: { Accept: "application/json" }
     });
@@ -46,7 +90,9 @@
   }
 
   async function requestPreview(file, signal) {
-    const response = await fetch(`/api/admin/files/${encodeURIComponent(String(file.id))}/view`, {
+    const runId = file.run_id || state.selectedRunId;
+    const query = runId ? `?run_id=${encodeURIComponent(runId)}` : "";
+    const response = await fetch(`/api/admin/files/${encodeURIComponent(String(file.id))}/view${query}`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
       signal
@@ -263,10 +309,14 @@
     $("#files-empty").hidden = true;
     $("#no-results").hidden = true;
     try {
-      const response = await requestFiles();
+      const response = await requestFiles(state.selectedRunId);
       state.files = Array.isArray(response.files)
         ? response.files.filter((file) => file && file.id !== undefined && file.id !== null)
         : [];
+      state.selectedRunId = response.selected_run_id || state.selectedRunId;
+      if ($("#run-selector").value !== state.selectedRunId) {
+        $("#run-selector").value = state.selectedRunId;
+      }
       state.run = response.run || null;
       state.loaded = true;
       updateRail(true);
@@ -293,10 +343,20 @@
     }).format(new Date());
   }
 
-  $("#refresh-button").addEventListener("click", loadFiles);
+  $("#refresh-button").addEventListener("click", async () => {
+    await loadRunOptions();
+    await loadFiles();
+  });
+  $("#run-selector").addEventListener("change", (event) => {
+    state.selectedRunId = event.target.value;
+    loadFiles();
+  });
   $("#download-all").addEventListener("click", () => {
     if ($("#download-all").disabled) return;
-    window.GeoPulseAdminAuth.download("/api/admin/files/download.zip").catch((error) => {
+    const query = state.selectedRunId
+      ? `?run_id=${encodeURIComponent(state.selectedRunId)}`
+      : "";
+    window.GeoPulseAdminAuth.download(`/api/admin/files/download.zip${query}`).catch((error) => {
       $("#files-error-message").textContent = error instanceof Error
         ? error.message
         : "ZIP 다운로드에 실패했습니다.";
@@ -322,6 +382,9 @@
 
   updateClock();
   setInterval(updateClock, 1000);
-  loadFiles();
-  setInterval(loadFiles, 15000);
+  loadRunOptions().then(loadFiles);
+  setInterval(async () => {
+    await loadRunOptions();
+    await loadFiles();
+  }, 15000);
 })();

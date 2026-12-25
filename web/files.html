@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/admin.css">
   <link rel="stylesheet" href="/files.css">
   <script src="/admin-auth.js" defer></script>
+  <script src="/files.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -87,6 +88,12 @@
             <span> / <span id="file-total">—</span>개 등록 JSON</span>
           </div>
           <div class="files-toolbar-actions">
+            <label class="run-picker-wrap">
+              <span>실행 기록</span>
+              <select id="run-selector" aria-label="JSON 실행 기록 선택">
+                <option value="">최신 결과 불러오는 중</option>
+              </select>
+            </label>
             <label class="search-wrap files-search">
               <span class="search-icon" aria-hidden="true"></span>
               <input id="file-search" type="search" placeholder="파일명 또는 설명 검색" autocomplete="off" aria-label="파일 검색">

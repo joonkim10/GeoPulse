@@ -140,20 +140,28 @@ authenticated endpoints include:
 | --- | --- | --- |
 | `GET` | `/api/admin/state` | Current run, analysis stages, API usage, estimated cost, and latest published run |
 | `GET` | `/api/admin/usage` | Current run's stage-aggregated calls, tokens, cost estimate, and retries |
-| `GET` | `/api/admin/runs/history?limit=50` | Recent terminal runs and their available per-run usage metrics |
+| `GET` | `/api/admin/runs/history?limit=50` | Recent runs, per-run usage, and whether verified JSON artifacts are available |
 | `GET` | `/api/admin/runpod/config` | Safe configuration-presence flags and backend route mode; never returns secret values |
 | `GET` | `/api/admin/runpod/status` | Pod state, GPU, uptime, backend health, and current pipeline activity |
 | `POST` | `/api/admin/runpod/start` | Start the configured Pod |
 | `POST` | `/api/admin/runpod/stop` | Stop the Pod; request body must include `"confirmation":"STOP"` |
 | `POST` | `/api/admin/runpod/restart` | Restart the Pod; request body must include `"confirmation":"STOP"` |
-| `GET` | `/api/admin/logs?limit=500` | Redacted live/current run log tail |
+| `GET` | `/api/admin/logs?limit=500` | Redacted current-run log tail |
+| `GET` | `/api/admin/logs?run_id=...&limit=500` | Redacted log tail for the selected run |
+| `GET` | `/api/admin/runs/{run_id}/logs` | Selected run's log lines and stage-progress snapshot |
+| `GET` | `/api/admin/runs/{run_id}/logs/download` | Download the selected run's redacted log |
+| `GET` | `/api/admin/runs/{run_id}/logs/download.zip` | Download the selected run's log, progress snapshot, and hash manifest |
 | `GET` | `/api/admin/feeds` | Available RSS feed selection |
 | `GET` | `/api/admin/auth/config` | Public auth mode and password readiness; never returns hash or key |
 | `POST` | `/api/admin/auth/password/login` | Verify shared password and issue an HttpOnly session cookie |
 | `POST` | `/api/admin/auth/password/logout` | Clear the password session cookie |
 | `POST` | `/api/admin/runs` | Start a run or checkpoint using the existing validated options |
 | `POST` | `/api/admin/runs/stop` | Stop only the requested active run after exact `STOP` confirmation |
-| `GET` | `/api/admin/files...`, `/api/admin/log-files...`, `/api/admin/code...` | Existing JSON, log, and allowlisted source browsing/download features |
+| `GET` | `/api/admin/files?run_id=...` | JSON catalog for one integrity-verified published run; omitted `run_id` selects latest |
+| `GET` | `/api/admin/files/{id}/view?run_id=...` | Read-only preview from the selected published run |
+| `GET` | `/api/admin/files/{id}/download?run_id=...` | Download one allowlisted JSON file from the selected run |
+| `GET` | `/api/admin/files/download.zip?run_id=...` | ZIP the selected run's allowlisted JSON files and manifest |
+| `GET` | `/api/admin/log-files...`, `/api/admin/code...` | Existing global redacted log archive and allowlisted source browsing/download |
 | `GET` | `/healthz` | Backend process health, without exposing runtime configuration |
 
 Protected `/api/admin/*` endpoints require a verified administrator credential.

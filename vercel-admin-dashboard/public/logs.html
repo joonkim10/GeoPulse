@@ -80,6 +80,32 @@
           </div>
         </section>
 
+        <section class="logs-run-picker" aria-label="실행별 로그 선택">
+          <label class="run-picker-wrap">
+            <span>실행 기록</span>
+            <select id="logs-run-selector" aria-label="로그를 조회할 실행 선택">
+              <option value="__all__">실행 기록 불러오는 중</option>
+            </select>
+          </label>
+          <span id="logs-run-meta" class="logs-run-meta">실행을 선택하면 해당 실행의 로그를 볼 수 있습니다.</span>
+        </section>
+
+        <section id="run-log-panel" class="run-log-panel" hidden aria-label="선택한 실행 로그">
+          <div class="run-log-heading">
+            <div>
+              <strong>선택한 실행 로그</strong>
+              <span id="run-log-id" class="run-log-id"></span>
+            </div>
+            <div class="run-log-actions">
+              <button id="download-run-log" class="log-download-button" type="button" disabled>실행 로그 다운로드</button>
+              <button id="download-run-log-zip" class="logs-zip-button" type="button" disabled>실행 기록 ZIP</button>
+            </div>
+          </div>
+          <div id="run-log-empty" class="run-log-empty" hidden>이 실행의 로그를 찾지 못했습니다. 진행 기록이 있으면 ZIP에 함께 포함됩니다.</div>
+          <pre id="run-log-content" class="run-log-content" aria-live="polite">로그를 불러오는 중…</pre>
+          <div id="run-log-analysis" class="run-log-analysis" hidden></div>
+        </section>
+
         <section class="logs-toolbar" aria-label="로그 요약 및 전체 다운로드">
           <div class="logs-summary">
             <span class="summary-kicker">사용 가능한 로그</span>
