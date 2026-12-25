@@ -92,10 +92,14 @@ def _ensure_server_sleeping():
 
 def _ensure_server_awake():
     if not local_llm_base_url() or not _gpu_management_enabled():
-        return
+        return False, 0.0
+    started = time.perf_counter()
+    woke = False
     with _SERVER_CONTROL_LOCK:
         if _server_is_sleeping():
             _control_request("/wake_up", method="POST")
+            woke = True
+    return woke, time.perf_counter() - started
 
 
 class GPUModelLease:
@@ -159,10 +163,20 @@ class LocalLLMLease:
         self._lock_file = GPU_LOCK_PATH.open("a+b")
         fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_SH)
         try:
-            _ensure_server_awake()
+            woke, wake_seconds = _ensure_server_awake()
         except Exception:
             self.__exit__(None, None, None)
             raise
+        if woke:
+            log_gpu_stage(
+                stage="local_llm_wake",
+                model=os.getenv(
+                    "GEOPULSE_LOCAL_LLM_MODEL",
+                    "Qwen/Qwen3.5-27B-GPTQ-Int4",
+                ),
+                load_seconds=wake_seconds,
+                extra={"sleep_mode": "level_2"},
+            )
         return self
 
     def __exit__(self, exc_type, exc, traceback):
@@ -252,11 +266,12 @@ def log_gpu_stage(
 ):
     snapshot = memory_snapshot()
     utilization = None
+    system_vram = {"used_mb": None, "total_mb": None}
     try:
         result = subprocess.run(
             [
                 "nvidia-smi",
-                "--query-gpu=utilization.gpu",
+                "--query-gpu=utilization.gpu,memory.used,memory.total",
                 "--format=csv,noheader,nounits",
             ],
             check=False,
@@ -265,8 +280,12 @@ def log_gpu_stage(
             timeout=1.5,
         )
         if result.returncode == 0:
-            first = result.stdout.strip().splitlines()[0]
-            utilization = int(first.strip())
+            fields = [field.strip() for field in result.stdout.strip().splitlines()[0].split(",")]
+            utilization = int(fields[0])
+            system_vram = {
+                "used_mb": int(fields[1]),
+                "total_mb": int(fields[2]),
+            }
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
         pass
     payload = {
@@ -282,6 +301,7 @@ def log_gpu_stage(
         "batch_size": batch_size,
         "oom_retries": int(retries or 0),
         "gpu_utilization_percent": utilization,
+        "system_vram": system_vram,
         "memory": snapshot,
     }
     if isinstance(extra, dict):
@@ -301,6 +321,57 @@ def memory_snapshot():
     except (ImportError, RuntimeError):
         pass
     return {"allocated_bytes": 0, "reserved_bytes": 0, "peak_allocated_bytes": 0}
+
+
+def free_vram_mb():
+    """Return free system VRAM without assuming the caller owns the CUDA process."""
+    try:
+        result = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-gpu=memory.free",
+                "--format=csv,noheader,nounits",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=1.5,
+        )
+        if result.returncode == 0:
+            return int(result.stdout.strip().splitlines()[0].strip())
+    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+        pass
+    return None
+
+
+def next_batch_size(
+    current,
+    maximum,
+    *,
+    free_memory_mb=None,
+    recent_items_per_second=None,
+    previous_items_per_second=None,
+):
+    """Increase one step only when VRAM headroom and recent throughput allow it."""
+    current = max(1, int(current))
+    maximum = max(current, int(maximum))
+    if current >= maximum:
+        return current
+    free_memory_mb = (
+        free_vram_mb() if free_memory_mb is None else free_memory_mb
+    )
+    required_headroom = max(
+        1024, int(os.getenv("GEOPULSE_GPU_BATCH_GROW_FREE_MB", "6000"))
+    )
+    if free_memory_mb is None or free_memory_mb < required_headroom:
+        return current
+    if (
+        recent_items_per_second is not None
+        and previous_items_per_second
+        and recent_items_per_second < previous_items_per_second * 0.8
+    ):
+        return current
+    return min(maximum, current + 1)
 
 
 def cosine_matrix(left, right=None, *, stage="cosine_similarity"):

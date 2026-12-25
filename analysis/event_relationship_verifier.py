@@ -185,11 +185,25 @@ def request(api, batch, task=RELATIONSHIP):
         )
     except (OpenAIError, OSError, ValueError, RuntimeError) as exc:
         status = getattr(exc, "status_code", None)
+        local_endpoint = bool(os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip())
+        error_text = str(getattr(exc, "body", exc)).casefold()
+        local_oom = local_endpoint and any(
+            marker in error_text
+            for marker in (
+                "out of memory",
+                "cuda oom",
+                "gpu memory exhausted",
+                "no available memory for cache blocks",
+            )
+        )
+        if local_endpoint:
+            stats["provider_counts"]["local_vllm_error"] += 1
+            stats["model_counts"][ec.generation_model()] += 1
         permanent = (
             status in (400, 401, 403, 404, 422)
             or getattr(exc, "code", None) == "insufficient_quota"
         )
-        return {}, stats, type(exc).__name__, permanent
+        return {}, stats, "local_gpu_oom" if local_oom else type(exc).__name__, permanent
     usage = getattr(response, "usage", None)
     provider = getattr(response, "geopulse_provider", "openai")
     model_used = getattr(
@@ -244,7 +258,7 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
         return
     if not budget.blocked_reason and budget.remaining:
         try:
-            api = api or ec.get_generation_client()
+            api = api or ec.get_generation_client(allow_cloud_fallback=False)
         except (OpenAIError, OSError, ValueError, RuntimeError) as exc:
             budget.blocked_reason = (
                 "local Qwen endpoint unavailable" if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL") else (
@@ -260,6 +274,7 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
                 time.sleep(2 ** (attempt - 1))
             keys = list(pending)
             batches = [keys[i : i + size] for i in range(0, len(keys), size)]
+            split_for_oom = False
             # Keep outstanding requests bounded even when credentials are rejected.
             for offset in range(0, len(batches), workers):
                 if not budget.remaining or budget.blocked_reason:
@@ -273,7 +288,13 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
                 ]
                 for batch, job in zip(window, jobs):
                     rows, counts, error, permanent = job.result()
-                    stats.update(counts)
+                    for name, value in counts.items():
+                        if isinstance(value, Counter):
+                            if not isinstance(stats.get(name), Counter):
+                                stats[name] = Counter()
+                            stats[name].update(value)
+                        else:
+                            stats[name] += value
                     if permanent:
                         budget.blocked_reason = error
                     for key in batch:
@@ -291,6 +312,28 @@ def adjudicate(pending, audit, db, stats, api, workers, size, retries, task, bud
                                 error or ("invalid_result_or_quote" if key in rows else "missing")
                             )
                     db.commit()
+                    if (
+                        error == "local_gpu_oom"
+                        and len(batch) > 1
+                        and attempt < retries
+                    ):
+                        size = max(1, len(batch) // 2)
+                        stats["oom_retries"] += 1
+                        stats["retry_pair_attempts"] += len(batch)
+                        print(
+                            "[GPU OOM RETRY] "
+                            + json.dumps(
+                                {
+                                    "stage": task.name,
+                                    "retry": stats["oom_retries"],
+                                    "next_batch_size": size,
+                                },
+                                ensure_ascii=False,
+                            )
+                        )
+                        split_for_oom = True
+                if split_for_oom:
+                    break
     if budget.blocked_reason or not budget.remaining:
         for key in pending:
             audit[key]["errors"].append(budget.blocked_reason or "api_call_limit")
@@ -354,8 +397,8 @@ def evaluate(task, pairs, audit, stats, cache, *, api, workers, size, retries, b
 
 
 def estimated_cost(stats):
-    input_tokens = stats.get("cloud_input_tokens", stats["input_tokens"])
-    output_tokens = stats.get("cloud_output_tokens", stats["output_tokens"])
+    input_tokens = stats.get("cloud_input_tokens", 0)
+    output_tokens = stats.get("cloud_output_tokens", 0)
     return (input_tokens * ec.INPUT_PRICE + output_tokens * ec.OUTPUT_PRICE) / 1e6
 
 

@@ -59,6 +59,12 @@ class AnalysisPipelineTests(unittest.TestCase):
                 GEOPULSE_YFINANCE_MAX_TICKERS="10",
                 GEOPULSE_YFINANCE_CACHE_TTL_HOURS="6",
                 GEOPULSE_MAP_LOCALIZATION="0",
+                GEOPULSE_LOCAL_MODELS="1",
+                GEOPULSE_LOCAL_LLM_BASE_URL="",
+                GEOPULSE_USE_LOCAL_EVENT_CLASSIFIER="0",
+                GEOPULSE_GPU_REQUIRED="0",
+                HF_HUB_OFFLINE="1",
+                TRANSFORMERS_OFFLINE="1",
                 OPENAI_API_KEY="unit-test-key",
                 XAI_API_KEY="mock",
                 GEONAMES_USERNAME="",
@@ -74,7 +80,8 @@ class AnalysisPipelineTests(unittest.TestCase):
         stack.enter_context(patch.object(ec, "MAX_LLM_PAIRS", 50))
         stack.enter_context(patch.object(ec, "MODEL_NAME", "BAAI/bge-large-en-v1.5"))
         stack.enter_context(patch.object(ec, "RERANK_ENABLED", False))
-        stack.enter_context(patch.dict("os.environ", GEOPULSE_GPU_REQUIRED="0"))
+        stack.enter_context(patch.object(ec, "USE_LOCAL_EVENT_CLASSIFIER", False))
+        stack.enter_context(patch.object(ec, "LEGACY_EVENT_CLASSIFIER", True))
         self.articles = [
             {
                 "uuid": key,
@@ -113,6 +120,14 @@ class AnalysisPipelineTests(unittest.TestCase):
         stack.enter_context(patch("analysis.entity_extractor.load_model", return_value=Entities()))
         self.fallback = stack.enter_context(
             patch.object(location_fallback, "run_fallback", wraps=location_fallback.run_fallback)
+        )
+        stack.enter_context(
+            patch(
+                "analysis.location_resolution.extract_gliner_candidates",
+                side_effect=lambda rows, **kwargs: [
+                    {"candidates": []} for _ in rows
+                ],
+            )
         )
         stack.enter_context(patch("time.sleep"))
         self.api = Mock()
@@ -264,7 +279,8 @@ class AnalysisPipelineTests(unittest.TestCase):
             "EVENT RELATIONSHIP VERIFICATION",
             "CLUSTER RECONCILIATION",
             "EVENT RELATIONSHIP VERIFICATION",
-            "PARALLEL LOCATION AND STOCK ANALYSIS",
+            "EVENT LOCATION RESOLUTION",
+            "EVENT STOCK EXTRACTION",
             "INTEGRITY VALIDATION",
             "ATOMIC PUBLICATION",
         ]
@@ -272,10 +288,13 @@ class AnalysisPipelineTests(unittest.TestCase):
         offset = 0
         for stage in stages:
             offset = log.index(f"===== {stage} =====", offset) + 1
-        for stage in ("EVENT LOCATION RESOLUTION", "EVENT STOCK EXTRACTION"):
-            position = log.index(f"===== {stage} =====")
-            self.assertLess(log.index("===== PARALLEL LOCATION AND STOCK ANALYSIS"), position)
-            self.assertLess(position, log.index("===== INTEGRITY VALIDATION"))
+        location_position = log.index("===== EVENT LOCATION RESOLUTION =====")
+        stock_position = log.index("===== EVENT STOCK EXTRACTION =====")
+        map_position = log.index("[MAP LOCALIZATION]")
+        validation_position = log.index("===== INTEGRITY VALIDATION =====")
+        self.assertLess(location_position, stock_position)
+        self.assertLess(stock_position, map_position)
+        self.assertLess(map_position, validation_position)
         self.assertEqual(log.count("[MAP LOCALIZATION]"), 1)
         self.fallback.assert_called_once()
         self.assertEqual(self.merge_requests, ["ab"])

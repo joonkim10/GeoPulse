@@ -25,6 +25,10 @@ MAX_LENGTH = max(64, min(32768, int(os.getenv("GEOPULSE_EMBEDDING_MAX_LENGTH", "
 INITIAL_BATCH_SIZE = max(
     1, min(64, int(os.getenv("GEOPULSE_EMBEDDING_BATCH_SIZE", "2")))
 )
+MAX_AUTO_BATCH_SIZE = max(
+    INITIAL_BATCH_SIZE,
+    min(64, int(os.getenv("GEOPULSE_EMBEDDING_MAX_BATCH_SIZE", "8"))),
+)
 CACHE_PATH = Path(
     os.getenv(
         "GEOPULSE_EMBEDDING_CACHE_PATH",
@@ -285,13 +289,16 @@ def _encode_batch(texts, instruction, prompt_role, *, batch_size):
     start = time.perf_counter()
     retries = 0
     size = max(1, batch_size)
+    size = min(size, MAX_AUTO_BATCH_SIZE)
     chunks = []
     offset = 0
     current_batch = size
+    previous_items_per_second = None
     while offset < len(texts):
         current_size = min(current_batch, len(texts) - offset)
         while True:
             rows = texts[offset : offset + current_size]
+            batch_started = time.perf_counter()
             try:
                 truncate_dim = min(
                     OUTPUT_DIMENSIONS,
@@ -316,7 +323,15 @@ def _encode_batch(texts, instruction, prompt_role, *, batch_size):
                     vectors = vectors / np.clip(norms[:, None], 1e-12, None)
                 chunks.append(vectors)
                 offset += len(rows)
-                current_batch = min(size, current_size)
+                elapsed = time.perf_counter() - batch_started
+                throughput = len(rows) / max(elapsed, 1e-9)
+                current_batch = runtime.next_batch_size(
+                    current_size,
+                    MAX_AUTO_BATCH_SIZE,
+                    recent_items_per_second=throughput,
+                    previous_items_per_second=previous_items_per_second,
+                )
+                previous_items_per_second = throughput
                 break
             except Exception as exc:
                 if not runtime.is_cuda_oom(exc) or current_size <= 1:
@@ -344,7 +359,7 @@ def _encode_batch(texts, instruction, prompt_role, *, batch_size):
         duration_seconds=time.perf_counter() - start,
         items=len(texts),
         retries=retries,
-        batch_size=size,
+        batch_size=current_batch,
         extra={"dimensions": output.shape[1] if output.ndim == 2 else 0},
     )
     return output

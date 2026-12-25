@@ -1,6 +1,7 @@
 """로컬 GLiNER 모델로 사건별 위치 후보를 추출한다."""
 
 import math
+import json
 import os
 import re
 import time
@@ -112,6 +113,8 @@ def _chunks(event):
 
 def extract_candidates(events, *, model=None):
     """모든 사건의 뉴스 텍스트를 묶어 한 번에 로컬 추론하고 사건별 결과를 반환한다."""
+    from preprocessing import local_model_runtime as runtime
+
     results = [
         {
             "model": MODEL_ID,
@@ -146,24 +149,50 @@ def extract_candidates(events, *, model=None):
         row["model"] = model_id
 
     batch_size = _bounded_int("LOCATION_GLINER_BATCH_SIZE", 8, 1, 32)
+    max_batch_size = _bounded_int("LOCATION_GLINER_MAX_BATCH_SIZE", 16, batch_size, 64)
     threshold = _threshold()
+    retries = 0
+    failed_batch_count = 0
+    inference_started = time.perf_counter()
+    current_batch_size = min(batch_size, max_batch_size)
+    previous_items_per_second = None
     try:
-        for offset in range(0, len(work), batch_size):
-            batch = work[offset : offset + batch_size]
+        offset = 0
+        while offset < len(work):
+            batch = work[offset : offset + current_batch_size]
             event_indices = {item[0] for item in batch}
+            batch_started = time.perf_counter()
             try:
                 predictions = model.inference(
                     [item[1] for item in batch], list(LABELS),
-                    batch_size=batch_size, threshold=threshold,
+                    batch_size=len(batch), threshold=threshold,
                 )
                 if not isinstance(predictions, list) or len(predictions) != len(batch):
                     raise ValueError("invalid_prediction_count")
             except Exception as exc:
+                if runtime.is_cuda_oom(exc) and len(batch) > 1:
+                    retries += 1
+                    current_batch_size = max(1, len(batch) // 2)
+                    runtime.empty_gpu_cache()
+                    print(
+                        "[GPU OOM RETRY] "
+                        + json.dumps(
+                            {
+                                "stage": "gliner_location",
+                                "retry": retries,
+                                "next_batch_size": current_batch_size,
+                            },
+                            ensure_ascii=False,
+                        )
+                    )
+                    continue
                 error_type = type(exc).__name__
+                failed_batch_count += 1
                 for event_index in event_indices:
                     row = results[event_index]
                     row["failed_chunks"] += sum(item[0] == event_index for item in batch)
                     row["error_types"].append(error_type)
+                offset += len(batch)
                 continue
 
             for (event_index, _, article_id), entities in zip(batch, predictions):
@@ -193,9 +222,18 @@ def extract_candidates(events, *, model=None):
                         candidate["score"] = max(candidate["score"], score)
                     if article_id and article_id not in candidate["article_ids"]:
                         candidate["article_ids"].append(article_id)
+            offset += len(batch)
+            elapsed = time.perf_counter() - batch_started
+            throughput = len(batch) / max(elapsed, 1e-9)
+            current_batch_size = runtime.next_batch_size(
+                len(batch),
+                max_batch_size,
+                recent_items_per_second=throughput,
+                previous_items_per_second=previous_items_per_second,
+            )
+            previous_items_per_second = throughput
     finally:
         if own_model and model is not None:
-            from preprocessing import local_model_runtime as runtime
             model = None
             _load_model.cache_clear()
             runtime.empty_gpu_cache()
@@ -204,6 +242,15 @@ def extract_candidates(events, *, model=None):
             if lease is not None:
                 lease.__exit__(None, None, None)
 
+    runtime.log_gpu_stage(
+        stage="gliner_location",
+        model=model_id,
+        duration_seconds=time.perf_counter() - inference_started,
+        items=len(work),
+        retries=retries,
+        batch_size=current_batch_size,
+        extra={"failed_batches": failed_batch_count},
+    )
     for row in results:
         row["error_types"] = sorted(set(row["error_types"]))
         if row["failed_chunks"] and row["chunks_scanned"]:

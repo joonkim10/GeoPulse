@@ -1,7 +1,9 @@
 import json
 import os
+import sqlite3
 import tempfile
 import unittest
+from collections import Counter
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -139,3 +141,68 @@ class Verification(unittest.TestCase):
             v.synchronize(self.events, [answer("missing")])
         with self.assertRaises(ValueError):
             v.synchronize(self.events, [answer("a")])
+
+    def test_local_gpu_oom_halves_relationship_batch(self):
+        pairs = []
+        for left, right in (("a", "b"), ("a", "c")):
+            pairs.append(
+                {
+                    "A": {
+                        "event_id": left,
+                        "articles": [{"article_id": left, "title": "port report"}],
+                    },
+                    "B": {
+                        "event_id": right,
+                        "articles": [{"article_id": right, "title": "port response"}],
+                    },
+                }
+            )
+        pending = {(pair["A"]["event_id"], pair["B"]["event_id"]): pair for pair in pairs}
+        audit = {key: {"cache_key": str(key), "errors": [], "after": None} for key in pending}
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE decisions (key TEXT PRIMARY KEY, payload TEXT)")
+        stats = Counter(
+            api_calls=0,
+            retry_calls=0,
+            provider_counts=Counter(),
+            model_counts=Counter(),
+            fallback_reasons=Counter(),
+            oom_retries=0,
+            retry_pair_attempts=0,
+        )
+        batch_sizes = []
+
+        def mock_request(_api, batch, _task):
+            batch_sizes.append(len(batch))
+            counts = Counter(
+                api_calls=1,
+                provider_counts=Counter(local_vllm=1),
+                model_counts=Counter(mock=1),
+                fallback_reasons=Counter(),
+            )
+            if len(batch) > 1:
+                counts["provider_counts"] = Counter(local_vllm_error=1)
+                return {}, counts, "local_gpu_oom", False
+            item = answer(batch[0]["B"]["event_id"])
+            return {v.ids(item): item}, counts, None, False
+
+        with patch.object(v, "request", side_effect=mock_request), patch.object(v.time, "sleep"):
+            v.adjudicate(
+                pending,
+                audit,
+                db,
+                stats,
+                api=object(),
+                workers=1,
+                size=2,
+                retries=1,
+                task=v.RELATIONSHIP,
+                budget=v.CallBudget(10),
+            )
+
+        self.assertEqual(batch_sizes, [2, 1, 1])
+        self.assertEqual(
+            [item["status"] for item in audit.values()], ["verified", "verified"]
+        )
+        self.assertEqual(stats["oom_retries"], 1)
+        db.close()

@@ -84,6 +84,10 @@ class SearchBatch(Strict):
 SCHEMA = SearchBatch.model_json_schema()
 
 
+class LocalGpuOutOfMemory(RuntimeError):
+    pass
+
+
 class Stock(Strict):
     company_name: str
     ticker: str
@@ -394,6 +398,8 @@ def request_with_local_fallback(
     try:
         return local_request(batch, local_client)
     except Exception as local_error:
+        if _is_local_gpu_oom(local_error):
+            raise LocalGpuOutOfMemory() from None
         if cloud_client is None or not allow_cloud_fallback:
             raise
         payload = request(batch, cloud_client)
@@ -402,6 +408,23 @@ def request_with_local_fallback(
         payload["_geopulse_fallback_reason"] = type(local_error).__name__
         payload["_geopulse_calls"] = 2
         return payload
+
+
+def _is_local_gpu_oom(error):
+    from preprocessing import local_model_runtime
+
+    if local_model_runtime.is_cuda_oom(error):
+        return True
+    text = str(getattr(error, "body", error)).casefold()
+    return any(
+        marker in text
+        for marker in (
+            "out of memory",
+            "cuda oom",
+            "gpu memory exhausted",
+            "no available memory for cache blocks",
+        )
+    )
 
 
 def decode(payload, expected):
@@ -614,6 +637,14 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
         return
     retry_after = 0
     worker_count = 1 if local_mode else settings.workers
+    batch_size = settings.batch_size
+    max_local_batch_size = (
+        _integer_env("GEOPULSE_STOCK_LOCAL_MAX_BATCH_SIZE", 8, 1, 32)
+        if local_mode
+        else batch_size
+    )
+    batch_size = min(batch_size, max_local_batch_size)
+    previous_items_per_second = None
     with ThreadPoolExecutor(max_workers=worker_count) as pool:
         for attempt in range(settings.retries + 1):
             if not pending:
@@ -623,7 +654,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             retry_after = 0
             keys = list(pending)
             batches = [
-                keys[i : i + settings.batch_size] for i in range(0, len(keys), settings.batch_size)
+                keys[i : i + batch_size] for i in range(0, len(keys), batch_size)
             ]
             for group in batches[max(0, settings.limit - len(calls)) :]:
                 for key in group:
@@ -679,6 +710,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                         ),
                         "web_search_enabled": not local_mode,
                         "event_ids": group,
+                        "batch_size": len(group),
                         "attempt": attempt + 1,
                         "input_tokens": 0,
                         "output_tokens": 0,
@@ -691,9 +723,11 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                         f"attempt={attempt + 1}"
                     )
                     retry = True
+                    split_retry = False
                     rows = {}
                     sources = set()
                     entry_call_ids = [entry["call_id"]]
+                    group_started = time.monotonic()
                     try:
                         payload = job.result()
                         fallback_used = payload.get("_geopulse_calls") == 2
@@ -744,13 +778,36 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                         ):
                             rows = {}
                             usage_entry["error"] = "missing_web_search"
+                        elif local_mode and not fallback_used:
+                            from preprocessing import local_model_runtime
+                            elapsed = max(time.monotonic() - group_started, 1e-9)
+                            throughput = len(group) / elapsed
+                            batch_size = local_model_runtime.next_batch_size(
+                                len(group),
+                                max_local_batch_size,
+                                recent_items_per_second=throughput,
+                                previous_items_per_second=previous_items_per_second,
+                            )
+                            previous_items_per_second = throughput
                     except Exception as exc:  # noqa: BLE001 - isolate provider and parsing failures
                         response = getattr(exc, "response", None)
                         code = getattr(exc, "status_code", None)
                         if code is None:
                             code = getattr(response, "status_code", None)
-                        entry.update(error=type(exc).__name__, http_status=code)
-                        retry = not code or code in (408, 409, 429) or code >= 500
+                        local_oom = isinstance(exc, LocalGpuOutOfMemory)
+                        entry.update(
+                            error="local_gpu_oom" if local_oom else type(exc).__name__,
+                            http_status=code,
+                        )
+                        retry = (
+                            not local_oom
+                            and (not code or code in (408, 409, 429) or code >= 500)
+                        )
+                        if local_oom and len(group) > 1 and attempt < settings.retries:
+                            batch_size = max(1, len(group) // 2)
+                            split_retry = True
+                            retry = True
+                            entry["next_batch_size"] = batch_size
                         if code in (401, 403):
                             stop_reason = f"HTTP {code} authorization failed"
                         if code in (429, 503):
@@ -794,6 +851,10 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                             del pending[key]
                     if any(audit[k]["status"] == "failed" for k in group):
                         print(f"[WARNING] Stock batch {entry['call_id']} incomplete")
+                    if split_retry:
+                        break
+                if split_retry:
+                    continue
                 if stop_reason:
                     print(f"[STOCK SKIP] {stop_reason}")
                     for key in pending:

@@ -5,6 +5,7 @@ import os
 import time
 
 from analysis import local_llm
+from preprocessing import local_model_runtime as runtime
 
 
 SYSTEM_PROMPT = """
@@ -100,6 +101,7 @@ def verify_uncertain(results, *, run_id=None):
         "model": local_llm.model_id(),
         "provider": "local_vllm",
         "batch_size": _integer("GEOPULSE_IMPORTANCE_BATCH_SIZE", 4, 1, 16),
+        "max_batch_size": _integer("GEOPULSE_IMPORTANCE_MAX_BATCH_SIZE", 8, 1, 32),
         "max_calls": _integer("GEOPULSE_IMPORTANCE_MAX_CALLS", 40, 0, 200),
         "retries": _integer("GEOPULSE_IMPORTANCE_RETRIES", 1, 0, 2),
     }
@@ -112,6 +114,7 @@ def verify_uncertain(results, *, run_id=None):
         "input_review_count": len(original),
         "api_calls": 0,
         "retries": 0,
+        "oom_retries": 0,
         "input_tokens": 0,
         "output_tokens": 0,
         "passed": 0,
@@ -141,17 +144,22 @@ def verify_uncertain(results, *, run_id=None):
 
     pending_decisions = {}
     started = time.perf_counter()
-    for start in range(0, len(candidates), settings["batch_size"]):
+    batch_size = min(settings["batch_size"], settings["max_batch_size"])
+    previous_items_per_second = None
+    start = 0
+    while start < len(candidates):
         if audit["api_calls"] >= settings["max_calls"]:
             break
-        batch = candidates[start : start + settings["batch_size"]]
-        ids = [item_id for item_id, _ in batch]
-        payload = [_input_row(article, item_id) for item_id, article in batch]
-        request_json = json.dumps(payload, ensure_ascii=False)
-        for attempt in range(settings["retries"] + 1):
+        batch = candidates[start : start + batch_size]
+        attempt = 0
+        while attempt <= settings["retries"]:
             if audit["api_calls"] >= settings["max_calls"]:
                 break
+            ids = [item_id for item_id, _ in batch]
+            payload = [_input_row(article, item_id) for item_id, article in batch]
+            request_json = json.dumps(payload, ensure_ascii=False)
             audit["api_calls"] += 1
+            request_started = time.perf_counter()
             try:
                 parsed, response = local_llm.chat_json(
                     SYSTEM_PROMPT,
@@ -170,10 +178,49 @@ def verify_uncertain(results, *, run_id=None):
                 usage = getattr(response, "usage", None)
                 audit["input_tokens"] += getattr(usage, "input_tokens", 0) or 0
                 audit["output_tokens"] += getattr(usage, "output_tokens", 0) or 0
-                for item_id, row in valid.items():
-                    pending_decisions[item_id] = row
+                pending_decisions.update(valid)
+                elapsed = time.perf_counter() - request_started
+                throughput = len(batch) / max(elapsed, 1e-9)
+                batch_size = runtime.next_batch_size(
+                    len(batch),
+                    settings["max_batch_size"],
+                    recent_items_per_second=throughput,
+                    previous_items_per_second=previous_items_per_second,
+                )
+                previous_items_per_second = throughput
                 break
             except Exception as exc:
+                is_oom = runtime.is_cuda_oom(exc) or (
+                    bool(os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip())
+                    and any(
+                        marker in str(getattr(exc, "body", exc)).casefold()
+                        for marker in (
+                            "out of memory",
+                            "cuda oom",
+                            "gpu memory exhausted",
+                            "no available memory for cache blocks",
+                        )
+                    )
+                )
+                if is_oom and len(batch) > 1 and attempt < settings["retries"]:
+                    batch_size = max(1, len(batch) // 2)
+                    batch = candidates[start : start + batch_size]
+                    audit["oom_retries"] += 1
+                    audit["retries"] += 1
+                    attempt += 1
+                    runtime.empty_gpu_cache()
+                    print(
+                        "[GPU OOM RETRY] "
+                        + json.dumps(
+                            {
+                                "stage": "importance_review",
+                                "retry": audit["oom_retries"],
+                                "next_batch_size": batch_size,
+                            },
+                            ensure_ascii=False,
+                        )
+                    )
+                    continue
                 if attempt >= settings["retries"]:
                     audit.setdefault("failed_batches", []).append(
                         {
@@ -184,6 +231,8 @@ def verify_uncertain(results, *, run_id=None):
                     break
                 audit["retries"] += 1
                 time.sleep(min(0.5 * (2 ** attempt), 2))
+                attempt += 1
+        start += len(batch)
 
     updated = {"passed": list(results.get("passed") or []), "review": [], "dropped": list(results.get("dropped") or [])}
     for index, (item_id, article) in enumerate(candidates):
@@ -221,7 +270,13 @@ def verify_uncertain(results, *, run_id=None):
         audit["dropped"] += int(status == "dropped")
 
     audit["still_review"] = len(updated["review"])
-    audit["status"] = "completed" if audit["api_calls"] else "skipped"
     audit["duration_seconds"] = round(time.perf_counter() - started, 3)
     audit["unprocessed_count"] = max(0, len(candidates) - len(pending_decisions))
+    audit["status"] = (
+        "skipped"
+        if not audit["api_calls"]
+        else "partial"
+        if audit["unprocessed_count"]
+        else "completed"
+    )
     return updated, audit

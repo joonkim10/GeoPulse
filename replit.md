@@ -84,12 +84,12 @@ credentials are never entered there.
 After clustering and entity extraction, the pipeline verifies candidate links,
 reviews duplicate events, and rechecks links affected by each merge. Location
 resolution and optional stock extraction use the final event IDs. For full,
-clustering and location runs, location resolution and GPT-6 Luna stock
-extraction start together. Luna receives an isolated copy of the final events
-and verified links without a resolved `primary_location`. A stock-only
-checkpoint still uses the saved location. Map copy runs once after location
-resolution. Price history starts as soon as stock extraction finishes.
-Both branches must finish before validation and publication.
+clustering, and location runs, location resolution finishes before stock
+extraction starts. This avoids overlapping GLiNER and local Qwen GPU models.
+Stock extraction receives an isolated copy of the final events and verified
+links without a resolved `primary_location`. A stock-only checkpoint still
+uses the saved location. Price history runs after stock extraction, then map
+copy runs before validation and publication.
 
 The admin dashboard reads per-stage status and elapsed time from the current
 run via `/api/admin/state`. Progress snapshots in `data/logs/analysis/` are
@@ -110,10 +110,13 @@ of the selected checkpoint's stages when idle.
   and rechecks share `GEOPULSE_MAX_API_CALLS` (default 300). Location fallback
   keeps its [separate limits](docs_location_resolution.md).
 - Location extraction first finds candidates locally with
-  `EmergentMethods/gliner_medium_news-v2.1`, then applies the local gazetteer,
+  `EmergentMethods/gliner_large_news-v2.1` (with the existing medium-model
+  fallback), then applies the local gazetteer,
   evidence, and geocoding checks. Only unresolved candidates continue to the
-  existing external LLM fallback stages. The first model download comes from
-  Hugging Face and is cached locally. `LOCATION_LLM_LIMIT=0` disables new
+  existing external LLM fallback stages. On RunPod, the first GLiNER model
+  download comes from Hugging Face and is cached in the configured model volume.
+  Do not download or run the GPU model profile in Replit.
+  `LOCATION_LLM_LIMIT=0` disables new
   location API requests independently of news and stock searches.
 - Stock extraction runs by default after final event clustering using OpenAI
   `gpt-6-luna` with medium reasoning and required web search. It uses
@@ -177,45 +180,19 @@ Event clustering requires the `OPENAI_API_KEY` secret. Add it in Replit's Secret
 
 News collection supplements the selected RSS feeds with Grok web search by default. The admin page can turn off Grok calls per run, or use `--no-grok` from the shell. When enabled, Grok results are kept only when their article URLs appear in search citations and their publication dates are recent. If the `XAI_API_KEY` secret is missing, collection continues with RSS results and any location requests requiring Grok report a configuration error. Grok usage may incur charges.
 
-The first run may take time while the sentence-transformers models download.
+The first RunPod model initialization may take time while weights download to
+the persistent cache volume.
 
-### Local GPU models
+### RunPod GPU models
 
-On the planned 24 GB CUDA host, the clustering and location stages lazily load
-`BAAI/bge-large-en-v1.5`, `Juanillaberia/articles-pairs-event-detection`, and
-`EmergentMethods/gliner_large_news-v2.1`. Hugging Face downloads are cached in
-`data/models/huggingface` by default and survive process restarts on persistent
-storage. Each stage releases its CUDA allocations when finished. Set
-`GEOPULSE_MODEL_CACHE` to another persistent disk path if desired.
+The single-RTX-4090 profile uses Qwen3-Embedding-8B BF16 for semantic
+importance and event retrieval, Qwen3-Reranker-8B BF16 for candidate ordering,
+and Qwen3.5-27B-GPTQ-Int4 through a local OpenAI-compatible vLLM server. The
+existing GLiNER large location extractor and medium fallback remain in place.
+Local models are scheduled sequentially; the vLLM service uses level-2 sleep
+to release its weights between GPU stages.
 
-The embedding stage regenerates article embeddings on every clustering run,
-so changing to BGE does not reuse old MiniLM vectors. Existing behavior can be
-restored with `GEOPULSE_LEGACY_EMBEDDINGS=1` and
-`GEOPULSE_LEGACY_EVENT_CLASSIFIER=1`. Set `GEOPULSE_LOCAL_MODELS=0` to use
-legacy embedding and GLiNER models. ModernBERT is the first pair classifier.
-Pairs with probabilities between `GEOPULSE_EVENT_DIFFERENT_THRESHOLD` (0.20)
-and `GEOPULSE_EVENT_SAME_THRESHOLD` (0.80) are sent to the existing GPT-6 Luna
-verifier. Batch size and max length can be set with `GEOPULSE_EVENT_BATCH_SIZE`
-and `GEOPULSE_EVENT_MAX_LENGTH`.
-
-Qwen3.5-9B is available to the event relationship verification stage through an
-OpenAI-compatible local endpoint. Configure `GEOPULSE_LOCAL_LLM_BASE_URL`
-(for example `http://127.0.0.1:8000/v1`) and `GEOPULSE_LOCAL_LLM_MODEL` to the
-served model name. When no local endpoint is configured, the existing GPT-6
-Luna client is used. Event-pair gray-zone verification continues to use GPT-6
-Luna.
-
-Run the local model benchmark on the GPU host with:
-
-```bash
-python -m preprocessing.model_benchmark --runs data/runs --output data/model_benchmark.json --write-threshold
-```
-
-The benchmark compares the BGE and legacy embedding models and ModernBERT
-against historical GPT-verified cluster pair audits. It tunes the similarity
-threshold on a training split at a 0.90 minimum precision target, reports
-holdout metrics, elapsed time, and peak VRAM, then writes a model-specific
-threshold to the persistent model cache. The historical GPT judgments are
-useful labels but are not an independently adjudicated gold set. A stricter
-comparison can use a separately reviewed pair set before writing the deployed
-threshold.
+See `docs_gpu_optimization.md` for the RunPod startup script, environment
+variables, threshold calibration, mock-test scope, and RTX 4090 validation
+steps. No model weights are downloaded or run in Replit. Single-4090 fit of
+the 27B GPTQ model remains unverified until those RunPod checks are completed.

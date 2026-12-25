@@ -6,6 +6,7 @@ benchmark, pass an independently reviewed JSON file with same_event booleans.
 
 import argparse
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -58,7 +59,7 @@ def calibrate_threshold(y_true, similarities, minimum_precision=0.9):
             valid.append((result["f1"], result["recall"], float(threshold), result))
     if not valid:
         return None, None
-    _, _, threshold, metrics = max(valid)
+    _, _, threshold, metrics = max(valid, key=lambda item: item[:3])
     return threshold, metrics
 
 
@@ -83,6 +84,10 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
     rng = random.Random(seed)
     positives = [row for row in rows if row["same_event"]]
     negatives = [row for row in rows if not row["same_event"]]
+    if len(positives) < 10 or len(negatives) < 10:
+        raise ValueError(
+            "Need at least 10 same-event and 10 different-event pairs for a stratified holdout"
+        )
     rng.shuffle(positives)
     rng.shuffle(negatives)
     per_class = max(10, max_pairs // 2)
@@ -101,9 +106,15 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
     train_ix.sort()
     test_ix.sort()
     device = runtime.preferred_device()
+    if device != "cuda" and os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }:
+        raise RuntimeError(
+            "The model benchmark requires the RunPod CUDA GPU by default"
+        )
     from sentence_transformers import SentenceTransformer
     import torch
-    torch.set_num_threads(max(1, min(9, int(__import__("os").getenv("GEOPULSE_CPU_THREADS", "9")))))
+    torch.set_num_threads(max(1, min(9, int(os.getenv("GEOPULSE_CPU_THREADS", "9")))))
     old_name = ec.LEGACY_MODEL_NAME
     model_rows = {}
     all_similarities = {}
@@ -111,23 +122,47 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
     for name in ("BAAI/bge-large-en-v1.5", old_name):
         lease = runtime.gpu_model_lease("model_benchmark_" + name.replace("/", "_"), device=device)
         lease.__enter__()
-        model = SentenceTransformer(name, device=device,
-                                    cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"))
-        model.max_seq_length = min(model.max_seq_length, 128)
-        start = time.perf_counter()
-        encoded = model.encode([r["article_a"] for r in rows] + [r["article_b"] for r in rows],
-                               batch_size=32, normalize_embeddings=True,
-                               convert_to_numpy=True, show_progress_bar=False)
-        elapsed = time.perf_counter() - start
-        similarities = np.sum(encoded[:len(rows)] * encoded[len(rows):], axis=1)
-        all_similarities[name] = similarities
-        model_rows[name] = {"elapsed_seconds": round(elapsed, 4),
-                            "pairs_per_second": round(len(rows) / max(elapsed, 1e-9), 2),
-                            "vram": runtime.memory_snapshot()}
         model = None
-        del encoded
-        runtime.empty_gpu_cache()
-        lease.__exit__(None, None, None)
+        encoded = None
+        load_started = time.perf_counter()
+        try:
+            model = SentenceTransformer(
+                name,
+                device=device,
+                cache_folder=str(runtime.MODEL_CACHE_DIR / "sentence-transformers"),
+            )
+            load_seconds = time.perf_counter() - load_started
+            model.max_seq_length = min(model.max_seq_length, 128)
+            start = time.perf_counter()
+            encoded = model.encode(
+                [r["article_a"] for r in rows] + [r["article_b"] for r in rows],
+                batch_size=32,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
+            elapsed = time.perf_counter() - start
+            similarities = np.sum(encoded[:len(rows)] * encoded[len(rows):], axis=1)
+            all_similarities[name] = similarities
+            model_rows[name] = {
+                "available": True,
+                "load_seconds": round(load_seconds, 4),
+                "elapsed_seconds": round(elapsed, 4),
+                "pairs_per_second": round(len(rows) / max(elapsed, 1e-9), 2),
+                "vram": runtime.memory_snapshot(),
+            }
+        except Exception as exc:
+            model_rows[name] = {
+                "available": False,
+                "error": type(exc).__name__,
+                "load_seconds": round(time.perf_counter() - load_started, 4),
+                "vram": runtime.memory_snapshot(),
+            }
+        finally:
+            model = None
+            encoded = None
+            runtime.empty_gpu_cache()
+            lease.__exit__(None, None, None)
 
     qwen_identities = {}
     qwen_candidate_thresholds = {}
@@ -141,7 +176,7 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
                 [row["article_a"] for row in rows]
                 + [row["article_b"] for row in rows],
                 task=task,
-                batch_size=int(__import__("os").getenv("GEOPULSE_EMBEDDING_BATCH_SIZE", "2")),
+                batch_size=int(os.getenv("GEOPULSE_EMBEDDING_BATCH_SIZE", "2")),
             )
             identity = qwen_embedding.model_identity(task)
             qwen_identities[task] = identity
@@ -294,6 +329,12 @@ def benchmark(rows, seed=42, minimum_precision=0.9, write_threshold=False, max_p
                                 "error": f"{type(exc).__name__}: {exc}",
                                 "elapsed_seconds": round(time.perf_counter() - started, 4),
                                 "vram": runtime.memory_snapshot()}
+    finally:
+        try:
+            from preprocessing.local_event_classifier import release_model
+            release_model()
+        except Exception:
+            pass
     output["vram_before"] = vram_before
 
     if write_threshold:

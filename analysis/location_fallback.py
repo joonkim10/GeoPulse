@@ -1912,7 +1912,7 @@ def _client(stage):
         from analysis.local_llm import LocalResponsesClient
         return LocalResponsesClient(
             timeout=stage.timeout,
-            allow_cloud_fallback=None,
+            allow_cloud_fallback=False,
         )
     from openai import OpenAI  # 지연 임포트
 

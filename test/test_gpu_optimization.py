@@ -177,6 +177,38 @@ class FakeEmbeddingModel:
 
 
 class EmbeddingCacheAndBatchTests(unittest.TestCase):
+    def test_batch_tuning_uses_free_vram_and_throughput(self):
+        self.assertEqual(
+            local_model_runtime.next_batch_size(
+                2,
+                8,
+                free_memory_mb=7000,
+                recent_items_per_second=100,
+                previous_items_per_second=100,
+            ),
+            3,
+        )
+        self.assertEqual(
+            local_model_runtime.next_batch_size(
+                2,
+                8,
+                free_memory_mb=7000,
+                recent_items_per_second=60,
+                previous_items_per_second=100,
+            ),
+            2,
+        )
+        self.assertEqual(
+            local_model_runtime.next_batch_size(
+                2,
+                8,
+                free_memory_mb=5000,
+                recent_items_per_second=100,
+                previous_items_per_second=100,
+            ),
+            2,
+        )
+
     def test_task_separated_cache_and_oom_batch_reduction_do_not_skip(self):
         model = FakeEmbeddingModel()
         with tempfile.TemporaryDirectory() as directory:
@@ -338,6 +370,61 @@ class ImportanceReviewTests(unittest.TestCase):
         self.assertEqual([row["uuid"] for row in results["review"]], ["c"])
         self.assertEqual(audit["retries"], 0)
         self.assertEqual(audit["api_calls"], 1)
+
+    def test_local_importance_oom_reduces_batch_and_keeps_processing(self):
+        class MockGpuOom(Exception):
+            body = {"error": "no available memory for cache blocks"}
+
+        items = [
+            {"uuid": f"article-{index}", "title": f"Event {index}", "status": "review"}
+            for index in range(3)
+        ]
+        calls = []
+
+        def response(_system, input_json, _schema, **_kwargs):
+            rows = json.loads(input_json)
+            calls.append(len(rows))
+            if len(rows) > 1:
+                raise MockGpuOom()
+            return (
+                {
+                    "results": [
+                        {
+                            "article_id": rows[0]["article_id"],
+                            "verdict": "IMPORTANT",
+                            "reason": "Specific event details are supplied.",
+                        }
+                    ]
+                },
+                SimpleNamespace(usage=SimpleNamespace(input_tokens=4, output_tokens=3)),
+            )
+
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "GEOPULSE_LOCAL_LLM_BASE_URL": "http://mock/v1",
+                    "GEOPULSE_IMPORTANCE_BATCH_SIZE": "3",
+                    "GEOPULSE_IMPORTANCE_MAX_BATCH_SIZE": "4",
+                    "GEOPULSE_IMPORTANCE_MAX_CALLS": "8",
+                    "GEOPULSE_IMPORTANCE_RETRIES": "2",
+                },
+                clear=False,
+            ),
+            patch.object(local_llm, "chat_json", side_effect=response),
+            patch.object(local_llm, "configured", return_value=True),
+            redirect_stdout(StringIO()),
+        ):
+            updated, audit = importance.verify_uncertain(
+                {"passed": [], "review": items, "dropped": []},
+                run_id="mock-oom",
+            )
+
+        self.assertEqual(len(updated["passed"]), 3)
+        self.assertEqual(audit["oom_retries"], 1)
+        self.assertEqual(audit["api_calls"], 4)
+        self.assertEqual(audit["status"], "completed")
+        self.assertEqual(calls, [3, 1, 1, 1])
 
 
 if __name__ == "__main__":

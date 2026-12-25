@@ -203,6 +203,15 @@ in `vercel-admin-dashboard/README.md`; never paste the password itself into
 project files or chat.
 Do not use a real RunPod key for local mock tests.
 
+## RunPod GPU model profile
+
+The analysis backend can use a sequential single-RTX-4090 model profile. It
+keeps vLLM and model weights on RunPod, uses an OpenAI-compatible local
+inference endpoint, and preserves the existing artifact and admin API schemas.
+See [`docs_gpu_optimization.md`](docs_gpu_optimization.md) for the model setup,
+environment variables, calibration commands, and GPU validation checklist.
+Replit tests use mocks only and do not download or run the model weights.
+
 Run the regression tests from the repository root:
 
 ```bash

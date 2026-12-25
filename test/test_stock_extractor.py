@@ -6,6 +6,7 @@ import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import requests
@@ -385,3 +386,75 @@ class StockTests(unittest.TestCase):
         self.assertEqual(stats["failed_events"], 4)
         self.assertEqual(stats["api_calls"], 1)
         self.api.assert_called_once()
+
+    def test_local_gpu_oom_splits_stock_batches_without_cloud_fallback(self):
+        class MockGpuOom(Exception):
+            body = {"error": "CUDA out of memory"}
+
+        requested_sizes = []
+
+        def local_response(**request_kwargs):
+            rows = json.loads(request_kwargs["input"].split("\nEvents:\n", 1)[1])
+            requested_sizes.append(len(rows))
+            if len(rows) > 1:
+                raise MockGpuOom()
+            return SimpleNamespace(
+                status="completed",
+                output_text=json.dumps(
+                    {"results": [row(rows[0]["event_id"], candidate(event_urls=[A]))]}
+                ),
+                usage=SimpleNamespace(
+                    input_tokens=5,
+                    output_tokens=4,
+                    input_tokens_details=SimpleNamespace(cached_tokens=0),
+                ),
+                geopulse_provider="local_vllm",
+                geopulse_model="mock-local",
+            )
+
+        local_client = SimpleNamespace(
+            responses=SimpleNamespace(create=local_response)
+        )
+        inputs = [
+            {
+                "event_id": key,
+                "title": f"Event {key}",
+                "articles": [{"original_url": A}],
+            }
+            for key in ("a", "b")
+        ]
+        audit = {
+            item["event_id"]: {
+                "event_id": item["event_id"],
+                "status": "pending",
+                "call_ids": [],
+                "failures": [],
+            }
+            for item in inputs
+        }
+        calls = []
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "GEOPULSE_LOCAL_LLM_BASE_URL": "http://mock/v1",
+                    "GEOPULSE_STOCK_LOCAL_MAX_BATCH_SIZE": "4",
+                },
+                clear=False,
+            ),
+            patch("analysis.local_llm.LocalResponsesClient", return_value=local_client),
+            patch.object(sx, "_client", return_value=self.client),
+            redirect_stdout(io.StringIO()),
+        ):
+            sx._search(
+                inputs,
+                audit,
+                sx.Settings(batch_size=2, workers=1, limit=10, retries=1, ttl_hours=0),
+                self.ctx.run_dir / "local-stock-cache",
+                calls,
+            )
+
+        self.assertEqual(requested_sizes, [2, 1, 1])
+        self.assertEqual([audit[key]["status"] for key in ("a", "b")], ["analyzed", "analyzed"])
+        self.assertTrue(all(call["provider"] == "local_vllm" for call in calls))
+        self.api.assert_not_called()

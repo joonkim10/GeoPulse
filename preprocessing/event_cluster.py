@@ -185,11 +185,14 @@ def get_client():
     return client
 
 
-def get_generation_client():
+def get_generation_client(*, allow_cloud_fallback=None):
     """Route structured generation through local vLLM when available."""
     if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
         from analysis.local_llm import responses_client
-        return responses_client(timeout=120.0)
+        return responses_client(
+            timeout=120.0,
+            allow_cloud_fallback=allow_cloud_fallback,
+        )
     return get_client()
 
 
@@ -414,13 +417,15 @@ def write_cache(connection, key, result):
 # OPENAI API
 # ==========================================
 
-def call_llm(pairs, statistics):
+def call_llm(pairs, statistics, _oom_retries=0):
 
     if not pairs:
         return {}
 
     from openai import APIConnectionError, APIStatusError
-    api = get_generation_client()
+    api = get_generation_client(
+        allow_cloud_fallback=statistics["api_calls"] + 1 < MAX_API_CALLS
+    )
     pending = {pair["id"]: pair for pair in pairs}
     resolved = {}
     retried_ids = set()
@@ -464,6 +469,7 @@ def call_llm(pairs, statistics):
         )
         response = None
         retryable_error = False
+        gpu_oom = False
 
         try:
             response = api.responses.create(
@@ -495,6 +501,17 @@ def call_llm(pairs, statistics):
             status = error.status_code
             print(f"[API ERROR] HTTP {status}")
             error_body = error.body
+            if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+                error_text = str(error_body or "").casefold()
+                gpu_oom = any(
+                    marker in error_text
+                    for marker in (
+                        "out of memory",
+                        "cuda oom",
+                        "gpu memory exhausted",
+                        "no available memory for cache blocks",
+                    )
+                )
             if isinstance(error_body, dict):
                 details = error_body.get("error", error_body)
                 if (
@@ -507,8 +524,42 @@ def call_llm(pairs, statistics):
             retryable_error = status in (
                 408, 409, 429, 500, 502, 503, 504
             )
+            if gpu_oom:
+                retryable_error = False
             if not retryable_error:
-                raise
+                if not gpu_oom:
+                    raise
+
+        if gpu_oom:
+            if len(request_pairs) > 1 and _oom_retries < 2:
+                split_at = max(1, len(request_pairs) // 2)
+                statistics["oom_retries"] = statistics.get("oom_retries", 0) + 1
+                statistics["retry_api_calls"] += 1
+                statistics["retry_pair_attempts"] += len(request_pairs)
+                print(
+                    "[GPU OOM RETRY] "
+                    + json.dumps(
+                        {
+                            "stage": "event_pair_judgment",
+                            "retry": _oom_retries + 1,
+                            "previous_batch_size": len(request_pairs),
+                            "next_batch_size": max(split_at, len(request_pairs) - split_at),
+                        },
+                        ensure_ascii=False,
+                    )
+                )
+                left = call_llm(
+                    request_pairs[:split_at],
+                    statistics,
+                    _oom_retries + 1,
+                )
+                right = call_llm(
+                    request_pairs[split_at:],
+                    statistics,
+                    _oom_retries + 1,
+                )
+                return {**left, **right}
+            break
 
         if response is not None:
             provider = getattr(response, "geopulse_provider", "openai")
@@ -526,6 +577,8 @@ def call_llm(pairs, statistics):
                 statistics["fallback_reasons"][str(fallback_reason)] = (
                     statistics["fallback_reasons"].get(str(fallback_reason), 0) + 1
                 )
+            if provider == "openai_fallback":
+                statistics["api_calls"] += 1
             usage = getattr(response, "usage", None)
             if usage is not None:
                 input_tokens = getattr(usage, "input_tokens", 0) or 0

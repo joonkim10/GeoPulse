@@ -16,6 +16,10 @@ MAX_LENGTH = max(128, min(8192, int(os.getenv("GEOPULSE_RERANKER_MAX_LENGTH", "1
 INITIAL_BATCH_SIZE = max(
     1, min(32, int(os.getenv("GEOPULSE_RERANKER_BATCH_SIZE", "1")))
 )
+MAX_AUTO_BATCH_SIZE = max(
+    INITIAL_BATCH_SIZE,
+    min(32, int(os.getenv("GEOPULSE_RERANKER_MAX_BATCH_SIZE", "4"))),
+)
 INSTRUCTION = os.getenv(
     "GEOPULSE_RERANKER_INSTRUCTION",
     "Given two news reports, judge whether they describe the same specific "
@@ -123,16 +127,18 @@ def rerank_pairs(articles, pairs, *, model=None):
         (_text(articles[a]), _text(articles[b]))
         for a, b in pairs
     ]
-    batch_size = INITIAL_BATCH_SIZE
+    batch_size = min(INITIAL_BATCH_SIZE, MAX_AUTO_BATCH_SIZE)
     scores = []
     retries = 0
     started = time.perf_counter()
+    previous_items_per_second = None
     try:
         offset = 0
         while offset < len(prepared):
             current_size = min(batch_size, len(prepared) - offset)
             rows = prepared[offset : offset + current_size]
             while True:
+                batch_started = time.perf_counter()
                 try:
                     output = model.predict(
                         rows,
@@ -145,6 +151,15 @@ def rerank_pairs(articles, pairs, *, model=None):
                         raise ValueError("Qwen reranker returned the wrong number of scores")
                     scores.extend(float(value) for value in values)
                     offset += len(rows)
+                    elapsed = time.perf_counter() - batch_started
+                    throughput = len(rows) / max(elapsed, 1e-9)
+                    batch_size = runtime.next_batch_size(
+                        current_size,
+                        MAX_AUTO_BATCH_SIZE,
+                        recent_items_per_second=throughput,
+                        previous_items_per_second=previous_items_per_second,
+                    )
+                    previous_items_per_second = throughput
                     break
                 except Exception as exc:
                     if not runtime.is_cuda_oom(exc) or current_size <= 1:

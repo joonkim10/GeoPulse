@@ -225,7 +225,7 @@ def _run_checkpoint_pipeline(
     return _publish_run(ctx, location_status)
 
 
-def main(
+def _main_impl(
     selected_feed_ids=None,
     use_grok=True,
     run_id=None,
@@ -423,16 +423,37 @@ def main(
     return _publish_run(ctx, location_status)
 
 
+def main(
+    selected_feed_ids=None,
+    use_grok=True,
+    run_id=None,
+    data_dir=None,
+    *,
+    start_from="collection",
+    source_run_id=None,
+):
+    try:
+        return _main_impl(
+            selected_feed_ids=selected_feed_ids,
+            use_grok=use_grok,
+            run_id=run_id,
+            data_dir=data_dir,
+            start_from=start_from,
+            source_run_id=source_run_id,
+        )
+    finally:
+        from preprocessing import local_model_runtime
+        try:
+            local_model_runtime.sleep_local_inference_server()
+        except Exception as exc:
+            print(
+                "[WARNING] Local inference server could not release GPU memory: "
+                + type(exc).__name__
+            )
+
+
 def _publish_run(ctx, location_status):
     """Only a verified, published run can finish with warnings."""
-    from preprocessing import local_model_runtime
-    try:
-        local_model_runtime.sleep_local_inference_server()
-    except Exception as exc:
-        print(
-            "[WARNING] Local inference server could not release GPU memory: "
-            + type(exc).__name__
-        )
     # 11. 교차 산출물 무결성 및 SHA-256 검사
     print("\n===== INTEGRITY VALIDATION =====")
     try:

@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from types import SimpleNamespace
 
 from openai import OpenAI
@@ -40,6 +41,30 @@ def _as_text(value):
     if isinstance(value, str):
         return value
     return json.dumps(value, ensure_ascii=False)
+
+
+def _request_item_count(value):
+    try:
+        parsed = json.loads(value) if isinstance(value, str) else value
+        if isinstance(parsed, list):
+            return max(1, len(parsed))
+        if isinstance(parsed, dict):
+            for key in ("pairs", "events", "articles", "results"):
+                rows = parsed.get(key)
+                if isinstance(rows, list):
+                    return max(1, len(rows))
+    except (TypeError, ValueError):
+        pass
+    if isinstance(value, str) and "Events:\n" in value:
+        try:
+            parsed = json.loads(value.split("Events:\n", 1)[1])
+            if isinstance(parsed, list):
+                return max(1, len(parsed))
+            if isinstance(parsed, dict):
+                return max(1, len(parsed.get("events", [])))
+        except (TypeError, ValueError):
+            pass
+    return 1
 
 
 def _usage(response):
@@ -161,8 +186,23 @@ class _Responses:
                 },
             }
         try:
+            started = time.perf_counter()
             with runtime.local_llm_lease():
                 response = self._local.chat.completions.create(**kwargs)
+            duration = time.perf_counter() - started
+            usage = _usage(response)
+            runtime.log_gpu_stage(
+                stage="local_llm_generation",
+                model=model_id(),
+                duration_seconds=duration,
+                items=_request_item_count(request.get("input") or ""),
+                extra={
+                    "provider": "local_vllm",
+                    "input_tokens": usage.input_tokens,
+                    "output_tokens": usage.output_tokens,
+                    "reasoning_effort": effort or "none",
+                },
+            )
             return RoutedResponse(
                 response=response,
                 provider="local_vllm",
@@ -192,9 +232,12 @@ class LocalResponsesClient:
         )
 
 
-def responses_client(timeout=120):
+def responses_client(timeout=120, *, allow_cloud_fallback=None):
     if configured():
-        return LocalResponsesClient(timeout=timeout)
+        return LocalResponsesClient(
+            timeout=timeout,
+            allow_cloud_fallback=allow_cloud_fallback,
+        )
     return _cloud_client(timeout=timeout)
 
 

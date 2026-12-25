@@ -44,7 +44,8 @@ class ParallelAnalysisTests(unittest.TestCase):
                     self.assertEqual(live["location"]["status"], "warning")
                     self.assertEqual(live["stock_extraction"]["status"], "running")
                     self.assertNotIn("primary_location", rows[0])
-                    self.assertEqual(rows[0]["entities"][0]["name"], "before")
+                    self.assertEqual(rows[0]["entities"][0]["name"], "after")
+                    rows[0]["entities"][0]["name"] = "stock-only mutation"
                     trace.append("stocks_end")
                     return {"analyzed_events": 1}
 
@@ -60,8 +61,11 @@ class ParallelAnalysisTests(unittest.TestCase):
                 status = main._run_final_analysis(events, self.ctx, use_grok=False, start_from=checkpoint)
                 self.assertEqual(status, "partial_failure")
                 self.map_copy.assert_called_once_with(events, self.ctx)
-                if checkpoint == "location":
-                    self.assertEqual(trace, ["location_start", "location_end", "stocks_start", "stocks_end", "prices"])
+                self.assertEqual(
+                    trace,
+                    ["location_start", "location_end", "stocks_start", "stocks_end", "prices"],
+                )
+                self.assertEqual(events[0]["entities"][0]["name"], "after")
                 self.assertEqual(self.ctx.read_json("entity_enriched_events.json")[0]["primary_location"], "new")
                 final = read_analysis_progress(self.logs, self.ctx.run_id, False)
                 self.assertEqual(final["location"]["status"], "warning")

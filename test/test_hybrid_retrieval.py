@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -177,6 +178,58 @@ class HybridTests(unittest.TestCase):
             self.assertEqual(audit["statistics"]["api_calls"],1)
             self.assertIn("bm25",audit["comparisons"][0]["candidate_signals"])
             self.assertEqual(audit["comparisons"][0]["relationship_type"],"COMPETITION")
+
+    def test_local_vllm_oom_splits_batches_without_repeating_successful_pairs(self):
+        class MockGpuOom(Exception):
+            status_code = 503
+            body = {"error": "CUDA out of memory"}
+
+        calls = []
+
+        def respond(**request):
+            rows = json.loads(request["input"])["pairs"]
+            calls.append([row["id"] for row in rows])
+            if len(rows) > 1:
+                raise MockGpuOom()
+            return SimpleNamespace(
+                status="completed",
+                output_text=json.dumps(
+                    {"results": [{"id": rows[0]["id"], **decision()}]}
+                ),
+                usage=SimpleNamespace(
+                    input_tokens=5,
+                    output_tokens=3,
+                    input_tokens_details=None,
+                ),
+                model="mock-local",
+            )
+
+        api = SimpleNamespace(responses=SimpleNamespace(create=respond))
+        pairs = [
+            {"id": f"0:{index}", "article_a": {}, "article_b": {}}
+            for index in range(1, 5)
+        ]
+        statistics = stats()
+        with (
+            patch.dict(
+                "os.environ",
+                {"GEOPULSE_LOCAL_LLM_BASE_URL": "http://mock/v1"},
+                clear=False,
+            ),
+            patch.object(ec, "MAX_API_CALLS", 20),
+            patch.object(ec, "MAX_RETRIES", 0),
+            patch.object(ec, "get_generation_client", return_value=api),
+            patch("openai.APIStatusError", MockGpuOom),
+            redirect_stdout(io.StringIO()),
+        ):
+            resolved = ec.call_llm(pairs, statistics)
+
+        self.assertEqual(set(resolved), {row["id"] for row in pairs})
+        self.assertEqual(statistics["api_calls"], 7)
+        self.assertEqual(statistics["oom_retries"], 3)
+        successful_ids = [batch[0] for batch in calls if len(batch) == 1]
+        self.assertEqual(sorted(successful_ids), sorted(row["id"] for row in pairs))
+        self.assertEqual(len(successful_ids), len(set(successful_ids)))
 
 
 if __name__ == "__main__":
