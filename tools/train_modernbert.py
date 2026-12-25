@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args()
     if args.output.exists():
@@ -64,6 +64,9 @@ def main():
     loaders = [DataLoader(s, batch_size=args.batch_size, shuffle=i == 0, collate_fn=collate)
                for i, s in enumerate(splits)]
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5)
+    positives = sum(r[2] for r in splits[0])
+    negatives = len(splits[0]) - positives
+    class_weights = torch.tensor([1.0, negatives / positives], device=device)
     def evaluate(loader):
         model.eval()
         probs, labels = [], []
@@ -84,7 +87,8 @@ def main():
         model.train()
         for x, y in loaders[0]:
             optimizer.zero_grad()
-            model(**x, labels=y).loss.backward()
+            loss = torch.nn.functional.cross_entropy(model(**x).logits.float(), y, weight=class_weights)
+            loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
         p, y = evaluate(loaders[1])
