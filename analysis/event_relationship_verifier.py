@@ -157,12 +157,21 @@ VERSION = RELATIONSHIP.version
 
 def request(api, batch, task=RELATIONSHIP):
     stats = Counter(api_calls=1)
+    stats["provider_counts"] = Counter()
+    stats["model_counts"] = Counter()
+    stats["fallback_reasons"] = Counter()
+    local_endpoint = bool(os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip())
+    reasoning_effort = (
+        os.getenv("GEOPULSE_RELATION_REASONING", "medium").strip()
+        if local_endpoint
+        else "none"
+    )
     try:
         response = api.responses.create(
             model=ec.generation_model(),
             service_tier=ec.SERVICE_TIER,
             store=False,
-            reasoning={"effort": "none"},
+            reasoning={"effort": reasoning_effort},
             instructions=task.prompt,
             input=json.dumps({"pairs": list(batch)}, ensure_ascii=False),
             text={
@@ -182,8 +191,20 @@ def request(api, batch, task=RELATIONSHIP):
         )
         return {}, stats, type(exc).__name__, permanent
     usage = getattr(response, "usage", None)
+    provider = getattr(response, "geopulse_provider", "openai")
+    model_used = getattr(
+        response, "geopulse_model", getattr(response, "model", ec.generation_model())
+    )
+    stats["provider_counts"][provider] += 1
+    stats["model_counts"][str(model_used)] += 1
+    fallback_reason = getattr(response, "geopulse_fallback_reason", None)
+    if fallback_reason:
+        stats["fallback_reasons"][str(fallback_reason)] += 1
     for key in ("input_tokens", "output_tokens"):
         stats[key] = getattr(usage, key, 0) or 0
+    if provider != "local_vllm":
+        stats["cloud_input_tokens"] = stats["input_tokens"]
+        stats["cloud_output_tokens"] = stats["output_tokens"]
     try:
         if getattr(response, "status", "completed") != "completed":
             raise ValueError
@@ -300,7 +321,21 @@ def evaluate(task, pairs, audit, stats, cache, *, api, workers, size, retries, b
         for key, pair in pairs.items():
             entry = audit[key]
             pair = {**pair, "prior": stable_prior(pair["prior"])}
-            content = json.dumps([version, ec.LLM_MODEL, ec.SERVICE_TIER, pair], sort_keys=True)
+            from analysis.local_llm import identity as local_identity
+            content = json.dumps(
+                [
+                    version,
+                    local_identity(
+                        os.getenv("GEOPULSE_RELATION_REASONING", "medium")
+                        if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip()
+                        else "none"
+                    ),
+                    ec.generation_model(),
+                    ec.SERVICE_TIER,
+                    pair,
+                ],
+                sort_keys=True,
+            )
             digest = entry["cache_key"] = hashlib.sha256(content.encode()).hexdigest()
             hit = db.execute("SELECT result FROM decisions WHERE key=?", (digest,)).fetchone()
             try:
@@ -319,7 +354,9 @@ def evaluate(task, pairs, audit, stats, cache, *, api, workers, size, retries, b
 
 
 def estimated_cost(stats):
-    return (stats["input_tokens"] * ec.INPUT_PRICE + stats["output_tokens"] * ec.OUTPUT_PRICE) / 1e6
+    input_tokens = stats.get("cloud_input_tokens", stats["input_tokens"])
+    output_tokens = stats.get("cloud_output_tokens", stats["output_tokens"])
+    return (input_tokens * ec.INPUT_PRICE + output_tokens * ec.OUTPUT_PRICE) / 1e6
 
 
 def synchronize(events, links):
