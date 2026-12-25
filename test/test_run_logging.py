@@ -16,7 +16,9 @@ class RunLoggingTests(unittest.TestCase):
                 warnings.warn("model download deprecation", FutureWarning)
                 print("[ERROR] actual failure", file=sys.stderr)
 
-            status = run_with_file_logging(emit_messages, log_path=log_path)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", FutureWarning)
+                status = run_with_file_logging(emit_messages, log_path=log_path)
             lines = log_path.read_text(encoding="utf-8").splitlines()
 
         self.assertEqual(status, 0)

@@ -131,7 +131,11 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("/api/admin/runpod/restart", script)
 
     def test_offline_backend_returns_service_error_without_breaking_health(self):
-        with patch.dict(os.environ, {"GEOPULSE_BACKEND_URL": ""}):
+        with patch.dict(os.environ, {
+            "GEOPULSE_BACKEND_URL": "",
+            "RUNPOD_BACKEND_URL": "",
+            "RUNPOD_POD_ID": "",
+        }):
             health = json.load(urlopen(f"{self.base}/healthz", timeout=3))
             with self.assertRaises(HTTPError) as error:
                 urlopen(f"{self.base}/api/admin/state", timeout=3)

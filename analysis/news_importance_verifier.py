@@ -152,6 +152,7 @@ def verify_uncertain(results, *, run_id=None):
             break
         batch = candidates[start : start + batch_size]
         attempt = 0
+        oom_recovery_pending = False
         while attempt <= settings["retries"]:
             if audit["api_calls"] >= settings["max_calls"]:
                 break
@@ -181,12 +182,15 @@ def verify_uncertain(results, *, run_id=None):
                 pending_decisions.update(valid)
                 elapsed = time.perf_counter() - request_started
                 throughput = len(batch) / max(elapsed, 1e-9)
-                batch_size = runtime.next_batch_size(
-                    len(batch),
-                    settings["max_batch_size"],
-                    recent_items_per_second=throughput,
-                    previous_items_per_second=previous_items_per_second,
-                )
+                if oom_recovery_pending:
+                    oom_recovery_pending = False
+                else:
+                    batch_size = runtime.next_batch_size(
+                        len(batch),
+                        settings["max_batch_size"],
+                        recent_items_per_second=throughput,
+                        previous_items_per_second=previous_items_per_second,
+                    )
                 previous_items_per_second = throughput
                 break
             except Exception as exc:
@@ -207,6 +211,7 @@ def verify_uncertain(results, *, run_id=None):
                     batch = candidates[start : start + batch_size]
                     audit["oom_retries"] += 1
                     audit["retries"] += 1
+                    oom_recovery_pending = True
                     attempt += 1
                     runtime.empty_gpu_cache()
                     print(

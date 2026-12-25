@@ -6,6 +6,7 @@ import os  # 환경변수 읽기용
 import re
 import threading
 import time  # UTC 타임스탬프 변환용
+import warnings
 from contextlib import (
     redirect_stderr,
     redirect_stdout,
@@ -157,42 +158,54 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
     # 기본 종료 상태 코드 (성공 = 0)
     status = 0
 
-    try:
-        # stdout/stderr를 로거 스트림으로 리다이렉션하고 작업 실행
-        with redirect_stdout(stdout_stream), redirect_stderr(stderr_stream):
-            result = operation()
-    except KeyboardInterrupt:
-        # 사용자 중단 시 경고 로그 + 종료 코드 130 (SIGINT 관례)
-        logger.warning("Run interrupted by user")
-        status = 130
-    except Exception:
-        # 예외 발생 시 트레이스백 포함 오류 로그 + 종료 코드 1
-        logger.exception("Run failed")
-        status = 1
-    else:
-        # 정상 반환 시 결과 객체의 run_status 확인
-        run_status = getattr(result, "run_status", None)
-        if run_status == "completed_with_warnings":
-            # 경고 포함 완료: 경고 로그 (부분 실패 허용)
-            logger.warning(
-                "Run completed with warnings: published with partial failure in location extraction"
-            )
-        elif run_status == "partial_failure":
-            # 부분 실패: 경고 로그 + 종료 코드 3
-            logger.warning("Run ended with partial failure")
-            status = 3
+    with warnings.catch_warnings(record=True) as caught_warnings:
+        warnings.simplefilter("always", FutureWarning)
+        try:
+            # stdout/stderr를 로거 스트림으로 리다이렉션하고 작업 실행
+            with redirect_stdout(stdout_stream), redirect_stderr(stderr_stream):
+                result = operation()
+        except KeyboardInterrupt:
+            # 사용자 중단 시 경고 로그 + 종료 코드 130 (SIGINT 관례)
+            logger.warning("Run interrupted by user")
+            status = 130
+        except Exception:
+            # 예외 발생 시 트레이스백 포함 오류 로그 + 종료 코드 1
+            logger.exception("Run failed")
+            status = 1
         else:
-            # 정상 완료
-            logger.info("Run completed")
-    finally:
-        # 남은 버퍼 내용 flush
-        stdout_stream.flush_all()
-        stderr_stream.flush_all()
-        # 핸들러 버퍼 flush
-        handler.flush()
-        # 핸들러 정리 (리소스 누수 방지)
-        logger.removeHandler(handler)
-        handler.close()
+            # 정상 반환 시 결과 객체의 run_status 확인
+            run_status = getattr(result, "run_status", None)
+            if run_status == "completed_with_warnings":
+                # 경고 포함 완료: 경고 로그 (부분 실패 허용)
+                logger.warning(
+                    "Run completed with warnings: published with partial failure in location extraction"
+                )
+            elif run_status == "partial_failure":
+                # 부분 실패: 경고 로그 + 종료 코드 3
+                logger.warning("Run ended with partial failure")
+                status = 3
+            else:
+                # 정상 완료
+                logger.info("Run completed")
+        finally:
+            for warning in caught_warnings:
+                stderr_stream.write(
+                    warnings.formatwarning(
+                        warning.message,
+                        warning.category,
+                        warning.filename,
+                        warning.lineno,
+                        line=warning.line,
+                    )
+                )
+            # 남은 버퍼 내용 flush
+            stdout_stream.flush_all()
+            stderr_stream.flush_all()
+            # 핸들러 버퍼 flush
+            handler.flush()
+            # 핸들러 정리 (리소스 누수 방지)
+            logger.removeHandler(handler)
+            handler.close()
 
     # 로그 파일 경로를 콘솔에 출력 (리다이렉션 종료 후)
     print(f"[LOG] {destination}")

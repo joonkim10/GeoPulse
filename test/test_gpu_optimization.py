@@ -413,6 +413,7 @@ class ImportanceReviewTests(unittest.TestCase):
             ),
             patch.object(local_llm, "chat_json", side_effect=response),
             patch.object(local_llm, "configured", return_value=True),
+            patch.object(local_model_runtime, "next_batch_size", return_value=2),
             redirect_stdout(StringIO()),
         ):
             updated, audit = importance.verify_uncertain(

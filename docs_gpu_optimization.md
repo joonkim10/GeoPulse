@@ -151,7 +151,7 @@ VRAM for each stage.
 | `GEOPULSE_RELATION_REASONING` | `medium` | Local reasoning mode for relationship and reconciliation checks. |
 | `GEOPULSE_IMPORTANCE_MAX_CALLS` | `40` | Maximum new local importance-review requests per run. |
 | `GEOPULSE_IMPORTANCE_BATCH_SIZE` | `4` | Articles per structured importance-review request. |
-| `GEOPULSE_IMPORTANCE_MAX_BATCH_SIZE` | `8` | Free VRAM and recent throughput may grow this request size. |
+| `GEOPULSE_IMPORTANCE_MAX_BATCH_SIZE` | `8` | Free VRAM and recent throughput may grow this request size; growth waits until after the first successful OOM-recovery batch. |
 | `GEOPULSE_IMPORTANCE_RETRIES` | `1` | Additional retries for failed/malformed batches only. |
 | `GEOPULSE_GLINER_MODEL` | `EmergentMethods/gliner_large_news-v2.1` | Preserve the configured GLiNER location model ID; medium model remains fallback. |
 | `LOCATION_GLINER_BATCH_SIZE` | `8` | Initial location-extraction batch; OOM halves and retries. |
