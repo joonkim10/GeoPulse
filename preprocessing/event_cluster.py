@@ -32,14 +32,17 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 CACHE_PATH = CACHE_DIR / "event_cluster.sqlite3"
 
 LEGACY_MODEL_NAME = "all-MiniLM-L6-v2"
-MODEL_NAME = os.getenv("GEOPULSE_EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
+BGE_LARGE = "BAAI/bge-large-en-v1.5"
+MODEL_NAME = os.getenv("GEOPULSE_EMBEDDING_MODEL", BGE_LARGE)
 LEGACY_EVENT_CLASSIFIER = os.getenv("GEOPULSE_LEGACY_EVENT_CLASSIFIER", "0").lower() in {"1", "true", "yes"}
 
 LLM_MODEL = "gpt-6-luna"
 SERVICE_TIER = "default"
 
-SIMILARITY_THRESHOLD = 0.65
-CANDIDATE_THRESHOLD = 0.30
+SIMILARITY_THRESHOLD = 0.65  # 검증 순서에만 사용
+CANDIDATE_THRESHOLD = 0.30  # 모든 임베딩 후보에 적용하는 절대 하한
+BGE_CANDIDATE_THRESHOLD = 0.55
+BGE_MIN_NEIGHBORS = 2
 
 TOP_K = 8
 LEXICAL_TOP_K = 4
@@ -634,11 +637,19 @@ def _load_embedding_model(model_name):
 # CANDIDATE SEARCH
 # ==========================================
 
+def candidate_policy(model_name):
+    """실제로 로드된 모델에 맞춰 검색 하한과 신호별 보존 순위를 선택한다."""
+    if model_name == BGE_LARGE:
+        return BGE_CANDIDATE_THRESHOLD, BGE_MIN_NEIGHBORS
+    return CANDIDATE_THRESHOLD, 0
+
+
 def find_candidate_pairs(
     title_sim, combined_sim, dates, max_hours, articles=None,
-    entity_rows=None, details_out=None
+    entity_rows=None, details_out=None, *, model_name=None
 ):
     count = len(dates)
+    threshold, min_neighbors = candidate_policy(model_name)
     def compatible(i, j):
         return time_compatible(dates[i], dates[j], max_hours)
     rankings = {}
@@ -651,7 +662,10 @@ def find_candidate_pairs(
                 if i == j:
                     continue
                 score = float(matrix[i, j])
-                if score < CANDIDATE_THRESHOLD:
+                # 날짜 조건을 만족하는 이웃만 순위에 포함한다. BM25·개체 검색은 별도 유지.
+                if score < CANDIDATE_THRESHOLD or (
+                    score < threshold and len(selected) >= min_neighbors
+                ):
                     break
                 if not compatible(i, j):
                     continue
@@ -1481,6 +1495,17 @@ def cluster_events(
     if selected_model_name != model_name:
         similarity_threshold = SIMILARITY_THRESHOLD
     model_name = selected_model_name
+    threshold, min_neighbors = candidate_policy(model_name)
+    statistics.update(
+        embedding_model=model_name,
+        candidate_threshold=threshold,
+        candidate_min_neighbors=min_neighbors,
+        priority_threshold=similarity_threshold,
+    )
+    print(
+        f"[RETRIEVAL] model={model_name} threshold={threshold} "
+        f"min_neighbors={min_neighbors} priority={similarity_threshold}"
+    )
 
     dates = [
         parse_date(
@@ -1551,7 +1576,8 @@ def cluster_events(
     candidate_details = {}
     candidate_pairs = find_candidate_pairs(
         title_sim, combined_sim, dates, max_time_gap_hours,
-        articles=articles, entity_rows=entity_rows, details_out=candidate_details
+        articles=articles, entity_rows=entity_rows, details_out=candidate_details,
+        model_name=model_name,
     )
     statistics["candidate_signal_counts"] = dict(Counter(
         signal for item in candidate_details.values() for signal in item["signals"]

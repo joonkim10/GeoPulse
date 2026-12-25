@@ -16,12 +16,14 @@ import re
 from functools import lru_cache
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 
 # 영어 기사 기준 기본값. 기사가 다국어면 아래 중 하나로 교체:
 #   "intfloat/multilingual-e5-base", "BAAI/bge-m3"
-MODEL_NAME = os.getenv("GEOPULSE_MODEL", "BAAI/bge-base-en-v1.5")
+BGE_BASE = "BAAI/bge-base-en-v1.5"
+MODEL_NAME = os.getenv("GEOPULSE_MODEL", BGE_BASE)
+BGE_MIN_MARGIN = 0.015
+DEFAULT_MIN_MARGIN = 0.02
 
 # e5 계열은 입력 앞에 접두어가 필요함
 TEXT_PREFIX = "query: " if "e5" in MODEL_NAME.lower() else ""
@@ -224,6 +226,8 @@ KEYWORD_PATTERNS = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()
 # ---------------------------------------------------------------------------
 @lru_cache(maxsize=1)
 def load_engine():
+    from sentence_transformers import SentenceTransformer
+
     model = SentenceTransformer(MODEL_NAME)
 
     names, kinds, matrices = [], [], []
@@ -400,7 +404,7 @@ def analyze_news(
     articles,
     pass_prob=0.60,     # 관련 확률이 이 이상이면 통과
     drop_prob=0.40,     # 관련 확률이 이 이하이면 제외
-    min_margin=0.02,    # 최상위 관련 클래스 - 최상위 무관 클래스 최소 점수차
+    min_margin=None,    # 생략 시 모델별 기본값. 직접 지정한 값은 0도 존중한다.
     floor=0.35,         # 어느 클래스와도 이보다 덜 비슷하면 도메인 밖으로 제외
     min_peak=0.05,      # 최고 점수가 중앙값보다 이 값 이상 튀어야 함 (관련 확률 0.5 미만일 때만 적용)
     min_title_words=3,  # 이 단어 수 이하 + 키워드 없음이면 제외 (0이면 사실상 끔)
@@ -419,6 +423,12 @@ def analyze_news(
     if not articles:
         return results
 
+    if min_margin is None:
+        min_margin = BGE_MIN_MARGIN if MODEL_NAME == BGE_BASE else DEFAULT_MIN_MARGIN
+    print(
+        f"[SEMANTIC] model={MODEL_NAME} min_margin={min_margin} "
+        f"pass_prob={pass_prob} drop_prob={drop_prob}"
+    )
     scored = score_articles(articles)
 
     for article, s in zip(articles, scored):
@@ -477,7 +487,7 @@ def print_results(results):
 
 
 # 기존 semantic_filter 함수와의 호환성 유지
-def semantic_filter(articles, pass_prob=0.60, min_margin=0.02, **kwargs):
+def semantic_filter(articles, pass_prob=0.60, min_margin=None, **kwargs):
     return analyze_news(
         articles, pass_prob=pass_prob, min_margin=min_margin, **kwargs
     )["passed"]
@@ -503,7 +513,7 @@ def tune_thresholds(labeled, recall_weight=1.0):
 
     best = None
     for pp in np.arange(0.30, 0.96, 0.05):
-        for mm in (-0.02, 0.0, 0.01, 0.02, 0.03, 0.05):
+        for mm in (-0.02, 0.0, 0.01, BGE_MIN_MARGIN, DEFAULT_MIN_MARGIN, 0.03, 0.05):
             pred = (prob >= pp) & (margin >= mm)
             tp = int((pred & y).sum())
             fp = int((pred & ~y).sum())
