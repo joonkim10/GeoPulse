@@ -3,6 +3,8 @@
 import json
 import os
 import time
+import urllib.error
+import urllib.request
 from types import SimpleNamespace
 
 from openai import OpenAI
@@ -11,6 +13,84 @@ from preprocessing import local_model_runtime as runtime
 
 
 DEFAULT_MODEL = "Qwen/Qwen3.5-27B-GPTQ-Int4"
+DEFAULT_MAX_OUTPUT_TOKENS = 8192
+
+
+def _max_output_tokens(requested=None):
+    """Use the configured generation budget, with 8192 tokens as the starting point."""
+    value = requested
+    if value is None:
+        value = os.getenv(
+            "GEOPULSE_LOCAL_LLM_MAX_OUTPUT_TOKENS",
+            str(DEFAULT_MAX_OUTPUT_TOKENS),
+        )
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        raise ValueError("local LLM max output tokens must be an integer") from None
+    if value < 1:
+        raise ValueError("local LLM max output tokens must be positive")
+    return value
+
+
+def _message_text(value):
+    if isinstance(value, str):
+        return value
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        parts = []
+        for item in value:
+            if isinstance(item, dict) and isinstance(item.get("text"), str):
+                parts.append(item["text"])
+            elif isinstance(getattr(item, "text", None), str):
+                parts.append(item.text)
+        return "".join(parts)
+    return str(value)
+
+
+def _tokenize_messages(messages, timeout, *, enable_thinking):
+    """Ask the local vLLM tokenizer to count the exact chat template token budget."""
+    root = runtime._control_root()
+    if not root:
+        raise RuntimeError("local vLLM control URL is not configured")
+    body = json.dumps(
+        {
+            "model": model_id(),
+            "messages": messages,
+            "chat_template_kwargs": {"enable_thinking": bool(enable_thinking)},
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    token = os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(
+        root + "/tokenize",
+        data=body,
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            result = json.loads(response.read(64 * 1024))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(
+            f"local vLLM tokenization returned HTTP {exc.code}"
+        ) from None
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"local vLLM tokenization failed ({type(exc).__name__})"
+        ) from None
+    try:
+        token_count = int(result["count"])
+        context_limit = int(result["max_model_len"])
+    except (KeyError, TypeError, ValueError):
+        raise RuntimeError("local vLLM tokenizer returned invalid context metadata") from None
+    if token_count < 0 or context_limit < 1:
+        raise RuntimeError("local vLLM tokenizer returned invalid context metadata")
+    return token_count, context_limit
 
 
 def configured():
@@ -70,27 +150,59 @@ def _request_item_count(value):
 def _usage(response):
     usage = getattr(response, "usage", None)
     details = getattr(usage, "prompt_tokens_details", None)
+    completion_details = getattr(usage, "completion_tokens_details", None)
     return SimpleNamespace(
         input_tokens=getattr(usage, "prompt_tokens", 0) or 0,
         output_tokens=getattr(usage, "completion_tokens", 0) or 0,
         input_tokens_details=SimpleNamespace(
             cached_tokens=getattr(details, "cached_tokens", 0) or 0
         ),
-        output_tokens_details=SimpleNamespace(reasoning_tokens=0),
+        output_tokens_details=SimpleNamespace(
+            reasoning_tokens=getattr(completion_details, "reasoning_tokens", 0) or 0
+        ),
+        reasoning_tokens=getattr(completion_details, "reasoning_tokens", 0) or 0,
     )
 
 
 class RoutedResponse:
-    def __init__(self, *, response, provider, model, fallback_reason=None):
+    def __init__(
+        self,
+        *,
+        response,
+        provider,
+        model,
+        fallback_reason=None,
+        context_limit=None,
+        input_tokens=None,
+        requested_output_tokens=None,
+        allowed_output_tokens=None,
+    ):
         self._response = response
-        self.status = "completed"
-        self.output_text = response.choices[0].message.content or ""
+        choice = response.choices[0]
+        message = choice.message
+        self.geopulse_finish_reason = getattr(choice, "finish_reason", None)
+        self.status = (
+            "incomplete"
+            if self.geopulse_finish_reason == "length"
+            else "completed"
+        )
+        self.content_text = _message_text(getattr(message, "content", None))
+        self.reasoning_text = _message_text(
+            getattr(message, "reasoning_content", None)
+            or getattr(message, "reasoning", None)
+        )
+        # Structured JSON parsing always uses content. Reasoning remains a separate field.
+        self.output_text = self.content_text
         self.usage = _usage(response)
         self.model = model
         self._request_id = getattr(response, "_request_id", None)
         self.geopulse_provider = provider
         self.geopulse_model = model
         self.geopulse_fallback_reason = fallback_reason
+        self.geopulse_context_limit = context_limit
+        self.geopulse_input_tokens = input_tokens
+        self.geopulse_requested_output_tokens = requested_output_tokens
+        self.geopulse_allowed_output_tokens = allowed_output_tokens
 
     def model_dump(self, *args, **kwargs):
         return {
@@ -99,10 +211,16 @@ class RoutedResponse:
             "usage": {
                 "input_tokens": self.usage.input_tokens,
                 "output_tokens": self.usage.output_tokens,
+                "reasoning_tokens": self.usage.reasoning_tokens,
             },
             "model": self.model,
             "geopulse_provider": self.geopulse_provider,
             "geopulse_fallback_reason": self.geopulse_fallback_reason,
+            "geopulse_finish_reason": self.geopulse_finish_reason,
+            "geopulse_context_limit": self.geopulse_context_limit,
+            "geopulse_input_tokens": self.geopulse_input_tokens,
+            "geopulse_requested_output_tokens": self.geopulse_requested_output_tokens,
+            "geopulse_allowed_output_tokens": self.geopulse_allowed_output_tokens,
         }
 
 
@@ -165,11 +283,16 @@ class _Responses:
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": user_input})
+        requested_output_tokens = _max_output_tokens(
+            request.get("max_output_tokens")
+        )
+        context_limit = None
+        input_tokens = None
+        allowed_output_tokens = requested_output_tokens
         kwargs = {
             "model": model_id(),
             "messages": messages,
             "temperature": 0,
-            "max_tokens": int(request.get("max_output_tokens") or 4096),
             "extra_body": {
                 "chat_template_kwargs": {
                     "enable_thinking": reasoning_enabled(effort),
@@ -186,6 +309,20 @@ class _Responses:
                 },
             }
         try:
+            input_tokens, context_limit = _tokenize_messages(
+                messages,
+                self.timeout,
+                enable_thinking=reasoning_enabled(effort),
+            )
+            allowed_output_tokens = min(
+                requested_output_tokens,
+                context_limit - input_tokens,
+            )
+            if allowed_output_tokens < 1:
+                raise ValueError(
+                    "local LLM input leaves no token budget for a response"
+                )
+            kwargs["max_tokens"] = allowed_output_tokens
             started = time.perf_counter()
             with runtime.local_llm_lease():
                 response = self._local.chat.completions.create(**kwargs)
@@ -200,13 +337,22 @@ class _Responses:
                     "provider": "local_vllm",
                     "input_tokens": usage.input_tokens,
                     "output_tokens": usage.output_tokens,
+                    "reasoning_tokens": usage.reasoning_tokens,
                     "reasoning_effort": effort or "none",
+                    "context_limit": context_limit,
+                    "tokenized_input_tokens": input_tokens,
+                    "requested_output_tokens": requested_output_tokens,
+                    "allowed_output_tokens": allowed_output_tokens,
                 },
             )
             return RoutedResponse(
                 response=response,
                 provider="local_vllm",
                 model=model_id(),
+                context_limit=context_limit,
+                input_tokens=input_tokens,
+                requested_output_tokens=requested_output_tokens,
+                allowed_output_tokens=allowed_output_tokens,
             )
         except Exception as exc:
             return self._cloud_or_raise(request, exc)
@@ -248,6 +394,7 @@ def chat_json(
     *,
     name="geopulse_result",
     reasoning="none",
+    max_output_tokens=DEFAULT_MAX_OUTPUT_TOKENS,
     timeout=120,
     allow_cloud_fallback=None,
 ):
@@ -261,7 +408,7 @@ def chat_json(
         instructions=system_prompt,
         input=_as_text(user_input),
         reasoning={"effort": reasoning},
-        max_output_tokens=4096,
+        max_output_tokens=max_output_tokens,
         store=False,
         text={
             "format": {
@@ -272,6 +419,11 @@ def chat_json(
             }
         },
     )
+    if getattr(response, "status", "completed") != "completed":
+        finish_reason = getattr(response, "geopulse_finish_reason", None)
+        if finish_reason == "length":
+            raise ValueError("local model response was truncated at the token limit")
+        raise ValueError("local model response did not complete")
     text = getattr(response, "output_text", None)
     if not isinstance(text, str) or not text.strip():
         raise ValueError("local model returned empty structured output")

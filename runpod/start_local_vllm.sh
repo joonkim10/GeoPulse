@@ -11,8 +11,8 @@ if ! command -v vllm >/dev/null 2>&1; then
   echo "vLLM is not installed in this RunPod environment." >&2
   exit 1
 fi
-if ! command -v nvidia-smi >/dev/null 2>&1 || ! nvidia-smi -L | grep -q "RTX 4090"; then
-  echo "This startup profile expects one visible RTX 4090." >&2
+if ! command -v nvidia-smi >/dev/null 2>&1 || ! nvidia-smi -L | grep -Eq "RTX 4090|RTX PRO 6000"; then
+  echo "This startup profile expects an RTX 4090 or RTX PRO 6000." >&2
   exit 1
 fi
 

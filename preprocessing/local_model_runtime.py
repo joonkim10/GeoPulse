@@ -82,12 +82,51 @@ def _server_is_sleeping():
     return bool(result.get("is_sleeping")) if isinstance(result, dict) else False
 
 
-def _ensure_server_sleeping():
+def _configured_sleep_level():
+    value = os.getenv("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL", "2").strip()
+    if value not in {"1", "2"}:
+        raise ValueError("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL must be 1 or 2")
+    return int(value)
+
+
+def _co_resident_min_free_mb():
+    value = os.getenv("GEOPULSE_LOCAL_LLM_CORESIDENT_MIN_FREE_MB", "26000")
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError):
+        return 26000
+
+
+def _ensure_server_sleeping(*, force=False):
     if not local_llm_base_url() or not _gpu_management_enabled():
-        return
+        return {"slept": False, "reason": "management_disabled"}
     with _SERVER_CONTROL_LOCK:
-        if not _server_is_sleeping():
-            _control_request("/sleep?level=2", method="POST")
+        free_memory_mb = free_vram_mb()
+        minimum_free_mb = _co_resident_min_free_mb()
+        if (
+            not force
+            and free_memory_mb is not None
+            and free_memory_mb >= minimum_free_mb
+        ):
+            return {
+                "slept": False,
+                "reason": "vram_headroom",
+                "free_vram_before_mb": free_memory_mb,
+                "minimum_free_mb": minimum_free_mb,
+            }
+        already_sleeping = _server_is_sleeping()
+        level = _configured_sleep_level()
+        if not already_sleeping:
+            _control_request(f"/sleep?level={level}", method="POST")
+            if not _server_is_sleeping():
+                raise RuntimeError("local inference server did not enter sleep mode")
+        return {
+            "slept": not already_sleeping,
+            "reason": "forced" if force else "insufficient_vram_headroom",
+            "sleep_level": level,
+            "free_vram_before_mb": free_memory_mb,
+            "minimum_free_mb": minimum_free_mb,
+        }
 
 
 def _ensure_server_awake():
@@ -98,6 +137,8 @@ def _ensure_server_awake():
     with _SERVER_CONTROL_LOCK:
         if _server_is_sleeping():
             _control_request("/wake_up", method="POST")
+            if _server_is_sleeping():
+                raise RuntimeError("local inference server remained asleep after wake request")
             woke = True
     return woke, time.perf_counter() - started
 
@@ -105,11 +146,13 @@ def _ensure_server_awake():
 class GPUModelLease:
     """Exclusive local-GPU lease; sleep the optional vLLM server before use."""
 
-    def __init__(self, stage, *, device="cuda"):
+    def __init__(self, stage, *, device="cuda", force_sleep=False):
         self.stage = stage
         self.device = device
+        self.force_sleep = bool(force_sleep)
         self._lock_file = None
         self._started_at = None
+        self._server_state = {}
 
     def __enter__(self):
         global _ACTIVE_LOCAL_MODEL_LEASES
@@ -119,19 +162,27 @@ class GPUModelLease:
         fcntl.flock(self._lock_file.fileno(), fcntl.LOCK_EX)
         self._started_at = time.perf_counter()
         try:
-            _ensure_server_sleeping()
+            self._server_state = _ensure_server_sleeping(force=self.force_sleep)
         except Exception:
             self.__exit__(None, None, None)
             raise
+        mode = (
+            f"vllm_sleep_level_{self._server_state['sleep_level']}"
+            if self._server_state.get("slept")
+            or self._server_state.get("reason") == "insufficient_vram_headroom"
+            or self._server_state.get("reason") == "forced"
+            else "co_resident"
+        )
         print(
             "[GPU LEASE] "
             + json.dumps(
                 {
                     "stage": self.stage,
-                    "mode": "exclusive_local_model",
+                    "mode": mode,
                     "server_sleep_management": bool(
                         local_llm_base_url() and _gpu_management_enabled()
                     ),
+                    **self._server_state,
                 },
                 ensure_ascii=False,
             )
@@ -175,7 +226,7 @@ class LocalLLMLease:
                     "Qwen/Qwen3.5-27B-GPTQ-Int4",
                 ),
                 load_seconds=wake_seconds,
-                extra={"sleep_mode": "level_2"},
+                extra={"sleep_mode": f"level_{_configured_sleep_level()}"},
             )
         return self
 
@@ -187,8 +238,8 @@ class LocalLLMLease:
         return False
 
 
-def gpu_model_lease(stage, *, device="cuda"):
-    return GPUModelLease(stage, device=device)
+def gpu_model_lease(stage, *, device="cuda", force_sleep=False):
+    return GPUModelLease(stage, device=device, force_sleep=force_sleep)
 
 
 def local_llm_lease():
@@ -199,7 +250,11 @@ def sleep_local_inference_server():
     """Wait for local requests to finish and release vLLM weights from the GPU."""
     if not local_llm_base_url() or not _gpu_management_enabled():
         return
-    lease = gpu_model_lease("local_llm_release", device="cuda")
+    lease = gpu_model_lease(
+        "local_llm_release",
+        device="cuda",
+        force_sleep=True,
+    )
     lease.__enter__()
     lease.__exit__(None, None, None)
 

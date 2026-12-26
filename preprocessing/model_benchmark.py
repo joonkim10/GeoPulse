@@ -10,6 +10,7 @@ import os
 import random
 import tempfile
 import time
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -56,33 +57,242 @@ def _log_model_status(model, status, **details):
 
 
 def load_rows(path, limit=None):
+    """Load event labels together with the title and lead used by production."""
     rows = []
     for audit in sorted(Path(path).glob("*/cluster_pair_audit.json")):
         try:
             payload = json.loads(audit.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        news_path = audit.parent / "news.json"
+        try:
+            news = json.loads(news_path.read_text(encoding="utf-8")) if news_path.exists() else []
+        except (OSError, json.JSONDecodeError):
+            news = []
+        articles = {
+            str(item.get("uuid") or item.get("id") or item.get("article_id")): item
+            for item in news
+            if isinstance(item, dict)
+            and (item.get("uuid") or item.get("id") or item.get("article_id"))
+        }
         for item in payload.get("comparisons", []):
             if item.get("relation") not in {"SAME_EVENT", "RELATED_EVENT", "DIFFERENT_EVENT"}:
                 continue
             a, b = item.get("article_a"), item.get("article_b")
             if not isinstance(a, str) or not isinstance(b, str) or not a or not b:
                 continue
-            rows.append({"article_a": a, "article_b": b,
-                         "same_event": item["relation"] == "SAME_EVENT"})
-    rows = list({(row["article_a"], row["article_b"]): row for row in rows}.values())
+            a_id = str(item.get("article_a_id") or "")
+            b_id = str(item.get("article_b_id") or "")
+            article_a = articles.get(a_id, {})
+            article_b = articles.get(b_id, {})
+            lead_a = str(article_a.get("incipit") or article_a.get("body") or "").strip()
+            lead_b = str(article_b.get("incipit") or article_b.get("body") or "").strip()
+            title_a = str(article_a.get("title") or a).strip()
+            title_b = str(article_b.get("title") or b).strip()
+            rows.append({
+                "article_a": title_a,
+                "article_b": title_b,
+                "article_a_text": f"{title_a}. {lead_a}".strip(" .") if lead_a else title_a,
+                "article_b_text": f"{title_b}. {lead_b}".strip(" .") if lead_b else title_b,
+                "article_a_id": a_id,
+                "article_b_id": b_id,
+                "article_a_key": _article_group_key(title_a),
+                "article_b_key": _article_group_key(title_b),
+                "article_a_details": {
+                    "title": title_a,
+                    "body": str(article_a.get("body") or "").strip(),
+                    "incipit": lead_a,
+                    "published_at": article_a.get("published_at"),
+                },
+                "article_b_details": {
+                    "title": title_b,
+                    "body": str(article_b.get("body") or "").strip(),
+                    "incipit": lead_b,
+                    "published_at": article_b.get("published_at"),
+                },
+                "relation": item["relation"],
+                "same_event": item["relation"] == "SAME_EVENT",
+                "run_id": audit.parent.name,
+                "run_mtime_ns": audit.stat().st_mtime_ns,
+            })
     if limit:
         rows = rows[:limit]
     return rows
 
 
-def scores(y_true, y_pred):
-    tp = sum(a and b for a, b in zip(y_true, y_pred))
-    fp = sum((not a) and b for a, b in zip(y_true, y_pred))
-    fn = sum(a and (not b) for a, b in zip(y_true, y_pred))
+def _article_group_key(title):
+    return " ".join(str(title or "").casefold().split())
+
+
+def _pair_key(row):
+    return tuple(sorted((
+        row.get("article_a_key") or _article_group_key(row.get("article_a")),
+        row.get("article_b_key") or _article_group_key(row.get("article_b")),
+    )))
+
+
+def _find(parent, item):
+    parent.setdefault(item, item)
+    if parent[item] != item:
+        parent[item] = _find(parent, parent[item])
+    return parent[item]
+
+
+def _union(parent, left, right):
+    left_root = _find(parent, left)
+    right_root = _find(parent, right)
+    if left_root != right_root:
+        parent[right_root] = left_root
+
+
+def latest_run_id(rows):
+    """Choose the newest audit run, with a stable name tie break."""
+    latest = {}
+    for row in rows:
+        run_id = row.get("run_id")
+        if run_id:
+            latest[run_id] = max(latest.get(run_id, 0), row.get("run_mtime_ns", 0))
+    if not latest:
+        return None
+    return max(latest, key=lambda key: (latest[key], key))
+
+
+def independent_run_split(rows, holdout_run=None):
+    """Hold out one complete audit run and remove overlapping event groups from train."""
+    if not rows or not any(row.get("run_id") for row in rows):
+        raise ValueError("An independent run split requires audit rows with run_id")
+    holdout_run = holdout_run or latest_run_id(rows)
+    if holdout_run not in {row.get("run_id") for row in rows}:
+        raise ValueError(f"Holdout run {holdout_run!r} is not present in the audit data")
+
+    labels_by_pair = defaultdict(set)
+    for row in rows:
+        labels_by_pair[_pair_key(row)].add(bool(row["same_event"]))
+    conflicting = {key for key, labels in labels_by_pair.items() if len(labels) > 1}
+    parent = {}
+    for row in rows:
+        if _pair_key(row) in conflicting or not row["same_event"]:
+            continue
+        _union(parent, row["article_a_key"], row["article_b_key"])
+
+    holdout_by_pair = {}
+    for row in rows:
+        key = _pair_key(row)
+        if row.get("run_id") == holdout_run and key not in conflicting:
+            if _find(parent, row["article_a_key"]) == _find(parent, row["article_b_key"]):
+                if not row["same_event"]:
+                    continue
+            holdout_by_pair.setdefault(key, row)
+    holdout = list(holdout_by_pair.values())
+    if not holdout:
+        raise ValueError("Independent holdout run has no unambiguous labeled pairs")
+    holdout_groups = {
+        _find(parent, article_key)
+        for row in holdout
+        for article_key in (row["article_a_key"], row["article_b_key"])
+    }
+    holdout_pairs = set(holdout_by_pair)
+
+    train_by_pair = {}
+    overlap_excluded = 0
+    train_inconsistent_excluded = 0
+    for row in rows:
+        key = _pair_key(row)
+        if row.get("run_id") == holdout_run or key in conflicting or key in holdout_pairs:
+            continue
+        group_a = _find(parent, row["article_a_key"])
+        group_b = _find(parent, row["article_b_key"])
+        if group_a == group_b and not row["same_event"]:
+            train_inconsistent_excluded += 1
+            continue
+        if group_a in holdout_groups or group_b in holdout_groups:
+            overlap_excluded += 1
+            continue
+        previous = train_by_pair.get(key)
+        if previous is None or row.get("run_mtime_ns", 0) > previous.get("run_mtime_ns", 0):
+            train_by_pair[key] = row
+    train = list(train_by_pair.values())
+    if not train:
+        raise ValueError("No training rows remain after removing holdout event overlap")
+
+    def relation_counts(items):
+        return dict(Counter(row["relation"] for row in items))
+
+    metadata = {
+        "strategy": "latest_audit_run_holdout_with_event_group_exclusion",
+        "holdout_run": holdout_run,
+        "train_pairs_before_sampling": len(train),
+        "holdout_pairs_before_sampling": len(holdout),
+        "train_relation_counts": relation_counts(train),
+        "holdout_relation_counts": relation_counts(holdout),
+        "overlapping_training_pairs_excluded": overlap_excluded,
+        "same_component_negative_pairs_excluded": train_inconsistent_excluded,
+        "ambiguous_pair_labels_excluded": len(conflicting),
+        "holdout_event_components": len(holdout_groups),
+        "article_group_key": "normalized exact title, joined by SAME_EVENT audit edges",
+        "selection_bias_warning": (
+            "The holdout run is separate from threshold calibration and event-group disjoint, "
+            "but its pairs were still selected by the historical candidate-retrieval pipeline."
+        ),
+    }
+    return train, holdout, metadata
+
+
+def _sample_training_rows(rows, limit, seed):
+    if len(rows) <= limit:
+        return list(rows)
+    positives = [row for row in rows if row["same_event"]]
+    negatives = [row for row in rows if not row["same_event"]]
+    rng = random.Random(seed)
+    selected = list(positives[:limit]) if len(positives) >= limit else list(positives)
+    remaining = max(0, limit - len(selected))
+    rng.shuffle(negatives)
+    selected.extend(negatives[:remaining])
+    rng.shuffle(selected)
+    return selected
+
+
+def _sample_holdout_rows(rows, limit, seed):
+    if len(rows) <= limit:
+        return list(rows)
+    same = [row for row in rows if row["relation"] == "SAME_EVENT"]
+    related = [row for row in rows if row["relation"] == "RELATED_EVENT"]
+    different = [row for row in rows if row["relation"] == "DIFFERENT_EVENT"]
+    rng = random.Random(seed)
+    selected = list(same)
+    if len(selected) + len(related) <= limit:
+        selected.extend(related)
+        room = limit - len(selected)
+        rng.shuffle(different)
+        selected.extend(different[:room])
+    else:
+        mandatory = max(0, limit - len(same))
+        rng.shuffle(related)
+        selected.extend(related[:mandatory])
+    rng.shuffle(selected)
+    return selected
+
+
+def _sampling_weights(sample, population):
+    population_counts = Counter(row["relation"] for row in population)
+    sample_counts = Counter(row["relation"] for row in sample)
+    return [
+        population_counts[row["relation"]] / max(1, sample_counts[row["relation"]])
+        for row in sample
+    ]
+
+
+def scores(y_true, y_pred, sample_weight=None):
+    weights = sample_weight or [1.0] * len(y_true)
+    if len(weights) != len(y_true):
+        raise ValueError("sample_weight must match the number of labels")
+    tp = sum(weight for a, b, weight in zip(y_true, y_pred, weights) if a and b)
+    fp = sum(weight for a, b, weight in zip(y_true, y_pred, weights) if not a and b)
+    fn = sum(weight for a, b, weight in zip(y_true, y_pred, weights) if a and not b)
+    tn = sum(weight for a, b, weight in zip(y_true, y_pred, weights) if not a and not b)
     precision = tp / max(1, tp + fp)
     recall = tp / max(1, tp + fn)
-    accuracy = sum(a == b for a, b in zip(y_true, y_pred)) / max(1, len(y_true))
+    accuracy = (tp + tn) / max(1, tp + fp + fn + tn)
     f1 = 2 * precision * recall / max(1e-12, precision + recall)
     return {
         "accuracy": float(round(accuracy, 4)),
@@ -91,6 +301,31 @@ def scores(y_true, y_pred):
         "f1": float(round(f1, 4)),
         "count": len(y_true),
     }
+
+
+def confusion_matrix(y_true, y_pred):
+    return {
+        "true_positive": sum(a and b for a, b in zip(y_true, y_pred)),
+        "false_positive": sum((not a) and b for a, b in zip(y_true, y_pred)),
+        "false_negative": sum(a and (not b) for a, b in zip(y_true, y_pred)),
+        "true_negative": sum((not a) and (not b) for a, b in zip(y_true, y_pred)),
+    }
+
+
+def _wilson_interval(successes, total, z=1.959963984540054):
+    """95% Wilson interval for the observed positive-pair recall."""
+    if total <= 0:
+        return None
+    rate = successes / total
+    denominator = 1 + z * z / total
+    center = (rate + z * z / (2 * total)) / denominator
+    half_width = (
+        z
+        * np.sqrt(rate * (1 - rate) / total + z * z / (4 * total * total))
+        / denominator
+    )
+    return [float(round(max(0.0, center - half_width), 4)),
+            float(round(min(1.0, center + half_width), 4))]
 
 
 def calibrate_threshold(y_true, similarities, minimum_precision=0.9):
@@ -106,19 +341,37 @@ def calibrate_threshold(y_true, similarities, minimum_precision=0.9):
     return threshold, metrics
 
 
-def calibrate_candidate_threshold(y_true, similarities, minimum_recall=0.95):
+def calibrate_candidate_threshold(
+    y_true,
+    similarities,
+    minimum_recall=0.95,
+    sample_weight=None,
+):
     """Choose the most selective retrieval floor that preserves target recall."""
     similarities = np.asarray(similarities, dtype=np.float64)
     candidates = []
     for threshold in np.unique(similarities):
-        result = scores(y_true, similarities >= threshold)
+        result = scores(
+            y_true,
+            similarities >= threshold,
+            sample_weight=sample_weight,
+        )
         if result["recall"] >= minimum_recall:
             candidates.append(
-                (result["precision"], float(threshold), result["recall"], result)
+                (
+                    result["f1"],
+                    result["precision"],
+                    float(threshold),
+                    result["recall"],
+                    result,
+                )
             )
     if not candidates:
         return None, None
-    _, threshold, _, metrics = max(candidates, key=lambda item: (item[1], item[0]))
+    _, _, threshold, _, metrics = max(
+        candidates,
+        key=lambda item: (item[0], item[1], item[2]),
+    )
     return threshold, metrics
 
 
@@ -147,6 +400,8 @@ def _candidate_threshold_report(
     holdout_labels,
     holdout_similarities,
     minimum_recall,
+    train_weights=None,
+    holdout_weights=None,
 ):
     train_similarities = np.asarray(train_similarities, dtype=np.float64)
     holdout_similarities = np.asarray(holdout_similarities, dtype=np.float64)
@@ -154,14 +409,20 @@ def _candidate_threshold_report(
         train_labels,
         train_similarities,
         minimum_recall=minimum_recall,
+        sample_weight=train_weights,
     )
     sweep = []
     selected = None
     for threshold in np.unique(train_similarities)[::-1]:
-        train_metrics = scores(train_labels, train_similarities >= threshold)
+        train_metrics = scores(
+            train_labels,
+            train_similarities >= threshold,
+            sample_weight=train_weights,
+        )
         holdout_metrics = scores(
             holdout_labels,
             holdout_similarities >= threshold,
+            sample_weight=holdout_weights,
         )
         training_recall_met = train_metrics["recall"] >= minimum_recall
         selected_on_train = (
@@ -205,9 +466,24 @@ def _candidate_threshold_report(
             holdout_labels,
             holdout_similarities,
         ),
+        "holdout_confusion_matrix": confusion_matrix(
+            holdout_labels,
+            holdout_similarities >= selected_threshold
+            if selected_threshold is not None
+            else np.zeros(len(holdout_labels), dtype=bool),
+        ),
+        "holdout_recall_95_wilson": _wilson_interval(
+            confusion_matrix(
+                holdout_labels,
+                holdout_similarities >= selected_threshold
+                if selected_threshold is not None
+                else np.zeros(len(holdout_labels), dtype=bool),
+            )["true_positive"],
+            sum(bool(label) for label in holdout_labels),
+        ),
         "threshold_search": {
             "strategy": "all_unique_training_similarity_scores",
-            "selection_basis": "training_recall_only",
+            "selection_basis": "training_f1_then_precision_subject_to_recall",
             "holdout_use": "diagnostic_only",
             "candidate_count": len(sweep),
             "minimum_threshold": (
@@ -221,6 +497,29 @@ def _candidate_threshold_report(
         },
         "threshold_metrics": sweep,
     }
+
+
+def _false_negative_pairs(rows, labels, similarities, threshold, limit=100):
+    if threshold is None:
+        return []
+    misses = [
+        {
+            "score": float(similarities[index]),
+            "relation": rows[index].get("relation"),
+            "article_a": str(rows[index].get("article_a") or "")[:400],
+            "article_b": str(rows[index].get("article_b") or "")[:400],
+            "article_a_lead": str(
+                rows[index].get("article_a_details", {}).get("incipit") or ""
+            )[:500],
+            "article_b_lead": str(
+                rows[index].get("article_b_details", {}).get("incipit") or ""
+            )[:500],
+        }
+        for index, (label, score) in enumerate(zip(labels, similarities))
+        if label and score < threshold
+    ]
+    misses.sort(key=lambda row: row["score"])
+    return misses[:limit]
 
 
 def benchmark(

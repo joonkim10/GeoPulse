@@ -216,12 +216,16 @@ def request(api, batch, task=RELATIONSHIP):
         stats["fallback_reasons"][str(fallback_reason)] += 1
     for key in ("input_tokens", "output_tokens"):
         stats[key] = getattr(usage, key, 0) or 0
+    stats["reasoning_tokens"] = getattr(usage, "reasoning_tokens", 0) or 0
     if provider != "local_vllm":
         stats["cloud_input_tokens"] = stats["input_tokens"]
         stats["cloud_output_tokens"] = stats["output_tokens"]
     try:
+        finish_reason = getattr(response, "geopulse_finish_reason", None)
+        if finish_reason == "length":
+            return {}, stats, "finish_reason_length", False
         if getattr(response, "status", "completed") != "completed":
-            raise ValueError
+            return {}, stats, "incomplete_response", False
         data = json.loads(response.output_text)
         if (
             not isinstance(data, dict)
