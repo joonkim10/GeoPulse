@@ -14,11 +14,11 @@ MODEL_ID = os.getenv("GEOPULSE_RERANKER_MODEL", "Qwen/Qwen3-Reranker-8B").strip(
 REVISION = os.getenv("GEOPULSE_RERANKER_REVISION", "main").strip() or "main"
 MAX_LENGTH = max(128, min(8192, int(os.getenv("GEOPULSE_RERANKER_MAX_LENGTH", "1024"))))
 INITIAL_BATCH_SIZE = max(
-    1, min(32, int(os.getenv("GEOPULSE_RERANKER_BATCH_SIZE", "1")))
+    1, min(32, int(os.getenv("GEOPULSE_RERANKER_BATCH_SIZE", "4")))
 )
 MAX_AUTO_BATCH_SIZE = max(
     INITIAL_BATCH_SIZE,
-    min(32, int(os.getenv("GEOPULSE_RERANKER_MAX_BATCH_SIZE", "4"))),
+    min(32, int(os.getenv("GEOPULSE_RERANKER_MAX_BATCH_SIZE", "32"))),
 )
 INSTRUCTION = os.getenv(
     "GEOPULSE_RERANKER_INSTRUCTION",
@@ -32,6 +32,7 @@ _MODEL_LEASE = None
 _LOAD_SECONDS = 0.0
 _ACTUAL_MODEL_ID = MODEL_ID
 _ACTUAL_REVISION = REVISION
+_LAST_RUN_STATS = {}
 
 
 def identity():
@@ -119,19 +120,30 @@ def _score_output(values):
 
 def rerank_pairs(articles, pairs, *, model=None):
     """Return same-event relevance scores without making a merge decision."""
+    global _LAST_RUN_STATS
     if not pairs:
+        _LAST_RUN_STATS = {
+            "items": 0,
+            "inference_seconds": 0.0,
+            "items_per_second": 0.0,
+            "batch_size_counts": {},
+            "oom_retries": 0,
+            "model_load_seconds": _LOAD_SECONDS,
+        }
         return []
     own_model = model is None
     model = model or _load_model()
+    started = time.perf_counter()
     prepared = [
         (_text(articles[a]), _text(articles[b]))
         for a, b in pairs
     ]
     batch_size = min(INITIAL_BATCH_SIZE, MAX_AUTO_BATCH_SIZE)
+    effective_max_batch_size = MAX_AUTO_BATCH_SIZE
     scores = []
     retries = 0
-    started = time.perf_counter()
     previous_items_per_second = None
+    batch_sizes = []
     try:
         offset = 0
         while offset < len(prepared):
@@ -150,12 +162,13 @@ def rerank_pairs(articles, pairs, *, model=None):
                     if len(values) != len(rows):
                         raise ValueError("Qwen reranker returned the wrong number of scores")
                     scores.extend(float(value) for value in values)
+                    batch_sizes.append(len(rows))
                     offset += len(rows)
                     elapsed = time.perf_counter() - batch_started
                     throughput = len(rows) / max(elapsed, 1e-9)
                     batch_size = runtime.next_batch_size(
                         current_size,
-                        MAX_AUTO_BATCH_SIZE,
+                        effective_max_batch_size,
                         recent_items_per_second=throughput,
                         previous_items_per_second=previous_items_per_second,
                     )
@@ -166,6 +179,12 @@ def rerank_pairs(articles, pairs, *, model=None):
                         raise
                     retries += 1
                     current_size = max(1, current_size // 2)
+                    effective_max_batch_size = min(
+                        effective_max_batch_size,
+                        current_size,
+                    )
+                    batch_size = min(batch_size, effective_max_batch_size)
+                    rows = prepared[offset : offset + current_size]
                     runtime.empty_gpu_cache()
                     print(
                         "[GPU OOM RETRY] "
@@ -180,16 +199,37 @@ def rerank_pairs(articles, pairs, *, model=None):
                         )
                     )
     finally:
+        inference_seconds = time.perf_counter() - started
+        batch_size_counts = {
+            str(size): batch_sizes.count(size)
+            for size in sorted(set(batch_sizes))
+        }
+        _LAST_RUN_STATS = {
+            "items": len(scores),
+            "inference_seconds": round(inference_seconds, 4),
+            "items_per_second": round(
+                len(scores) / max(inference_seconds, 1e-9),
+                2,
+            ),
+            "batch_size_counts": batch_size_counts,
+            "max_batch_size": max(batch_sizes, default=0),
+            "oom_retries": retries,
+            "model_load_seconds": _LOAD_SECONDS,
+        }
         if own_model:
             runtime.log_gpu_stage(
                 stage="rerank",
                 model=_ACTUAL_MODEL_ID,
                 load_seconds=_LOAD_SECONDS,
-                duration_seconds=time.perf_counter() - started,
+                duration_seconds=inference_seconds,
                 items=len(pairs),
                 retries=retries,
-                batch_size=batch_size,
-                extra={"revision": _ACTUAL_REVISION},
+                batch_size=_LAST_RUN_STATS["max_batch_size"],
+                extra={
+                    "revision": _ACTUAL_REVISION,
+                    "batch_size_counts": batch_size_counts,
+                    "items_per_second": _LAST_RUN_STATS["items_per_second"],
+                },
             )
             release_model()
     return scores

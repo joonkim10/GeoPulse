@@ -199,28 +199,114 @@ target. Until that file matches the loaded model/task identity, all embedding
 decisions remain `REVIEW`; the bounded local verifier can accept or drop
 decisive cases. Valid `UNCERTAIN` outcomes stay in review and are not retried.
 
-For event retrieval, evaluate historical article-pair audits and write a
-model-specific high-recall threshold:
+### Event retrieval calibration
+
+Run the candidate stage alone with the existing Qwen embedding cache.
 
 ```bash
-python -m preprocessing.model_benchmark \
-  --runs data/runs \
-  --output data/model_benchmark.json \
-  --write-threshold
+python -m preprocessing.model_benchmark --runs data/runs --calibration-only
 ```
 
-The benchmark separately reports Qwen embedding and reranker results. It writes
-per-task candidate thresholds only if the held-out candidate recall reaches
-0.95. Candidate thresholds are tested at every distinct training similarity
-score instead of a fixed grid; `data/model_benchmark.json` records per-threshold
-precision/recall/F1 and the positive/negative holdout similarity distributions.
-If holdout recall fails, the benchmark still completes and saves its report,
-but marks threshold writing as skipped and does not change the active
-calibration file. The historical judgments came from the previous pipeline and its
-retrieval set, so they are not an independent gold set and can be selection
-biased. Use a manually adjudicated article-pair set before treating the
-threshold as a production-quality estimate. The reranker is evaluated as a
-ranker; it never receives an automatic merge cutoff.
+The default report is a new `data/model_benchmark_calibration_*.json` file.
+`GEOPULSE_EMBEDDING_CACHE_PATH` selects the SQLite cache. Use the revision,
+dtype, dimensions and token limit that produced the vectors. A complete cache
+works without a GPU. A miss requires CUDA and encodes only missing unique
+texts with Qwen3-Embedding-8B. The command skips BGE, MiniLM, the reranker and
+generation. It rejects `--write-threshold`. A full benchmark uses a temporary
+cache for timing, so its JSON results alone cannot populate this cache.
+
+The `conservative_recall` policy works in three steps.
+
+1. Keep the seeded historical holdout for diagnostics. Remove duplicate pairs
+   across the splits, including reversed pairs, giving the holdout precedence.
+   For each signal take the lowest positive fit score as its inclusive floor.
+   This gives 100% fit recall for both title and title plus lead.
+2. Select those floors only if the **OR** reaches at least 95% recall on
+   calibration. The 95%, 97% and 99% training targets remain comparisons.
+   Precision, F1 and candidate counts describe the downstream workload.
+   The historical holdout (`final_evaluation` in the original sweep) cannot
+   select thresholds, grant deployment readiness or veto a policy.
+3. Evaluate only the frozen policy on fresh reviewed pairs. The required
+   independent OR recall is **at least 95%**, computed before rounding.
+   Without this set the report says `pending_independent_evaluation` and
+   `deployment_ready=false`. Only a full run with an explicit
+   `--write-threshold` and a passing independent evaluation can install the
+   two thresholds in `event_similarity_calibration.json`.
+
+The metrics measure the embedding OR on labeled pairs. The production time
+window, top-K, BM25 and entity retrieval also affect which pairs reach the
+reranker. Qwen3-Reranker-8B orders candidates. In the local pipeline Qwen3.5-27B
+judges whether a pair describes the same event. Neither embedding similarity
+nor a reranker score can approve a merge.
+
+#### Independent reviewed pairs
+
+Use a separate JSON array of pairs sampled independently of the previous
+retrieval pipeline. Include hard positives, related events and negatives.
+Choose new events and sources of pairs before inspecting their scores.
+Supply each article as an object with a title and optional `uuid`, `incipit`,
+`body` and `published_at`, or as a title string with optional
+`article_a_lead` and `article_b_lead` fields. The example illustrates the
+format using fictional articles.
+
+```json
+[
+  {
+    "article_a": {"title": "Northport closes East Bridge", "incipit": "Inspectors found a cracked support."},
+    "article_b": {"title": "Cracked pillar shuts East Bridge", "incipit": "Northport diverted traffic."},
+    "same_event": true
+  },
+  {
+    "article_a": "Westport approves rail link",
+    "article_b": "Westport opens new ferry pier",
+    "same_event": false
+  }
+]
+```
+
+```bash
+python -m preprocessing.model_benchmark --runs data/runs --calibration-only \
+  --independent-eval reviewed_pairs.json --output data/independent_recall.json
+```
+
+`--limit` applies only to historical audits. The independent file must contain
+at least one positive pair and boolean labels. Validation rejects self-pairs,
+duplicate pairs, conflicting labels and article IDs or normalized titles seen
+in the historical audits. Reviewers must still check for the same event under
+unrelated headlines. Inspect `independent_evaluation.union_or` for the counts
+and Wilson interval, and `candidate_threshold_summary.overall` for the gate.
+After using an evaluation set to change the policy, reserve a fresh set for
+the next deployment decision.
+
+#### Historical miss in the 2026-12-26 v2 report
+
+The saved `model_benchmark_rtxpro6000_v2_20261226_135114.json` report records
+one OR miss among 11 positives in 131 holdout pairs. In audit run
+`09cfa3cab42a`, “Watch: Why thousands of protesters have taken to streets of
+Tel Aviv” focuses on the crowd and location. “Israel: Eisenkot 'won't
+surrender' after violent far-right protests” leads with the prime minister's
+response. The first lead describes Netanyahu calling for protests to remove
+Eisenkot. The second describes his supporters making that demand in Tel Aviv.
+The audit labeled this pair `SAME_EVENT`. The two leads share the actors and
+demand despite the different headline angles. Neither record has a full body.
+
+| Recorded signal | Score | Old floor | Score minus floor | 100% fit floor |
+| --- | ---: | ---: | ---: | ---: |
+| `event_title` | 0.545579 | 0.573875 | −0.028296 | 0.451526 |
+| `event_article` | 0.547921 | 0.572378 | −0.024457 | 0.449255 |
+
+Both old floors rejected the pair. The lower floors came from a different
+positive **fit** pair about Burnham's ten-year plan. The recorded 100% fit
+policy retrieved the Tel Aviv pair on both signals. In the saved sweep both
+policies retrieved all 9 calibration positives. The old F1 rule preferred
+10 calibration candidates over 18. On the diagnostic holdout, retrieval rose
+from 10/11 to 11/11, candidates from 14 to 26 and false positives from 4 to
+15. Precision fell from 71.43% to 42.31%. These are historical observations
+from a repeatedly inspected set. They do not establish independent recall.
+The v2 file records the task scores and leads but does not preserve the exact
+encoder input strings. New runs use the production title-plus-lead formatting
+and report both scores and margins for every sampled OR miss under
+`candidate_policy_sweep.policies.<target>.holdout_union_false_negative_pairs`.
 
 ## Verification plan
 
@@ -242,8 +328,8 @@ RunPod GPU validation is a separate required gate:
    stage.
 5. Validate the 27B model's single-4090 startup, structured output, reasoning
    template, and level-2 sleep/wake cycle before running any full pipeline.
-6. Calibrate thresholds on reviewed data and compare holdout metrics before
-   enabling those threshold files.
+6. Verify the news filter on its reviewed holdout and event retrieval on a
+   fresh independent set before enabling the corresponding thresholds.
 
 Do not start a full production pipeline as the first GPU test. The vLLM model
 card's multi-GPU example means single-4090 fit and performance remain an

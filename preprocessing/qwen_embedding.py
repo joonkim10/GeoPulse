@@ -67,6 +67,7 @@ _MODEL_LEASE = None
 _LOAD_SECONDS = 0.0
 _FALLBACK_REASON = None
 _FALLBACK_DETAIL = None
+_LAST_ENCODE_STATS = {}
 
 
 def configured_model_id():
@@ -101,23 +102,36 @@ def _acquire_lease(stage, device):
     return lease
 
 
-def get_model():
+def get_model(*, allow_fallback=True, require_cuda=False):
     """Lazily load one embedding model and keep its GPU lease until release_model."""
     global _MODEL, _MODEL_ID, _MODEL_REVISION, _PRECISION
     global _MODEL_LEASE, _LOAD_SECONDS, _FALLBACK_REASON, _FALLBACK_DETAIL
     if _MODEL is not None:
+        if require_cuda and runtime.preferred_device() != "cuda":
+            raise RuntimeError("CUDA is required for cache-miss embedding inference")
+        if (
+            not allow_fallback
+            and _MODEL_ID is not None
+            and _MODEL_ID != configured_model_id()
+        ):
+            raise RuntimeError(
+                f"Loaded embedding model {_MODEL_ID!r} does not match "
+                f"requested model {configured_model_id()!r}"
+            )
         return _MODEL
 
-    import torch
-    from sentence_transformers import SentenceTransformer
-
     device = runtime.preferred_device()
-    if device != "cuda" and os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower() not in {
-        "0", "false", "no", "off",
-    }:
+    if device != "cuda" and (
+        require_cuda
+        or os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower()
+        not in {"0", "false", "no", "off"}
+    ):
         raise RuntimeError(
             "CUDA is required for local embedding inference; CPU inference is disabled"
         )
+    import torch
+    from sentence_transformers import SentenceTransformer
+
     dtype, precision = _torch_dtype(torch, device)
     legacy = os.getenv("GEOPULSE_LEGACY_EMBEDDINGS", "0").strip().lower() in {
         "1", "true", "yes", "on",
@@ -141,7 +155,7 @@ def get_model():
         selected_id = requested_id
         selected_revision = requested_revision
     except Exception as first_error:
-        if legacy or requested_id == FALLBACK_MODEL_ID:
+        if not allow_fallback or legacy or requested_id == FALLBACK_MODEL_ID:
             if lease:
                 lease.__exit__(None, None, None)
             raise
@@ -213,7 +227,7 @@ def peek_model():
     return _MODEL
 
 
-def model_identity(task, instruction=None, prompt_role="Query"):
+def model_identity(task, instruction=None, prompt_role="Query", *, require_cuda=False):
     model = _MODEL
     configured_id = configured_model_id()
     selected_id = _MODEL_ID or configured_id
@@ -222,10 +236,12 @@ def model_identity(task, instruction=None, prompt_role="Query"):
         if selected_id != MODEL_ID
         else REVISION
     )
+    # A CUDA-only encoder can read its existing cache on a CPU host. The key
+    # must describe how the vector was produced, even when no model is loaded.
     precision = _PRECISION or (
-        "fp32"
-        if runtime.preferred_device() != "cuda"
-        else os.getenv("GEOPULSE_EMBEDDING_DTYPE", "bf16").strip().lower()
+        os.getenv("GEOPULSE_EMBEDDING_DTYPE", "bf16").strip().lower()
+        if require_cuda or runtime.preferred_device() == "cuda"
+        else "fp32"
     )
     dimensions = OUTPUT_DIMENSIONS
     if model is not None:
@@ -289,8 +305,19 @@ def _read_cached(db, cache_key, dimensions):
     return vector.copy()
 
 
-def _encode_batch(texts, instruction, prompt_role, *, batch_size):
-    model = get_model()
+def _encode_batch(
+    texts,
+    instruction,
+    prompt_role,
+    *,
+    batch_size,
+    allow_fallback=True,
+    require_cuda=False,
+):
+    model = get_model(
+        allow_fallback=allow_fallback,
+        require_cuda=require_cuda,
+    )
     start = time.perf_counter()
     retries = 0
     size = max(1, batch_size)
@@ -377,40 +404,61 @@ def encode_texts(
     instruction=None,
     prompt_role="Query",
     batch_size=None,
+    allow_fallback=True,
+    require_cuda=False,
 ):
     """Encode and cache texts with model/revision/precision/task-specific keys."""
+    global _LAST_ENCODE_STATS
     clean = [str(value or "").strip() for value in texts]
     if not clean:
         dimensions = OUTPUT_DIMENSIONS
+        _LAST_ENCODE_STATS = {
+            "input_texts": 0,
+            "cache_hits": 0,
+            "cache_miss_texts": 0,
+            "cache_miss_unique_texts": 0,
+            "inference_texts": 0,
+            "identity": model_identity(task, instruction, prompt_role, require_cuda=require_cuda),
+        }
         return np.empty((0, dimensions), dtype=np.float32)
     instruction = instruction or TASK_INSTRUCTIONS.get(task, "")
-    identity = model_identity(task, instruction, prompt_role)
+    identity = model_identity(task, instruction, prompt_role, require_cuda=require_cuda)
     keys = [_vector_key(identity, text) for text in clean]
     output = [None] * len(clean)
     missing_positions = []
+    cache_hits = 0
+    missing_occurrences = 0
     with closing(_open_cache()) as db:
         for index, cache_key in enumerate(keys):
             vector = _read_cached(db, cache_key, identity["dimensions"])
             if vector is None:
                 missing_positions.append(index)
             else:
+                cache_hits += 1
                 output[index] = vector
 
         if missing_positions:
-            get_model()
-            identity = model_identity(task, instruction, prompt_role)
+            get_model(
+                allow_fallback=allow_fallback,
+                require_cuda=require_cuda,
+            )
+            identity = model_identity(task, instruction, prompt_role, require_cuda=require_cuda)
             keys = [_vector_key(identity, text) for text in clean]
             output = [None] * len(clean)
             missing_positions = []
+            cache_hits = 0
+            missing_occurrences = 0
             positions_by_key = {}
             for index, cache_key in enumerate(keys):
                 vector = _read_cached(db, cache_key, identity["dimensions"])
                 if vector is None:
+                    missing_occurrences += 1
                     if cache_key not in positions_by_key:
                         missing_positions.append(index)
                         positions_by_key[cache_key] = []
                     positions_by_key[cache_key].append(index)
                 else:
+                    cache_hits += 1
                     output[index] = vector
         dimensions = identity["dimensions"]
         selected_batch = batch_size or INITIAL_BATCH_SIZE
@@ -422,6 +470,8 @@ def encode_texts(
                 instruction,
                 prompt_role,
                 batch_size=len(positions),
+                allow_fallback=allow_fallback,
+                require_cuda=require_cuda,
             )
             for index, vector in zip(positions, vectors, strict=True):
                 cache_key = keys[index]
@@ -457,6 +507,14 @@ def encode_texts(
                 (max_entries,),
             )
         db.commit()
+    _LAST_ENCODE_STATS = {
+        "input_texts": len(clean),
+        "cache_hits": cache_hits,
+        "cache_miss_texts": missing_occurrences,
+        "cache_miss_unique_texts": len(missing_positions),
+        "inference_texts": len(missing_positions),
+        "identity": identity,
+    }
     return np.stack(output).astype(np.float32, copy=False)
 
 

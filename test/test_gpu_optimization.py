@@ -273,6 +273,76 @@ class RerankerAndRetrievalTests(unittest.TestCase):
         self.assertEqual(len(scores), 3)
         self.assertTrue(all(size == 1 for size in model.batch_sizes[1:]))
 
+    def test_reranker_oom_caps_batch_and_reports_inference_batches(self):
+        class LimitedReranker:
+            def __init__(self):
+                self.batch_sizes = []
+
+            def predict(self, pairs, **kwargs):
+                size = kwargs["batch_size"]
+                self.batch_sizes.append(size)
+                if size > 2:
+                    raise RuntimeError("CUDA out of memory")
+                return np.ones(len(pairs), dtype=np.float32)
+
+        model = LimitedReranker()
+        articles = [{"title": f"Article {index}"} for index in range(8)]
+        pairs = [(index, index + 1) for index in range(7)]
+        with (
+            patch.object(qwen_reranker, "INITIAL_BATCH_SIZE", 4),
+            patch.object(qwen_reranker, "MAX_AUTO_BATCH_SIZE", 8),
+            patch.object(
+                local_model_runtime,
+                "next_batch_size",
+                side_effect=lambda current, maximum, **_kwargs: min(
+                    current + 1,
+                    maximum,
+                ),
+            ),
+            redirect_stdout(StringIO()),
+        ):
+            scores = qwen_reranker.rerank_pairs(articles, pairs, model=model)
+
+        self.assertEqual(len(scores), len(pairs))
+        self.assertEqual(model.batch_sizes[0], 4)
+        self.assertTrue(all(size <= 2 for size in model.batch_sizes[1:]))
+        self.assertEqual(qwen_reranker._LAST_RUN_STATS["max_batch_size"], 2)
+        self.assertEqual(qwen_reranker._LAST_RUN_STATS["oom_retries"], 1)
+        self.assertEqual(
+            qwen_reranker._LAST_RUN_STATS["batch_size_counts"],
+            {"2": 3, "1": 1},
+        )
+
+    def test_reranker_adapts_batch_up_to_configured_limit(self):
+        class RecordingReranker:
+            def __init__(self):
+                self.batch_sizes = []
+
+            def predict(self, pairs, **kwargs):
+                self.batch_sizes.append(kwargs["batch_size"])
+                return np.ones(len(pairs), dtype=np.float32)
+
+        model = RecordingReranker()
+        articles = [{"title": f"Article {index}"} for index in range(16)]
+        pairs = [(index, index + 1) for index in range(15)]
+        with (
+            patch.object(qwen_reranker, "INITIAL_BATCH_SIZE", 4),
+            patch.object(qwen_reranker, "MAX_AUTO_BATCH_SIZE", 32),
+            patch.object(
+                local_model_runtime,
+                "next_batch_size",
+                side_effect=lambda current, maximum, **_kwargs: min(
+                    current + 1,
+                    maximum,
+                ),
+            ),
+        ):
+            scores = qwen_reranker.rerank_pairs(articles, pairs, model=model)
+
+        self.assertEqual(len(scores), len(pairs))
+        self.assertEqual(model.batch_sizes, [4, 5, 6])
+        self.assertEqual(qwen_reranker._LAST_RUN_STATS["max_batch_size"], 6)
+
     def test_uncalibrated_retrieval_keeps_low_similarity_top_candidate(self):
         from datetime import datetime, timezone
 
