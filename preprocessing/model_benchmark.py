@@ -150,6 +150,11 @@ def _candidate_threshold_report(
 ):
     train_similarities = np.asarray(train_similarities, dtype=np.float64)
     holdout_similarities = np.asarray(holdout_similarities, dtype=np.float64)
+    selected_threshold, _ = calibrate_candidate_threshold(
+        train_labels,
+        train_similarities,
+        minimum_recall=minimum_recall,
+    )
     sweep = []
     selected = None
     for threshold in np.unique(train_similarities)[::-1]:
@@ -159,34 +164,51 @@ def _candidate_threshold_report(
             holdout_similarities >= threshold,
         )
         training_recall_met = train_metrics["recall"] >= minimum_recall
-        deployment_ready = (
-            training_recall_met
-            and holdout_metrics["recall"] >= minimum_recall
+        selected_on_train = (
+            selected_threshold is not None
+            and float(threshold) == selected_threshold
         )
+        holdout_recall_met = holdout_metrics["recall"] >= minimum_recall
         sweep.append(
             {
                 "threshold": float(threshold),
                 "train": train_metrics,
                 "holdout": holdout_metrics,
                 "training_recall_met": training_recall_met,
-                "selected_for_validation": False,
-                "deployment_ready": deployment_ready,
+                "holdout_recall_met": holdout_recall_met,
+                "selected_on_train": selected_on_train,
+                "deployment_ready": (
+                    selected_on_train and holdout_recall_met
+                ),
             }
         )
-        if selected is None and training_recall_met:
+        if selected_on_train:
             selected = sweep[-1]
-            selected["selected_for_validation"] = True
+    failure_reason = None
+    if selected is None:
+        failure_reason = (
+            f"No training threshold met minimum recall {minimum_recall:.2f}"
+        )
+    elif not selected["deployment_ready"]:
+        failure_reason = (
+            f"Selected training threshold achieved holdout recall "
+            f"{selected['holdout']['recall']:.4f}, below required "
+            f"{minimum_recall:.4f}"
+        )
     return {
         "threshold": selected["threshold"] if selected else None,
         "train": selected["train"] if selected else None,
         "holdout": selected["holdout"] if selected else None,
         "deployment_ready": bool(selected and selected["deployment_ready"]),
+        "failure_reason": failure_reason,
         "validation_distribution": _similarity_distribution(
             holdout_labels,
             holdout_similarities,
         ),
         "threshold_search": {
             "strategy": "all_unique_training_similarity_scores",
+            "selection_basis": "training_recall_only",
+            "holdout_use": "diagnostic_only",
             "candidate_count": len(sweep),
             "minimum_threshold": (
                 float(np.min(train_similarities))
@@ -261,6 +283,7 @@ def benchmark(
         "models": model_rows,
         "thresholds": {},
         "candidate_thresholds": {},
+        "candidate_threshold_summary": {},
         "qwen_reranker": {"available": False, "status": "pending"},
         "minimum_candidate_recall": 0.95,
         "not_evaluated": {
@@ -579,10 +602,18 @@ def benchmark(
             key = f"Qwen/Qwen3-Embedding-8B:{task}"
             similarities = all_similarities.get(key)
             if similarities is None:
+                reason = "Qwen embedding similarities were not produced"
                 output["candidate_thresholds"][task] = {
                     "deployment_ready": False,
                     "status": "failed",
-                    "error": "Qwen embedding similarities were not produced",
+                    "failure_reason": reason,
+                }
+                output["candidate_threshold_summary"][task] = {
+                    "status": "failed",
+                    "selected_threshold": None,
+                    "train": None,
+                    "holdout": None,
+                    "failure_reason": reason,
                 }
                 continue
             report = _candidate_threshold_report(
@@ -598,6 +629,7 @@ def benchmark(
                 "candidate_threshold": report["threshold"],
                 "minimum_recall": 0.95,
                 "deployment_ready": report["deployment_ready"],
+                "failure_reason": report["failure_reason"],
                 "train": report["train"],
                 "holdout": report["holdout"],
                 "validation_distribution": report["validation_distribution"],
@@ -609,6 +641,14 @@ def benchmark(
                 ),
             }
             output["candidate_thresholds"][task] = record
+            output["candidate_threshold_summary"][task] = {
+                "status": record["status"],
+                "selected_threshold": report["threshold"],
+                "minimum_recall": 0.95,
+                "train": report["train"],
+                "holdout": report["holdout"],
+                "failure_reason": report["failure_reason"],
+            }
             _log_model_status(
                 embedding_model_name,
                 "threshold_sweep",
@@ -645,54 +685,32 @@ def benchmark(
                 "deployment_ready": False,
                 "error": reason,
             }
+            output["candidate_threshold_summary"][task] = {
+                "status": "skipped",
+                "selected_threshold": None,
+                "minimum_recall": 0.95,
+                "train": None,
+                "holdout": None,
+                "failure_reason": reason,
+            }
         save_progress()
 
-    # Evaluate the specialized ModernBERT classifier on the same held-out pairs.
-    from preprocessing.local_event_classifier import MODEL_ID, predict_pairs
-    output["current_stage"] = f"model:{MODEL_ID}"
-    output["modernbert"] = {"model": MODEL_ID, "status": "running"}
-    _log_model_status(MODEL_ID, "started", fallback_used=False)
+    task_summaries = output["candidate_threshold_summary"]
+    failed_summaries = [
+        f"{task}: {summary['failure_reason']}"
+        for task, summary in task_summaries.items()
+        if summary["status"] != "success"
+    ]
+    output["candidate_threshold_summary"]["overall"] = {
+        "deployment_ready": not failed_summaries,
+        "failure_reason": "; ".join(failed_summaries) if failed_summaries else None,
+    }
+    _log_model_status(
+        embedding_model_name,
+        "threshold_summary",
+        threshold_summary=output["candidate_threshold_summary"],
+    )
     save_progress()
-    classifier_articles = [{"title": row["article_a"]} for row in rows] + [{"title": row["article_b"]} for row in rows]
-    classifier_pairs = [(i, i + len(rows)) for i in range(len(rows))]
-    started = time.perf_counter()
-    try:
-        predicted = predict_pairs(classifier_articles, classifier_pairs)
-        probs = [row[0] for row in predicted]
-        output["modernbert"] = {"model": MODEL_ID,
-                                "status": "success",
-                                "available": True,
-                                "fallback_used": False,
-                                "elapsed_seconds": round(time.perf_counter() - started, 4),
-                                "vram": runtime.memory_snapshot(),
-                                "holdout": scores([labels[i] for i in test_ix], [probs[i] >= 0.5 for i in test_ix])}
-        _log_model_status(
-            MODEL_ID,
-            "success",
-            fallback_used=False,
-            elapsed_seconds=output["modernbert"]["elapsed_seconds"],
-        )
-    except Exception as exc:
-        output["modernbert"] = {"model": MODEL_ID, "available": False,
-                                "status": "failed",
-                                "fallback_used": False,
-                                "error": type(exc).__name__,
-                                "failure_reason": f"{type(exc).__name__}: {exc}"[:500],
-                                "elapsed_seconds": round(time.perf_counter() - started, 4),
-                                "vram": runtime.memory_snapshot()}
-        _log_model_status(
-            MODEL_ID,
-            "failed",
-            fallback_used=False,
-            failure_reason=output["modernbert"]["failure_reason"],
-        )
-    finally:
-        try:
-            from preprocessing.local_event_classifier import release_model
-            release_model()
-        except Exception:
-            pass
-        save_progress()
 
     if write_threshold:
         output["current_stage"] = "write_threshold"

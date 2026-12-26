@@ -179,6 +179,21 @@ class ModelBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["threshold"], 0.2)
         self.assertFalse(report["deployment_ready"])
         self.assertEqual(report["holdout"]["recall"], 0.5)
+        self.assertIn("below required 0.9500", report["failure_reason"])
+        self.assertTrue(
+            any(
+                item["holdout_recall_met"]
+                and not item["selected_on_train"]
+                for item in report["threshold_metrics"]
+            )
+        )
+        self.assertFalse(
+            any(
+                item["deployment_ready"]
+                and not item["selected_on_train"]
+                for item in report["threshold_metrics"]
+            )
+        )
         self.assertEqual(report["validation_distribution"]["count"], 4)
         self.assertEqual(
             report["validation_distribution"]["positive"]["count"],
@@ -187,6 +202,14 @@ class ModelBenchmarkTests(unittest.TestCase):
         self.assertEqual(
             report["threshold_search"]["strategy"],
             "all_unique_training_similarity_scores",
+        )
+        self.assertEqual(
+            report["threshold_search"]["selection_basis"],
+            "training_recall_only",
+        )
+        self.assertEqual(
+            report["threshold_search"]["holdout_use"],
+            "diagnostic_only",
         )
         self.assertTrue(
             all(
@@ -252,13 +275,6 @@ class ModelBenchmarkTests(unittest.TestCase):
         sentence_transformers.SentenceTransformer = FakeSentenceTransformer
         torch = types.ModuleType("torch")
         torch.set_num_threads = lambda _count: None
-        classifier = types.ModuleType("preprocessing.local_event_classifier")
-        classifier.MODEL_ID = "mock/event-classifier"
-        classifier.predict_pairs = lambda _articles, pairs: [
-            (0.8, 0.2) for _ in pairs
-        ]
-        classifier.release_model = lambda: None
-
         def fake_encode(texts, *, task, batch_size):
             self.assertNotEqual(qwen_embedding.CACHE_PATH, original_cache)
             self.assertEqual(qwen_embedding.CACHE_PATH.name, "embeddings.sqlite3")
@@ -307,7 +323,6 @@ class ModelBenchmarkTests(unittest.TestCase):
                     {
                         "sentence_transformers": sentence_transformers,
                         "torch": torch,
-                        "preprocessing.local_event_classifier": classifier,
                     },
                 ),
                 patch.object(model_benchmark.runtime, "preferred_device", return_value="cuda"),
@@ -328,6 +343,7 @@ class ModelBenchmarkTests(unittest.TestCase):
             ):
                 result = model_benchmark.benchmark(rows, output_path=successful_path)
                 self.assertEqual(result["status"], "completed")
+                self.assertNotIn("modernbert", result)
                 self.assertEqual(
                     json.loads(successful_path.read_text(encoding="utf-8"))["status"],
                     "completed",
@@ -356,6 +372,7 @@ class ModelBenchmarkTests(unittest.TestCase):
 
             saved_failure = json.loads(failed_path.read_text(encoding="utf-8"))
             self.assertEqual(saved_failure["status"], "completed")
+            self.assertNotIn("modernbert", saved_failure)
             self.assertFalse(
                 saved_failure["candidate_thresholds"]["event_title"][
                     "deployment_ready"
@@ -369,6 +386,17 @@ class ModelBenchmarkTests(unittest.TestCase):
                 saved_failure["threshold_write"]["status"],
                 "skipped",
             )
+            summary = saved_failure["candidate_threshold_summary"]
+            self.assertFalse(summary["overall"]["deployment_ready"])
+            for task in ("event_title", "event_article"):
+                self.assertEqual(summary[task]["status"], "failed")
+                self.assertIsNotNone(summary[task]["selected_threshold"])
+                self.assertIn("below required 0.9500", summary[task]["failure_reason"])
+                self.assertTrue(
+                    {"precision", "recall", "f1"}.issubset(
+                        summary[task]["holdout"]
+                    )
+                )
             self.assertFalse(
                 (model_cache_dir / "event_similarity_calibration.json").exists()
             )
@@ -420,6 +448,13 @@ class ModelBenchmarkTests(unittest.TestCase):
                 event["model"] == model_benchmark.ec.LEGACY_MODEL_NAME
                 and event["status"] == "failed"
                 and "mock model unavailable" in event["failure_reason"]
+                for event in events
+            )
+        )
+        self.assertTrue(
+            any(
+                event["status"] == "threshold_summary"
+                and not event["threshold_summary"]["overall"]["deployment_ready"]
                 for event in events
             )
         )
