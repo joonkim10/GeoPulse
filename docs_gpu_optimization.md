@@ -211,7 +211,12 @@ python -m preprocessing.model_benchmark \
 
 The benchmark separately reports Qwen embedding and reranker results. It writes
 per-task candidate thresholds only if the held-out candidate recall reaches
-0.95. The historical judgments came from the previous pipeline and its
+0.95. Candidate thresholds are tested at every distinct training similarity
+score instead of a fixed grid; `data/model_benchmark.json` records per-threshold
+precision/recall/F1 and the positive/negative holdout similarity distributions.
+If holdout recall fails, the benchmark still completes and saves its report,
+but marks threshold writing as skipped and does not change the active
+calibration file. The historical judgments came from the previous pipeline and its
 retrieval set, so they are not an independent gold set and can be selection
 biased. Use a manually adjudicated article-pair set before treating the
 threshold as a production-quality estimate. The reranker is evaluated as a

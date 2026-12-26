@@ -306,7 +306,7 @@ def log_gpu_stage(
     }
     if isinstance(extra, dict):
         payload.update(extra)
-    print("[GPU STAGE] " + json.dumps(payload, ensure_ascii=False))
+    print("[GPU STAGE] " + json.dumps(payload, ensure_ascii=False), flush=True)
 
 
 def memory_snapshot():

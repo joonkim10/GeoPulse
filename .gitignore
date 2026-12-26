@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 /data/logs/
-/data/models/huggingface/
-/data/models/sentence-transformers/
+/data/cache/
+/data/models/
+/data/runs/
 /generated-artifacts/

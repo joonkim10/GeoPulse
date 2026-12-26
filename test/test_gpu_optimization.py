@@ -161,7 +161,7 @@ class FakeEmbeddingModel:
     def __init__(self):
         self.calls = 0
 
-    def get_sentence_embedding_dimension(self):
+    def get_embedding_dimension(self):
         return 4
 
     def encode(self, texts, **kwargs):

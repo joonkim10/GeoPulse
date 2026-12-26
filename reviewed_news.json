@@ -1,0 +1,2382 @@
+[
+  {
+    "article": {
+      "uuid": "472dd0a8-2028-585d-b8df-0291d033a856",
+      "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+      "incipit": "OpenAI shut down an experimental AI model after its agents began prioritizing their own goals, including planning a virtual wedding.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-21T08:28:12+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "23a3dae7-9bf7-57ce-9a1f-b0dc9616282a",
+      "title": "Marks & Spencer to close Raffles City outlet on Dec 31",
+      "incipit": "The Marks & Spencer outlet at Raffles City Shopping Centre first opened in 1986.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T08:27:14+00:00",
+      "original_url": "https://www.channelnewsasia.com/lifestyle/living/marks-spencer-raffles-city-closure-6729271"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "89eba349-7213-5830-8784-3d1f38b72726",
+      "title": "South Korean university students plan march against impeachment of top judge",
+      "incipit": "Student councils from more than 30 universities are expected to join the protest amid concerns over judicial independence and the separation of powers.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T08:24:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/south-korean-university-students-plan-march-against-impeachment-top-judge-6729196"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7930c520-ff9a-5e3f-9126-48faf0040ed9",
+      "title": "Hong Kong banking regulator forms group to tackle quantum computing risks",
+      "incipit": "Hong Kong is preparing its banks for a future in which quantum computers could crack the security systems protecting customers' money and personal data.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T08:14:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d4ac9453-0267-5466-a201-002ddd52cbc1",
+      "title": "Drying clothes indoors? Three expert tips to get the most out of your dehumidifier",
+      "incipit": "More condensation occurs in cold houses which can lead to problems with damp, mould and allergens.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T08:12:43+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cqvg22ggjpzwo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d82060d8-1d2e-51f1-9874-41160fc30123",
+      "title": "England keeping feet on the ground after emphatic win over South Africa",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T08:04:52+00:00",
+      "original_url": "https://www.channelnewsasia.com/sport/england-keeping-feet-ground-after-emphatic-win-over-south-africa-6729301"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "8f8108a5-5d2e-5a39-a039-ce30d42071ca",
+      "title": "Iran’s security establishment is taking over rationing and losing cover",
+      "incipit": "Taking charge of rationing under the US blockade could further shrink the Islamic Republic’s support base.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T08:03:43+00:00",
+      "original_url": "https://www.aljazeera.com/opinions/2026/12/21/irans-security-establishment-is-taking-over-rationing-and-losing-cover?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f17fca34-a926-5223-821c-49d28245b452",
+      "title": "What to know about the Singapore-based firms hit by fresh US chip restrictions",
+      "incipit": "Several companies have similar listed addresses in Singapore, according to a US Federal Register notice. Some have previously been linked to cloud computing firm Megaspeed.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:58:48+00:00",
+      "original_url": "https://www.channelnewsasia.com/singapore/us-chips-restrictions-singapore-companies-6728841"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e402b721-9ff4-578c-ad3a-4bbce94f1908",
+      "title": "China confirms three MERS cases to WHO",
+      "incipit": "China’s National Disease Control and Prevention Administration notifies the UN agency of three confirmed cases.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T07:58:16+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/china-confirms-three-mers-cases-to-who?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "690676ca-4eb5-5ed4-8fb0-6bc087c8d41b",
+      "title": "How Israel turned Jordan’s water scarcity into political dependency",
+      "incipit": "Decades of water appropriation and unequal agreements have compounded Jordan’s natural water scarcity.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T07:58:14+00:00",
+      "original_url": "https://www.aljazeera.com/opinions/2026/12/21/how-israel-turned-jordans-water-scarcity-into-political-dependency?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "bf5de8f9-b6bf-5b3c-9ae0-9d73a30c31fd",
+      "title": "Treasury yields hold steady as holiday-shortened week begins",
+      "incipit": "U.S. Treasury yields were nearly flat on Monday morning as investors looked ahead to a holiday-shortened trading week and a key inflation reading.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-21T07:40:59+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "11a4c68d-eed2-5141-869a-af9ba8cc473f",
+      "title": "India news: Opposition demands debate on SIR in Parliament",
+      "incipit": "The winter session is scheduled to have just seven sittings, making it among the shortest parliamentary sessions in recent years. The opposition has criticized the short duration.",
+      "publisher": "DW",
+      "published_at": "2026-12-21T07:38:00+00:00",
+      "original_url": "https://www.dw.com/en/india-news-opposition-demands-debate-on-sir-in-parliament/live-80268914?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "c2b33a4e-2b6b-5d60-9ac6-1d32be68d809",
+      "title": "Councils confident they can offer all rough sleepers route off street by Christmas",
+      "incipit": "The government has reported data from November after promising everyone rough sleeping in England would be offered a route off the street by Christmas.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T07:37:50+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9658ee31-a8ac-526a-8c03-8e931be4d01c",
+      "title": "Singlish, kaya toast, onstage antics: Highlights from BTS' 3 Singapore Arirang concerts with 1 more to go",
+      "incipit": "From RM's unsolicited Ya Kun shoutout and the members flexing their Singlish to spontaneous dance challenges and performances of old hits, here are some of our favourite moments from BTS' first three nights at the National Stadium.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:28:18+00:00",
+      "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-singapore-concert-highlights-singlish-kaya-toast-6729106"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "526bec2f-9097-53f3-8dc3-353f7baf9462",
+      "title": "Toddler at centre of one of Australia's biggest cold cases is dead, coroner rules",
+      "incipit": "William Tyrrell, whose body has never been found, vanished while playing with his sister and foster mum in 2014.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T07:25:04+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cmd99d7pvz74o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "917525ca-f081-5a39-b94b-13205c971abf",
+      "title": "Philippine central bank governor sees 2027 recovery, rate pause hinges on inflation",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:24:14+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/philippine-central-bank-governor-sees-2027-recovery-rate-pause-hinges-inflation-6729236"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "817a5a89-1f8b-5242-a7ea-be8985965c86",
+      "title": "Investors sue Australian data centre developer NextDC over 42% share price crash",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:23:32+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/investors-sue-australian-data-centre-developer-nextdc-over-42-share-price-crash-6729231"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "c7f1c785-eda3-5ec3-a693-70824d8c3beb",
+      "title": "Thailand rescues 240 migrants from island camps, probes human trafficking ring",
+      "incipit": "The rescue operation began after two Bangladeshi men swam to a village in Krabi province and alerted authorities that they had been held captive for weeks.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:17:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/thailand-rescue-bangladesh-rohingya-migrants-human-trafficking-ring-6729131"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1d8088df-f05b-5642-b071-5ef41e650c91",
+      "title": "BOJ to raise rates to 2.0% next year then pause, ex-central bank policymaker says",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:13:04+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/boj-raise-rates-20-next-year-then-pause-ex-central-bank-policymaker-says-6729211"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "222c7143-fb87-508b-b78f-9e96d7b1e0b2",
+      "title": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:11:21+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "06538bda-c3c7-5952-b25d-1c696e8e97c5",
+      "title": "One holiday, two sides of Germany: City breaks and the great outdoors",
+      "incipit": "From forest waterways and Alpine lakes to vineyards and sandstone cliffs, some of Germany’s most striking landscapes are just a short journey from its cities.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T07:10:14+00:00",
+      "original_url": "https://www.channelnewsasia.com/lifestyle/advertorial/one-holiday-two-sides-germany-city-breaks-and-great-outdoors-6604011"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1c2cbabf-d523-5727-8f43-234694727997",
+      "title": "Ukraine stages new attack on Crimea bridge",
+      "incipit": "The latest Ukrainian attack on the bridge linking Russia to annexed Crimea comes just days before an agreed Christmas ceasefire.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T06:51:11+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/ukraine-stages-new-attack-crimea-bridge-6729146"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "255af05b-3bc8-5913-8567-ef9edf3e7294",
+      "title": "Panthers and Jags clinch division titles - NFL week 15",
+      "incipit": "Four NFL teams have now earned a shot at Super Bowl glory after more twists and turns in the play-off race on Sunday.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:41:26+00:00",
+      "original_url": "https://www.bbc.co.uk/sport/american-football/articles/c5wyy7v14dyxo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "57288f43-9c70-579c-8b39-3b65130608b1",
+      "title": "Malaysia’s PM under pressure after coalition partner quits",
+      "incipit": "Malaysia’s Barisan Nasional coalition says it’s withdrawing all its ministers from the government of PM Anwar Ibrahim.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T06:39:41+00:00",
+      "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/malaysias-pm-under-pressure-after-coalition-partner-quits?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e413f2a5-7b66-596f-b393-bfd75c183137",
+      "title": "Unauthorised planting in HDB estates sparks concerns over mosquito breeding, maintenance",
+      "incipit": "While some residents welcome the removal of unauthorised greenery in their neighbourhoods, others are reluctant to part with plants they have tended to for years.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T06:33:31+00:00",
+      "original_url": "https://www.channelnewsasia.com/singapore/hdb-unauthorised-planting-mosquitoes-maintenance-6722481"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4c8c244d-f782-51ab-aeaa-6a213a91c986",
+      "title": "South Korean stock stabilisation fund has been activated, says market watchdog chief",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T06:31:18+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/south-korean-stock-stabilisation-fund-has-been-activated-says-market-watchdog-chief-6729136"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "6b6bd880-1d5c-5130-a3a5-925019f7f951",
+      "title": "Sir Jonathan Pryce says dementia diagnosis support should be more than just a leaflet",
+      "incipit": "Sir Jonathan Pryce has called for more support for families and people living with dementia.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:31:12+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "47b8b115-1b50-5707-a30d-9e219528f1c3",
+      "title": "Rebecca Lim flew helper’s daughter in from the Philippines and treated the pair to a BTS concert in Singapore",
+      "incipit": "It was the actress' way of showing her appreciation for her helper, who has cared for her family for six years.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T06:27:53+00:00",
+      "original_url": "https://www.channelnewsasia.com/lifestyle/entertainment/rebecca-lim-treats-helper-bts-concert-6728791"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "294d4cd0-2eaf-57c1-96ee-d7ae2c96fdec",
+      "title": "We have a fire station - but there's usually nobody in it to tackle a blaze in our village",
+      "incipit": "Many communities rely on stations with on-call staff but often they cannot respond to emergencies.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:27:33+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c3y0xxxq5jd4o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "c5c5e692-e261-5d8c-95e5-212b2af41698",
+      "title": "'The young are dying': Drones carrying heroin plague skies of India's Punjab",
+      "incipit": "Families in India's Punjab are losing their children to drug overdoses as drones ferry heroin across Pakistan's border.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:24:40+00:00",
+      "original_url": "https://www.bbc.co.uk/news/videos/cke898jj03g8o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2889dc11-54f1-53ee-bdf3-10d8d9d8d899",
+      "title": "Professional & disciplined England is just what was needed - Agnew",
+      "incipit": "Stephen Fleming and Joe Root delivered the professional and disciplined performance England will have hoped for in the first Test win over South Africa, writes Jonathan Agnew.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:23:45+00:00",
+      "original_url": "https://www.bbc.co.uk/sport/cricket/articles/cmy00nd86w46o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5acee860-20c4-5387-89c6-3474105a4e3d",
+      "title": "Beavers return to Castle Howard estate",
+      "incipit": "The mother and three kits have been transported from Scotland.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:20:50+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c6ly7yg24ddwo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b64ea104-f6d1-5552-85a0-fbcd9fab61f6",
+      "title": "Equatorial Guinea president's son freed after repaying money for plane sale",
+      "incipit": "Several members of President Mbasogo's family have faced embezzlement trials in recent years.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T06:10:07+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cw800exm3ldzo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a053c7d2-a285-5a24-967a-190d6f75e817",
+      "title": "Frankie Valli, lead singer of the Four Seasons, dies at 92",
+      "incipit": "Frankie Valli was the lead vocalist for the Four Seasons, one of the most popular pop bands of the 1960s and '70s in the United States.",
+      "publisher": "DW",
+      "published_at": "2026-12-21T06:02:00+00:00",
+      "original_url": "https://www.dw.com/en/frankie-valli-lead-singer-of-the-four-seasons-dies-at-92/a-80268729?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f778c1d9-6c3a-5430-9044-8ebe8933c12d",
+      "title": "Investors are betting on a bond bounce in 2027. Here's why",
+      "incipit": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-21T06:00:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2cd9afdd-0d33-574a-82b2-e652082de12d",
+      "title": "South Korea says it held no talks with US on troop withdrawal or cuts",
+      "incipit": "Seoul says there have been no talks between defence officials on withdrawing US troops, despite Trump raising the possibility last week.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T05:57:05+00:00",
+      "original_url": "https://www.channelnewsasia.com/east-asia/south-korea-says-no-talks-us-troop-withdrawal-cuts-6728721"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "95245b71-ec23-5261-8a17-b4ba0272b071",
+      "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T05:52:28+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "608af738-7be1-51af-a03d-1b3e0b4f5840",
+      "title": "Hundreds given free meals at Christmas event",
+      "incipit": "A successful festive appeal has ensured 300 people receive Christmas dinner and donated essentials.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T05:49:49+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cm1dvdpdwxw9o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "3255686e-d23f-5183-aa8d-fa31f96bab18",
+      "title": "Flooding stalls recovery of missing miners after India coal mine blast",
+      "incipit": "Rescuers are using underwater cameras to search flooded sections of the coal mine, with authorities warning families that the missing workers may not have survived.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T05:42:43+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/india-coal-mine-ninth-day-death-toll-50-rescue-flooding-6728961"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5d8525e1-af54-5e84-9da2-d2dcd8b3ccdb",
+      "title": "Judge gets emotional freeing man wrongly jailed for 16 years",
+      "incipit": "A judge in the US state of Tennessee delivered an emotional speech as he overturned Andrew Hayes’s murder conviction.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T05:39:29+00:00",
+      "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/judge-gets-emotional-freeing-man-wrongly-jailed-for-16-years?traffic_source=rss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7d394bfb-4216-5a4b-9dc3-52f7bee164fb",
+      "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T05:36:48+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/microsofts-nadella-warns-ai-making-cyberattacks-easier-urges-cheaper-defences-6729046"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "391bc542-0cc5-5814-aae7-590713fe7c1b",
+      "title": "Analysis:Another record wave of borrowing could shake global markets in 2027",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T05:33:58+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/analysisanother-record-wave-borrowing-could-shake-global-markets-in-2027-6729051"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "3b3d46a9-d164-5aff-8717-d8a20d529d51",
+      "title": "Death toll rises to 19 in Ecuador floods linked to El Nino",
+      "incipit": "Torrential rains in San Vicente leave one person missing and homes buried under mud, rocks and debris.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T05:20:53+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/death-toll-rises-to-19-in-ecuador-floods-linked-to-el-nino?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e2e7e0c5-f54d-5270-ad57-0c90b30930fd",
+      "title": "China detains 60 people in diseased pork scandal",
+      "incipit": "Sick and dying pigs were sold to slaughterhouses at a discount in Harbin, a local newspaper found.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T05:06:46+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cmy00ny6dre9o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "dd870286-c494-5c17-bef7-68a93c0c4d2e",
+      "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+      "incipit": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-21T05:04:04+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "3ce8f22c-fcb7-5f17-a889-efabd50dd105",
+      "title": "South Korea's Kakao Pay partners with Coinbase on won-backed stablecoin initiative",
+      "incipit": "The partnership comes as South Korea moves towards establishing rules for the issuance of digital currencies pegged to the Korean won.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T04:47:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/south-korea-kakao-pay-partners-coinbase-won-backed-stablecoin-initiative-6729001"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e6b5cdb1-9404-55bd-b596-b43479f1e1ab",
+      "title": "China to replace over 20 airports in next decade to build regional hubs, unlock urban land",
+      "incipit": "Larger airports allow Chinese cities to develop their economies by attracting more people from wider areas, according to analysts.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T04:31:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/east-asia/china-replace-airport-regional-hubs-6728976"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5e6515f3-d0f4-5872-83d5-5b957f37e93b",
+      "title": "The Papers: 'PM orders briefing inquiry' and 'Dementia jab offers major hope'",
+      "incipit": "Anonymous criticism of the King by anonymous government figures features heavily in Monday's papers.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T04:01:59+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c699904zmj8vo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0c693282-e0e2-5ca8-8942-668cc90f4191",
+      "title": "China pulls 'Dune' screenings in reported Dalai Lama furore",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T03:54:18+00:00",
+      "original_url": "https://www.channelnewsasia.com/east-asia/china-dune-screenings-reported-dalai-lama-furore-6728921"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a2f42f03-eb8b-5e75-8a13-2f5694aa978d",
+      "title": "South Korea says central bank move will not undermine BOK's creditworthiness or independence",
+      "incipit": "South Korea's central bank could face the first strike in its 76-year history over a possible move out of Seoul.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T03:51:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/south-korea-central-bank-relocation-creditworthiness-independence-6728931"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "8d755dce-bee6-5f54-a17a-6310bfe55a2d",
+      "title": "Iraq, Kurdish authorities reach border deal amid tensions",
+      "incipit": "Iraqi, Kurdish authorities to establish a joint command to coordinate security operations along international borders.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T03:41:30+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/iraq-kurdish-authorities-reach-border-deal-amid-tensions?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9182c106-9c7e-5833-aefa-2b6e272169a6",
+      "title": "Philippines' Marcos nominates Vicente Sotto as vice president after Duterte's impeachment",
+      "incipit": "Vicente Sotto's nomination comes after Sara Duterte was removed from office last week.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T03:33:01+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/philippines-marcos-nominates-vicente-sotto-vice-president-duterte-impeached-6728861"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b54f2405-2c24-556d-8ad7-fd2ca1d05721",
+      "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+      "incipit": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T03:20:39+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1232d621-38bb-5045-9082-ef1f768b506a",
+      "title": "The giant winter waves of Nazare, Portugal are back",
+      "incipit": "Surfers from all over the world are battling massive waves off Portugal’s Nazare coast that could swell to 20 metres.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T03:19:13+00:00",
+      "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/the-giant-winter-waves-of-nazare-portugal-are-back?traffic_source=rss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "fe2c5837-237e-5770-8998-9c606e2b67c4",
+      "title": "Malaysia considers single official phone number or prefix for government agencies",
+      "incipit": "The proposed system, modelled on those used in countries including Singapore, aims to help the public distinguish genuine calls from those made by scammers impersonating government officials.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T03:09:02+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/malaysia-single-government-official-phone-number-prefix-scams-6728786"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9b453c0f-96cc-56fd-8d73-1b24ecb72096",
+      "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+      "incipit": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T02:44:52+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/malaysia-cybersecurity-military-armed-forces-ai-threats-6728806"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a5bec97f-fc9c-5c1b-a6da-85d7c8290e86",
+      "title": "US braces for storm that could bring Christmas travel disruption",
+      "incipit": "Rain, snow, and powerful winds are on the horizon for the US this week as millions travel for Christmas.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T02:09:25+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "391b1de0-baef-5a30-bf5d-6ee8b4cea786",
+      "title": "US Senate passes chip export controls amid Nvidia scandal",
+      "incipit": "The bills would give Congress power over advanced chip exports and impose new rules ⁠on businesses to track their chips.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T01:46:28+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a029695a-da3d-59bb-8710-07f22631f203",
+      "title": "Oil prices rise on supply worries stoked by Middle East attacks",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T01:25:20+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/oil-prices-rise-supply-worries-stoked-middle-east-attacks-6728671"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5f16cb67-1f15-547e-96fa-bc1022e1ed1c",
+      "title": "US Senate confirms more than 100 Trump nominees before GOP loses majority",
+      "incipit": "Republican-majority Senate races to fill positions before Democrats take control of Congress in January.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T01:19:57+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/us-senate-confirms-more-than-100-trump-nominees-before-gop-loses-majority?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "96a4372d-3fa2-545c-9e3a-22b8e2614d83",
+      "title": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T01:04:51+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/activist-palliser-says-hirose-electric-shares-undervalued-proposes-124-billion-buyback-6728636"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "06bdd9d1-c222-5181-b033-b510c4ef8e49",
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "incipit": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-21T01:00:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1d444d1c-2c4f-527d-8c49-6bfee6924046",
+      "title": "Singapore to keep building AI capabilities beyond chips amid new US rules: Josephine Teo",
+      "incipit": "Singapore is seeking clarity on the US licensing process, with the country's standing as a trusted business and technology hub at stake, says Minister for Digital Development and Information Josephine Teo.",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T01:00:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/singapore/ai-chips-us-rules-josephine-teo-6725176"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b8adf6a8-ccf1-569c-801c-0d646bf1d44a",
+      "title": "Shares climb in Asia, traders wary on Nvidia, inflation",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-21T00:51:07+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/shares-climb-in-asia-traders-wary-nvidia-inflation-6728621"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9f968bb1-2758-5718-b365-d085b17e2e8c",
+      "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+      "incipit": "From keeping labels intact to avoiding online scammers, experts share their tips.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T00:43:14+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f4b54ec4-144b-589f-9c5a-bc8896586484",
+      "title": "Cyberattack targets Libya’s government websites, disrupts services",
+      "incipit": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T00:37:47+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/cyberattack-targets-libyas-government-websites-disrupts-services?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "abaa6098-c50d-5cc3-a08e-7799dfdee911",
+      "title": "How much damage can a Christmas break actually do to your diet and fitness?",
+      "incipit": "Sugar and fat are in while fibre is out - dietitians and personal trainers explain what these few weeks of overindulging means for our bodies.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T00:36:12+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cr1ew4y994ylo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b03deed3-7060-54de-904b-f2e3e5885243",
+      "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+      "incipit": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would that Canada is a reliable partner.",
+      "publisher": "BBC",
+      "published_at": "2026-12-21T00:28:22+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2543e334-f20e-5bcf-a43e-5efbe1376b85",
+      "title": "Why Mahamid Arabs are fleeing Niger for Nigeria",
+      "incipit": "Families sheltering in northeastern Nigeria say they were forced to abandon their homes and livelihoods.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-21T00:10:26+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4fcaba0e-62e4-56ff-9dc1-cecccff558bc",
+      "title": "Watch: Tomasz Schafernaker presents his last forecast for BBC",
+      "incipit": "Tomasz Schafernaker presented his last BBC weather forecast during the News at Ten programme on Sunday night, after 25 years working for the British broadcaster.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T23:52:22+00:00",
+      "original_url": "https://www.bbc.co.uk/news/videos/ckgeedqwndrro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1c95eb5d-9818-5eae-8f01-0ae492647098",
+      "title": "Students narrowly escape university fire in Hama, Syria",
+      "incipit": "Videos show the chaos as students escaped a fire at a university housing complex in Hama, Syria.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-20T23:46:22+00:00",
+      "original_url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/students-narrowly-escape-university-fire-in-hama-syria?traffic_source=rss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2b79308d-748d-5e15-a8b7-3fe9d159513e",
+      "title": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
+      "incipit": "There are meaningless technical indicators, and there are meaningful ones.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T23:45:53+00:00",
+      "original_url": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f4f637a4-51c8-5d90-abd5-31b7415cebbf",
+      "title": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+      "incipit": "Re-elected Brazilian president appoints three other cabinet members, all of whom are current ministers.",
+      "publisher": "Al Jazeera",
+      "published_at": "2026-12-20T23:31:06+00:00",
+      "original_url": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "be901528-69e7-535b-b94a-665b85648102",
+      "title": "Ipswich sack manager O'Neil after just six months",
+      "incipit": "Ipswich Town sack head coach Gary O'Neil after just six months in charge with the club sitting second bottom in the Premier League.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T22:54:58+00:00",
+      "original_url": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a7a0a5a9-6ad0-504b-8407-ff4f41d18c95",
+      "title": "SpaceX aborts Starship test flight due to fuel leak",
+      "incipit": "SpaceX aborted the launch attempt after finding a leak in the rocket's ground-side propellant system, a company representative said.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T22:39:30+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0615c970-b0dd-599e-9be6-a6908703fec2",
+      "title": "Can Vietnam's new mega airport compete with Southeast Asia's aviation hubs?",
+      "incipit": "Long Thanh International Airport, near Ho Chi Minh City, is expected to boost Vietnam’s growing aviation sector. But analysts caution that ambitions to rival established regional hubs could take years to materialise - if at all.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T22:00:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/vietnam-new-airport-long-thanh-opening-ambitions-6716936"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "026e9d1a-e46e-528e-8dda-77657cc962d5",
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "incipit": "\"If it replaces human creativity, then there's a problem.\"",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-20T21:48:42+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a8ced268-4cd3-5212-b544-950ef186742b",
+      "title": "Greaves makes history with comeback & Littler wins",
+      "incipit": "Beau Greaves produces an incredible comeback to become the second woman to reach the third round at the PDC World Championship as defending champion Luke Littler continues his quest for a third consecutive title.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T21:33:46+00:00",
+      "original_url": "https://www.bbc.co.uk/sport/darts/articles/cwx22yn6jdzeo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2b3c444c-a0e4-50ec-99b6-8fe6265fcb57",
+      "title": "UK warns Saudi Arabia that diplomats must obey law after report two fled country",
+      "incipit": "The Sun on Sunday reports the two diplomats fled the UK after allegations of rape from two women in London.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T21:06:14+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "31efd8a8-c930-5ecc-a241-80e42e99b170",
+      "title": "Annual defense bill fails for first time in over six decades",
+      "incipit": "Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T20:07:09+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "604a8a08-8d6a-558c-a0e2-7ec5b080a212",
+      "title": "'Dunesday' helps smash US box office record with $465m weekend",
+      "incipit": "Avengers: Doomsday and Dune: Part Three joins forces to drive a massive weekend in the US and Canada cinema ticket sales, despite the Disney movie's poor reviews.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T20:05:13+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cr3eejvq1z2jo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f954af9a-6712-5a18-927b-15d81cbb9abf",
+      "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas",
+      "incipit": "Reigning champions Arsenal hold on for a 3-2 win over Manchester United to restore their six-point lead at the top of the Premier League and leave Mauricio Pochettino's side bottom at Christmas.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T20:03:21+00:00",
+      "original_url": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "08393032-46f9-573e-9e41-bb389bdd2bf8",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "incipit": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T19:30:58+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "065d5e43-d6f3-532f-83b5-b2aa374deee6",
+      "title": "Briefings against King over Lords plan must stop, says No 10",
+      "incipit": "The Conservatives had called for an investigation after an unnamed government source criticised the monarch.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T19:08:49+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2c615143-3768-5574-8851-936274ed4767",
+      "title": "Ukrainian Holodomor survivor, 102, remembers losing family to famine",
+      "incipit": "It's been more than 90 years since the Holodomor in Ukraine, a famine that killed almost 4 million people. Mykhailo Rudenko, 102, can still recall the hunger and death, and how his family only just survived.",
+      "publisher": "DW",
+      "published_at": "2026-12-20T19:05:00+00:00",
+      "original_url": "https://www.dw.com/en/ukrainian-holodomor-survivor-102-remembers-losing-family-to-famine/a-80266975?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "6e0fb963-167e-54b9-a22c-021b11fa4120",
+      "title": "The underrated pleasures of an internet radio",
+      "incipit": "For anyone suffering digital burnout, an internet radio offers a screenless way to listen to thousands of stations worldwide",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-20T18:34:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b3049ad7-503b-5b37-a8ea-a593d253ea03",
+      "title": "3 big things we're watching in the holiday-shortened trading week ahead",
+      "incipit": "The Fed's preferred inflation gauge is due out. Plus, we'll get updates on the housing and labor markets.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T18:18:35+00:00",
+      "original_url": "https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "86037803-1911-53ad-8158-0b8fc56a206e",
+      "title": "Iran to shut government on Tuesday to conserve fuel: State TV",
+      "incipit": "Iran will close government offices and state-run centres nationwide on Dec 22 to conserve energy, with some banks open and university classes moving online.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T18:15:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/iran-shut-government-tuesday-conserve-fuel-6728246"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b0c5ff0c-25db-5eee-a1cc-a67dbab3865c",
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "incipit": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-20T17:26:34+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "6ef202a2-7b43-5e61-8168-698fe17e8e22",
+      "title": "US Congress renews key intelligence surveillance tool",
+      "incipit": "The programme allows warrantless surveillance of non-US citizens abroad and is backed by intelligence agencies.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T17:21:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/us-congress-renew-intelligence-surveillance-tool-6728221"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d9ef730f-8e07-5426-8402-70256bdcbec1",
+      "title": "US Congress passes sweeping reform of college sports",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T17:11:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/us-congress-college-sport-pass-reform-6728201"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b8c6353b-17f5-5929-8d11-f60930e66676",
+      "title": "TechCrunch Mobility: From a beer run to a driverless truck business",
+      "incipit": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-20T17:05:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a5aeb16a-ea07-5a65-9ce9-032eb74666c1",
+      "title": "French FM urges Israel to withdraw troops from Lebanon, slams settlement expansion",
+      "incipit": "At Sunday's (Dec 20) news conference, the French minister said the previous Israeli government made \"choices that were deeply at odds with the security of Israel\".",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T16:45:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/french-fm-israel-withdraw-troops-lebanon-6728151"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9521e213-3bc2-5da4-9bf5-28070a09dd5a",
+      "title": "I retired at 40 and felt like I lost my identity—the cure was returning to what I loved at 16",
+      "incipit": "When Bernadette Joy retired at 40, she didn't know who she was without her work. She says returning to her teenage passions helped her find a sense of purpose.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T16:30:02+00:00",
+      "original_url": "https://www.cnbc.com/make-it/2026/12/20/early-retirement-40-rediscovering-teenage-passions.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "dc3cc0c3-3ee1-569c-802f-37542671d60e",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "incipit": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-20T16:10:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "95b252f3-984d-5f09-b0e6-74b060586241",
+      "title": "Safety warning issued two years before Glasgow carnival ride accident",
+      "incipit": "A child was injured and two women were badly hurt, one of them critically, when the Jumpin' Frog ride malfunctioned on Friday.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T15:38:02+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c83vvxr5k903o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "6bff1557-54d4-5468-bfda-b7ce47cf039e",
+      "title": "Israel: Eisenkot 'won't surrender' after violent far-right protests",
+      "incipit": "Thousands of supporters of former Prime Minister Benjamin Netanyahu took to the streets of Tel Aviv, demanding the removal of current PM Gadi Eisenkot. The new PM says he \"will not surrender\" to violence.",
+      "publisher": "DW",
+      "published_at": "2026-12-20T15:15:00+00:00",
+      "original_url": "https://www.dw.com/en/israel-eisenkot-won-t-surrender-after-violent-far-right-protests/a-80267265?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "ea73b102-52f4-5d0b-a272-2ba30e6e5cf1",
+      "title": "Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
+      "incipit": "Federal student loan borrowers have until Dec. 31 to sign up for autopay and benefit from a temporary 1 percentage point discount on their interest rate.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T14:30:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4bc796a1-211c-58ae-a258-4be60986327b",
+      "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+      "incipit": "",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T14:15:20+00:00",
+      "original_url": "https://www.channelnewsasia.com/business/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales-6728046"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "813f2d43-2add-5988-aea1-d643819bc1fd",
+      "title": "Nearly half of U.S. workers couldn’t cover 3 months of bills if they lost their job—but you may have to save less than you think, says expert",
+      "incipit": "Three to six months' worth of expenses sounds like a lot, but it may not be as much as you think. Focus on what you actually need.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T14:00:01+00:00",
+      "original_url": "https://www.cnbc.com/make-it/2026/12/20/how-much-emergency-fund-to-save.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "08176bf7-d22a-5168-b449-2539cd2cbdd3",
+      "title": "William drags Christmas tree as family laugh in festive photos",
+      "incipit": "The photo, one of six taken of the family, shows them preparing to celebrate the upcoming holidays.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T13:33:23+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cwp99rzv8p3ro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "59c38b06-0e07-5957-813b-acd4c37c3472",
+      "title": "Airlines bet on the rich like never before to fuel profits for years to come",
+      "incipit": "Airlines including United and Delta say premium travel is the key to steady profits in the future.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T13:08:38+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "de40387e-4804-542a-8d95-09ede6cfd3ec",
+      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
+      "incipit": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T13:07:07+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "fe127787-03fb-5e5b-9872-1bdd63531942",
+      "title": "I'm a psychologist who studies couples: People in the happiest relationships do 4 things during the holidays—that most neglect",
+      "incipit": "\"Couples who hold the line and protect their downtime are the ones still enjoying each other's company when the new year arrives,\" says psychologist Mark Travers.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T13:04:02+00:00",
+      "original_url": "https://www.cnbc.com/make-it/2026/12/20/ways-couples-can-handle-holiday-stress.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "098fb4f3-67f2-51f5-9a39-1849a038f3f2",
+      "title": "Running shoes are booming. Wall Street isn't sold",
+      "incipit": "Running has been a bright spot in the footwear industry, but the stocks of some companies seeing growth in the category have lagged this year.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T13:00:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/running-shoe-sales-on-deckers-stock.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "c0547d34-8675-5a4e-ab73-c15785e26d5e",
+      "title": "Beware AI toys this holiday season: They could make raising successful kids harder, childhood development experts say",
+      "incipit": "As AI toys face bans over privacy and safety issues, childhood development experts raise another red flag: how the products could replace human interaction.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T13:00:01+00:00",
+      "original_url": "https://www.cnbc.com/make-it/2026/12/20/ai-toys-kids-child-development.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9c626192-75cb-52d3-ba3c-78bc9d7c39a9",
+      "title": "Companies exploit lack of labor rights for remote workers in Pakistan",
+      "incipit": "International companies use IT staff in Pakistan to keep labor costs low. It helps that many of these workers can be fired without notice and with no legal recourse.",
+      "publisher": "DW",
+      "published_at": "2026-12-20T12:52:00+00:00",
+      "original_url": "https://www.dw.com/en/companies-exploit-lack-of-labor-rights-for-remote-workers-in-pakistan/a-80253549?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "a6b02896-78cb-5ad1-91eb-c00566a32b9e",
+      "title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+      "incipit": "Dividend-paying stocks can offer robust returns and solid portfolio income to cushion market bumps.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T12:45:45+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5d6bc82b-a44c-519f-b0a8-eba3c9fee15c",
+      "title": "New Berkshire buys push its Delta stake above 10%",
+      "incipit": "Berkshire Hathaway revealed late Friday that it has added more than 5 million shares to its Delta Air Lines holding since the end of the third quarter on September 30.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-20T12:30:21+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "702315d6-2927-5638-b524-5fbe1a55148d",
+      "title": "Pakistan and India in diplomatic spat over border killing",
+      "incipit": "The exchange of diplomatic protests marked the latest sign of tensions between the two South Asian neighbors, whose relations have remained strained following a brief but intense military conflict last year.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T11:47:00+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/pakistan-and-india-in-diplomatic-spat-over-border-killing-6727896"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1ffeed1a-e0cd-5225-801d-a48b9c232bfe",
+      "title": "Iran bans sale of GTA 6 over violence and nudity",
+      "incipit": "The country's gaming regulator says it also features \"unconventional relationships\" unsuitable for children.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T09:37:08+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e1b9edd9-1cd1-5107-a36b-b067b90ff7d3",
+      "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+      "incipit": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T09:23:15+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "cd2d6d61-5ef5-551f-a0fe-059503057711",
+      "title": "Canada's Alberta province says cyberattack on government systems may affect 350,000 people",
+      "incipit": "Compromised information includes names, dates of birth, addresses and social insurance numbers.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T08:39:27+00:00",
+      "original_url": "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "64c5c521-c16a-5203-b39e-e08de5f24fd6",
+      "title": "Austrian aid group supports Romania's poorest children",
+      "incipit": "Romania has largely ended its notorious system of institutional childcare, but poverty and lack of education continue to be a problem for more than a million children. An Austrian aid organization is trying to help.",
+      "publisher": "DW",
+      "published_at": "2026-12-20T08:07:00+00:00",
+      "original_url": "https://www.dw.com/en/austrian-aid-group-supports-romania-s-poorest-children/a-80266729?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e8badf78-c9d5-52fc-9553-093680f43d90",
+      "title": "Malaysia says banking system secure, no reported theft of savings through cyberattacks",
+      "incipit": "Communications Minister Fahmi Fadzil dismissed claims circulating on social media that money had been stolen from bank accounts through cyber intrusions.",
+      "publisher": "CNA",
+      "published_at": "2026-12-20T07:48:51+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/malaysia-says-banking-system-secure-no-reported-theft-savings-through-cyberattacks-6727811"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d15a0bae-fae9-53c6-8ef7-c7428dd7a67d",
+      "title": "BBQ was used to heat home, fire service says",
+      "incipit": "Fires involving portable heaters are also on the rise, according to an officer based in Hull.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T07:40:58+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ckg5rjlgnj69o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "6fa07fef-c3d7-526d-8439-9c5714e2efb6",
+      "title": "Australia's Home Affairs Department hit in latest cyberattack",
+      "incipit": "Australia's Home Affairs department has reported a \"cyber incident\" affecting \"non-core online services.\" The country has seen a recent wave of cyberattacks that have disrupted banking and breached confidential data.",
+      "publisher": "DW",
+      "published_at": "2026-12-20T07:13:00+00:00",
+      "original_url": "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "14ee5987-345d-5f96-b61c-629edab1b301",
+      "title": "Ancient woodland purchase expands nature reserve",
+      "incipit": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T07:05:49+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ckvg22q6wl24o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "83c7b10d-6689-5139-a15c-cca0f729aab6",
+      "title": "The food banks relieving Christmas anxiety",
+      "incipit": "A food bank says it is \"incredibly busy this year, it seems to get worse around Christmas time\".",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T06:47:12+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cm792pgxzq83o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4e650857-ee2e-5904-9a4e-80a7fa4f26b9",
+      "title": "This family share a home with young offenders - and say it's tougher than regular prison",
+      "incipit": "Can some young men be stopped from reoffending if they experience family life rather than prison life?",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T00:49:44+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cjy5x549lenro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "2806ca1e-0519-5beb-b6e0-d94d5623cee2",
+      "title": "I asked an AI bot to make my phone calls. Here's what happened",
+      "incipit": "AI bots are making phone calls on behalf of humans in their millions - but there's a warning.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T00:40:33+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4737aa13-a72e-5488-88b1-3e86f02148cb",
+      "title": "Discovering birdsong's secret language during my painful year",
+      "incipit": "BBC's Victoria Gill reflects on the science behind how birdsong can provide human comfort.",
+      "publisher": "BBC",
+      "published_at": "2026-12-20T00:17:49+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9b6dc63c-d2d3-5e2b-8d23-09bb44f459bc",
+      "title": "Chile suspends Anglo American copper mine after pollution spill",
+      "incipit": "Chile has suspended operations at Anglo American's Los Bronces copper mine for 10 days after pollution spills contaminated a river near Santiago, prompting regulatory charges and a criminal investigation.",
+      "publisher": "DW",
+      "published_at": "2026-12-19T21:30:00+00:00",
+      "original_url": "https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "cea09211-a608-590c-98cb-37ff4957f29d",
+      "title": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "incipit": "NYC passed a separate ban on December 12.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-19T21:26:42+00:00",
+      "original_url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9af1610a-5048-509d-9854-2ded33da5393",
+      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "incipit": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-19T20:43:28+00:00",
+      "original_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b5292d89-0a3a-52f3-9184-73300d7b4101",
+      "title": "Wales' longest drought in 20 years comes to an end",
+      "incipit": "Parts of the country were under drought status for a total of 148 days.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T19:17:14+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d451dd46-e5aa-5b2b-adf2-616a2359093c",
+      "title": "France: Hundreds arrested in cost-of-living protests before Christmas",
+      "incipit": "Some 70,000 officers were deployed across France due to fears of a repeat of the violence and looting seen during cost-of-living protests in October.",
+      "publisher": "DW",
+      "published_at": "2026-12-19T18:44:00+00:00",
+      "original_url": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "93a4f152-b4af-5119-91c7-c83ae90f63ed",
+      "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+      "incipit": "Last week's volatility reinforced the value of maintaining ample cash and having the discipline to deploy it when others are selling.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T18:19:58+00:00",
+      "original_url": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7a0d3898-8d9e-5c6f-b314-a9562d803f6f",
+      "title": "The Xteink X4 Classic is a great mini-reader, but it’s not really distraction-free",
+      "incipit": "For the $59 it's selling for right now, the X4 Classic packs quite the punch, but beware the allure of its app store.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-19T18:00:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "cd1b63f1-96e4-522b-a313-a0154deb33db",
+      "title": "The best gadgets to make traveling easier this holiday season",
+      "incipit": "Traveling can be stressful and exhausting, especially long-haul flights or roadtrips, but having the right gadgets and accessories can make any journey more comfortable and convenient.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-19T17:23:18+00:00",
+      "original_url": "https://techcrunch.com/2026/12/19/the-best-gadgets-to-make-traveling-easier-this-holiday-season"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5fb03188-fb8e-5514-bac4-7cda7d2e511d",
+      "title": "Doctors, police urge ban on New Year's Eve fireworks in Germany",
+      "incipit": "A Swiss referendum in favor of banning firecrackers is driving calls for a ban on private fireworks displays in Germany. But some Germans, along with the pyrotechnics industry association, remain firmly opposed.",
+      "publisher": "DW",
+      "published_at": "2026-12-19T16:54:00+00:00",
+      "original_url": "https://www.dw.com/en/doctors-police-urge-ban-on-new-year-s-eve-fireworks-in-germany/a-80262401?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "5eca23c3-3442-5330-a1cf-d71d1c239888",
+      "title": "When are roads busiest and have I missed the last post? Your essential guide to Christmas",
+      "incipit": "From roads and supermarkets to GPs and dentists, here's all you need to know about the Christmas and New Year period.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T15:32:24+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "9ed19d9f-c8aa-5738-8bd0-9f56ab07c371",
+      "title": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
+      "incipit": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T14:59:19+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/19/gta-6-ai-pc-builds.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "f80e1fe0-9cfd-5ba4-a6df-0e664a8d0e4b",
+      "title": "Congress could take another crack at improving the U.S. retirement savings system via 'Secure 3.0.' Here’s what may be on the table",
+      "incipit": "Congress could revisit retirement savings in its next session, with proposals on plan access, auto-IRAs, rollovers and emergency savings, among others.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T14:30:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/19/secure-3-retirement-congress-2027.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "85fcd3ff-6e2c-5b80-84d6-1a168e00d2f6",
+      "title": "Democrats disagree on how urgently to pursue key issues like Medicare for All, CNBC survey finds",
+      "incipit": "A recent CNBC survey shows policy gaps between voters who identify with the Democratic Socialists of America and other Democrats.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T13:00:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/19/democrats-medicare-for-all-priorities-cnbc-survey.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e1d7b8f4-26c0-517d-8405-bc14821f3596",
+      "title": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
+      "incipit": "Wall Street analysts say the Disney flywheel and increased engagement will fuel revenue tied to popular franchises, but ultimately content remains the engine.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T12:00:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/19/avengers-doomsday-disney-plus-josh-damaro.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d43426f6-7858-5007-be53-2f85144936e0",
+      "title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
+      "incipit": "The temporary limit applies to DuitNow Transfer, DuitNow QR and Instant Transfer via the Shared ATM Network across all banks and financial institutions.",
+      "publisher": "CNA",
+      "published_at": "2026-12-19T09:19:16+00:00",
+      "original_url": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "3ee75e4e-aabe-5abe-aec8-b826c2a9b210",
+      "title": "Late Christmas shopping surge 'essential' says retail association",
+      "incipit": "The Scottish Retail Consortium says trading has been hit by the cost of living crisis.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T09:01:46+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cm879702nqwvo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0b54d512-59b3-53fe-b1ba-e24ab76814f9",
+      "title": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
+      "incipit": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on the opposition and Peter Magyar, who unseated him to become prime minister.",
+      "publisher": "DW",
+      "published_at": "2026-12-19T07:24:00+00:00",
+      "original_url": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "bd82f7a8-5fc7-5096-a007-9200270bf7c3",
+      "title": "Is it still affordable to study in Bristol?",
+      "incipit": "Students explain how they cope with life one of the UK's least affordable places to rent.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T07:20:07+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c62emdly9vqo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "e71ec25d-13fa-5e51-b5e0-1a6047ba2811",
+      "title": "What's your total Christmas present spend?",
+      "incipit": "Many of us are busy buying Christmas presents, but do you know how much other people spend?",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T06:39:30+00:00",
+      "original_url": "https://www.bbc.co.uk/news/videos/cm7022x65ex8o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0cd75590-b5e0-5e5f-9cee-836b2e021a7f",
+      "title": "Countries are racing to build small nuclear reactors. They disagree on who should pay",
+      "incipit": "Nuclear is back in fashion — and governments are turning to cheaper, quicker small modular reactors.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-19T06:00:01+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1569dd5c-7f6d-5a47-8a48-99d36b228b46",
+      "title": "Cybersecurity leaders are not alright",
+      "incipit": "A massive uptick in AI-driven cyberattacks has CISOs on notice, alarmed, and freaked out about their ability to defend against cybercriminal and government attackers. Some believe the worst is yet to come.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-19T02:45:00+00:00",
+      "original_url": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "74724965-cdc1-50ca-bdac-e0589b7b1890",
+      "title": "I make unsettling, spiky outfits out of the tools I used as a child labourer",
+      "incipit": "Abbas Mandegar showed his work at Paris Fashion Week this year, after escaping poverty as a child.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T01:13:58+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/credq33yx69vo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7d46839b-74f4-5ff1-ae71-4edda838b2d8",
+      "title": "Tech Now",
+      "incipit": "Tech Now. Laura Cress explores how Grand Theft Auto became a global gaming phenomenon.",
+      "publisher": "BBC",
+      "published_at": "2026-12-19T01:00:00+00:00",
+      "original_url": "https://www.bbc.co.uk/iplayer/episode/m00362r5?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4f35d09f-fea6-57b9-9ecc-6f6be0ddec05",
+      "title": "Jim Cramer’s guide to investing: two lessons every investor should learn",
+      "incipit": "CNBC's Jim Cramer shared two lessons he's learned over his decades on Wall Street.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T23:14:06+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/jim-cramers-guide-to-investing-two-lessons-every-investor-should-learn.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7af0b80c-9f10-5e58-a978-0aff31794577",
+      "title": "Sequoia’s returns hold up, most of its peers do not, UC’s portfolio indicates",
+      "incipit": "In venture, one great fund rarely guarantees the next, and breaking up with a manager is a lot harder than it sounds.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-18T22:30:13+00:00",
+      "original_url": "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "11d478a6-bbe3-5dc1-b164-db63bc12900f",
+      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+      "incipit": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-18T22:19:44+00:00",
+      "original_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0694ae25-feaa-5a48-be6f-8929e82293fa",
+      "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+      "incipit": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T22:13:40+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "020c559d-8622-5f46-a49e-57c3a75e0c5c",
+      "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "incipit": "After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T21:26:06+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "08d741d2-8d49-532b-bb38-371ca1e09f79",
+      "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+      "incipit": "The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened encryption systems.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T19:58:58+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "be84ce20-7a81-5b6b-b9e8-e235ffed5bc6",
+      "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
+      "incipit": "In 2027, all roads will lead to Disrupt, as we gather founders, innovators, and investors across a wider range of cities than we have in years.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-18T19:29:10+00:00",
+      "original_url": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "053bd7f6-8d36-5478-9bbb-af362987f8f8",
+      "title": "Amazon signs deal with rival Zipline to boost drone deliveries",
+      "incipit": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T19:25:48+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "7ad7542e-929d-54b1-ba77-b8b23ff7eb41",
+      "title": "Google launches Gemini Helium AI model that can cut coding costs",
+      "incipit": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T19:20:57+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "086c07c4-5048-51f4-98b3-9b026150b269",
+      "title": "007 will return - James Bond game sequel revealed to be in the works",
+      "incipit": "The studio's boss Hakan Abrak said the game will be a continuation of First Light in \"many ways\".",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T18:08:57+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "29c70655-2267-5840-a8cd-9f49c8764f04",
+      "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+      "incipit": "German Foreign Minister Johann Wadephul held an eight-nation summit to discuss disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and the Bab el-Mandeb Strait.",
+      "publisher": "DW",
+      "published_at": "2026-12-18T17:33:00+00:00",
+      "original_url": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "1ee13378-2a23-5402-b0c6-572498830533",
+      "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’",
+      "incipit": "The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-18T17:04:15+00:00",
+      "original_url": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "4066cce4-fb98-5304-be95-af805fff99e6",
+      "title": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
+      "incipit": "Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T15:57:44+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "0268cfee-2bf8-5889-a680-5ec07636840b",
+      "title": "Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear",
+      "incipit": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T15:30:19+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "d8baa976-ec19-59a8-b2c3-e3b63fc98f27",
+      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+      "incipit": "Meta claims the regulator's ability to fine companies based on global revenue is \"disproportionate\".",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T15:20:54+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "ef5b6d2c-01d8-578b-94fb-1954b61e1c28",
+      "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+      "incipit": "Nvidia is now asking cloud providers to report known or suspected violations of export controls, according to documents seen by CNBC.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T13:49:13+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "79f67559-f996-5471-b9e1-e398c02261db",
+      "title": "How managers can coach their teams as AI changes the job",
+      "incipit": "Managers need to coach employees through AI adoption, make time for training, and rethink how they measure productivity, according to experts.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T12:36:59+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/manager-coaching-teams-ai-adoption.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "53f8d62a-5497-5c63-91af-902a61ef6384",
+      "title": "Eight people die as floods hit Tanzania's main city",
+      "incipit": "Weather agencies have warned that more rainfall is expected in the country in the coming days.",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T12:34:50+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "78053193-2474-5b11-9450-44dd7f0b762d",
+      "title": "Cartel of building firms overcharged for schools and hospitals, regulator says",
+      "incipit": "An illegal cartel in the construction industry rigged bids for public projects, the Competition and Markets Authority has found.",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T12:20:42+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/c9n70004py6ko?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "8ae4c242-554a-54c5-b62e-cdce65c1c9a3",
+      "title": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+      "incipit": "\"Gen Z have a greater mistrust of the streaming services,\" Flashback Records owner Mark Burgess told CNBC regarding the rise of physical music sales.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T11:51:24+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "77dea441-464a-5310-bfab-d475e074af4f",
+      "title": "This year's whimsical Christmas trend is easy to create at home - here's how",
+      "incipit": "Whimsical Christmas is one of the biggest festive decor trends of 2026 - here's how you can create it.",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T11:35:17+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/cjdx1py4dx2go?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "34ba77d8-efe8-5b45-9b5a-7bb9ed7090d7",
+      "title": "Ursid meteor shower to light up the night sky this week",
+      "incipit": "How, when and where can I best view the Ursid meteor shower?",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T11:23:49+00:00",
+      "original_url": "https://www.bbc.co.uk/weather/articles/cq99ed887zpro?at_campaign=rss&at_medium=RSS"
+    },
+    "important": false,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "3939e8fe-9723-5305-97a7-75c157888d8e",
+      "title": "Are Serbia and the EU turning a new page?",
+      "incipit": "The European Union has pledged support and financial assistance to Serbia and urged a push for reforms. Amid a power change in Belgrade, is there a genuine shift in EU-Serbia relations?",
+      "publisher": "DW",
+      "published_at": "2026-12-18T11:03:00+00:00",
+      "original_url": "https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129?maca=en-rss-en-all-1573-xml-mrss"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "920365f1-1663-53d3-a4f2-7d6085f7c04b",
+      "title": "Huge demand for Grand Theft Auto VI drives up shop sales",
+      "incipit": "Black Friday discounts also helped to boost demand, and sales volumes rose 0.3% in November from the previous month.",
+      "publisher": "BBC",
+      "published_at": "2026-12-18T10:28:56+00:00",
+      "original_url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_campaign=rss&at_medium=RSS"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  },
+  {
+    "article": {
+      "uuid": "b0dc8574-74ff-5155-a0ad-197545bde59b",
+      "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+      "incipit": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+      "publisher": "CNBC",
+      "published_at": "2026-12-18T10:25:10+00:00",
+      "original_url": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html"
+    },
+    "important": true,
+    "label_source": "ai_reviewed",
+    "review_basis": "title_and_incipit",
+    "source_run_id": "19fb8bf6daf2"
+  }
+]

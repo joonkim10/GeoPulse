@@ -66,6 +66,7 @@ _PRECISION = None
 _MODEL_LEASE = None
 _LOAD_SECONDS = 0.0
 _FALLBACK_REASON = None
+_FALLBACK_DETAIL = None
 
 
 def configured_model_id():
@@ -103,7 +104,7 @@ def _acquire_lease(stage, device):
 def get_model():
     """Lazily load one embedding model and keep its GPU lease until release_model."""
     global _MODEL, _MODEL_ID, _MODEL_REVISION, _PRECISION
-    global _MODEL_LEASE, _LOAD_SECONDS, _FALLBACK_REASON
+    global _MODEL_LEASE, _LOAD_SECONDS, _FALLBACK_REASON, _FALLBACK_DETAIL
     if _MODEL is not None:
         return _MODEL
 
@@ -145,14 +146,17 @@ def get_model():
                 lease.__exit__(None, None, None)
             raise
         _FALLBACK_REASON = type(first_error).__name__
+        _FALLBACK_DETAIL = f"{type(first_error).__name__}: {first_error}"[:500]
         print(
             "[MODEL FALLBACK] "
             + json.dumps(
                 {
                     "stage": "qwen_embedding",
+                    "status": "fallback",
                     "requested_model": requested_id,
                     "fallback_model": FALLBACK_MODEL_ID,
                     "reason": _FALLBACK_REASON,
+                    "failure_reason": _FALLBACK_DETAIL,
                 },
                 ensure_ascii=False,
             )
@@ -197,8 +201,9 @@ def get_model():
             "revision": selected_revision,
             "resolved_revision": resolved_revision,
             "precision": precision,
-            "dimensions": model.get_sentence_embedding_dimension(),
+            "dimensions": model.get_embedding_dimension(),
             "fallback_reason": _FALLBACK_REASON,
+            "fallback_failure_reason": _FALLBACK_DETAIL,
         },
     )
     return model
@@ -225,7 +230,7 @@ def model_identity(task, instruction=None, prompt_role="Query"):
     dimensions = OUTPUT_DIMENSIONS
     if model is not None:
         dimensions = min(
-            int(model.get_sentence_embedding_dimension()),
+            int(model.get_embedding_dimension()),
             OUTPUT_DIMENSIONS,
         )
     return {
@@ -302,7 +307,7 @@ def _encode_batch(texts, instruction, prompt_role, *, batch_size):
             try:
                 truncate_dim = min(
                     OUTPUT_DIMENSIONS,
-                    int(model.get_sentence_embedding_dimension()),
+                    int(model.get_embedding_dimension()),
                 )
                 vectors = model.encode(
                     rows,
@@ -395,11 +400,16 @@ def encode_texts(
             get_model()
             identity = model_identity(task, instruction, prompt_role)
             keys = [_vector_key(identity, text) for text in clean]
+            output = [None] * len(clean)
             missing_positions = []
+            positions_by_key = {}
             for index, cache_key in enumerate(keys):
                 vector = _read_cached(db, cache_key, identity["dimensions"])
                 if vector is None:
-                    missing_positions.append(index)
+                    if cache_key not in positions_by_key:
+                        missing_positions.append(index)
+                        positions_by_key[cache_key] = []
+                    positions_by_key[cache_key].append(index)
                 else:
                     output[index] = vector
         dimensions = identity["dimensions"]
@@ -414,7 +424,9 @@ def encode_texts(
                 batch_size=len(positions),
             )
             for index, vector in zip(positions, vectors, strict=True):
-                output[index] = vector
+                cache_key = keys[index]
+                for duplicate_index in positions_by_key[cache_key]:
+                    output[duplicate_index] = vector
                 db.execute(
                     """
                     INSERT OR REPLACE INTO embeddings
@@ -422,7 +434,7 @@ def encode_texts(
                     VALUES (?, ?, ?, ?)
                     """,
                     (
-                        keys[index],
+                        cache_key,
                         dimensions,
                         np.asarray(vector, dtype="<f4").tobytes(),
                         time.time(),
@@ -462,7 +474,7 @@ def precompute_event_embeddings(articles):
 def release_model():
     """Drop all model references before waking the local generation server."""
     global _MODEL, _MODEL_ID, _MODEL_REVISION, _PRECISION, _MODEL_LEASE
-    global _LOAD_SECONDS, _FALLBACK_REASON
+    global _LOAD_SECONDS, _FALLBACK_REASON, _FALLBACK_DETAIL
     model = _MODEL
     lease = _MODEL_LEASE
     _MODEL = None
@@ -472,6 +484,7 @@ def release_model():
     _MODEL_LEASE = None
     _LOAD_SECONDS = 0.0
     _FALLBACK_REASON = None
+    _FALLBACK_DETAIL = None
     if model is not None:
         del model
     runtime.empty_gpu_cache()
