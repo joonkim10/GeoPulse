@@ -241,6 +241,7 @@
       : "";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링부터",
+      relationship_verification: "사건 간 관계 검증·병합부터",
       location: "위치 · 관련주 병렬 분석부터",
       stock_extraction: "관련주 추출부터",
       map_localization: "제목·설명 생성부터"
@@ -558,6 +559,8 @@
       : "이 체크포인트는 저장된 중요도 판정을 재사용합니다.";
     const help = $("#checkpoint-help");
     const plan = parallelCheckpoints.has(select.value) ? parallelDescription
+      : select.value === "relationship_verification"
+        ? "저장된 사건의 관계를 검증하고 검토용 결과를 저장합니다. 게시하려면 별도 명령이 필요합니다."
       : select.value === "stock_extraction"
         ? "저장된 위치를 사용해 관련주 추출, 주가 조회, 지도 문구 생성을 차례로 실행합니다."
         : "저장된 위치와 관련주, 주가를 유지하고 지도 문구만 다시 생성합니다.";
@@ -655,8 +658,10 @@
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
     const importanceMode = $("#importance-mode").value;
+    const relationshipOnly = checkpoint === "relationship_verification";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링",
+      relationship_verification: "사건 간 관계 검증·병합",
       location: "위치 · 관련주 병렬 분석",
       stock_extraction: "관련주 추출",
       map_localization: "제목·설명 생성"
@@ -666,7 +671,9 @@
       ? `선택한 RSS 피드 ${formatNumber(state.selected.size)}개부터 전체 분석을 실행합니다.`
       : `${checkpointLabels[checkpoint] || "분석"} 단계부터 다시 실행합니다. 원본 실행 ID는 ${state.latestPublishedRunId}입니다.`)
       + (parallelCheckpoints.has(checkpoint) ? ` ${parallelDescription}` : "");
-    $("#confirm-map-localization-setting").textContent = mapLocalizationEnabled
+    $("#confirm-map-localization-setting").textContent = relationshipOnly
+      ? "기존 지도 문구 결과를 그대로 사용합니다."
+      : mapLocalizationEnabled
       ? "지도용 한국어 문구 생성: GPT-6 Luna를 사용합니다. 새 문구가 필요한 경우 API 요금이 발생할 수 있습니다."
       : "지도용 한국어 문구 생성: 새 GPT 호출을 보내지 않고 캐시된 문구만 사용합니다.";
     $("#confirm-importance-mode-setting").textContent = fullRun
@@ -675,7 +682,9 @@
         : "뉴스 중요도 분류: 기존 임베딩 기반 필터를 사용합니다."
       : "뉴스 중요도 분류: 저장된 중요도 판정을 재사용합니다.";
     $("#confirm-grok-setting").textContent = !checkpointUsesGrok
-      ? "선택한 시작 단계에서는 Grok을 호출하지 않습니다. 관련주 분석과 지도 문구 생성은 GPT-6 Luna를 사용합니다."
+      ? relationshipOnly
+        ? "Grok을 호출하지 않습니다. 저장된 관계 판정은 재사용하고 미완료 관계 후보만 검증합니다."
+        : "선택한 시작 단계에서는 Grok을 호출하지 않습니다. 관련주 분석과 지도 문구 생성은 GPT-6 Luna를 사용합니다."
       : useGrok
       ? (fullRun
         ? "뉴스 검색과 위치 보완에 Grok을 사용합니다. API 요금이 발생할 수 있습니다."

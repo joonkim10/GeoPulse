@@ -291,7 +291,7 @@ class RunContext:
         if not isinstance(manifest, dict) or manifest.get("run_id") != self.run_id:
             raise ValueError("Manifest run_id does not match RunContext.run_id")
         summary = manifest.get("summary", {})
-        if (importance_unresolved(summary) or summary.get("status") == "failed"
+        if (importance_unresolved(summary) or summary.get("status") in {"failed", "review_required"}
                 or summary.get("location_status") == "failed"):
             raise ValueError("Refusing to publish a failed or unresolved analysis")
 

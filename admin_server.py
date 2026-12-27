@@ -30,10 +30,12 @@ from pipeline.analysis_progress import read_analysis_progress
 from pipeline.integrity import (
     ArtifactIntegrityError,
     count_records,
+    validate_run_artifacts,
     verify_manifest_against_disk,
 )
 from pipeline.run_context import (
     ARTIFACT_CATALOG,
+    importance_unresolved,
     resolve_published_run,
     validate_run_id,
 )
@@ -278,6 +280,41 @@ def _setup_server_logger():
     )
     handler.formatter.converter = time.gmtime
     LOGGER.addHandler(handler)
+
+
+def _public_events():
+    """Expose only published map events and confirmed links between visible endpoints."""
+    published = resolve_published_run(RUNS_DIR)
+    if not published:
+        return None
+    run_id, directory, manifest = published
+    if manifest.get("summary", {}).get("status") == "review_required":
+        return None
+    verify_manifest_against_disk(directory, manifest)
+    display = _safe_json(directory / "map_display_events.json") or {}
+    audit = _safe_json(directory / "event_relationship_verification_audit.json") or {}
+    graph = audit.get("causal_graph")
+    if not graph or display.get("run_id") != run_id or audit.get("run_id") != run_id:
+        return None
+    events = display.get("frontend_compatibility", {}).get("events", [])
+    visible = {event["id"] for event in events}
+    links = []
+    for edge in graph["edges"]:
+        a, b = edge["cause_event_id"], edge["effect_event_id"]
+        if edge["verdict"] != "CONFIRMED" or a not in visible or b not in visible:
+            continue
+        evidence = [{"article_id": item["article_id"], "quote": item["quote"],
+                     "publisher": item.get("publisher"), "url": item.get("url")}
+                    for item in edge["evidence"] if item["role"] == "qwen"]
+        links.append({
+            "event_a_id": a, "event_b_id": b, "direction": "A_TO_B",
+            "relation": "RELATED_EVENT", "relationship_type": "CAUSAL",
+            "verification_level": "event_level", "event_level_verified": True,
+            "reason": edge["explanation_ko"], "evidence": evidence,
+            "causal_type": edge["relationship_type"],
+            "intermediate_event_ids": edge["intermediate_event_ids"],
+        })
+    return {"schema_version": 1, "run_id": run_id, "events": events, "causalRelationships": links}
 
 
 def _pipeline_status(run_id, return_code):
@@ -1958,6 +1995,18 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_error_json("Not found", 404)
             return
 
+        if path == "/api/public/events.json":
+            try:
+                data = _public_events()
+            except (ArtifactIntegrityError, OSError, KeyError, ValueError, TypeError):
+                self._send_error_json("Published data unavailable", 503)
+                return
+            if data is None:
+                self._send_error_json("No published causal graph", 404)
+                return
+            self._send_json(data, extra_headers=(("Cache-Control", "no-store"),))
+            return
+
         if path == "/api/admin/auth/config":
             if not admin_auth.auth_required():
                 self._send_json({"required": False})
@@ -2736,6 +2785,7 @@ class AdminHandler(BaseHTTPRequestHandler):
         if checkpoint not in {
             "collection",
             "clustering",
+            "relationship_verification",
             "location",
             "stock_extraction",
             "map_localization",
@@ -2757,9 +2807,28 @@ class AdminHandler(BaseHTTPRequestHandler):
                     409,
                 )
                 return
-            source_run_id = published[0]
             requested_source = request.get("source_run_id")
-            if requested_source != source_run_id:
+            source_run_id = published[0]
+            if requested_source != source_run_id and checkpoint == "relationship_verification":
+                try:
+                    requested_source = validate_run_id(requested_source)
+                    requested_dir = RUNS_DIR / requested_source
+                    summary = validate_run_artifacts(
+                        requested_dir,
+                        requested_source,
+                        check_manifest=True,
+                        require_analysis=True,
+                    )
+                    if importance_unresolved(summary):
+                        raise ValueError("Unresolved importance review")
+                except (ArtifactIntegrityError, OSError, ValueError) as error:
+                    self._send_error_json(
+                        f"Relationship checkpoint source is not a valid run: {error}",
+                        409,
+                    )
+                    return
+                source_run_id = requested_source
+            elif requested_source != source_run_id:
                 self._send_error_json(
                     "The published source run changed; refresh the dashboard",
                     409,

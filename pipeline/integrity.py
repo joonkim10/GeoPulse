@@ -695,6 +695,9 @@ def _validate_analysis(reports, clustered, enriched, final, cluster_audit):
 
     # 관계 검증 감사 리포트 검증
     audit = reports["event_relationship_verification_audit"]
+    if "causal_graph" in audit:
+        from analysis.causal_reasoning import validate_graph
+        validate_graph(audit, enriched)
     accepted, reviews = [], []  # 수락된 관계, 리뷰 대상 병합
     graph = {eid: set() for eid in by_id}  # 최종 관계 그래프 (인접 집합)
     for item in audit["comparisons"]:

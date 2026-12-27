@@ -155,12 +155,36 @@ RELATIONSHIP = PairTask("event_verification", PROMPT, SCHEMA, valid)
 VERSION = RELATIONSHIP.version
 
 
+def _local_pair(pair):
+    """Bound the local prompt while retaining the original texts for quote validation."""
+    result = {}
+    for side in "AB":
+        event = pair[side]
+        result[side] = {
+            **event,
+            "entities": [e.get("name") if isinstance(e, dict) else e
+                         for e in (event.get("entities") or [])[:8]],
+            "articles": [{**a, "body": (a.get("body") or "")[:850],
+                          "incipit": (a.get("incipit") or "")[:300]}
+                         for a in event["articles"][:3]],
+        }
+    prior = pair["prior"]
+    result["prior"] = {
+        **prior, "reasons": [x[:250] for x in (prior.get("reasons") or [])[:2]],
+        "claims": [{key: value for key, value in claim.items() if key not in ("evidence", "reasons")}
+                   for claim in (prior.get("claims") or [])],
+    }
+    return result
+
+
 def request(api, batch, task=RELATIONSHIP):
     stats = Counter(api_calls=1)
     stats["provider_counts"] = Counter()
     stats["model_counts"] = Counter()
     stats["fallback_reasons"] = Counter()
     local_endpoint = bool(os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip())
+    if local_endpoint and task is RELATIONSHIP:
+        batch = [_local_pair(pair) for pair in batch]
     reasoning_effort = (
         os.getenv("GEOPULSE_RELATION_REASONING", "medium").strip()
         if local_endpoint
@@ -472,6 +496,8 @@ def verify(
         print("[VERIFICATION SKIP] GEOPULSE_VERIFY_EVENT_RELATIONSHIPS disabled")
     if candidates is None:
         candidates = ctx.read_report("event_relationships.json")["relationships"]
+    if os.getenv("GEOPULSE_LOCAL_LLM_BASE_URL", "").strip():
+        size = 1
     synchronize(events, [])
     by_id = {e["event_id"]: e for e in events}
     contexts = {key: context(event) for key, event in by_id.items()}

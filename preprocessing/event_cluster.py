@@ -1534,6 +1534,7 @@ class ClusterState:
     decisions: dict
     article_to_event: dict
     max_hours: float
+    features_available: bool = True
 
     def relationships(self, events, mapping):
         owners = {i: mapping[old] for i, old in self.article_to_event.items()}

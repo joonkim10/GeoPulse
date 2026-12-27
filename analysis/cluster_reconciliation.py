@@ -140,6 +140,8 @@ def _merge(state, left, right):
     event = ec.build_event(
         indices, state.articles, state.embeddings, state.similarities, state.dates
     )
+    if not getattr(state, "features_available", True):
+        event["cohesion"] = None
     # 대표 제목을 제목과 동일하게 설정
     event["representative_title"] = event["title"]
     # 엔티티 추출 후 첫 번째 결과 반환

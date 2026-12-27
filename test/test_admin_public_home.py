@@ -13,6 +13,26 @@ import admin_server
 
 
 class PublicHomeRouteTests(unittest.TestCase):
+    def test_public_projection_excludes_review_and_private_audit(self):
+        from pathlib import Path
+        events = [{"id": "a"}, {"id": "b"}]
+        edge = {"cause_event_id": "b", "effect_event_id": "a", "verdict": "CONFIRMED",
+                "relationship_type": "DIRECT", "intermediate_event_ids": [],
+                "explanation_ko": "원인 설명", "calls": ["private"],
+                "evidence": [{"article_id": key, "quote": key, "role": "qwen"} for key in "ab"]}
+        display = {"run_id": "test", "frontend_compatibility": {"events": events}}
+        audit = {"run_id": "test", "causal_graph": {"edges": [edge, {**edge, "verdict": "REVIEW"}]}}
+        with (
+            patch.object(admin_server, "resolve_published_run", return_value=("test", Path("."), {})),
+            patch.object(admin_server, "verify_manifest_against_disk"),
+            patch.object(admin_server, "_safe_json", side_effect=[display, audit]),
+        ):
+            result = admin_server._public_events()
+        self.assertEqual(len(result["causalRelationships"]), 1)
+        link = result["causalRelationships"][0]
+        self.assertEqual((link["event_a_id"], link["event_b_id"]), ("b", "a"))
+        self.assertNotIn("private", json.dumps(result))
+
     def test_client_disconnect_during_response_does_not_raise_server_traceback(self):
         handler = object.__new__(admin_server.AdminHandler)
         handler.path = "/api/admin/state"
@@ -83,7 +103,7 @@ class PublicHomeRouteTests(unittest.TestCase):
                     self.assertIn("relationship.evidence.length >= 2", explorer_script)
                     self.assertIn('relationship_type: "RESPONSE"', explorer_script)
                     self.assertNotIn("event.related", explorer_script)
-                    self.assertNotIn("fetch(", explorer_script)
+                    self.assertIn('fetch("/api/public/events.json"', explorer_script)
                     self.assertNotIn("XMLHttpRequest", explorer_script)
 
                 with urlopen(f"{base}/admin", timeout=3) as response:

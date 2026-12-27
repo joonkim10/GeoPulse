@@ -7,7 +7,14 @@ import time
 from pipeline.run_context import atomic_write_json, validate_run_id
 from run_logging import progress_stage
 
-STAGES = ("location", "map_localization", "stock_extraction", "prices")
+STAGES = (
+    "relationship_verification",
+    "reconciliation",
+    "location",
+    "map_localization",
+    "stock_extraction",
+    "prices",
+)
 
 
 def _result_status(stage, result):
@@ -42,6 +49,9 @@ class AnalysisProgress:
         self.path = ctx.data_dir / "logs" / "analysis" / f"{ctx.run_id}.json"
         self.lock = threading.Lock()
         self.stages = {name: {"status": "pending"} for name in STAGES}
+        if start_from == "relationship_verification":
+            for name in ("location", "map_localization", "stock_extraction", "prices"):
+                self.stages[name]["status"] = "reused"
         if start_from in {"stock_extraction", "map_localization"}:
             self.stages["location"]["status"] = "reused"
         if start_from == "map_localization":

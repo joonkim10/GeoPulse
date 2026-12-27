@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   "use strict";
 
   const events = [
@@ -170,6 +170,19 @@
       ]
     }
   ];
+
+  try {
+    const response = await fetch("/api/public/events.json", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data.events) && Array.isArray(data.causalRelationships)) {
+        events.splice(0, events.length, ...data.events);
+        causalRelationships.splice(0, causalRelationships.length, ...data.causalRelationships);
+      }
+    }
+  } catch {
+    // The standalone explorer also works without a backend.
+  }
 
   const categoryMeta = {
     climate: { label: "기후", color: "#0ea5e9" },
@@ -797,7 +810,7 @@
 
   buildMap();
   renderList();
-  if (window.innerWidth > 960) {
+  if (window.innerWidth > 960 && events.length) {
     selectEvent(events[0].id, false);
   }
 

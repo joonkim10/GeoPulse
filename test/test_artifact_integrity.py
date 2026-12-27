@@ -500,6 +500,147 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         )
         validate_run_artifacts(resumed.run_dir, resumed.run_id, check_manifest=True)
 
+    def test_relationship_checkpoint_reuses_downstream_artifacts_and_skips_other_stages(self):
+        from analysis import event_relationship_verifier
+        from analysis.cluster_reconciliation import reconcile
+
+        articles = [
+            _article("relationship-a", "A central bank announced a rate cut"),
+            _article("relationship-b", "Markets reacted to the rate cut"),
+        ]
+
+        def write_location_audit(events, *, audit_path, run_id, **kwargs):
+            Path(audit_path).write_text(json.dumps({"run_id": run_id}), encoding="utf-8")
+            return "success"
+
+        source = _run_mocked_pipeline(
+            self.data_dir,
+            "relationship-source",
+            articles,
+            location_runner=write_location_audit,
+        )
+        _run_mocked_pipeline(self.data_dir, "relationship-newer-run", articles)
+        preserved_names = (
+            "event_stock_relations.json",
+            "stock_extraction_audit.json",
+            "stock_price_history.json",
+            "location_extraction_audit.json",
+            "map_display_events.json",
+        )
+        preserved = {
+            name: pipeline_main._replace_embedded_run_ids(
+                source.read_json(name), "relationship-resumed"
+            )
+            for name in preserved_names
+        }
+        verifier = Mock(wraps=event_relationship_verifier.verify)
+        reconciler = Mock(wraps=reconcile)
+        causal_client = Mock()
+        judgment = SimpleNamespace(output_text=json.dumps({
+            "verdict": "REVIEW", "direction": "UNKNOWN", "intermediate_event_ids": [],
+            "explanation_ko": "발생일 확인 필요", "mechanism": "", "facts": [],
+            "inferences": [], "alternative_causes": [], "common_cause": "", "evidence": [],
+        }))
+        causal_client.responses.create.side_effect = [
+            judgment, judgment, SimpleNamespace(output_text=json.dumps({"explanation_ko": "추가 검토 필요"}))
+        ]
+        with (
+            patch.dict("os.environ", GEOPULSE_LOCAL_LLM_BASE_URL="http://mock/v1"),
+            patch("analysis.local_llm.configured", return_value=True),
+            patch("analysis.local_llm.responses_client", return_value=causal_client),
+            patch("preprocessing.event_cluster.get_client", return_value=causal_client),
+            patch("preprocessing.event_cluster.cluster_events") as cluster_runner,
+            patch("analysis.event_relationship_verifier.verify", new=verifier),
+            patch("analysis.cluster_reconciliation.reconcile", new=reconciler),
+            patch("analysis.location_resolution.run") as location_runner,
+            patch("analysis.stock_extractor.run_stage") as stock_runner,
+            patch("analysis.yfinance_prices.run_stage") as prices_runner,
+            patch("analysis.map_localization.generate_map_display_events") as map_runner,
+            patch(
+                "preprocessing.event_cluster.get_generation_client",
+                side_effect=AssertionError("checkpoint should reuse verified decisions"),
+            ),
+            redirect_stdout(io.StringIO()),
+        ):
+            resumed = pipeline_main.main(
+                run_id="relationship-resumed",
+                data_dir=self.data_dir,
+                start_from="relationship_verification",
+                source_run_id=source.run_id,
+                use_grok=False,
+            )
+
+        cluster_runner.assert_not_called()
+        verifier.assert_called_once()
+        reconciler.assert_called_once()
+        self.assertEqual(causal_client.responses.create.call_count, 3)
+        audit = resumed.read_report("event_relationship_verification_audit.json")
+        self.assertEqual(audit["causal_graph"]["edges"][0]["verdict"], "REVIEW")
+        self.assertEqual(audit["previous_verification"]["comparisons"], source.read_report(
+            "event_relationship_verification_audit.json")["comparisons"])
+        location_runner.assert_not_called()
+        stock_runner.assert_not_called()
+        prices_runner.assert_not_called()
+        map_runner.assert_not_called()
+        for name in preserved_names:
+            self.assertEqual(resumed.read_json(name), preserved[name])
+        self.assertEqual(
+            resumed.read_json("clustered_events.json"),
+            pipeline_main._replace_embedded_run_ids(
+                source.read_json("clustered_events.json"), resumed.run_id
+            ),
+        )
+        self.assertEqual(
+            resumed.read_json("entity_enriched_events.json"),
+            pipeline_main._replace_embedded_run_ids(
+                source.read_json("entity_enriched_events.json"), resumed.run_id
+            ),
+        )
+        self.assertEqual(
+            resumed.read_json("event_relationship_verification_audit.json")["run_id"],
+            resumed.run_id,
+        )
+        self.assertTrue(resumed.artifact_path("cluster_reconciliation_audit.json").is_file())
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], "relationship-newer-run")
+        self.assertEqual(resumed.read_json("manifest.json")["summary"]["status"], "review_required")
+        with patch.object(RunContext, "publish") as publish:
+            pipeline_main.publish_reviewed_run(resumed.run_id, data_dir=self.data_dir)
+            publish.assert_called_once()
+            self.assertEqual(publish.call_args.args[0]["summary"]["status"], "success")
+            publish.reset_mock()
+            resumed.write_json("map_display_events.json", {**preserved["map_display_events.json"], "tampered": True})
+            with self.assertRaises(ArtifactIntegrityError):
+                pipeline_main.publish_reviewed_run(resumed.run_id, data_dir=self.data_dir)
+            publish.assert_not_called()
+            resumed.write_json("map_display_events.json", preserved["map_display_events.json"])
+        self.assertEqual(source.read_json("stock_extraction_audit.json")["run_id"], source.run_id)
+        validate_run_artifacts(
+            resumed.run_dir,
+            resumed.run_id,
+            check_manifest=True,
+            require_analysis=True,
+        )
+
+    def test_relationship_checkpoint_failure_keeps_latest_pointer(self):
+        articles = [
+            _article("relationship-fail-a", "A central bank announced a rate cut"),
+            _article("relationship-fail-b", "Markets reacted to the rate cut"),
+        ]
+        source = _run_mocked_pipeline(self.data_dir, "relationship-fail-source", articles)
+        with patch(
+            "analysis.event_relationship_verifier.verify",
+            side_effect=RuntimeError("relationship verification failed"),
+        ), patch.dict("os.environ", GEOPULSE_LOCAL_LLM_BASE_URL="http://mock/v1"), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "relationship verification failed"):
+                pipeline_main.main(
+                    run_id="relationship-failed",
+                    data_dir=self.data_dir,
+                    start_from="relationship_verification",
+                    source_run_id=source.run_id,
+                    use_grok=False,
+                )
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], source.run_id)
+
     def test_checkpoint_rejects_non_latest_source_before_creating_output(self):
         articles = [
             _article("stale-a", "A new policy was announced"),

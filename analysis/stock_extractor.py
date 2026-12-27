@@ -67,8 +67,12 @@ class Candidate(Strict):
     exchange: str = Field(min_length=1)
     country_code: str = Field(min_length=1)
     relationship_type: RELATIONS
+    relevance_grade: Literal["A", "B", "C"] = "C"
+    impact_direction: Literal["positive", "negative", "mixed", "uncertain"] = "uncertain"
+    confidence: float = Field(default=0.5, ge=0, le=1)
     relevance_score: float = Field(ge=0, le=1)
     reason: str = Field(min_length=1)
+    evidence_urls: list[str] = Field(default_factory=list)
     event_urls: list[str]
 
 
@@ -82,6 +86,12 @@ class SearchBatch(Strict):
 
 
 SCHEMA = SearchBatch.model_json_schema()
+for _schema_name in ("Candidate", "SearchRow", "SearchBatch"):
+    _schema = SCHEMA.get("$defs", {}).get(_schema_name)
+    if _schema and isinstance(_schema.get("properties"), dict):
+        _schema["required"] = list(_schema["properties"])
+        for _property in _schema["properties"].values():
+            _property.pop("default", None)
 
 
 class LocalGpuOutOfMemory(RuntimeError):
@@ -96,6 +106,9 @@ class Stock(Strict):
     currency: str
     yahoo_ticker: str
     relationship_type: RELATIONS
+    relevance_grade: Literal["A", "B", "C"] = "C"
+    impact_direction: Literal["positive", "negative", "mixed", "uncertain"] = "uncertain"
+    confidence: float = Field(default=0.5, ge=0, le=1)
     relevance_score: float = Field(ge=0, le=1)
     reason: str
     selection_reason: str = ""

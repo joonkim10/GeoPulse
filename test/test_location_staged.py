@@ -457,6 +457,7 @@ class StagedTests(unittest.TestCase):
         self.assertIsNone(self.events[0]["primary_location"])
 
     def test_search_validation_setting_in_log_and_audit(self):
+        self.enterContext(patch.object(location_resolution, "extract_gliner_candidates", return_value=[{}]))
         directory = self.enterContext(tempfile.TemporaryDirectory())
         path = Path(directory) / "location_extraction_audit.json"
         for enabled, status in ((False, "skipped_by_config"), (True, "verified")):

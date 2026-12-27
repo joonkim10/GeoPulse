@@ -170,7 +170,8 @@ class HybridTests(unittest.TestCase):
                 usage["api_calls"]+=1
                 return {r["id"]:decision() for r in requests}
             with patch.object(ec,"call_llm",side_effect=mock_llm):
-                events=ec.cluster_events(self.articles[:2], model=FakeModel())
+                with patch.object(ec, "RERANK_ENABLED", False):
+                    events=ec.cluster_events(self.articles[:2], model=FakeModel())
             self.assertEqual(len(events),2)
             self.assertEqual(events[0]["related_event_ids"],[events[1]["event_id"]])
             self.assertEqual(events[1]["related_event_ids"],[events[0]["event_id"]])
