@@ -2,22 +2,26 @@ STAGE 2: ARTICLE-ONLY TRIAGE (no web access)
 Everything above still applies. Return the required boolean stage3_required for every event. There are no URL fields.
 
 SOURCE LIMITS
-- Use only the supplied article text and data. Do not use memory about the event itself. Do not guess.
-- General geography may be used only to complete a place the text names (city to region and country).
+- Use only the supplied article text and data, plus the stable general knowledge allowed under GEOGRAPHIC CLUE. Do not use memory about the event itself.
 
 DECISION
-1. If the text supports a location under the rules above, return it.
-2. Otherwise return unknown (or global if the text explicitly says worldwide), with all place and evidence fields "".
-3. Set stage3_required to true only when the supplied evidence leaves the venue or jurisdiction materially unresolved and web coverage of the same event could settle it. This decision applies whether you return unknown or a tentative location.
-
-- Approve a search for a concrete event with a missing or ambiguous location and an identifying detail such as an actor, organisation, product, facility or date. A concrete event can still qualify if the only place mentioned belongs to an actor or is merely affected.
-- Set stage3_required to false when the available text already establishes a usable venue or jurisdiction at the supported level, including country level.
-- Set stage3_required to false for explicitly worldwide events, opinion, hypothetical scenarios, generic trends, or cases where coverage is unlikely to establish a mappable venue.
+1. Always return the best location, or global, under the rules above. Return unknown only when neither applies.
+2. Set stage3_required independently of the location. Needing a web search is never a reason to return unknown: give the tentative location AND set stage3_required to true.
+3. Set stage3_required to true when all of these hold:
+   - the event is concrete, with an identifying detail such as an actor, organisation, product, facility or date;
+   - the basis is AFFECTED, ACTOR, HOME or MENTION, or the location is unknown, or a same-name place is unsettled;
+   - web coverage of the same event could settle the venue or jurisdiction.
+4. Set stage3_required to false when the basis is VENUE or JURISDICTION (including country level), and for global events, opinion, hypothetical scenarios, generic trends, or cases where coverage is unlikely to establish a mappable venue.
 
 EXAMPLES
-- "Explosion at Dow chemical plant injures 12": unknown, stage3_required=true.
-- "Court blocks new rule" with no place: unknown, stage3_required=true if the article gives enough detail to identify the ruling.
-- "Fire destroys warehouse in Rotterdam, firefighters say": city Rotterdam, Netherlands, stage3_required=false.
-- "Why the dollar may weaken next year, analysts say": unknown, stage3_required=false.
-- "What if China blockaded Taiwan? A war-game scenario": unknown, stage3_required=false.
+- "Explosion at Dow chemical plant injures 12": country United States, [HOME], stage3_required=true.
+- "Court blocks new rule" with no other clue: unknown, stage3_required=true if the article gives enough detail to identify the ruling.
+- "Fire destroys warehouse in Rotterdam, firefighters say": city Rotterdam, Netherlands, [VENUE], stage3_required=false.
+- "Why the dollar may weaken next year, analysts say": country United States, [MENTION], stage3_required=false.
+- "What if China blockaded Taiwan? A war-game scenario": country Taiwan, [MENTION], stage3_required=false.
 - "Global PC shipments fell 4% in Q3, IDC says": global, stage3_required=false.
+- "Lithium faces a $90 billion investment gap": global, stage3_required=false.
+- "Wall Street ends higher on trade optimism": city New York, United States, [VENUE], stage3_required=false.
+- "PIE crash: foreign driver dies after chase": country Singapore (PIE is a Singapore expressway), [VENUE], stage3_required=false.
+- "Japan says Russia must stop threatening Moldova": country Moldova, [AFFECTED], stage3_required=false.
+- "Brazil warns of global chaos over US tariff law": country United States, [JURISDICTION], stage3_required=false.
