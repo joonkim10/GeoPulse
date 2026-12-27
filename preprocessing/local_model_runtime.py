@@ -303,6 +303,78 @@ def preferred_device():
     return "cpu"
 
 
+def model_device(model):
+    """Best-effort device lookup for a torch module or SentenceTransformer."""
+    device = getattr(model, "device", None)
+    if device is not None:
+        return str(device)
+    try:
+        return str(next(model.parameters()).device)
+    except (AttributeError, StopIteration, TypeError):
+        return "unknown"
+
+
+def available_host_memory_bytes():
+    """Use the tighter cgroup or host RAM limit when estimating safe headroom."""
+    available = None
+    try:
+        values = {}
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            key, raw = line.split(":", 1)
+            if key in {"MemAvailable"}:
+                values[key] = int(raw.split()[0]) * 1024
+        available = values.get("MemAvailable")
+    except (OSError, ValueError):
+        pass
+    try:
+        limit = int(Path("/sys/fs/cgroup/memory.max").read_text().strip())
+        current = int(Path("/sys/fs/cgroup/memory.current").read_text().strip())
+        if limit > 0:
+            cgroup_available = max(0, limit - current)
+            available = cgroup_available if available is None else min(available, cgroup_available)
+    except (OSError, ValueError):
+        pass
+    return available
+
+
+def model_size_bytes(model):
+    """Estimate parameter storage for a model before moving it into host RAM."""
+    try:
+        return sum(int(parameter.numel()) * int(parameter.element_size()) for parameter in model.parameters())
+    except (AttributeError, TypeError, RuntimeError):
+        return 0
+
+
+def move_model(model, device):
+    """Move a resident model safely and return its resulting device label."""
+    if model is None:
+        return "none"
+    if device == "cpu" and model_device(model).startswith("cpu"):
+        return "cpu"
+    if device == "cpu":
+        required = int(model_size_bytes(model) * 1.25)
+        available = available_host_memory_bytes()
+        if required and available is not None and available < required:
+            raise MemoryError(
+                f"insufficient host RAM for model offload: need {required} bytes, "
+                f"available {available} bytes"
+            )
+    mover = getattr(model, "to", None)
+    if not callable(mover):
+        raise TypeError("resident model does not support device transfer")
+    if device == "cpu":
+        try:
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+        except (ImportError, RuntimeError):
+            pass
+    mover(device)
+    if device == "cpu":
+        empty_gpu_cache()
+    return model_device(model)
+
+
 def release(model=None):
     if model is not None:
         del model

@@ -99,6 +99,7 @@ class StockTests(unittest.TestCase):
 
     def execute(self, *responses, **kw):
         self.api.side_effect = responses
+        kw.setdefault("min_stocks", 0)
         stats = sx.extract(self.events, self.links, self.ctx, sx.Settings(enabled=True, **kw))
         self.data = self.ctx.read_json("event_stock_relations.json")
         self.audit = self.ctx.read_report("stock_extraction_audit.json")
@@ -129,7 +130,7 @@ class StockTests(unittest.TestCase):
         )
         self.assertEqual(self.stocks[0]["reason"], self.stocks[0]["selection_reason"])
         self.assertEqual(stats["events_without_stocks"], 1)
-        self.assertAlmostEqual(stats["estimated_cost_usd"], 0.010027)
+        self.assertAlmostEqual(stats["estimated_cost_usd"], 0.0100135)
         req = self.api.call_args.kwargs
         self.assertEqual(req["tools"], [{"type": "web_search"}])
         self.assertEqual(req["model"], "gpt-6-luna")
@@ -195,7 +196,7 @@ class StockTests(unittest.TestCase):
         self.assertTrue(all(stock["verification_status"] == "UNVERIFIED" for stock in self.stocks))
         self.assertEqual(
             next(stock for stock in self.stocks if stock["exchange"] == "LSE")["currency"],
-            "UNKNOWN",
+            "GBP",
         )
 
     def test_multimarket_kr_and_duplicate(self):
@@ -286,6 +287,58 @@ class StockTests(unittest.TestCase):
         with patch.dict(os.environ, {"GEOPULSE_STOCK_EXTRACTION": "0"}, clear=True):
             self.assertFalse(sx.Settings.load().enabled)
 
+    def test_cache_key_isolated_by_policy_model_and_search(self):
+        context = next(sx.contexts(self.events, self.links))
+        with patch.dict(os.environ, {}, clear=True):
+            luna = sx.Settings(model_provider="luna", web_search=True)
+            no_search = sx.Settings(model_provider="luna", web_search=False)
+            qwen = sx.Settings(model_provider="qwen", web_search=True)
+            keys = {
+                sx.cache_path(self.ctx.cache_dir, context, luna),
+                sx.cache_path(self.ctx.cache_dir, context, no_search),
+                sx.cache_path(self.ctx.cache_dir, context, qwen),
+                sx.cache_path(self.ctx.cache_dir, context, sx.Settings(min_stocks=4)),
+            }
+        self.assertEqual(len(keys), 4)
+
+    def test_first_pass_below_minimum_triggers_expansion_and_caps_output(self):
+        first = response(row("a", candidate()))
+        expanded = response(row(
+            "a",
+            candidate(ticker="X2", relationship_type="SUPPLIER", relevance_grade="B"),
+            candidate(ticker="X3", relationship_type="INDUSTRY", relevance_grade="C"),
+            candidate(ticker="X4", relationship_type="CUSTOMER", relevance_grade="B"),
+        ))
+        self.api.side_effect = [first, expanded]
+        settings = sx.Settings(enabled=True, min_stocks=3, target_stocks=5, max_stocks=3)
+        sx.extract(self.events, self.links, self.ctx, settings)
+        self.data = self.ctx.read_json("event_stock_relations.json")
+        self.audit = self.ctx.read_report("stock_extraction_audit.json")
+        self.assertEqual(len(self.data[0]["related_stocks"]), 3)
+        self.assertEqual(self.audit["statistics"]["api_calls"], 2)
+        self.assertEqual(self.audit["extraction_policy"]["minimum"], 3)
+        self.assertEqual(self.api.call_args_list[1].kwargs["model"], "gpt-6-luna")
+
+    def test_failed_expansion_keeps_successful_first_pass_analysis(self):
+        response_row = response(row("a", candidate()))
+        error = RuntimeError("expansion request failed")
+        self.api.side_effect = [response_row, error]
+        settings = sx.Settings(
+            enabled=True, min_stocks=3, target_stocks=5, max_stocks=10,
+            retries=0,
+        )
+
+        stats = sx.extract(self.events, self.links, self.ctx, settings)
+        self.data = self.ctx.read_json("event_stock_relations.json")
+        self.audit = self.ctx.read_report("stock_extraction_audit.json")
+        event_audit = self.audit["events"][0]
+
+        self.assertEqual(stats["failed_events"], 0)
+        self.assertEqual(event_audit["status"], "analyzed")
+        self.assertEqual(event_audit["expansion_failure"], "RuntimeError")
+        self.assertEqual(len(self.data[0]["related_stocks"]), 1)
+        sx.validate_results(self.data, self.audit, self.events)
+
     def test_invalid_configuration_does_not_call_openai(self):
         with patch.dict(
             os.environ,
@@ -369,7 +422,7 @@ class StockTests(unittest.TestCase):
             self.events,
             self.links,
             self.ctx,
-            sx.Settings(enabled=True),
+            sx.Settings(enabled=True, min_stocks=0),
             use_grok=False,
         )
 
@@ -438,6 +491,7 @@ class StockTests(unittest.TestCase):
                 os.environ,
                 {
                     "GEOPULSE_LOCAL_LLM_BASE_URL": "http://mock/v1",
+                    "GEOPULSE_STOCK_LOCAL_LLM": "1",
                     "GEOPULSE_STOCK_LOCAL_MAX_BATCH_SIZE": "4",
                 },
                 clear=False,
@@ -449,7 +503,7 @@ class StockTests(unittest.TestCase):
             sx._search(
                 inputs,
                 audit,
-                sx.Settings(batch_size=2, workers=1, limit=10, retries=1, ttl_hours=0),
+                sx.Settings(batch_size=2, workers=1, limit=10, retries=1, ttl_hours=0, model_provider="qwen"),
                 self.ctx.run_dir / "local-stock-cache",
                 calls,
             )

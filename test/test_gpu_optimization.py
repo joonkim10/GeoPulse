@@ -541,3 +541,37 @@ class ImportanceReviewTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModelResidencyTests(unittest.TestCase):
+    def test_cpu_offload_keeps_model_object_and_releases_cuda_cache(self):
+        class Model:
+            device = "cuda:0"
+
+            def __init__(self):
+                self.moves = []
+
+            def to(self, device):
+                self.moves.append(device)
+                self.device = device
+                return self
+
+        model = Model()
+        with patch.object(local_model_runtime, "empty_gpu_cache") as empty:
+            result = local_model_runtime.move_model(model, "cpu")
+        self.assertIs(result and model, model)
+        self.assertEqual(model.device, "cpu")
+        self.assertEqual(model.moves, ["cpu"])
+        empty.assert_called_once_with()
+
+    def test_cpu_resident_model_does_not_move_or_clear_cache_twice(self):
+        class Model:
+            device = "cpu"
+
+            def to(self, device):
+                self.fail(f"unexpected transfer to {device}")
+
+        model = Model()
+        with patch.object(local_model_runtime, "empty_gpu_cache") as empty:
+            self.assertEqual(local_model_runtime.move_model(model, "cpu"), "cpu")
+        empty.assert_not_called()

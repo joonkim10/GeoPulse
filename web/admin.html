@@ -276,6 +276,17 @@
               </select>
               <small id="importance-mode-help">수집 단계에서 임베딩 기반 또는 로컬 Qwen3.5-27B 직접 분류를 선택합니다.</small>
             </label>
+            <fieldset class="checkpoint-field">
+              <legend>관련주 추출</legend>
+              <label for="stock-model">모델</label>
+              <select id="stock-model"><option value="luna">GPT-6 Luna</option><option value="qwen">로컬 Qwen</option></select>
+              <label class="grok-option"><span>웹 검색</span><input id="stock-web-search" type="checkbox" checked></label>
+              <div class="stock-counts">
+                <label for="stock-min">최소 <input id="stock-min" type="number" min="0" max="10" value="3"></label>
+                <label for="stock-target">목표 <input id="stock-target" type="number" min="1" max="10" value="5"></label>
+                <label for="stock-max">최대 <input id="stock-max" type="number" min="1" max="10" value="10"></label>
+              </div>
+            </fieldset>
             <label class="grok-option">
               <span class="grok-option-copy">
                 <strong>Grok 사용</strong>

@@ -107,8 +107,6 @@ def get_model(*, allow_fallback=True, require_cuda=False):
     global _MODEL, _MODEL_ID, _MODEL_REVISION, _PRECISION
     global _MODEL_LEASE, _LOAD_SECONDS, _FALLBACK_REASON, _FALLBACK_DETAIL
     if _MODEL is not None:
-        if require_cuda and runtime.preferred_device() != "cuda":
-            raise RuntimeError("CUDA is required for cache-miss embedding inference")
         if (
             not allow_fallback
             and _MODEL_ID is not None
@@ -118,6 +116,18 @@ def get_model(*, allow_fallback=True, require_cuda=False):
                 f"Loaded embedding model {_MODEL_ID!r} does not match "
                 f"requested model {configured_model_id()!r}"
             )
+        desired_device = runtime.preferred_device()
+        if require_cuda and desired_device != "cuda":
+            raise RuntimeError("CUDA is required for cache-miss embedding inference")
+        if runtime.model_device(_MODEL).startswith("cpu") and desired_device == "cuda":
+            lease = _acquire_lease("qwen_embedding_cached", "cuda")
+            try:
+                runtime.move_model(_MODEL, "cuda")
+            except Exception:
+                if lease:
+                    lease.__exit__(None, None, None)
+                raise
+            _MODEL_LEASE = lease
         return _MODEL
 
     print(f"[MODEL] embedding initializing model={configured_model_id()}", flush=True)
@@ -538,21 +548,12 @@ def precompute_event_embeddings(articles):
 
 
 def release_model():
-    """Drop all model references before waking the local generation server."""
-    global _MODEL, _MODEL_ID, _MODEL_REVISION, _PRECISION, _MODEL_LEASE
-    global _LOAD_SECONDS, _FALLBACK_REASON, _FALLBACK_DETAIL
+    """Keep model weights in CPU RAM while releasing the GPU lease."""
+    global _MODEL_LEASE
     model = _MODEL
     lease = _MODEL_LEASE
-    _MODEL = None
-    _MODEL_ID = None
-    _MODEL_REVISION = None
-    _PRECISION = None
+    if model is not None and runtime.model_device(model).startswith("cuda"):
+        runtime.move_model(model, "cpu")
     _MODEL_LEASE = None
-    _LOAD_SECONDS = 0.0
-    _FALLBACK_REASON = None
-    _FALLBACK_DETAIL = None
-    if model is not None:
-        del model
-    runtime.empty_gpu_cache()
     if lease is not None:
         lease.__exit__(None, None, None)

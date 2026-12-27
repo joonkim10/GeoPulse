@@ -366,6 +366,7 @@ def _load_run_state():
         "use_grok": None,
         "map_localization_enabled": None,
         "importance_mode": "embedding",
+        "stock_settings": {"model": "luna", "web_search": True, "min": 3, "target": 5, "max": 10},
         "checkpoint": "collection",
         "source_run_id": None,
         "return_code": None,
@@ -379,6 +380,7 @@ RUN_STATE = _load_run_state()
 RUN_STATE.setdefault("stop_requested", False)
 RUN_STATE.setdefault("map_localization_enabled", None)
 RUN_STATE.setdefault("importance_mode", "embedding")
+RUN_STATE.setdefault("stock_settings", {"model": "luna", "web_search": True, "min": 3, "target": 5, "max": 10})
 RUN_PROCESS = None
 
 if RUN_STATE.get("status") in {"starting", "running", "stopping"}:
@@ -539,6 +541,7 @@ def _record_terminal_run(run):
             "id", "status", "started_at", "finished_at", "return_code",
             "selected_feed_count", "use_grok", "map_localization_enabled",
             "importance_mode", "checkpoint", "source_run_id",
+            "stock_settings",
         )
     }
     record["metrics"] = _run_metrics_for_id(run["id"])
@@ -610,6 +613,7 @@ def _run_history_payload(limit=50):
                 "id", "status", "started_at", "finished_at", "return_code",
                 "selected_feed_count", "use_grok", "map_localization_enabled",
                 "importance_mode", "checkpoint", "source_run_id",
+                "stock_settings",
             )
         }
     if current.get("id") and current["id"] not in by_id:
@@ -1656,6 +1660,7 @@ def _state_payload():
                 "use_grok",
                 "map_localization_enabled",
                 "importance_mode",
+                "stock_settings",
                 "checkpoint",
                 "source_run_id",
             )
@@ -1703,6 +1708,7 @@ def _run_pipeline(
     source_run_id=None,
     map_localization_enabled=True,
     importance_mode="embedding",
+    stock_settings=None,
 ):
     global RUN_PROCESS
 
@@ -1712,6 +1718,12 @@ def _run_pipeline(
     environment["GEOPULSE_MAP_LOCALIZATION"] = (
         "1" if map_localization_enabled else "0"
     )
+    stock_settings = stock_settings or {}
+    environment["GEOPULSE_STOCK_MODEL"] = stock_settings.get("model", "luna")
+    environment["GEOPULSE_STOCK_LOCAL_LLM"] = "1" if stock_settings.get("model") == "qwen" else "0"
+    environment["GEOPULSE_STOCK_WEB_SEARCH"] = "1" if stock_settings.get("web_search", True) else "0"
+    for name in ("min", "target", "max"):
+        environment[f"GEOPULSE_STOCK_{name.upper()}_STOCKS"] = str(stock_settings.get(name, {"min": 3, "target": 5, "max": 10}[name]))
     command = [
         sys.executable,
         str(ROOT_DIR / "main.py"),
@@ -2776,6 +2788,7 @@ class AdminHandler(BaseHTTPRequestHandler):
         use_grok = request.get("use_grok", True)
         map_localization_enabled = request.get("map_localization_enabled", True)
         importance_mode = request.get("importance_mode", "embedding")
+        stock_settings = request.get("stock_settings", {})
         checkpoint = request.get("checkpoint", "collection")
         if not isinstance(importance_mode, str) or importance_mode not in {
             "embedding", "direct_llm",
@@ -2853,6 +2866,22 @@ class AdminHandler(BaseHTTPRequestHandler):
                 400,
             )
             return
+        if not isinstance(stock_settings, dict):
+            self._send_error_json("Related stock settings must be an object", 400)
+            return
+        stock_model = stock_settings.get("model", "luna")
+        stock_web_search = stock_settings.get("web_search", True)
+        stock_min = stock_settings.get("min", 3)
+        stock_target = stock_settings.get("target", 5)
+        stock_max = stock_settings.get("max", 10)
+        if (stock_model not in {"qwen", "luna"} or type(stock_web_search) is not bool
+                or any(type(value) is not int for value in (stock_min, stock_target, stock_max))
+                or not (0 <= stock_min <= stock_target <= stock_max <= 10)
+                or stock_target < 1 or stock_max < 1):
+            self._send_error_json("Invalid related stock extraction settings", 400)
+            return
+        stock_settings = {"model": stock_model, "web_search": stock_web_search,
+                          "min": stock_min, "target": stock_target, "max": stock_max}
 
         if checkpoint == "collection":
             try:
@@ -2876,6 +2905,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "use_grok": use_grok,
                 "map_localization_enabled": map_localization_enabled,
                 "importance_mode": importance_mode,
+                "stock_settings": stock_settings,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
                 "return_code": None,
@@ -2894,6 +2924,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 source_run_id,
                 map_localization_enabled,
                 importance_mode,
+                stock_settings,
             ),
             name=f"geopulse-run-{run_id}",
             daemon=True,
@@ -2907,6 +2938,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "use_grok": use_grok,
                 "map_localization_enabled": map_localization_enabled,
                 "importance_mode": importance_mode,
+                "stock_settings": stock_settings,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
             }

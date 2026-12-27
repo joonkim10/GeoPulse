@@ -616,6 +616,13 @@
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
     const importanceMode = $("#importance-mode").value;
+    const stockSettings = {
+      model: $("#stock-model").value,
+      web_search: $("#stock-web-search").checked,
+      min: Number($("#stock-min").value),
+      target: Number($("#stock-target").value),
+      max: Number($("#stock-max").value)
+    };
     setRunPending(true);
     try {
       const result = await requestJson("/api/admin/runs", {
@@ -627,6 +634,7 @@
           use_grok: useGrok,
           map_localization_enabled: mapLocalizationEnabled,
           importance_mode: importanceMode,
+          stock_settings: stockSettings,
           checkpoint,
           source_run_id: fullRun ? null : state.latestPublishedRunId
         })

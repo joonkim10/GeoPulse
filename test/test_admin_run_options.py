@@ -144,7 +144,8 @@ class AdminRunOptionTests(unittest.TestCase):
         self.assertEqual(worker_class.call_args.kwargs["args"][1], [])
         self.assertEqual(
             worker_class.call_args.kwargs["args"][3:],
-            ("location", "published-source", True, "embedding"),
+            ("location", "published-source", True, "embedding",
+             {"model": "luna", "web_search": True, "min": 3, "target": 5, "max": 10}),
         )
 
     def test_run_api_accepts_direct_importance_mode_and_passes_it_to_worker(self):
@@ -164,9 +165,35 @@ class AdminRunOptionTests(unittest.TestCase):
         self.assertEqual(handler.response[0], 202)
         self.assertEqual(handler.response[1]["run"]["importance_mode"], "direct_llm")
         self.assertEqual(
-            worker_class.call_args.kwargs["args"][-1],
+            worker_class.call_args.kwargs["args"][-2],
             "direct_llm",
         )
+        self.assertEqual(
+            worker_class.call_args.kwargs["args"][-1],
+            {"model": "luna", "web_search": True, "min": 3, "target": 5, "max": 10},
+        )
+
+    def test_run_api_passes_custom_stock_extraction_settings(self):
+        stock_settings = {
+            "model": "qwen", "web_search": False,
+            "min": 2, "target": 4, "max": 8,
+        }
+        handler = FakeAdminHandler({
+            "confirmed": True,
+            "feed_ids": ["BBC:world"],
+            "stock_settings": stock_settings,
+        })
+        with (
+            patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 202)
+        self.assertEqual(handler.response[1]["run"]["stock_settings"], stock_settings)
+        self.assertEqual(worker_class.call_args.kwargs["args"][-1], stock_settings)
 
     def test_run_api_rejects_unknown_importance_mode(self):
         handler = FakeAdminHandler({
@@ -201,8 +228,10 @@ class AdminRunOptionTests(unittest.TestCase):
         self.assertEqual(handler.response[0], 400)
         worker_class.assert_not_called()
 
-    def test_run_api_accepts_stock_and_map_checkpoints(self):
-        for checkpoint in ("stock_extraction", "map_localization"):
+    def test_run_api_accepts_relationship_stock_and_map_checkpoints(self):
+        for checkpoint in (
+            "relationship_verification", "stock_extraction", "map_localization"
+        ):
             with self.subTest(checkpoint=checkpoint):
                 handler = FakeAdminHandler({
                     "confirmed": True,
@@ -227,8 +256,46 @@ class AdminRunOptionTests(unittest.TestCase):
                 self.assertEqual(handler.response[1]["run"]["checkpoint"], checkpoint)
                 self.assertEqual(
                     worker_class.call_args.kwargs["args"][3:],
-                    (checkpoint, "published-source", True, "embedding"),
+                    (checkpoint, "published-source", True, "embedding",
+                     {"model": "luna", "web_search": True, "min": 3, "target": 5, "max": 10}),
                 )
+
+    def test_relationship_checkpoint_accepts_valid_recovered_nonlatest_source(self):
+        handler = FakeAdminHandler({
+            "confirmed": True,
+            "feed_ids": [],
+            "use_grok": False,
+            "checkpoint": "relationship_verification",
+            "source_run_id": "recovered-source",
+        })
+        with (
+            patch.object(admin_server, "RUN_STATE", {"status": "completed"}),
+            patch.object(admin_server, "RUN_LOCK", threading.Lock()),
+            patch.object(admin_server, "_save_run_state"),
+            patch(
+                "admin_server.resolve_published_run",
+                return_value=("latest-source", Path("/latest-source"), {}),
+            ),
+            patch(
+                "admin_server.validate_run_artifacts",
+                return_value={"pending_review": 0},
+            ) as validate_source,
+            patch("admin_server.threading.Thread") as worker_class,
+        ):
+            handler.do_POST()
+
+        self.assertEqual(handler.response[0], 202)
+        self.assertEqual(handler.response[1]["run"]["source_run_id"], "recovered-source")
+        validate_source.assert_called_once_with(
+            admin_server.RUNS_DIR / "recovered-source",
+            "recovered-source",
+            check_manifest=True,
+            require_analysis=True,
+        )
+        self.assertEqual(
+            worker_class.call_args.kwargs["args"][3:5],
+            ("relationship_verification", "recovered-source"),
+        )
 
     def test_run_api_rejects_checkpoint_if_published_source_changed(self):
         handler = FakeAdminHandler({

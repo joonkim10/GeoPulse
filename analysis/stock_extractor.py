@@ -25,7 +25,8 @@ try:
     )
 except OSError:
     PROMPT = ""
-VERSION = "4"
+VERSION = "5"
+POLICY_VERSION = "1"
 MODEL = "gpt-6-luna"
 REASONING_EFFORT = "medium"
 WEB_SEARCH_TOOL = {"type": "web_search"}
@@ -36,10 +37,10 @@ LOCAL_PROMPT_ADDENDUM = (
     "does not directly support a public company being affected."
 )
 WEB_SEARCH_COST_USD = 0.01
-INPUT_COST_PER_MILLION_USD = 0.10
-CACHED_INPUT_COST_PER_MILLION_USD = 0.01
-INPUT_CACHE_WRITE_COST_PER_MILLION_USD = 0.125
-OUTPUT_COST_PER_MILLION_USD = 0.50
+INPUT_COST_PER_MILLION_USD = 0.05
+CACHED_INPUT_COST_PER_MILLION_USD = 0.005
+INPUT_CACHE_WRITE_COST_PER_MILLION_USD = 0.0625
+OUTPUT_COST_PER_MILLION_USD = 0.25
 RELATIONS = Literal["DIRECT", "SUPPLIER", "CUSTOMER", "COMPETITOR", "INDUSTRY", "INDIRECT"]
 
 @dataclass(frozen=True)
@@ -54,6 +55,16 @@ MARKETS = {
     "NYSE": Market("US", "USD", ""),
     "KOSPI": Market("KR", "KRW", ".KS"),
     "KOSDAQ": Market("KR", "KRW", ".KQ"),
+    "TSE": Market("JP", "JPY", ".T"),
+    "JPX": Market("JP", "JPY", ".T"),
+    "SSE": Market("CN", "CNY", ".SS"),
+    "SZSE": Market("CN", "CNY", ".SZ"),
+    "LSE": Market("GB", "GBP", ".L"),
+    "XETRA": Market("DE", "EUR", ".DE"),
+    "FWB": Market("DE", "EUR", ".F"),
+    "EURONEXT PARIS": Market("FR", "EUR", ".PA"),
+    "EURONEXT AMSTERDAM": Market("NL", "EUR", ".AS"),
+    "SIX": Market("CH", "CHF", ".SW"),
 }
 
 
@@ -130,13 +141,21 @@ class Settings:
     limit: int = 80
     retries: int = 1
     ttl_hours: int = 24
+    model_provider: str = "luna"
+    web_search: bool = True
+    min_stocks: int = 3
+    target_stocks: int = 5
+    max_stocks: int = 10
 
     @classmethod
     def load(cls):
         def number(key, default, minimum, maximum):
             return min(maximum, max(minimum, int(os.getenv("GEOPULSE_STOCK_" + key, default))))
 
-        return cls(
+        provider = os.getenv("GEOPULSE_STOCK_MODEL", "luna").strip().lower()
+        if provider not in {"qwen", "luna"}:
+            raise ValueError("GEOPULSE_STOCK_MODEL must be qwen or luna")
+        settings = cls(
             os.getenv("GEOPULSE_STOCK_EXTRACTION", "1").strip().lower()
             in ("1", "true", "yes", "on"),
             number("BATCH_SIZE", 3, 1, 8),
@@ -144,7 +163,15 @@ class Settings:
             number("MAX_CALLS", 80, 0, 1000),
             number("RETRIES", 1, 0, 2),
             number("TTL_HOURS", 24, 0, 168),
+            provider,
+            os.getenv("GEOPULSE_STOCK_WEB_SEARCH", "1").strip().lower() in ("1", "true", "yes", "on"),
+            number("MIN_STOCKS", 3, 0, 10),
+            number("TARGET_STOCKS", 5, 1, 10),
+            number("MAX_STOCKS", 10, 1, 10),
         )
+        if not (settings.min_stocks <= settings.target_stocks <= settings.max_stocks):
+            raise ValueError("Stock counts must satisfy minimum <= target <= maximum")
+        return settings
 
 
 def _client():
@@ -267,12 +294,14 @@ def to_stock(c):
         currency=market.currency if market else "UNKNOWN",
         yahoo_ticker=yahoo_ticker,
         relationship_type=c.relationship_type,
+        relevance_grade=c.relevance_grade,
+        impact_direction=c.impact_direction,
+        confidence=c.confidence,
         relevance_score=c.relevance_score,
         reason=reason,
         selection_reason=reason,
-        evidence_urls=sorted(
-            {normalized(url) for url in c.event_urls if normalized(url)}
-        ),
+        evidence_urls=sorted({normalized(url) for url in c.evidence_urls if normalized(url)}
+                             | {normalized(url) for url in c.event_urls if normalized(url)}),
         # This status is deliberately not VERIFIED: listing research is no longer
         # independently checked by GeoPulse after GPT selects the candidate.
         verification_status="UNVERIFIED",
@@ -292,6 +321,10 @@ def select(row, citations=None):
 
     for c in row.candidates:
         stock = to_stock(c)
+        if citations:
+            stock.evidence_urls = sorted(set(stock.evidence_urls) | {
+                normalized(url) for url in citations if normalized(url)
+            })
         key = stock.exchange, stock.ticker
         if key in selected:
             old = selected[key]
@@ -306,7 +339,7 @@ def select(row, citations=None):
     ), excluded
 
 
-def request(batch, client):
+def request(batch, client, *, model=MODEL, web_search=True, expansion=False):
     prompt = (
         PROMPT
         + "\nMarkets (exchange: country): "
@@ -314,12 +347,15 @@ def request(batch, client):
         + "\nEvents:\n"
         + json.dumps(batch, ensure_ascii=False)
     )
+    if expansion:
+        prompt += "\nEXPANSION PASS: Actively find additional supported listed companies until the event approaches its target count. Search suppliers, customers, competitors, industry participants, commodities, macroeconomic transmission and global markets. Do not repeat candidates already found."
+    options = {}
+    if web_search:
+        options = {"tools": [WEB_SEARCH_TOOL], "tool_choice": "required", "max_tool_calls": 12}
     response = client.responses.create(
-        model=MODEL,
+        model=model,
         reasoning={"effort": REASONING_EFFORT},
-        tools=[WEB_SEARCH_TOOL],
-        tool_choice="required",
-        max_tool_calls=12,
+        **options,
         max_output_tokens=max(4096, 2048 * len(batch)),
         store=False,
         input=prompt,
@@ -462,16 +498,19 @@ def decode(payload, expected):
     return rows, sources
 
 
-def cache_path(directory, context):
+def cache_path(directory, context, settings=None, *, expansion=False):
     from analysis import local_llm
-    local_mode = _local_stock_enabled()
+    settings = settings or Settings.load()
+    local_mode = settings.model_provider == "qwen" and _local_stock_enabled()
     selected_model = local_llm.model_id() if local_mode else MODEL
     key = json.dumps(
         [
             VERSION,
+            POLICY_VERSION,
             PROMPT,
             SCHEMA,
             "local_vllm" if local_mode else "openai_responses",
+            settings.model_provider,
             selected_model,
             (
                 os.getenv("GEOPULSE_STOCK_LOCAL_REASONING", "none")
@@ -479,6 +518,11 @@ def cache_path(directory, context):
                 else REASONING_EFFORT
             ),
             LOCAL_PROMPT_ADDENDUM if local_mode else WEB_SEARCH_TOOL,
+            settings.web_search,
+            settings.min_stocks,
+            settings.target_stocks,
+            settings.max_stocks,
+            "expansion" if expansion else "initial",
             sorted(MARKETS),
             context,
         ],
@@ -604,12 +648,22 @@ def _filter_local_rows(rows, contexts_by_id):
     return rejected
 
 
-def _search(inputs, audit, settings, cache, calls, client_factory=None):
+def _mark_search_failure(record, failure):
+    """Keep a successful first-pass row when an optional expansion pass fails."""
+    if "row" in record:
+        record["status"] = "analyzed"
+        record["expansion_failure"] = failure
+        record.pop("failure", None)
+    else:
+        record.update(status="failed", failure=failure)
+
+
+def _search(inputs, audit, settings, cache, calls, client_factory=None, *, expansion=False):
     pending = {}
     paths = {}
     for context in inputs:
         key = context["event_id"]
-        path = paths[key] = cache_path(cache, context)
+        path = paths[key] = cache_path(cache, context, settings, expansion=expansion)
         hit = restore(path, key, settings.ttl_hours)
         if hit:
             audit[key].update(hit, status="cached")
@@ -617,7 +671,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             pending[key] = context
     if not pending:
         return
-    local_mode = _local_stock_enabled()
+    local_mode = settings.model_provider == "qwen" and _local_stock_enabled()
     try:
         if local_mode:
             from analysis.local_llm import LocalResponsesClient
@@ -634,19 +688,23 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             if fallback_enabled and os.getenv("OPENAI_API_KEY", "").strip():
                 cloud_client = _client()
         else:
+            if settings.model_provider == "qwen":
+                for key in pending:
+                    _mark_search_failure(audit[key], "local_qwen_unavailable")
+                return
             if not os.getenv("OPENAI_API_KEY", "").strip():
                 for key in pending:
-                    audit[key].update(status="failed", failure="missing_credentials")
+                    _mark_search_failure(audit[key], "missing_credentials")
                 return
             client = (client_factory or _client)()
             cloud_client = None
     except Exception as exc:  # noqa: BLE001 - keep provider details out of the audit
         for key in pending:
-            audit[key].update(status="failed", failure=type(exc).__name__)
+            _mark_search_failure(audit[key], type(exc).__name__)
         return
     if client is None:
         for key in pending:
-            audit[key].update(status="failed", failure="client_unavailable")
+            _mark_search_failure(audit[key], "client_unavailable")
         return
     retry_after = 0
     worker_count = 1 if local_mode else settings.workers
@@ -671,7 +729,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
             ]
             for group in batches[max(0, settings.limit - len(calls)) :]:
                 for key in group:
-                    audit[key].update(status="failed", failure="call_limit")
+                    _mark_search_failure(audit[key], "call_limit")
                     del pending[key]
             batches = batches[: max(0, settings.limit - len(calls))]
             stop_reason = None
@@ -679,7 +737,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                 if len(calls) >= settings.limit:
                     for remaining_group in batches[offset:]:
                         for key in remaining_group:
-                            audit[key].update(status="failed", failure="call_limit")
+                            _mark_search_failure(audit[key], "call_limit")
                             pending.pop(key, None)
                     break
                 # Do not queue the entire run before we know if the key is valid.
@@ -702,7 +760,10 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                             )
                         )
                     else:
-                        jobs.append(pool.submit(request, group_contexts, client))
+                        jobs.append(pool.submit(
+                            request, group_contexts, client, model=MODEL,
+                            web_search=settings.web_search, expansion=expansion,
+                        ))
                 for group, job in zip(window, jobs):
                     provider = "local_vllm" if local_mode else "openai"
                     entry = {
@@ -721,7 +782,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                             if local_mode
                             else REASONING_EFFORT
                         ),
-                        "web_search_enabled": not local_mode,
+                        "web_search_enabled": settings.web_search and not local_mode,
                         "event_ids": group,
                         "batch_size": len(group),
                         "attempt": attempt + 1,
@@ -786,7 +847,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                                 usage_entry["web_search_calls"] > 0
                             )
                         if (
-                            (not local_mode or fallback_used)
+                            settings.web_search and (not local_mode or fallback_used)
                             and not usage_entry["web_search"]
                         ):
                             rows = {}
@@ -841,6 +902,12 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                         if len(matches) == 1:
                             try:
                                 row = SearchRow.model_validate(matches[0])
+                                if expansion and "row" in record:
+                                    old_row = SearchRow.model_validate(record["row"])
+                                    row = SearchRow(
+                                        event_id=row.event_id,
+                                        candidates=old_row.candidates + row.candidates,
+                                    )
                                 data = {
                                     "row": row.model_dump(),
                                     "sources": sorted(sources),
@@ -858,7 +925,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                                 continue
                             except ValidationError:
                                 error = "invalid_schema"
-                        record.update(status="failed", failure=error)
+                        _mark_search_failure(record, error)
                         record["failures"].append({"call_id": entry["call_id"], "error": error})
                         if not retry:
                             del pending[key]
@@ -871,7 +938,7 @@ def _search(inputs, audit, settings, cache, calls, client_factory=None):
                 if stop_reason:
                     print(f"[STOCK SKIP] {stop_reason}")
                     for key in pending:
-                        audit[key].update(status="failed", failure=stop_reason)
+                        _mark_search_failure(audit[key], stop_reason)
                     return
 
 
@@ -940,14 +1007,30 @@ def extract(
             calls,
             client_factory=client_factory,
         )
+        expansion_inputs = []
+        for context in contexts(events, links):
+            record = audit[context["event_id"]]
+            if record.get("row"):
+                try:
+                    selected, _ = select(SearchRow.model_validate(record["row"]))
+                    if len(selected) < settings.min_stocks:
+                        expansion_inputs.append(context)
+                except ValidationError:
+                    pass
+        if expansion_inputs and settings.limit > len(calls):
+            _search(
+                expansion_inputs, audit, settings,
+                ctx.cache_dir / "stock_extraction", calls,
+                client_factory=client_factory, expansion=True,
+            )
         if not calls and not skip_reason:
             skip_reason = "all events served from cache"
     if skip_reason:
         print(f"[STOCK SKIP] {skip_reason}")
-    return save_results(events, ctx, enabled, skip_reason, audit, calls, start)
+    return save_results(events, ctx, enabled, skip_reason, audit, calls, start, settings)
 
 
-def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
+def save_results(events, ctx, enabled, skip_reason, audit, calls, start, settings=None):
     results = []
     unique = set()
     verified = set()
@@ -957,6 +1040,12 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
             row = SearchRow.model_validate(record.pop("row"))
             record["candidates"] = [c.model_dump() for c in row.candidates]
             stocks, excluded = select(row, set(record["sources"]))
+            stocks = stocks[: (settings.max_stocks if settings else 10)]
+            if len(stocks) < (settings.min_stocks if settings else 3):
+                record["minimum_exception"] = (
+                    "insufficient_supported_candidates_after_expansion"
+                    if stocks else "no_supported_public_company_connection"
+                )
         for stock in stocks:
             pair = (stock.exchange, stock.ticker)
             unique.add(pair)
@@ -1005,11 +1094,20 @@ def save_results(events, ctx, enabled, skip_reason, audit, calls, start):
             "run_id": ctx.run_id,
             "enabled": enabled,
             "skip_reason": skip_reason,
-            "provider": "openai",
-            "model": MODEL,
+            "provider": "local_vllm" if settings and settings.model_provider == "qwen" else "openai",
+            "model": (os.getenv("GEOPULSE_LOCAL_LLM_MODEL", "Qwen/Qwen3.5-27B-GPTQ-Int4")
+                      if settings and settings.model_provider == "qwen" else MODEL),
             "reasoning_effort": REASONING_EFFORT,
-            "web_search": True,
+            "web_search": bool(settings and settings.web_search and settings.model_provider == "luna"),
             "prompt_version": VERSION,
+            "policy_version": POLICY_VERSION,
+            "extraction_policy": {
+                "minimum": settings.min_stocks if settings else 3,
+                "target": settings.target_stocks if settings else 5,
+                "maximum": settings.max_stocks if settings else 10,
+                "model_provider": settings.model_provider if settings else "luna",
+                "web_search_enabled": bool(settings and settings.web_search and settings.model_provider == "luna"),
+            },
             "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
             "statistics": stats,
             "calls": calls,

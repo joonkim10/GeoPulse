@@ -569,6 +569,32 @@ def generate_map_display_events(
         ctx,
         {item["event_id"] for item in eligible},
     )
+    # Virtual coordinates are display-only and never enter location records.
+    from analysis.ocean_overlay import build_ocean_overlay
+    source_ids = {e["event_id"] for e in events if isinstance(e, dict) and e.get("event_id")}
+    verified_links = _frontend_relationships(ctx, source_ids)
+    try:
+        audit = ctx.read_json("event_relationship_verification_audit.json")
+    except (OSError, ValueError):
+        audit = {}
+    graph = audit.get("causal_graph", {}) if isinstance(audit, dict) else {}
+    for edge in graph.get("edges", []):
+        if edge.get("verdict") != "CONFIRMED":
+            continue
+        a, b = edge.get("cause_event_id"), edge.get("effect_event_id")
+        if a in source_ids and b in source_ids and a != b:
+            verified_links.append({"event_a_id": a, "event_b_id": b,
+                                   "relationship_type": "CAUSAL",
+                                   "direction": "A_TO_B",
+                                   "reason": edge.get("explanation_ko", "")})
+    overlay = build_ocean_overlay(frontend_events, events, verified_links)
+    displayed_ids = {e["id"] for e in frontend_events} | {n["id"] for n in overlay["nodes"]}
+    overlay["relationships"] = [
+        row for row in verified_links
+        if row["event_a_id"] in displayed_ids and row["event_b_id"] in displayed_ids
+        and (row["event_a_id"] not in {e["id"] for e in frontend_events}
+             or row["event_b_id"] not in {e["id"] for e in frontend_events})
+    ]
     artifact = {
         "run_id": ctx.run_id,
         "schema_version": 1,
@@ -577,6 +603,7 @@ def generate_map_display_events(
         "prompt_sha256": PROMPT_HASH,
         "statistics": stats,
         "country_coordinate_generation": coordinate_report,
+        "virtual_ocean_overlay": overlay,
         "cache_error": cache_error,
         "configuration_error": config_error,
         "errors": errors,

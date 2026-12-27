@@ -49,6 +49,15 @@ def identity():
 def _load_model():
     global _MODEL, _MODEL_LEASE, _LOAD_SECONDS, _ACTUAL_MODEL_ID, _ACTUAL_REVISION
     if _MODEL is not None:
+        if runtime.model_device(_MODEL).startswith("cpu"):
+            lease = runtime.gpu_model_lease("qwen_reranker_cached", device="cuda")
+            lease.__enter__()
+            try:
+                runtime.move_model(_MODEL, "cuda")
+            except Exception:
+                lease.__exit__(None, None, None)
+                raise
+            _MODEL_LEASE = lease
         return _MODEL
     print(f"[MODEL] reranker initializing model={MODEL_ID}", flush=True)
     import torch
@@ -238,14 +247,12 @@ def rerank_pairs(articles, pairs, *, model=None):
 
 
 def release_model():
-    global _MODEL, _MODEL_LEASE, _LOAD_SECONDS
+    """Keep reranker weights in CPU RAM while releasing GPU memory."""
+    global _MODEL_LEASE
     model = _MODEL
     lease = _MODEL_LEASE
-    _MODEL = None
+    if model is not None and runtime.model_device(model).startswith("cuda"):
+        runtime.move_model(model, "cpu")
     _MODEL_LEASE = None
-    _LOAD_SECONDS = 0.0
-    if model is not None:
-        del model
-    runtime.empty_gpu_cache()
     if lease is not None:
         lease.__exit__(None, None, None)

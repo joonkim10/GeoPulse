@@ -55,6 +55,7 @@ class AnalysisPipelineTests(unittest.TestCase):
                 GEOPULSE_STOCK_BATCH_SIZE="4",
                 GEOPULSE_STOCK_MAX_CALLS="2",
                 GEOPULSE_STOCK_TTL_HOURS="24",
+                GEOPULSE_STOCK_MIN_STOCKS="0",
                 GEOPULSE_YFINANCE_ENABLED="1",
                 GEOPULSE_YFINANCE_MAX_TICKERS="10",
                 GEOPULSE_YFINANCE_CACHE_TTL_HOURS="6",
