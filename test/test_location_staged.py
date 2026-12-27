@@ -230,6 +230,43 @@ class StagedTests(unittest.TestCase):
         self.assertIs(self.audit[0]["stage3_required"], False)
         self.assertEqual(self.send.call_count, 1)
 
+    def test_local_stage2_closes_transport_after_success(self):
+        # Use the real local adapter, not the generic fake with close() in setUp.
+        from analysis import local_llm
+
+        with (
+            patch.dict(os.environ, GEOPULSE_LOCAL_LLM_BASE_URL="http://localhost:18765/v1"),
+            patch.object(local_llm, "OpenAI") as sdk_factory,
+            patch.object(local_llm._Responses, "create") as create,
+        ):
+            adapter = local_llm.LocalResponsesClient(allow_cloud_fallback=False)
+            self.client.side_effect = None
+            self.client.return_value = adapter
+            create.return_value = answer(result(2, located=True), search=False)
+            e = event()
+            e["articles"][0]["body"] = QUOTE
+            calls = self.process(e)
+            self.assertEqual([c["stage"] for c in calls], [2])
+            self.assertEqual(calls[0]["success_events"], 1)
+            self.assertEqual(e["primary_location"]["country_code"], "FR")
+            sdk_factory.return_value.close.assert_called_once_with()
+
+    def test_local_stage2_closes_transport_on_processing_error(self):
+        from analysis import local_llm
+
+        with (
+            patch.dict(os.environ, GEOPULSE_LOCAL_LLM_BASE_URL="http://localhost:18765/v1"),
+            patch.object(local_llm, "OpenAI") as sdk_factory,
+            patch.object(local_llm._Responses, "create", return_value=answer(result(2), search=False)),
+            patch.object(f, "_accept_batch", side_effect=RuntimeError("processing failed")),
+        ):
+            adapter = local_llm.LocalResponsesClient(allow_cloud_fallback=False)
+            self.client.side_effect = None
+            self.client.return_value = adapter
+            with self.assertRaisesRegex(RuntimeError, "processing failed"):
+                self.process()
+            sdk_factory.return_value.close.assert_called_once_with()
+
     @patch.object(config, "LOCATION_SEARCH_SOURCE_VALIDATION_ENABLED", True)
     def test_search_when_gpt_cannot_locate(self):
         self.send.side_effect = [answer(result(2)), answer(result(3, located=True))]

@@ -269,6 +269,10 @@ class _Responses:
             max_retries=0,
         )
 
+    def close(self):
+        """Close the HTTP transport owned by this Responses adapter."""
+        self._local.close()
+
     def create(self, **request):
         effort = (request.get("reasoning") or {}).get("effort", "none")
         schema_format = (request.get("text") or {}).get("format") or {}
@@ -376,6 +380,10 @@ class LocalResponsesClient:
             timeout,
             allow_cloud_fallback=allow_cloud_fallback,
         )
+
+    def close(self):
+        """Match the OpenAI client lifecycle used by the location dispatcher."""
+        self.responses.close()
 
 
 def responses_client(timeout=120, *, allow_cloud_fallback=None):
