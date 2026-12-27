@@ -36,7 +36,19 @@ class _VllmMockHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length", "0"))
         raw = self.rfile.read(length)
+        if self.path == "/tokenize":
+            self._json({"count": 12, "max_model_len": 16384})
+            return
+        if self.path == "/wake_up?tags=weights":
+            self.server.control_paths.append(self.path)
+            self._json({"status": "sleeping"})
+            return
+        if self.path == "/collective_rpc":
+            self.server.control_paths.append(json.loads(raw)["method"])
+            self._json({"results": [None]})
+            return
         if self.path == "/wake_up":
+            self.server.control_paths.append(self.path)
             self.server.sleeping = False
             self._json({"ok": True})
             return
@@ -121,6 +133,7 @@ class LocalMockServerTests(unittest.TestCase):
                 Path(self.temp_dir.name) / "gpu.lock",
             ),
         ):
+            os.environ.pop("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL", None)
             parsed, response = local_llm.chat_json(
                 "Classify the item.",
                 [{"article_id": "a1"}],
@@ -136,6 +149,10 @@ class LocalMockServerTests(unittest.TestCase):
             self.assertEqual(parsed["results"][0]["verdict"], "IMPORTANT")
             self.assertEqual(response.geopulse_provider, "local_vllm")
             self.assertFalse(self.server.sleeping)
+            self.assertEqual(
+                self.server.control_paths,
+                ["/wake_up"],
+            )
             request = self.server.chat_requests[0]
             self.assertEqual(request["model"], "mock-qwen")
             self.assertEqual(
@@ -152,7 +169,31 @@ class LocalMockServerTests(unittest.TestCase):
             )
             local_model_runtime.sleep_local_inference_server()
             self.assertTrue(self.server.sleeping)
-            self.assertIn("/sleep?level=2", self.server.control_paths)
+            self.assertIn("/sleep?level=1", self.server.control_paths)
+
+    def test_level_one_preserves_weights_and_failed_level_two_reload_blocks_generation(self):
+        with (
+            patch.dict(os.environ, GEOPULSE_LOCAL_LLM_GPU_MANAGEMENT="1",
+                       GEOPULSE_LOCAL_LLM_BASE_URL="http://mock/v1"),
+            patch.object(local_model_runtime, "GPU_LOCK_PATH", Path(self.temp_dir.name) / "gpu.lock"),
+            patch.object(local_model_runtime, "_control_request") as request,
+        ):
+            with patch.dict(os.environ, GEOPULSE_LOCAL_LLM_SLEEP_LEVEL="1"):
+                request.side_effect = [{"is_sleeping": True}, {"is_sleeping": True}, {}, {"is_sleeping": False}]
+                self.assertTrue(local_model_runtime._ensure_server_awake()[0])
+                self.assertEqual(
+                    [call.args[0] for call in request.call_args_list],
+                    ["/is_sleeping", "/is_sleeping", "/wake_up", "/is_sleeping"],
+                )
+            with patch.dict(os.environ, GEOPULSE_LOCAL_LLM_SLEEP_LEVEL="2"):
+                request.side_effect = [
+                    {"is_sleeping": True}, {"is_sleeping": True}, {}, RuntimeError("reload failed"),
+                ]
+                with self.assertRaisesRegex(RuntimeError, "reload failed"):
+                    with local_model_runtime.local_llm_lease():
+                        self.fail("inference must not start with discarded weights")
+                self.assertEqual(request.call_args.args[0], "/collective_rpc")
+                self.assertEqual(request.call_args.kwargs["payload"], {"method": "reload_weights"})
 
 
 class FakeEmbeddingModel:

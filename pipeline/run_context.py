@@ -182,6 +182,16 @@ def generate_run_id():
     return f"{stamp}-{uuid.uuid4().hex[:12]}"
 
 
+def importance_unresolved(summary):
+    """All articles await review, without any accepted item or a full rejection."""
+    count = summary.get("articles", 0)
+    return (
+        count > 0 and summary.get("review") == count
+        and not summary.get("approved_review")
+        and summary.get("rejected_review") != count
+    )
+
+
 def atomic_write_bytes(path, data):
     """Write bytes atomically using a same-directory temp file and os.replace."""
     target = Path(path)
@@ -242,14 +252,14 @@ class RunContext:
         self.lock_path = self.data_dir / ".pipeline.lock"
         self.created_at = utc_now()
 
-    def prepare(self):
+    def prepare(self, *, require_new=False):
         self.runs_dir.mkdir(parents=True, exist_ok=True)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         if self.run_dir.exists() and (self.run_dir / "manifest.json").exists():
             raise RuntimeError(
                 f"Run directory already contains a published run: {self.run_id}"
             )
-        self.run_dir.mkdir(parents=True, exist_ok=True)
+        self.run_dir.mkdir(parents=True, exist_ok=not require_new)
         return self.run_dir
 
     def artifact_path(self, filename):
@@ -280,6 +290,10 @@ class RunContext:
         """Atomically persist manifest.json and update latest.json under lock."""
         if not isinstance(manifest, dict) or manifest.get("run_id") != self.run_id:
             raise ValueError("Manifest run_id does not match RunContext.run_id")
+        summary = manifest.get("summary", {})
+        if (importance_unresolved(summary) or summary.get("status") == "failed"
+                or summary.get("location_status") == "failed"):
+            raise ValueError("Refusing to publish a failed or unresolved analysis")
 
         with publication_lock(self.lock_path):
             manifest_path = self.run_dir / "manifest.json"

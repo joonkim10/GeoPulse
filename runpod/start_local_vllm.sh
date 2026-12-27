@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODEL="${GEOPULSE_LOCAL_LLM_MODEL:-Qwen/Qwen3.5-27B-GPTQ-Int4}"
-PORT="${GEOPULSE_LOCAL_LLM_PORT:-8000}"
+PORT="${GEOPULSE_LOCAL_LLM_PORT:-18765}"
 MAX_MODEL_LEN="${GEOPULSE_LOCAL_LLM_MAX_LENGTH:-8192}"
 GPU_MEMORY_UTILIZATION="${GEOPULSE_LOCAL_LLM_GPU_MEMORY_UTILIZATION:-0.90}"
 MAX_NUM_SEQS="${GEOPULSE_LOCAL_LLM_MAX_NUM_SEQS:-4}"
@@ -20,6 +20,9 @@ fi
 export VLLM_SERVER_DEV_MODE=1
 export HF_HOME="${HF_HOME:-/workspace/model-cache/huggingface}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
+if [[ -n "${GEOPULSE_LOCAL_LLM_API_KEY:-}" ]]; then
+  export VLLM_API_KEY="$GEOPULSE_LOCAL_LLM_API_KEY"
+fi
 
 args=(
   serve "$MODEL"
@@ -35,9 +38,5 @@ args=(
   --enable-sleep-mode
   --disable-log-requests
 )
-
-if [[ -n "${GEOPULSE_LOCAL_LLM_API_KEY:-}" ]]; then
-  args+=(--api-key "$GEOPULSE_LOCAL_LLM_API_KEY")
-fi
 
 exec vllm "${args[@]}"

@@ -328,6 +328,7 @@ def _load_run_state():
         "selected_feed_count": 0,
         "use_grok": None,
         "map_localization_enabled": None,
+        "importance_mode": "embedding",
         "checkpoint": "collection",
         "source_run_id": None,
         "return_code": None,
@@ -340,6 +341,7 @@ RUN_LOCK = threading.Lock()
 RUN_STATE = _load_run_state()
 RUN_STATE.setdefault("stop_requested", False)
 RUN_STATE.setdefault("map_localization_enabled", None)
+RUN_STATE.setdefault("importance_mode", "embedding")
 RUN_PROCESS = None
 
 if RUN_STATE.get("status") in {"starting", "running", "stopping"}:
@@ -499,7 +501,7 @@ def _record_terminal_run(run):
         for key in (
             "id", "status", "started_at", "finished_at", "return_code",
             "selected_feed_count", "use_grok", "map_localization_enabled",
-            "checkpoint", "source_run_id",
+            "importance_mode", "checkpoint", "source_run_id",
         )
     }
     record["metrics"] = _run_metrics_for_id(run["id"])
@@ -570,7 +572,7 @@ def _run_history_payload(limit=50):
             for key in (
                 "id", "status", "started_at", "finished_at", "return_code",
                 "selected_feed_count", "use_grok", "map_localization_enabled",
-                "checkpoint", "source_run_id",
+                "importance_mode", "checkpoint", "source_run_id",
             )
         }
     if current.get("id") and current["id"] not in by_id:
@@ -1616,10 +1618,13 @@ def _state_payload():
                 "selected_feed_count",
                 "use_grok",
                 "map_localization_enabled",
+                "importance_mode",
                 "checkpoint",
                 "source_run_id",
             )
         }
+    if run.get("importance_mode") not in ("embedding", "direct_llm"):
+        run["importance_mode"] = "embedding"
 
     run["analysis"] = read_analysis_progress(
         LOG_DIR, run["id"], run["status"] in ACTIVE_RUN_STATUSES
@@ -1660,6 +1665,7 @@ def _run_pipeline(
     checkpoint="collection",
     source_run_id=None,
     map_localization_enabled=True,
+    importance_mode="embedding",
 ):
     global RUN_PROCESS
 
@@ -1676,6 +1682,8 @@ def _run_pipeline(
         str(run_id),
         "--start-from",
         checkpoint,
+        "--importance-mode",
+        importance_mode,
     ]
     if checkpoint != "collection":
         command.extend(["--source-run-id", str(source_run_id)])
@@ -2718,7 +2726,13 @@ class AdminHandler(BaseHTTPRequestHandler):
         feed_ids = request.get("feed_ids")
         use_grok = request.get("use_grok", True)
         map_localization_enabled = request.get("map_localization_enabled", True)
+        importance_mode = request.get("importance_mode", "embedding")
         checkpoint = request.get("checkpoint", "collection")
+        if not isinstance(importance_mode, str) or importance_mode not in {
+            "embedding", "direct_llm",
+        }:
+            self._send_error_json("Choose a supported news importance mode", 400)
+            return
         if checkpoint not in {
             "collection",
             "clustering",
@@ -2727,6 +2741,12 @@ class AdminHandler(BaseHTTPRequestHandler):
             "map_localization",
         }:
             self._send_error_json("Choose a supported pipeline checkpoint", 400)
+            return
+        if checkpoint != "collection" and importance_mode != "embedding":
+            self._send_error_json(
+                "News importance mode can only be selected when collecting and filtering news",
+                400,
+            )
             return
         source_run_id = None
         if checkpoint != "collection":
@@ -2786,6 +2806,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
                 "map_localization_enabled": map_localization_enabled,
+                "importance_mode": importance_mode,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
                 "return_code": None,
@@ -2803,6 +2824,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 checkpoint,
                 source_run_id,
                 map_localization_enabled,
+                importance_mode,
             ),
             name=f"geopulse-run-{run_id}",
             daemon=True,
@@ -2815,6 +2837,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "selected_feed_count": len(feed_ids),
                 "use_grok": use_grok,
                 "map_localization_enabled": map_localization_enabled,
+                "importance_mode": importance_mode,
                 "checkpoint": checkpoint,
                 "source_run_id": source_run_id,
             }

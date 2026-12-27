@@ -50,6 +50,7 @@ def _load_model():
     global _MODEL, _MODEL_LEASE, _LOAD_SECONDS, _ACTUAL_MODEL_ID, _ACTUAL_REVISION
     if _MODEL is not None:
         return _MODEL
+    print(f"[MODEL] reranker initializing model={MODEL_ID}", flush=True)
     import torch
     from sentence_transformers import CrossEncoder
 
@@ -76,6 +77,7 @@ def _load_model():
     _MODEL = model
     _MODEL_LEASE = lease
     _LOAD_SECONDS = time.perf_counter() - started
+    print(f"[MODEL] reranker ready model={MODEL_ID} seconds={_LOAD_SECONDS:.2f}", flush=True)
     _ACTUAL_MODEL_ID = MODEL_ID
     try:
         config = getattr(getattr(model, "model", None), "config", None)

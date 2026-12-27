@@ -387,6 +387,16 @@ def responses_client(timeout=120, *, allow_cloud_fallback=None):
     return _cloud_client(timeout=timeout)
 
 
+class StructuredOutputError(ValueError):
+    """Expose a safe diagnostic and usage even when generation can't be parsed."""
+
+    def __init__(self, code, response):
+        super().__init__(code)
+        self.code = code
+        self.usage = getattr(response, "usage", None)
+        self.finish_reason = getattr(response, "geopulse_finish_reason", None)
+
+
 def chat_json(
     system_prompt,
     user_input,
@@ -422,10 +432,13 @@ def chat_json(
     if getattr(response, "status", "completed") != "completed":
         finish_reason = getattr(response, "geopulse_finish_reason", None)
         if finish_reason == "length":
-            raise ValueError("local model response was truncated at the token limit")
-        raise ValueError("local model response did not complete")
+            raise StructuredOutputError("truncated_output", response)
+        raise StructuredOutputError("incomplete_output", response)
     text = getattr(response, "output_text", None)
     if not isinstance(text, str) or not text.strip():
-        raise ValueError("local model returned empty structured output")
-    parsed = json.loads(text)
+        raise StructuredOutputError("empty_output", response)
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        raise StructuredOutputError("invalid_json", response) from None
     return parsed, response

@@ -159,6 +159,49 @@ def _extract_article_ids(filename, items, errors):
     return seen
 
 
+def load_collected_news(runs_dir, source_run_id):
+    """Read only the raw collection, including from a run stopped before publication."""
+    base = Path(runs_dir).resolve(strict=True)
+    root = base / validate_run_id(source_run_id)
+    if root.is_symlink() or not root.is_dir() or root.resolve().parent != base:
+        raise ValueError("Invalid source run directory")
+    source = root / "news.json"
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("Expected a regular news.json in the source run")
+    content = source.read_bytes()
+    articles = json.loads(content)
+    if not isinstance(articles, list) or not articles:
+        raise ValueError("Expected a non-empty article list in news.json")
+    errors = []
+    _extract_article_ids("news.json", articles, errors)
+    _check_embedded_run_ids("news.json", articles, source_run_id, errors)
+    if any(not isinstance(row, dict) or not isinstance(row.get("title"), str) for row in articles):
+        errors.append("news.json: expected article objects with titles")
+
+    manifest_path = root / "manifest.json"
+    if manifest_path.is_symlink():
+        raise ValueError("Invalid source manifest")
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if (not isinstance(manifest, dict) or manifest.get("run_id") != source_run_id
+                or not isinstance(manifest.get("files"), list)):
+            raise ValueError("Invalid source manifest")
+        entries = [
+            row for row in manifest["files"]
+            if isinstance(row, dict) and row.get("filename") == "news.json"
+        ]
+        if (
+            len(entries) != 1 or entries[0].get("run_id") != source_run_id
+            or entries[0].get("sha256") != hashlib.sha256(content).hexdigest()
+            or entries[0].get("size_bytes") != len(content)
+            or entries[0].get("record_count") != len(articles)
+        ):
+            errors.append("news.json: source manifest mismatch")
+    if errors:
+        raise ArtifactIntegrityError(errors)
+    return articles
+
+
 def _extract_event_ids(filename, events, errors):
     """이벤트 리스트에서 event_id 집합을 추출하고 누락/중복을 오류로 기록한다."""
     seen = set()        # 중복 탐지용 집합
@@ -915,6 +958,8 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False, re
 
     # 승인된 리뷰 기사 ID 집합 구성
     approved_review_ids = set()
+    rejected_review_ids = set()
+    pending_review_ids = set()
     decision_rows = review_decisions.get("decisions") or []
     if isinstance(decision_rows, list):
         # decisions 길이가 review 길이와 일치해야 함
@@ -936,6 +981,17 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False, re
             # 승인 결정이면 승인 집합에 추가
             if row.get("decision") == "approved" and aid:
                 approved_review_ids.add(aid)
+            elif row.get("decision") == "rejected" and aid:
+                rejected_review_ids.add(aid)
+            elif row.get("decision") == "pending_review" and aid:
+                pending_review_ids.add(aid)
+    if (
+        approved_review_ids | rejected_review_ids | pending_review_ids != review_ids
+        or len(approved_review_ids) != approved_count
+        or len(rejected_review_ids) != rejected_count
+        or len(pending_review_ids) != pending_count
+    ):
+        errors.append("review_decisions.json: per-article decisions disagree with review counts")
 
     # 클러스터링 입력 = PASS + 승인된 REVIEW
     clustering_input_ids = passed_ids | approved_review_ids
@@ -1175,6 +1231,8 @@ def validate_run_artifacts(run_dir, expected_run_id, *, check_manifest=False, re
         "review": len(review),
         "dropped": len(dropped),
         "approved_review": approved_count,
+        "rejected_review": rejected_count,
+        "pending_review": pending_count,
         "clustering_input": expected_input_count,
         "events": len(clustered_events),
         "enriched_events": len(enriched_events),

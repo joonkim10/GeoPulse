@@ -67,14 +67,16 @@ def _run_mocked_pipeline(
         return list(articles)
 
     def fake_analyze(items, show_all=False):
-        if start_from != "collection":
+        if start_from not in {"collection", "filtering"}:
             raise AssertionError("checkpoint execution must not repeat filtering")
+        if items != articles:
+            raise AssertionError("Unexpected article collection")
         if fail_stage == "filter":
             raise RuntimeError("Simulated filter failure")
         return {"passed": list(passed), "review": list(review), "dropped": list(dropped)}
 
     def fake_cluster(candidates, **kwargs):
-        if start_from not in {"collection", "clustering"}:
+        if start_from not in {"collection", "filtering", "clustering"}:
             raise AssertionError("downstream checkpoint must not recluster events")
         if cluster_delay:
             time.sleep(cluster_delay)
@@ -181,13 +183,11 @@ def _run_mocked_pipeline(
 
     api = Mock()
     api.responses.create.side_effect = respond
-    approvals_path = Path(data_dir) / "review_approvals.json"
     with (
         patch("collectors.news.fetch_news", side_effect=fake_fetch),
         patch("collectors.news.fetch_public_article_bodies", return_value={"attempted": 0, "fetched": 0, "skipped": 0, "failed": 0}),
         patch("preprocessing.semantic_filter.analyze_news", side_effect=fake_analyze),
         patch("preprocessing.qwen_embedding.precompute_event_embeddings"),
-        patch("preprocessing.review_triage.DEFAULT_APPROVALS_PATH", approvals_path),
         patch("preprocessing.event_cluster.cluster_events", side_effect=fake_cluster),
         patch("preprocessing.event_cluster.get_client", return_value=api),
         patch("preprocessing.event_cluster.MAX_API_CALLS", 50),
@@ -195,6 +195,7 @@ def _run_mocked_pipeline(
             "os.environ",
             GEOPULSE_VERIFY_EVENT_RELATIONSHIPS="1",
             GEOPULSE_REVIEW_LLM_TRIAGE="0",
+            GEOPULSE_LOCAL_LLM_BASE_URL="",
             GEOPULSE_MAP_LOCALIZATION="0",
             OPENAI_API_KEY="",
         ),
@@ -204,7 +205,7 @@ def _run_mocked_pipeline(
         redirect_stdout(io.StringIO()),
     ):
         return pipeline_main.main(
-            selected_feed_ids=["BBC:world"],
+            selected_feed_ids=None if start_from == "filtering" else ["BBC:world"],
             use_grok=False,
             run_id=run_id,
             data_dir=data_dir,
@@ -264,6 +265,91 @@ class ArtifactConsistencyAndIntegrityTests(unittest.TestCase):
         self.assertEqual(summary["relationships"], 1)
         # Shared data/raw was never touched by the execution-scoped pipeline
         self.assertFalse((self.raw_dir / "news.json").exists())
+
+    def test_all_review_stops_before_clustering_and_preserves_latest_then_replays_raw(self):
+        articles = [_article(f"a-{i}", f"Story {i}") for i in range(207)]
+        previous = _run_mocked_pipeline(self.data_dir, "previous", articles[:2])
+        before = previous.latest_pointer_path.read_bytes()
+        with self.assertRaisesRegex(RuntimeError, "All 207 articles in REVIEW"):
+            _run_mocked_pipeline(
+                self.data_dir, "unresolved", articles,
+                passed_slice=[], review_slice=articles, dropped_slice=[],
+                fail_stage="cluster",
+            )
+        failed = self.runs_dir / "unresolved"
+        self.assertEqual(previous.latest_pointer_path.read_bytes(), before)
+        self.assertFalse((failed / "manifest.json").exists())
+        self.assertFalse((failed / "clustered_events.json").exists())
+        audit = json.loads((failed / "news_importance_audit.json").read_text())
+        self.assertEqual(audit["status"], "skipped")
+        self.assertEqual(audit["selection"]["failure_reason"], "all_review_without_approval")
+        self.assertEqual(audit["selection"]["pending_review"], 207)
+        original = {p.name: p.read_bytes() for p in failed.iterdir()}
+        rerun = _run_mocked_pipeline(
+            self.data_dir, "refiltered", articles, start_from="filtering", source_run_id="unresolved"
+        )
+        self.assertEqual(original, {p.name: p.read_bytes() for p in failed.iterdir()})
+        self.assertEqual(rerun.read_json("news.json"), articles)
+        summary = rerun.read_json("manifest.json")["summary"]
+        self.assertEqual(summary["start_from"], "filtering")
+        self.assertEqual(summary["source_run_id"], "unresolved")
+        self.assertEqual(summary["clustering_input"], 2)
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], "refiltered")
+
+    def test_no_important_news_can_publish_after_all_drop_or_explicit_rejections(self):
+        articles = [_article("a", "Sports roundup"), _article("b", "Film review")]
+        (self.data_dir / "review_approvals.json").write_text(json.dumps({
+            "approvals": {key: {"decision": "reject", "source": "manual", "reason": "Reviewed"}
+                          for key in ("a", "b")},
+        }))
+        for name, review, dropped in (("drop", [], articles), ("reject", articles, [])):
+            ctx = _run_mocked_pipeline(
+                self.data_dir, name, articles, passed_slice=[], review_slice=review,
+                dropped_slice=dropped, location_runner=Mock(return_value="success"),
+            )
+            pointer = load_latest_pointer(ctx.runs_dir)
+            self.assertEqual(pointer["run_id"], name)
+            self.assertEqual(pointer["summary"]["status"], "success")
+            self.assertEqual(pointer["summary"]["events"], 0)
+
+    def test_manual_approval_resolves_review_only_collection(self):
+        articles = [_article("a", "Policy announced"), _article("b", "Other story")]
+        (self.data_dir / "review_approvals.json").write_text(json.dumps({
+            "approvals": {"a": {"decision": "approve", "source": "manual", "reason": "Verified"}}
+        }))
+        ctx = _run_mocked_pipeline(
+            self.data_dir, "approved", articles, passed_slice=[], review_slice=articles,
+            dropped_slice=[],
+        )
+        self.assertEqual(ctx.read_json("manifest.json")["summary"]["approved_review"], 1)
+        self.assertEqual(len(ctx.read_json("clustered_events.json")), 1)
+        decisions = ctx.read_json("review_decisions.json")
+        decisions["counts"].update(pending_review=0, rejected=1)
+        ctx.write_json("review_decisions.json", decisions)
+        with self.assertRaisesRegex(ArtifactIntegrityError, "disagree with review counts"):
+            validate_run_artifacts(ctx.run_dir, ctx.run_id)
+
+    def test_filtering_replays_non_latest_news_and_rejects_changed_source_or_reused_run_id(self):
+        articles = [_article("a", "First story"), _article("b", "Second story")]
+        source = _run_mocked_pipeline(self.data_dir, "source", articles)
+        _run_mocked_pipeline(self.data_dir, "newer", articles[:1])
+        old_news = source.artifact_path("news.json").read_bytes()
+        result = _run_mocked_pipeline(
+            self.data_dir, "replayed", articles, start_from="filtering", source_run_id="source"
+        )
+        self.assertEqual(result.read_json("news.json"), articles)
+        self.assertEqual(source.artifact_path("news.json").read_bytes(), old_news)
+        with self.assertRaisesRegex(ValueError, "separate source run"):
+            _run_mocked_pipeline(
+                self.data_dir, "source", articles, start_from="filtering", source_run_id="source"
+            )
+        source.write_json("news.json", articles[:1])
+        with self.assertRaisesRegex(ArtifactIntegrityError, "source manifest mismatch"):
+            _run_mocked_pipeline(
+                self.data_dir, "invalid", articles, start_from="filtering", source_run_id="source"
+            )
+        self.assertFalse((self.runs_dir / "invalid").exists())
+        self.assertEqual(load_latest_pointer(self.runs_dir)["run_id"], "replayed")
 
     def test_clustering_checkpoint_uses_latest_validated_run_and_publishes_new_run(self):
         articles = [

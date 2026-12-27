@@ -1,13 +1,34 @@
 import sys
+import io
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 import warnings
 from pathlib import Path
 
-from run_logging import run_with_file_logging
+from run_logging import progress_stage, run_with_file_logging
 
 
 class RunLoggingTests(unittest.TestCase):
+    def test_stage_progress_is_visible_before_return_and_loading_is_not_an_error(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()) as console:
+            path = Path(directory) / "pipeline.log"
+
+            def operation():
+                with progress_stage("semantic_filter", articles=207):
+                    self.assertIn("status=started", console.getvalue())
+                    print("\rLoading weights: 100%", file=sys.stderr)
+                    print("article details")
+                with progress_stage("review_selection"):
+                    raise RuntimeError("failed")
+
+            self.assertEqual(run_with_file_logging(operation, log_path=path), 1)
+            for status in ("started", "completed", "failed"):
+                self.assertIn("status=" + status, console.getvalue())
+            self.assertNotIn("article details", console.getvalue())
+            self.assertIn(" INFO Loading weights: 100%", path.read_text())
+            self.assertIn("article details", path.read_text())
+
     def test_python_warnings_on_stderr_remain_warnings(self):
         with tempfile.TemporaryDirectory() as directory:
             log_path = Path(directory) / "pipeline.log"

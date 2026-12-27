@@ -256,8 +256,9 @@ def canonical_entity(text, label):
 
 @lru_cache(maxsize=1)
 def load_model():
+    print(f"[MODEL] spacy initializing model={MODEL}", flush=True)
     try:
-        return spacy.load(
+        model = spacy.load(
             MODEL,
             disable=[
                 "tagger",
@@ -266,6 +267,8 @@ def load_model():
                 "lemmatizer"
             ]
         )
+        print(f"[MODEL] spacy ready model={MODEL}", flush=True)
+        return model
 
     except OSError as exc:
         raise RuntimeError(

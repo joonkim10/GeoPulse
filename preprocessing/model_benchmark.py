@@ -6,6 +6,7 @@ for deployment. The candidate gate never authorizes an event merge.
 
 import argparse
 import json
+import math
 import os
 import random
 import tempfile
@@ -52,6 +53,125 @@ def _write_json_atomic(path, payload):
         encoding="utf-8",
     )
     temporary.replace(destination)
+
+
+def install_validated_thresholds(source_path, destination=None):
+    """Revalidate a completed independent-recall report and install thresholds only."""
+    from preprocessing import qwen_embedding
+
+    source = Path(source_path)
+    destination = Path(destination or (
+        runtime.MODEL_CACHE_DIR / "event_similarity_calibration.json"
+    ))
+    if source.resolve() == destination.resolve():
+        raise ValueError("The validated report cannot also be the calibration destination")
+    try:
+        report = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read validated threshold report: {exc}") from exc
+    if not isinstance(report, dict) or report.get("status") != "completed":
+        raise ValueError("Threshold source must be a completed benchmark report")
+
+    overall = (report.get("candidate_threshold_summary") or {}).get("overall")
+    independent = report.get("independent_evaluation")
+    minimum_recall = report.get("minimum_candidate_recall")
+    if not isinstance(overall, dict) or overall.get("status") != "success":
+        raise ValueError("Overall candidate threshold policy is not successful")
+    if overall.get("deployment_ready") is not True:
+        raise ValueError("Candidate threshold policy is not deployment-ready")
+    if overall.get("deployment_evaluation") != "independent_evaluation":
+        raise ValueError("Deployment gate must use independent evaluation")
+    if overall.get("training_recall_target") != CONSERVATIVE_TRAINING_RECALL:
+        raise ValueError("Report does not use the required full-fit recall target")
+    if type(minimum_recall) not in (float, int) or minimum_recall != MINIMUM_CANDIDATE_RECALL:
+        raise ValueError("Report minimum recall does not match the active deployment policy")
+
+    def recall_count_met(metrics, floor):
+        if not isinstance(metrics, dict):
+            return False
+        positive_count = metrics.get("positive_count")
+        true_positive_count = metrics.get("true_positive_count")
+        return (
+            type(positive_count) is int and positive_count > 0
+            and type(true_positive_count) is int
+            and 0 <= true_positive_count <= positive_count
+            and true_positive_count / positive_count >= floor
+        )
+
+    if not recall_count_met(overall.get("combined_union_fit"), CONSERVATIVE_TRAINING_RECALL):
+        raise ValueError("Fit OR recall does not meet the required training target")
+    if not recall_count_met(overall.get("combined_union_calibration"), minimum_recall):
+        raise ValueError("Calibration OR recall is below the deployment minimum")
+    if not isinstance(independent, dict) or independent.get("status") != "passed":
+        raise ValueError("Independent evaluation did not pass")
+    union = independent.get("union_or")
+    if not isinstance(union, dict) or not recall_count_met(union, minimum_recall):
+        raise ValueError("Independent evaluation is missing OR recall metrics")
+    if overall.get("combined_union_independent") != union:
+        raise ValueError("Overall and independent OR metrics do not match")
+
+    if qwen_embedding.configured_model_id() != QWEN_EMBEDDING_MODEL:
+        raise ValueError("Configured embedding model is not the deployment Qwen model")
+    active_model = qwen_embedding.peek_model()
+    if active_model is not None and qwen_embedding._MODEL_ID != QWEN_EMBEDDING_MODEL:
+        raise ValueError("A different embedding model is currently loaded")
+
+    records = report.get("candidate_thresholds")
+    selected = overall.get("selected_thresholds")
+    if not isinstance(records, dict) or not isinstance(selected, dict):
+        raise ValueError("Report is missing per-task candidate thresholds")
+    models = {}
+    for task in CANDIDATE_TASKS:
+        record = records.get(task)
+        if not isinstance(record, dict) or record.get("status") != "success":
+            raise ValueError(f"{task} threshold is not successful")
+        if record.get("deployment_ready") is not True:
+            raise ValueError(f"{task} threshold is not deployment-ready")
+        if record.get("minimum_recall") != minimum_recall:
+            raise ValueError(f"{task} threshold has a different recall policy")
+        threshold = record.get("candidate_threshold")
+        if (
+            type(threshold) not in (int, float)
+            or not math.isfinite(threshold)
+            or not 0 <= threshold <= 1
+            or type(selected.get(task)) not in (int, float)
+            or not math.isclose(threshold, selected[task], rel_tol=0, abs_tol=1e-12)
+        ):
+            raise ValueError(f"{task} candidate threshold is invalid or inconsistent")
+        expected_identity = qwen_embedding.model_identity(task, require_cuda=True)
+        if record.get("identity") != expected_identity:
+            raise ValueError(f"{task} model identity differs from the active configuration")
+        models[task] = {
+            "identity": expected_identity,
+            "candidate_threshold": float(threshold),
+            "deployment_ready": True,
+        }
+
+    # Keep a minimal production artifact. The source report remains untouched.
+    payload = {"schema_version": 2, "models": models}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(json.dumps(payload, indent=2, ensure_ascii=False))
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_name, destination)
+        directory_fd = os.open(destination.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    except Exception:
+        try:
+            os.unlink(temporary_name)
+        except OSError:
+            pass
+        raise
+    return {"status": "written", "destination": str(destination), "models": models}
 
 
 def _log_model_status(model, status, **details):
@@ -1562,6 +1682,14 @@ def main():
     parser.add_argument("--minimum-precision", type=float, default=0.9)
     parser.add_argument("--write-threshold", action="store_true",
                         help="Explicitly install thresholds only after independent recall passes")
+    parser.add_argument(
+        "--install-validated-thresholds", type=Path, metavar="REPORT.json",
+        help="Recheck a completed independent-recall report and install only its thresholds",
+    )
+    parser.add_argument(
+        "--threshold-destination", type=Path,
+        help="Override the active event similarity calibration file destination",
+    )
     parser.add_argument("--limit", type=int, default=1200, help="historical audit window only")
     parser.add_argument(
         "--independent-eval", type=Path, metavar="PAIRS.json",
@@ -1576,6 +1704,18 @@ def main():
         ),
     )
     args = parser.parse_args()
+    if args.install_validated_thresholds:
+        if args.write_threshold or args.calibration_only or args.independent_eval:
+            parser.error(
+                "--install-validated-thresholds cannot be combined with benchmark write/evaluation options"
+            )
+        result = install_validated_thresholds(
+            args.install_validated_thresholds, destination=args.threshold_destination
+        )
+        print(json.dumps(_jsonable(result), indent=2, ensure_ascii=False), flush=True)
+        return
+    if args.threshold_destination is not None:
+        parser.error("--threshold-destination requires --install-validated-thresholds")
     if args.calibration_only and args.write_threshold:
         parser.error("--write-threshold cannot be used with --calibration-only")
     output_path = args.output

@@ -3,19 +3,24 @@ import json
 import os
 from copy import deepcopy
 
+from dotenv import load_dotenv
+
 from pipeline.analysis_progress import AnalysisProgress
 from pipeline.integrity import (
     ArtifactIntegrityError,
     build_run_manifest,
+    load_collected_news,
     validate_run_artifacts,
     verify_manifest_against_disk,
 )
 from pipeline.run_context import (
     ARTIFACT_BY_FILENAME,
+    BASE_DIR,
     RunContext,
+    importance_unresolved,
     resolve_published_run,
 )
-from run_logging import run_with_file_logging
+from run_logging import progress_stage, run_with_file_logging
 
 
 def _replace_embedded_run_ids(value, run_id):
@@ -36,12 +41,14 @@ def _validate_checkpoint_source(ctx, source_run_id):
     if published is None or published[0] != source_run_id:
         raise ValueError("Checkpoint source must be the latest published run")
     _, source_dir, manifest = published
-    validate_run_artifacts(
+    summary = validate_run_artifacts(
         source_dir,
         source_run_id,
         check_manifest=True,
         require_analysis=True,
     )
+    if importance_unresolved(summary):
+        raise ValueError("Unresolved importance review. Restart from filtering.")
     return source_dir, manifest
 
 
@@ -144,65 +151,17 @@ def _run_final_analysis(events, ctx, *, use_grok, start_from="collection", locat
     return location_status
 
 
-def _run_checkpoint_pipeline(
-    ctx, start_from, source_run_id, use_grok
-):
-    from analysis.entity_extractor import extract_entities
-    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
-    from collectors.news import fetch_public_article_bodies, save_news
-    from preprocessing.event_cluster import cluster_events, print_events
-
-    source_dir, manifest = _validate_checkpoint_source(ctx, source_run_id)
-    ctx.prepare()
-    _seed_checkpoint(ctx, source_dir, manifest)
+def _run_checkpoint_pipeline(ctx, start_from, source_run_id, use_grok):
+    with progress_stage("checkpoint", start_from=start_from):
+        source_dir, manifest = _validate_checkpoint_source(ctx, source_run_id)
+        ctx.prepare()
+        _seed_checkpoint(ctx, source_dir, manifest)
     ctx.start_from = start_from
     ctx.source_run_id = source_run_id
-    print(f"[RUN] id={ctx.run_id}")
-    print(f"[RUN] output_dir={ctx.run_dir}")
-    print(f"[CHECKPOINT] start_from={start_from} source_run_id={source_run_id}")
+    print(f"[CHECKPOINT] start_from={start_from} source_run_id={source_run_id}", flush=True)
 
     if start_from == "clustering":
-        candidates = _checkpoint_candidates(ctx)
-        print(f"[CHECKPOINT] candidates={len(candidates)}")
-        print("\n===== PUBLIC ARTICLE BODY ENRICHMENT =====")
-        fetch_public_article_bodies(candidates)
-        print("\n===== EVENT CLUSTERING =====")
-        events, cluster_state = cluster_events(
-            candidates,
-            similarity_threshold=0.65,
-            max_time_gap_hours=72,
-            output_dir=ctx.run_dir,
-            run_id=ctx.run_id,
-            return_state=True,
-            cache_path=ctx.cache_dir / "event_cluster.sqlite3",
-        )
-        synchronize(events, [])
-        save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
-        print_events(events)
-        print("\n===== ENTITY EXTRACTION =====")
-        enriched_events = extract_entities(events)
-        cluster_audit = ctx.read_report("cluster_pair_audit.json")
-        budget = CallBudget.after_clustering(cluster_audit["statistics"])
-        verify(enriched_events, ctx, budget=budget)
-        from analysis.cluster_reconciliation import reconcile
-
-        enriched_events = reconcile(
-            enriched_events,
-            cluster_state,
-            ctx,
-            budget=budget,
-            cluster_audit=cluster_audit,
-        )
-        events = [
-            {
-                key: value
-                for key, value in event.items()
-                if key not in ("entities", "map_locations")
-            }
-            for event in enriched_events
-        ]
-        save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
-        print(f"[FINAL EVENTS] {len(events)}개")
+        enriched_events = _cluster_and_enrich(_checkpoint_candidates(ctx), ctx)
     else:
         enriched_events = ctx.read_json("entity_enriched_events.json")
 
@@ -233,74 +192,107 @@ def _main_impl(
     *,
     start_from="collection",
     source_run_id=None,
+    importance_mode="embedding",
 ):
+    # Load settings before importing collectors or freezing embedding identities.
+    load_dotenv(BASE_DIR / ".env")
     if start_from not in {
-        "collection",
-        "clustering",
-        "location",
-        "stock_extraction",
-        "map_localization",
+        "collection", "filtering", "clustering", "location", "stock_extraction", "map_localization",
     }:
         raise ValueError(f"Unsupported pipeline checkpoint: {start_from}")
+    if importance_mode not in {"embedding", "direct_llm"}:
+        raise ValueError(f"Unsupported news importance mode: {importance_mode}")
     configured_run_id = run_id or os.getenv("GEOPULSE_RUN_ID") or None
-    if start_from != "collection":
-        ctx = RunContext(run_id=configured_run_id, data_dir=data_dir)
-        return _run_checkpoint_pipeline(ctx, start_from, source_run_id, use_grok)
-    if source_run_id is not None:
-        raise ValueError("source_run_id is only valid for checkpoint execution")
-
-    from analysis.cluster_reconciliation import reconcile
-    from analysis.entity_extractor import extract_entities
-    from analysis.event_relationship_verifier import CallBudget, synchronize, verify
-    from collectors.news import (
-        fetch_news,
-        fetch_public_article_bodies,
-        save_news,
-    )
-    from preprocessing.event_cluster import cluster_events, print_events
-    from preprocessing.review_triage import (
-        select_approved_review_articles,
-    )
-    from preprocessing.semantic_filter import analyze_news
-    from analysis.news_importance_verifier import verify_uncertain
-    from preprocessing import qwen_embedding
-    from preprocessing import semantic_filter as semantic_filter_module
-
     ctx = RunContext(run_id=configured_run_id, data_dir=data_dir)
-    ctx.prepare()
+    ctx.importance_mode = importance_mode
+    print(f"[RUN] id={ctx.run_id}", flush=True)
+    print(f"[RUN] output_dir={ctx.run_dir}", flush=True)
+    if start_from not in {"collection", "filtering"}:
+        return _run_checkpoint_pipeline(ctx, start_from, source_run_id, use_grok)
 
-    print(f"[RUN] id={ctx.run_id}")
-    print(f"[RUN] output_dir={ctx.run_dir}")
+    with progress_stage("collection" if start_from == "collection" else "reuse_collection"):
+        from collectors.news import fetch_news, save_news
 
-    # 1. RSS 뉴스 수집
-    print("\n===== NEWS COLLECTION =====")
+        if start_from == "filtering":
+            if not source_run_id or source_run_id == ctx.run_id or selected_feed_ids:
+                raise ValueError("Filtering requires a separate source run and no feed selection")
+            articles = load_collected_news(ctx.runs_dir, source_run_id)
+            ctx.prepare(require_new=True)
+            ctx.start_from = start_from
+            ctx.source_run_id = source_run_id
+            print(f"[CHECKPOINT] start_from=filtering source_run_id={source_run_id}", flush=True)
+            articles = _replace_embedded_run_ids(articles, ctx.run_id)
+        else:
+            if source_run_id is not None:
+                raise ValueError("source_run_id is only valid for checkpoint execution")
+            ctx.prepare()
+            print("\n===== NEWS COLLECTION =====")
+            articles = fetch_news(selected_feed_ids=selected_feed_ids, use_grok=use_grok)
+            if not articles:
+                raise RuntimeError("선택한 RSS 피드에서 뉴스를 수집하지 못했습니다")
+        print(f"[COLLECTED] {len(articles)}개", flush=True)
+        save_news(articles, "news.json", output_dir=ctx.run_dir)
 
-    articles = fetch_news(
-        selected_feed_ids=selected_feed_ids,
-        use_grok=use_grok,
-    )
+    candidates = _filter_articles(articles, ctx, importance_mode=importance_mode)
+    enriched_events = _cluster_and_enrich(candidates, ctx)
+    location_status = _run_final_analysis(enriched_events, ctx, use_grok=use_grok)
+    total_entities = sum(len(event.get("entities", [])) for event in enriched_events)
+    events_with_entities = sum(bool(event.get("entities")) for event in enriched_events)
+    print(f"[NER] Extracted: {total_entities} event-entity records")
+    print(f"[NER] Events with entities: {events_with_entities}/{len(enriched_events)}")
+    print(f"[NER] Saved: {ctx.artifact_path('entity_enriched_events.json')}")
+    return _publish_run(ctx, location_status)
 
-    if not articles:
-        raise RuntimeError("선택한 RSS 피드에서 뉴스를 수집하지 못했습니다")
 
-    print(f"[COLLECTED] {len(articles)}개")
+def _filter_articles(articles, ctx, *, importance_mode="embedding"):
+    with progress_stage("filter_initialization"):
+        from preprocessing import qwen_embedding
+        from preprocessing.review_triage import select_approved_review_articles
+        from collectors.news import save_news
 
-    save_news(articles, "news.json", output_dir=ctx.run_dir)
+    if importance_mode == "direct_llm":
+        from analysis.news_importance_verifier import classify_articles
+        from preprocessing import local_model_runtime
 
-    # 2. 의미 기반 필터링
-    print("\n===== SEMANTIC FILTERING =====")
+        print("\n===== DIRECT LLM IMPORTANCE CLASSIFICATION =====")
+        with progress_stage("importance_classification", articles=len(articles)) as set_outcome:
+            results, importance_audit = classify_articles(
+                articles,
+                run_id=ctx.run_id,
+                importance_mode="direct_llm",
+                stage="news_importance_classification",
+            )
+            importance_audit["importance_mode"] = "direct_llm"
+            set_outcome(importance_audit["status"])
+            ctx.write_json("news_importance_audit.json", importance_audit)
 
-    results = analyze_news(articles, show_all=False)
+        warm = results["passed"] + results["review"]
+        local_model_runtime.sleep_local_inference_server()
+        try:
+            with progress_stage("event_embeddings", articles=len(warm)):
+                qwen_embedding.precompute_event_embeddings(warm)
+        finally:
+            qwen_embedding.release_model()
+    else:
+        from preprocessing import semantic_filter
+        from analysis.news_importance_verifier import verify_uncertain
 
-    # Warm both importance and event-retrieval vectors before the local
-    # generation server needs the GPU, then evict the embedding model.
-    qwen_embedding.precompute_event_embeddings(
-        results["passed"] + results["review"]
-    )
-    semantic_filter_module.load_engine.cache_clear()
-    qwen_embedding.release_model()
-    results, importance_audit = verify_uncertain(results, run_id=ctx.run_id)
-    ctx.write_json("news_importance_audit.json", importance_audit)
+        print("\n===== SEMANTIC FILTERING =====")
+        try:
+            with progress_stage("semantic_filter", articles=len(articles)):
+                results = semantic_filter.analyze_news(articles, show_all=False)
+            warm = results["passed"] + results["review"]
+            with progress_stage("event_embeddings", articles=len(warm)):
+                qwen_embedding.precompute_event_embeddings(warm)
+        finally:
+            semantic_filter.load_engine.cache_clear()
+            qwen_embedding.release_model()
+
+        with progress_stage("importance_verification", review=len(results["review"])) as set_outcome:
+            results, importance_audit = verify_uncertain(results, run_id=ctx.run_id)
+            set_outcome(importance_audit["status"])
+            importance_audit["importance_mode"] = "embedding"
+            ctx.write_json("news_importance_audit.json", importance_audit)
 
     filenames = {
         "passed": "semantic_filtered_news.json",
@@ -316,111 +308,104 @@ def _main_impl(
         print(f"\n===== {status.upper()} =====")
 
         for article in results[status]:
-
-            print(
-                f"[{article['relevance_prob']:.2f}] "
-                f"[{article['semantic_margin']:+.3f}] "
-                f"[{article['category']}] "
-                f"{article['title']}"
-                + (
-                    f"  ({article['reason']})"
-                    if status == "dropped"
-                    else ""
+            if "relevance_prob" in article:
+                details = (
+                    f"[{article['relevance_prob']:.2f}] "
+                    f"[{article['semantic_margin']:+.3f}] "
+                    f"[{article['category']}] "
                 )
+            else:
+                details = (
+                    f"[{article.get('importance_validation', {}).get('verdict', status.upper())}] "
+                )
+            print(
+                f"{details}{article.get('title', '')}"
+                + (f"  ({article.get('reason', '')})" if status == "dropped" else "")
             )
 
-    # 3. 검토 기사 선별
     print("\n===== REVIEW SELECTION =====")
+    with progress_stage("review_selection", review=len(results["review"])):
+        approved, report = select_approved_review_articles(
+            results["review"], approvals_path=ctx.data_dir / "review_approvals.json", run_id=ctx.run_id
+        )
+        save_news(report, "review_decisions.json", output_dir=ctx.run_dir)
+        counts = report["counts"]
+        candidates = results["passed"] + approved
+        summary = {
+            "articles": len(articles), "passed": len(results["passed"]),
+            "review": len(results["review"]), "dropped": len(results["dropped"]),
+            "approved_review": len(approved), "rejected_review": counts["rejected"],
+            "pending_review": counts["pending_review"], "clustering_input": len(candidates),
+        }
+        print(f"[REVIEW] {json.dumps(summary)}", flush=True)
+        unresolved = importance_unresolved(summary)
+        importance_audit["selection"] = {
+            **summary, "status": "failed" if unresolved else "completed",
+            "failure_reason": "all_review_without_approval" if unresolved else None,
+        }
+        ctx.write_json("news_importance_audit.json", importance_audit)
+        if unresolved:
+            reason = (
+                f"All {len(articles)} articles in REVIEW with no approval "
+                f"(verifier={importance_audit['status']}, pending={counts['pending_review']})"
+            )
+            print(f"[PUBLISH ABORTED] {reason}", flush=True)
+            raise RuntimeError(reason)
+    return candidates
 
-    approved_review, review_report = select_approved_review_articles(
-        results["review"],
-        run_id=ctx.run_id,
-    )
-    save_news(review_report, "review_decisions.json", output_dir=ctx.run_dir)
-    print(
-        f"[REVIEW] total={review_report['total_review_articles']} "
-        f"approved={review_report['counts']['approved']} "
-        f"rejected={review_report['counts']['rejected']} "
-        f"pending={review_report['counts']['pending_review']}"
-    )
 
-    candidates = results["passed"] + approved_review
+def _cluster_and_enrich(candidates, ctx):
+    with progress_stage("analysis_initialization"):
+        from collectors.news import fetch_public_article_bodies, save_news
+        from preprocessing.event_cluster import cluster_events, print_events
+        from analysis.cluster_reconciliation import reconcile
+        from analysis.entity_extractor import extract_entities
+        from analysis.event_relationship_verifier import CallBudget, synchronize, verify
 
-    # 4. 기사 본문 수집
     print("\n===== PUBLIC ARTICLE BODY ENRICHMENT =====")
-    fetch_public_article_bodies(candidates)
+    with progress_stage("article_bodies", articles=len(candidates)):
+        fetch_public_article_bodies(candidates)
 
-    # 5. 사건 클러스터링
     print("\n===== EVENT CLUSTERING =====")
-
-    events, cluster_state = cluster_events(
-        candidates,
-        similarity_threshold=0.65,
-        max_time_gap_hours=72,
-        output_dir=ctx.run_dir,
-        run_id=ctx.run_id,
-        return_state=True,
-        cache_path=ctx.cache_dir / "event_cluster.sqlite3",
-    )
-    synchronize(events, [])
-    save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
-
-    print_events(events)
+    with progress_stage("clustering", articles=len(candidates)):
+        events, cluster_state = cluster_events(
+            candidates,
+            similarity_threshold=0.65,
+            max_time_gap_hours=72,
+            output_dir=ctx.run_dir,
+            run_id=ctx.run_id,
+            return_state=True,
+            cache_path=ctx.cache_dir / "event_cluster.sqlite3",
+        )
+        synchronize(events, [])
+        save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
+        print_events(events)
 
     print("\n===== CLUSTER SUMMARY =====")
     print(f"[INPUT] {len(candidates)}개")
     print(f"[EVENTS] {len(events)}개")
     print(f"[MERGED] {len(candidates) - len(events)}개")
-
     if candidates:
+        print(f"[REDUCTION] {(1 - len(events) / len(candidates)) * 100:.1f}%")
 
-        reduction = (
-            1 - len(events) / len(candidates)
-        ) * 100
-
-        print(f"[REDUCTION] {reduction:.1f}%")
-
-    # 6. 클러스터된 사건에서 개체 추출
     print("\n===== ENTITY EXTRACTION =====")
-
-    enriched_events = extract_entities(events)
-
-    # 7. 사건 단위 관계 검증
-    cluster_audit = ctx.read_report("cluster_pair_audit.json")
-    budget = CallBudget.after_clustering(cluster_audit["statistics"])
-    verify(enriched_events, ctx, budget=budget)
-
-    # 8. 중복 사건 재통합 및 영향받은 관계 재검증
-    enriched_events = reconcile(
-        enriched_events, cluster_state, ctx, budget=budget, cluster_audit=cluster_audit
-    )
-    events = [
-        {key: value for key, value in event.items() if key not in ("entities", "map_locations")}
-        for event in enriched_events
-    ]
-    save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
-    print(f"[FINAL EVENTS] {len(events)}개")
-
-    # 9. 위치 추출과 관련주 분석을 병렬 실행하고 각 후속 작업을 마친다.
-    location_status = _run_final_analysis(enriched_events, ctx, use_grok=use_grok)
-
-    total_entities = sum(
-        len(event.get("entities", []))
-        for event in enriched_events
-    )
-    events_with_entities = sum(
-        bool(event.get("entities"))
-        for event in enriched_events
-    )
-
-    print(f"[NER] Extracted: {total_entities} event-entity records")
-    print(
-        f"[NER] Events with entities: "
-        f"{events_with_entities}/{len(enriched_events)}"
-    )
-    print(f"[NER] Saved: {ctx.artifact_path('entity_enriched_events.json')}")
-
-    return _publish_run(ctx, location_status)
+    with progress_stage("entity_extraction", events=len(events)):
+        enriched_events = extract_entities(events)
+    with progress_stage("relationship_verification", events=len(events)):
+        cluster_audit = ctx.read_report("cluster_pair_audit.json")
+        budget = CallBudget.after_clustering(cluster_audit["statistics"])
+        verify(enriched_events, ctx, budget=budget)
+    with progress_stage("reconciliation", events=len(events)):
+        enriched_events = reconcile(
+            enriched_events, cluster_state, ctx, budget=budget, cluster_audit=cluster_audit
+        )
+        events = [
+            {k: v for k, v in event.items() if k not in ("entities", "map_locations")}
+            for event in enriched_events
+        ]
+        save_news(events, "clustered_events.json", output_dir=ctx.run_dir)
+        print(f"[FINAL EVENTS] {len(events)}개")
+    return enriched_events
 
 
 def main(
@@ -431,6 +416,7 @@ def main(
     *,
     start_from="collection",
     source_run_id=None,
+    importance_mode="embedding",
 ):
     try:
         return _main_impl(
@@ -440,6 +426,7 @@ def main(
             data_dir=data_dir,
             start_from=start_from,
             source_run_id=source_run_id,
+            importance_mode=importance_mode,
         )
     finally:
         from preprocessing import local_model_runtime
@@ -457,21 +444,25 @@ def _publish_run(ctx, location_status):
     # 11. 교차 산출물 무결성 및 SHA-256 검사
     print("\n===== INTEGRITY VALIDATION =====")
     try:
-        summary = validate_run_artifacts(ctx.run_dir, ctx.run_id, require_analysis=True)
-        if location_status in ("success", "partial_failure", "failed"):
-            status = {
-                "success": "success",
-                "partial_failure": "completed_with_warnings",
-                "failed": "partial_failure",
-            }[location_status]
-            summary.update(status=status, location_status=location_status)
-        if getattr(ctx, "start_from", "collection") != "collection":
-            summary.update(
-                start_from=ctx.start_from,
-                source_run_id=ctx.source_run_id,
-            )
-        manifest = build_run_manifest(ctx.run_dir, ctx.run_id, summary=summary)
-        verify_manifest_against_disk(ctx.run_dir, manifest)
+        with progress_stage("integrity", run_id=ctx.run_id):
+            summary = validate_run_artifacts(ctx.run_dir, ctx.run_id, require_analysis=True)
+            if importance_unresolved(summary):
+                raise ArtifactIntegrityError(["All articles in REVIEW with no approval"])
+            if location_status == "failed":
+                ctx.run_status = "partial_failure"
+                print(f"[PUBLISH ABORTED] Run {ctx.run_id} failed location analysis", flush=True)
+                return ctx
+            if location_status in ("success", "partial_failure"):
+                status = "success" if location_status == "success" else "completed_with_warnings"
+                summary.update(status=status, location_status=location_status)
+            if getattr(ctx, "start_from", "collection") != "collection":
+                summary.update(start_from=ctx.start_from, source_run_id=ctx.source_run_id)
+            if getattr(ctx, "start_from", "collection") in {"collection", "filtering"}:
+                summary["importance_mode"] = getattr(
+                    ctx, "importance_mode", "embedding"
+                )
+            manifest = build_run_manifest(ctx.run_dir, ctx.run_id, summary=summary)
+            verify_manifest_against_disk(ctx.run_dir, manifest)
     except ArtifactIntegrityError as error:
         for detail in error.errors:
             print(f"[INTEGRITY ERROR] {detail}")
@@ -483,7 +474,8 @@ def _publish_run(ctx, location_status):
 
     # 12. 원자적 배포
     print("\n===== ATOMIC PUBLICATION =====")
-    pointer = ctx.publish(manifest)
+    with progress_stage("publication", run_id=ctx.run_id):
+        pointer = ctx.publish(manifest)
     ctx.run_status = summary.get("status", "success")
     print(f"[INTEGRITY OK] run_id={ctx.run_id} events={summary['events']} articles={summary['articles']}")
     print(f"[PUBLISHED] {ctx.latest_pointer_path} -> {pointer['run_id']}")
@@ -515,6 +507,7 @@ if __name__ == "__main__":
         "--start-from",
         choices=(
             "collection",
+            "filtering",
             "clustering",
             "location",
             "stock_extraction",
@@ -522,14 +515,20 @@ if __name__ == "__main__":
         ),
         default="collection",
         help=(
-            "Start at news collection, event clustering, location extraction, "
+            "Start at collection, filtering saved news, event clustering, location extraction, "
             "stock extraction, or map title/description generation."
         ),
     )
     parser.add_argument(
         "--source-run-id",
         default=None,
-        help="Latest published run to use as input for checkpoint execution.",
+        help="Source run for filtering saved news. Other checkpoints require the latest published run.",
+    )
+    parser.add_argument(
+        "--importance-mode",
+        choices=("embedding", "direct_llm"),
+        default="embedding",
+        help="News importance classifier: semantic embeddings or direct local Qwen3.5-27B classification.",
     )
     arguments = parser.parse_args()
 
@@ -541,6 +540,7 @@ if __name__ == "__main__":
                 run_id=arguments.run_id,
                 start_from=arguments.start_from,
                 source_run_id=arguments.source_run_id,
+                importance_mode=arguments.importance_mode,
             ),
             run_name="GeoPulse pipeline",
         )

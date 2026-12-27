@@ -120,6 +120,7 @@ def get_model(*, allow_fallback=True, require_cuda=False):
             )
         return _MODEL
 
+    print(f"[MODEL] embedding initializing model={configured_model_id()}", flush=True)
     device = runtime.preferred_device()
     if device != "cuda" and (
         require_cuda
@@ -143,6 +144,7 @@ def get_model(*, allow_fallback=True, require_cuda=False):
     )
     requested_revision = "main" if legacy else REVISION
     lease = _acquire_lease("qwen_embedding", device)
+    print(f"[MODEL] embedding loading device={device} precision={precision}", flush=True)
     started = time.perf_counter()
     try:
         model = SentenceTransformer(
@@ -207,6 +209,7 @@ def get_model(*, allow_fallback=True, require_cuda=False):
     _PRECISION = precision
     _MODEL_LEASE = lease
     _LOAD_SECONDS = time.perf_counter() - started
+    print(f"[MODEL] embedding ready model={selected_id} seconds={_LOAD_SECONDS:.2f}", flush=True)
     runtime.log_gpu_stage(
         stage="model_load",
         model=selected_id,
@@ -462,6 +465,11 @@ def encode_texts(
                     output[index] = vector
         dimensions = identity["dimensions"]
         selected_batch = batch_size or INITIAL_BATCH_SIZE
+        if len(clean) >= 32:
+            print(
+                f"[MODEL] embedding task={task} inputs={len(clean)} cache_hits={cache_hits} "
+                f"to_encode={len(missing_positions)}", flush=True,
+            )
         start = 0
         while start < len(missing_positions):
             positions = missing_positions[start : start + selected_batch]

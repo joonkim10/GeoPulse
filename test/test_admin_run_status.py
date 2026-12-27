@@ -112,8 +112,18 @@ class AdminRunStatusTests(unittest.TestCase):
         self.assertNotIn("Run completed", self.log.read_text())
 
     def test_full_location_failure_stays_nonzero(self):
+        self.ctx.latest_pointer_path.write_bytes(b'{"run_id":"previous"}')
         self.assertEqual(self.publish("failed"), 3)
+        self.assertEqual(self.ctx.latest_pointer_path.read_bytes(), b'{"run_id":"previous"}')
+        self.assertFalse((self.ctx.run_dir / "manifest.json").exists())
         self.assertEqual(self.monitor(3), "failed")
+
+    def test_unresolved_review_cannot_be_published_by_checkpoint_or_directly(self):
+        self.summary.update(articles=207, review=207, approved_review=0, passed=0, dropped=0, events=0)
+        self.assertEqual(self.publish("success"), 1)
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            self.ctx.publish(build_run_manifest(self.ctx.run_dir, self.ctx.run_id, summary=self.summary))
+        self.assertFalse(self.ctx.latest_pointer_path.exists())
 
     def test_clean_success_is_completed(self):
         self.assertEqual(self.publish("success"), 0)

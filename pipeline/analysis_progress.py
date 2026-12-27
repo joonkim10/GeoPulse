@@ -5,6 +5,7 @@ import threading
 import time
 
 from pipeline.run_context import atomic_write_json, validate_run_id
+from run_logging import progress_stage
 
 STAGES = ("location", "map_localization", "stock_extraction", "prices")
 
@@ -52,7 +53,7 @@ class AnalysisProgress:
             self.stages[name] = {"status": status, **timing}
             # Keep the existing log stream useful while an older admin process
             # is serving the updated dashboard assets.
-            print(f"[ANALYSIS] {self.run_id} {json.dumps(self.stages, separators=(',', ':'))}")
+            print(f"[ANALYSIS] {self.run_id} {json.dumps(self.stages, separators=(',', ':'))}", flush=True)
             try:
                 atomic_write_json(self.path, {"run_id": self.run_id, "stages": self.stages})
             except OSError:
@@ -64,8 +65,10 @@ class AnalysisProgress:
         self._update(name, "running", started_at=time.time())
         status = "failed"
         try:
-            result = operation(*args, **kwargs)
-            status = _result_status(name, result)
+            with progress_stage(name, run_id=self.run_id) as set_outcome:
+                result = operation(*args, **kwargs)
+                status = _result_status(name, result)
+                set_outcome(status)
             return result
         finally:
             self._update(name, status, seconds=round(time.monotonic() - start, 2))

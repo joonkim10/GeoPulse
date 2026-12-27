@@ -11,10 +11,11 @@ v1 대비 주요 개선점
 6. 라벨 데이터로 임계값을 튜닝하는 evaluate / tune_thresholds 제공
 """
 
+import json
+import math
 import os
 import re
 from functools import lru_cache
-import json
 from pathlib import Path
 
 import numpy as np
@@ -230,9 +231,11 @@ KEYWORD_PATTERNS = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()
 # ---------------------------------------------------------------------------
 @lru_cache(maxsize=1)
 def load_engine():
+    print(f"[MODEL] importance initializing model={MODEL_NAME}", flush=True)
     model = qwen_embedding.get_model()
 
     names, kinds, matrices = [], [], []
+    total = len(CATEGORIES) + len(IRRELEVANT)
     for kind, groups in (("relevant", CATEGORIES), ("irrelevant", IRRELEVANT)):
         for name, sentences in groups.items():
             names.append(name)
@@ -244,6 +247,7 @@ def load_engine():
                     prompt_role="Document",
                 )
             )
+            print(f"[MODEL] importance references={len(names)}/{total} category={name}", flush=True)
 
     is_relevant = np.array([k == "relevant" for k in kinds])
     return model, names, is_relevant, matrices
@@ -433,12 +437,13 @@ def analyze_news(
 
     if min_margin is None:
         min_margin = BGE_MIN_MARGIN if MODEL_NAME == BGE_BASE else DEFAULT_MIN_MARGIN
-    print(
-        f"[SEMANTIC] model={MODEL_NAME} min_margin={min_margin} "
-        f"pass_prob={pass_prob} drop_prob={drop_prob}"
-    )
+    print(f"[SEMANTIC] model={MODEL_NAME} articles={len(articles)}", flush=True)
     scored = score_articles(articles)
-    calibration = calibration or load_calibration()
+    identity = qwen_embedding.model_identity("importance_query")
+    if calibration is None:
+        calibration = load_calibration()
+    else:
+        calibration = _validated_calibration(calibration, identity, "provided")
     calibrated = calibration is not None
     if calibrated:
         thresholds = calibration["thresholds"]
@@ -449,12 +454,8 @@ def analyze_news(
         min_peak = thresholds["min_peak"]
         min_title_words = thresholds["min_title_words"]
 
-    for article, s in zip(articles, scored):
-        if calibrated:
-            status, reason = decide(
-                s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
-            )
-        elif MODEL_NAME != qwen_embedding.MODEL_ID:
+    for article, s in zip(articles, scored, strict=True):
+        if calibrated or MODEL_NAME != qwen_embedding.MODEL_ID:
             status, reason = decide(
                 s, pass_prob, drop_prob, min_margin, floor, min_peak, min_title_words
             )
@@ -474,7 +475,7 @@ def analyze_news(
                 "semantic_score": round(s["semantic_score"], 4),
                 "category_margin": round(s["category_margin"], 4),
                 "classification_uncertain": s["category_margin"] < 0.02,
-                "importance_model": qwen_embedding.model_identity("importance_query")["model_id"],
+                "importance_model": identity["model_id"],
                 "importance_calibrated": calibrated,
                 "irrelevant_category": s["irrelevant_category"],
                 "irrelevant_score": round(s["irrelevant_score"], 4),
@@ -516,42 +517,64 @@ def print_results(results):
             )
 
 
-def load_calibration(path=None):
-    target = Path(
-        path
-        or os.getenv(
-            "GEOPULSE_SEMANTIC_CALIBRATION_PATH",
-            runtime.MODEL_CACHE_DIR / "semantic_filter_calibration.json",
-        )
+def calibration_path():
+    return Path(
+        os.getenv("GEOPULSE_SEMANTIC_CALIBRATION_PATH")
+        or runtime.MODEL_CACHE_DIR / "semantic_filter_calibration.json"
     )
+
+
+def _validated_calibration(payload, expected, source):
+    def reject(reason):
+        print(f"[CALIBRATION] importance path={source} status={reason}", flush=True)
+        return None
+
+    if not isinstance(payload, dict) or payload.get("schema_version", 1) != 1:
+        return reject("invalid_format")
+    if payload.get("identity") != expected:
+        actual = payload.get("identity")
+        fields = [k for k in expected if not isinstance(actual, dict) or actual.get(k) != expected[k]]
+        return reject(f"identity_mismatch fields={','.join(fields) or 'extra_fields'}")
+    if "document_identity" in payload and payload["document_identity"] != qwen_embedding.model_identity(
+        "importance_document", prompt_role="Document"
+    ):
+        return reject("document_identity_mismatch")
+    if payload.get("deployment_ready") is not True:
+        return reject("not_deployment_ready")
+    thresholds = payload.get("thresholds")
+    required = ("pass_prob", "drop_prob", "min_margin", "floor", "min_peak", "min_title_words")
+    if not isinstance(thresholds, dict) or any(
+        type(thresholds.get(key)) not in (float, int)
+        or (isinstance(thresholds[key], float) and not math.isfinite(thresholds[key]))
+        for key in required
+    ):
+        return reject("invalid_thresholds")
+    if not (
+        0 <= thresholds["pass_prob"] <= 1
+        and -1 <= thresholds["drop_prob"] <= thresholds["pass_prob"]
+        and -1 <= thresholds["floor"] <= 1
+        and -2 <= thresholds["min_margin"] <= 2
+        and thresholds["min_peak"] >= 0
+        and type(thresholds["min_title_words"]) is int and thresholds["min_title_words"] >= 0
+    ):
+        return reject("invalid_threshold_range")
+    print(
+        f"[CALIBRATION] importance path={source} status=loaded model={expected['model_id']} "
+        f"pass_prob={thresholds['pass_prob']} min_margin={thresholds['min_margin']}",
+        flush=True,
+    )
+    return payload
+
+
+def load_calibration(path=None):
+    target = Path(path) if path is not None else calibration_path()
     try:
         payload = json.loads(target.read_text(encoding="utf-8"))
-        expected = qwen_embedding.model_identity("importance_query")
-        if (
-            payload.get("identity") != expected
-            or payload.get("deployment_ready") is not True
-        ):
-            return None
-        thresholds = payload.get("thresholds")
-        required = {
-            "pass_prob",
-            "drop_prob",
-            "min_margin",
-            "floor",
-            "min_peak",
-            "min_title_words",
-        }
-        if not isinstance(thresholds, dict) or not required.issubset(thresholds):
-            return None
-        if any(
-            type(thresholds[key]) not in (float, int)
-            or not np.isfinite(thresholds[key])
-            for key in required
-        ):
-            return None
-        return {"identity": expected, "thresholds": thresholds}
-    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+    except (OSError, ValueError) as exc:
+        reason = "missing" if isinstance(exc, FileNotFoundError) else type(exc).__name__
+        print(f"[CALIBRATION] importance path={target} status={reason}", flush=True)
         return None
+    return _validated_calibration(payload, qwen_embedding.model_identity("importance_query"), target)
 
 
 # 기존 semantic_filter 함수와의 호환성 유지

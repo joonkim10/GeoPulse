@@ -255,6 +255,14 @@
               </select>
               <small id="checkpoint-help">체크포인트 실행은 완료된 실행이 있어야 사용할 수 있습니다.</small>
             </label>
+            <label class="checkpoint-field" for="importance-mode">
+              <span>뉴스 중요도 분류</span>
+              <select id="importance-mode" aria-describedby="importance-mode-help">
+                <option value="embedding">임베딩 기반</option>
+                <option value="direct_llm">Qwen3.5-27B 직접 분류</option>
+              </select>
+              <small id="importance-mode-help">수집 단계에서 임베딩 기반 또는 로컬 Qwen3.5-27B 직접 분류를 선택합니다.</small>
+            </label>
             <label class="grok-option">
               <span class="grok-option-copy">
                 <strong>Grok 사용</strong>
@@ -398,6 +406,7 @@
       <p id="confirm-run-description">선택한 <strong id="confirm-feed-count">피드 0개</strong>에서 RSS 뉴스를 수집하고 분석합니다.</p>
       <p id="confirm-grok-setting" class="dialog-grok-setting"></p>
       <p id="confirm-map-localization-setting" class="dialog-grok-setting"></p>
+      <p id="confirm-importance-mode-setting" class="dialog-grok-setting"></p>
       <p id="confirm-run-note" class="dialog-note">새 실행 결과를 별도 폴더에 만들고, 검증에 성공한 경우에만 최신 결과로 게시합니다.</p>
       <div class="dialog-actions">
         <button class="secondary-button" value="cancel" type="submit">돌아가기</button>

@@ -50,7 +50,7 @@ def _control_root():
     return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
 
 
-def _control_request(path, method="GET", *, timeout=20):
+def _control_request(path, method="GET", *, timeout=20, payload=None):
     root = _control_root()
     if not root:
         return None
@@ -58,9 +58,13 @@ def _control_request(path, method="GET", *, timeout=20):
     token = os.getenv("GEOPULSE_LOCAL_LLM_API_KEY", "").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    data = b"" if method == "POST" else None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
         root + path,
-        data=b"" if method == "POST" else None,
+        data=data,
         headers=headers,
         method=method,
     )
@@ -79,11 +83,13 @@ def _control_request(path, method="GET", *, timeout=20):
 
 def _server_is_sleeping():
     result = _control_request("/is_sleeping", timeout=10)
-    return bool(result.get("is_sleeping")) if isinstance(result, dict) else False
+    if not isinstance(result, dict) or type(result.get("is_sleeping")) is not bool:
+        raise RuntimeError("invalid local inference server sleep state")
+    return result["is_sleeping"]
 
 
 def _configured_sleep_level():
-    value = os.getenv("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL", "2").strip()
+    value = os.getenv("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL", "1").strip()
     if value not in {"1", "2"}:
         raise ValueError("GEOPULSE_LOCAL_LLM_SLEEP_LEVEL must be 1 or 2")
     return int(value)
@@ -135,11 +141,30 @@ def _ensure_server_awake():
     started = time.perf_counter()
     woke = False
     with _SERVER_CONTROL_LOCK:
-        if _server_is_sleeping():
-            _control_request("/wake_up", method="POST")
+        if not _server_is_sleeping():
+            return False, 0.0
+        # LocalLLMLease is shared across processes. Serialize just the wake
+        # sequence and recheck the state after waiting for another process.
+        with GPU_LOCK_PATH.with_suffix(".wake.lock").open("a+b") as wake_lock:
+            fcntl.flock(wake_lock.fileno(), fcntl.LOCK_EX)
+            if not _server_is_sleeping():
+                return False, 0.0
+            level = _configured_sleep_level()
+            print(f"[MODEL] local_llm waking sleep_level={level}", flush=True)
+            if level == 2:
+                # Level 2 discards parameters. Keep scheduling paused until
+                # the checkpoint is loaded, before restoring the KV cache.
+                _control_request("/wake_up?tags=weights", method="POST", timeout=120)
+                print("[MODEL] local_llm reloading weights", flush=True)
+                _control_request(
+                    "/collective_rpc", method="POST", timeout=300,
+                    payload={"method": "reload_weights"},
+                )
+            _control_request("/wake_up", method="POST", timeout=120)
             if _server_is_sleeping():
                 raise RuntimeError("local inference server remained asleep after wake request")
             woke = True
+            print(f"[MODEL] local_llm ready seconds={time.perf_counter() - started:.2f}", flush=True)
     return woke, time.perf_counter() - started
 
 

@@ -4,10 +4,12 @@
 import logging  # 로깅 프레임워크
 import os  # 환경변수 읽기용
 import re
+import sys
 import threading
 import time  # UTC 타임스탬프 변환용
 import warnings
 from contextlib import (
+    contextmanager,
     redirect_stderr,
     redirect_stdout,
 )  # stdout/stderr 리다이렉션 컨텍스트 매니저
@@ -32,6 +34,43 @@ _EXPLICIT_WARNING = re.compile(r"^\s*\[?WARNING(?:\]|\b)(?:\s|:|$)", re.IGNORECA
 _EXPLICIT_ERROR = re.compile(
     r"^\s*\[?(?:ERROR|CRITICAL)(?:\]|\b)(?:\s|:|$)", re.IGNORECASE
 )
+_PROGRESS_PREFIXES = (
+    "[RUN]", "[STAGE]", "[MODEL]", "[CALIBRATION]", "[SEMANTIC]", "[IMPORTANCE]",
+    "[REVIEW]", "[COLLECTED]", "[CHECKPOINT]", "[PUBLISHED]", "[PUBLISH ABORTED]",
+)
+
+
+@contextmanager
+def progress_stage(name, **details):
+    """Keep long model loads and pipeline operations visible while they run."""
+    start = time.monotonic()
+    fields = " ".join(f"{k}={v}" for k, v in details.items())
+    prefix = f"[STAGE] name={name} {fields}".rstrip()
+    done = threading.Event()
+    outcome = "completed"
+
+    def set_outcome(value):
+        nonlocal outcome
+        outcome = value
+
+    def report(status):
+        print(f"{prefix} status={status} seconds={time.monotonic() - start:.2f}", flush=True)
+
+    def heartbeat():
+        while not done.wait(15):
+            report("running")
+
+    report("started")
+    worker = threading.Thread(target=heartbeat, daemon=True)
+    worker.start()
+    status = "failed"
+    try:
+        yield set_outcome
+        status = outcome
+    finally:
+        done.set()
+        worker.join()
+        report(status)
 
 
 class _LoggerStream:
@@ -82,8 +121,10 @@ class _LoggerStream:
 
     def _log_line(self, thread, line):
         """Keep warning text on stderr at WARNING instead of promoting it."""
-        normalized = line.rstrip("\r")
-        if _WARNING_CATEGORY.search(normalized):
+        normalized = line.strip("\r")
+        if normalized.startswith("Loading weights:"):
+            level = logging.INFO
+        elif _WARNING_CATEGORY.search(normalized):
             level = logging.WARNING
             self.warning_continuations.add(thread)
         elif thread in self.warning_continuations and (
@@ -148,6 +189,13 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
     handler.setFormatter(formatter)
     # 로거에 핸들러 추가
     logger.addHandler(handler)
+    # Echo progress before stdout is redirected. Detailed article and provider
+    # logs stay in the rotating file.
+    # Admin captures stdout and appends it to this same file on exit.
+    console = logging.StreamHandler(sys.stdout)
+    if not (os.getenv("GEOPULSE_RUN_ID") and os.getenv("GEOPULSE_LOG_PATH")):
+        console.addFilter(lambda record: record.getMessage().startswith(_PROGRESS_PREFIXES))
+        logger.addHandler(console)
 
     # 실행 시작 로그 기록
     logger.info("=== %s started ===", run_name)
@@ -206,6 +254,8 @@ def run_with_file_logging(operation, run_name="GeoPulse", log_path=None):
             # 핸들러 정리 (리소스 누수 방지)
             logger.removeHandler(handler)
             handler.close()
+            logger.removeHandler(console)
+            console.close()
 
     # 로그 파일 경로를 콘솔에 출력 (리다이렉션 종료 후)
     print(f"[LOG] {destination}")

@@ -231,6 +231,14 @@
     const mapLocalizationStatus = run.map_localization_enabled === true
       ? " · 지도 한국어 문구 켬"
       : run.map_localization_enabled === false ? " · 지도 한국어 문구 끔" : "";
+    const importanceModeLabels = {
+      embedding: "임베딩 기반 중요도 분류",
+      direct_llm: "Qwen3.5-27B 직접 중요도 분류"
+    };
+    const importanceModeStatus = ["collection", "filtering"].includes(run.checkpoint)
+      && importanceModeLabels[run.importance_mode]
+      ? ` · ${importanceModeLabels[run.importance_mode]}`
+      : "";
     const checkpointLabels = {
       clustering: "이벤트 클러스터링부터",
       location: "위치 · 관련주 병렬 분석부터",
@@ -240,7 +248,7 @@
     const checkpointStatus = checkpointLabels[run.checkpoint]
       ? ` · ${checkpointLabels[run.checkpoint]} (${safeText(run.source_run_id)})`
       : "";
-    const runSettings = `${grokStatus}${mapLocalizationStatus}${checkpointStatus}`;
+    const runSettings = `${grokStatus}${mapLocalizationStatus}${importanceModeStatus}${checkpointStatus}`;
     $("#run-feed-label").textContent = checkpointLabels[run.checkpoint]
       ? "시작 단계"
       : "선택 피드";
@@ -541,6 +549,13 @@
     for (const option of select.options) {
       if (option.value !== "collection") option.disabled = !available;
     }
+    const importanceMode = $("#importance-mode");
+    const importanceModeApplies = select.value === "collection";
+    importanceMode.disabled = !importanceModeApplies;
+    if (!importanceModeApplies) importanceMode.value = "embedding";
+    $("#importance-mode-help").textContent = importanceModeApplies
+      ? "수집한 모든 기사에 선택한 분류 방식을 적용합니다. 직접 분류는 로컬 vLLM만 사용합니다."
+      : "이 체크포인트는 저장된 중요도 판정을 재사용합니다.";
     const help = $("#checkpoint-help");
     const plan = parallelCheckpoints.has(select.value) ? parallelDescription
       : select.value === "stock_extraction"
@@ -597,6 +612,7 @@
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
+    const importanceMode = $("#importance-mode").value;
     setRunPending(true);
     try {
       const result = await requestJson("/api/admin/runs", {
@@ -607,6 +623,7 @@
           feed_ids: fullRun ? feedIds : [],
           use_grok: useGrok,
           map_localization_enabled: mapLocalizationEnabled,
+          importance_mode: importanceMode,
           checkpoint,
           source_run_id: fullRun ? null : state.latestPublishedRunId
         })
@@ -637,6 +654,7 @@
     if (!fullRun && !state.latestPublishedRunId) return;
     const useGrok = $("#grok-search-enabled").checked;
     const mapLocalizationEnabled = $("#map-localization-enabled").checked;
+    const importanceMode = $("#importance-mode").value;
     const checkpointLabels = {
       clustering: "이벤트 클러스터링",
       location: "위치 · 관련주 병렬 분석",
@@ -651,6 +669,11 @@
     $("#confirm-map-localization-setting").textContent = mapLocalizationEnabled
       ? "지도용 한국어 문구 생성: GPT-6 Luna를 사용합니다. 새 문구가 필요한 경우 API 요금이 발생할 수 있습니다."
       : "지도용 한국어 문구 생성: 새 GPT 호출을 보내지 않고 캐시된 문구만 사용합니다.";
+    $("#confirm-importance-mode-setting").textContent = fullRun
+      ? importanceMode === "direct_llm"
+        ? "뉴스 중요도 분류: Qwen3.5-27B를 로컬 vLLM에서 직접 실행합니다. 임베딩 보정 파일은 사용하지 않습니다."
+        : "뉴스 중요도 분류: 기존 임베딩 기반 필터를 사용합니다."
+      : "뉴스 중요도 분류: 저장된 중요도 판정을 재사용합니다.";
     $("#confirm-grok-setting").textContent = !checkpointUsesGrok
       ? "선택한 시작 단계에서는 Grok을 호출하지 않습니다. 관련주 분석과 지도 문구 생성은 GPT-6 Luna를 사용합니다."
       : useGrok

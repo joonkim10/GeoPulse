@@ -28,8 +28,9 @@ def _bounded_int(name, default, minimum, maximum):
 def _load_model():
     global _MODEL_LEASE
     from preprocessing import local_model_runtime as runtime
-    from gliner import GLiNER
     selected = MODEL_ID if runtime.enabled() else LEGACY_MODEL_ID
+    print(f"[MODEL] gliner initializing model={selected}", flush=True)
+    from gliner import GLiNER
     device = runtime.preferred_device()
     if device != "cuda" and os.getenv("GEOPULSE_GPU_REQUIRED", "1").strip().lower() not in {
         "0", "false", "no", "off",
@@ -45,6 +46,7 @@ def _load_model():
             lease.__exit__(None, None, None)
             raise
         selected = LEGACY_MODEL_ID
+        print(f"[MODEL] gliner fallback model={selected}", flush=True)
         try:
             runtime.empty_gpu_cache()
             model = GLiNER.from_pretrained(selected)
@@ -62,6 +64,7 @@ def _load_model():
         lease.__exit__(None, None, None)
         raise
     model._geopulse_model_id = selected
+    print(f"[MODEL] gliner ready model={selected} seconds={time.perf_counter() - started:.2f}", flush=True)
     _MODEL_LEASE = lease
     runtime.log_gpu_stage(
         stage="model_load",
